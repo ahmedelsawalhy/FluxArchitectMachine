@@ -1,0 +1,358 @@
+# Requirements matrix: every standing requirement (ROADMAP section 1) and every named product (ROADMAP section 3) mapped to
+# its evidence targets. A target is a skill, a spec file, a reference or card, or a milestone; a product with no skill, reference
+# or card carries a stated non-goal with a reason. Skill IDs and names come from spec/vocabulary.yml.
+# status: planned = the target is named but its evidence does not exist yet. The M8 exit closes the matrix: each row then points to evidence.
+# Paths are repository-relative. A path under facts/, tests/ or references/ is the planned location; the file is created by the milestone listed.
+
+version: 0.1.0
+vocabulary_version: 0.1.0
+updated: "2026-12-08"
+
+requirements:
+  - id: R1
+    text: "Audit existing packs for impractical, over-engineered or no-value parts"
+    evidence:
+      skills: []
+      spec_files: [spec/disposition.md]
+      other: ["The concrete per-pack disposition table is local and untracked (docs/evidence-local/)."]
+      milestones: [M0, M3, M4, M5, M6, M7]
+    status: planned
+    note: "Audit done in M0 (34 packs). Each disposition row closes in the milestone that releases the replacing skill; the rest close at the M7 cutover."
+  - id: R2
+    text: "Fill gaps in PP and Azure: Copilot Studio, Foundry, Service Bus, APIM, business skills, generative pages, Code Apps, other Azure services"
+    evidence:
+      skills: [P5, A5, A3, A4, S2, P1, A1, A2, A6, A7, A8, A9]
+      spec_files: [spec/vocabulary.yml, spec/decision-catalogue.md]
+      other: ["Named-product rows in this file (products:)", "Azure service cards in references/azure-services/"]
+      milestones: [M2, M4, M5, M6]
+    status: planned
+  - id: R3
+    text: "A complete library across the full SDLC for PP + Azure architecture"
+    evidence:
+      skills: [F1, F2, F3, F4, F5, F6, F7, P1, P2, P3, P4, P5, P6, A1, A2, A3, A4, A5, A6, A7, A8, A9, X1, S1, S2, S3, S4, S5, S6]
+      spec_files: [spec/vocabulary.yml, spec/decision-catalogue.md, spec/s3-flow.md]
+      other: []
+      milestones: [M2, M3, M4, M5, M6, M8]
+    status: planned
+    note: "Delivery skills S1 to S6 follow the Success by Design phases."
+  - id: R4
+    text: "Include Microsoft's non-technology architecture guidance, shaped by its technology"
+    evidence:
+      skills: [F1, F3, F4, F2, F6, S1]
+      spec_files: [spec/decision-catalogue.md]
+      other: []
+      milestones: [M3]
+    status: planned
+    note: "Value, governance, adoption, risk, responsible AI and cost sit in the Foundations skills, each with a Microsoft source in its frontmatter."
+  - id: R5
+    text: "A top-down roadmap (vision, one level per part, subsets) detailed enough to follow and report against"
+    evidence:
+      skills: []
+      spec_files: [ROADMAP.md, tracker.yml, docs/plans/m0-design.md]
+      other: []
+      milestones: [M0]
+    status: planned
+  - id: R6
+    text: "Efficient: cheap to load"
+    evidence:
+      skills: [S3]
+      spec_files: [spec/skill-format.md, spec/test-method.md, spec/budget.md, spec/skill-meta.schema.json, common/library-common.md]
+      other: ["Linters for structure and size budget (M0b.2)"]
+      milestones: [M0, M0b, M2, M8]
+    status: planned
+    note: "Loading tiers and size budgets are fixed in M0; load tokens are measured per task at every milestone and reported at M8. S3 has a per-step load budget."
+  - id: R7
+    text: "True: every fact and guideline validated, assumptions stated"
+    evidence:
+      skills: []
+      spec_files: [spec/facts-schema.md, facts/fact.schema.json, facts/aliases.yml]
+      other: ["facts/<area>.yml registers", "Fact-check stage in tracker.yml for every skill", "Expiry and link linters (M0b.2)"]
+      milestones: [M0, M0b, M1, M2, M3, M4, M5, M6, M8, M9]
+    status: planned
+    note: "Facts are researched in the milestone that needs them; M8 sweeps everything past its re-check date; M9 re-checks on a schedule."
+  - id: R8
+    text: "Executable by agents, not a knowledge base for its own sake"
+    evidence:
+      skills: [F5, S3]
+      spec_files: [spec/skill-format.md, spec/appraisal-template.md, spec/test-method.md, spec/skill-meta.schema.json, common/library-common.md]
+      other: ["Each skill's done check and output template"]
+      milestones: [M0, M2]
+    status: planned
+  - id: R9
+    text: "Opus reviews design, plan, implementation and release at every checkpoint, plus a full coherence review at milestones"
+    evidence:
+      skills: []
+      spec_files: [tracker.yml, spec/budget.md]
+      other: ["Gate records D, P, I, R and coherence per milestone in tracker.yml"]
+      milestones: [M0a, M0, M0b, M1, M2, M3, M4, M5, M6, M7, M8]
+    status: planned
+  - id: R10
+    text: "Haiku and Sonnet where they fit; Opus for non-review work only if warranted"
+    evidence:
+      skills: []
+      spec_files: [tracker.yml, spec/budget.md]
+      other: ["owner_model per stage in tracker.yml; Opus drafting only for the decision rules of P1, P5, A5, F7 and S3"]
+      milestones: [M0, M2]
+    status: planned
+    note: "M2.7 measures Haiku against Sonnet on fact re-checks."
+  - id: R11
+    text: "UAE and KSA data residency accounted for in every related detail"
+    evidence:
+      skills: [F7, C1, C2, P1, P2, P3, P4, P5, P6, A1, A2, A3, A4, A5, A6, A7, A8, A9, X1, S3, S5]
+      spec_files: [spec/vocabulary.yml, spec/facts-schema.md, spec/appraisal-template.md, spec/skill-format.md, spec/skill-meta.schema.json, common/library-common.md]
+      other: ["residency-baseline.md (M1.2)", "Residency record on service and feature facts"]
+      milestones: [M0, M1, M2, M3, M4, M5, M6]
+    status: planned
+    note: "The residency check is mandatory in the 18 skills listed in residency_check_required; the F skills other than F7 point to F7. Judged per country."
+  - id: R12
+    text: "Benefit, effort/time and cost weighed in every decision"
+    evidence:
+      skills: [F5, F2, F1, S3]
+      spec_files: [spec/appraisal-template.md, spec/skill-format.md, spec/skill-meta.schema.json, common/library-common.md]
+      other: []
+      milestones: [M0, M2, M3]
+    status: planned
+    note: "One shared appraisal table (benefit, build effort, time to deliver, run cost, licence cost, risk, residency fit); prices come from the facts register."
+  - id: R13
+    text: "Skills are written so an agent can decide how to build a solution (decision aids)"
+    evidence:
+      skills: [S3, F5]
+      spec_files: [spec/skill-format.md, spec/decision-catalogue.md, spec/s3-flow.md, spec/level2-spec-template.md, spec/skill-meta.schema.json, common/library-common.md]
+      other: []
+      milestones: [M0, M1, M2]
+    status: planned
+  - id: R14
+    text: "Cover the Azure services a PP/D365 architect meets"
+    evidence:
+      skills: [A1, A2, A3, A4, A5, A6, A7, A8, A9]
+      spec_files: [spec/decision-catalogue.md]
+      other: ["Azure service cards in references/azure-services/ (see products:)"]
+      milestones: [M2, M5]
+    status: planned
+    note: "M5 exit check: each named service has a card and at least one rule that selects it."
+  - id: R15
+    text: "Separate repository in native skill format; the owner's existing knowledge-base pipeline (the KB) reads it"
+    evidence:
+      skills: []
+      spec_files: [spec/kb-bridge.md, spec/skill-format.md, spec/skill-frontmatter.schema.json, spec/skill-meta.schema.json, common/library-common.md]
+      other: ["Concrete bridge design is local and untracked"]
+      milestones: [M0, M0b, M2, M7]
+    status: planned
+    note: "Design in M0 (M0.5), spike in M0b.3, KB-side code and end-to-end proof in M2 (M2.5a, M2.6), cutover in M7."
+  - id: R16
+    text: "Remember these instructions until the roadmap is complete"
+    evidence:
+      skills: []
+      spec_files: [ROADMAP.md, tracker.yml, matrix.yml]
+      other: ["Section 1 of the roadmap is checked at every gate; this file is the key list"]
+      milestones: [M0, M1, M2, M3, M4, M5, M6, M7, M8]
+    status: planned
+    note: "Closed only at M8, when every row maps to evidence."
+
+# Kinds: skill (the skill body owns the decision), reference (a comparison table or similar loaded by a step), card (an Azure service card
+# in references/azure-services/<slug>.md), non-goal (no decision skill planned; reason given).
+# A product may have several homes; the first is the owner. selection_rule is the M5 exit check for services: at least one rule selects it.
+products:
+  - product: Copilot Studio
+    homes:
+      - {kind: skill, skill: P5}
+    milestone: M2
+    status: planned
+  - product: Foundry
+    homes:
+      - {kind: skill, skill: A5}
+      - {kind: card, skill: A5, path: references/azure-services/foundry.md}
+    milestone: M5
+    status: planned
+  - product: Azure OpenAI
+    homes:
+      - {kind: skill, skill: A5}
+      - {kind: card, skill: A5, path: references/azure-services/azure-openai.md}
+    milestone: M5
+    status: planned
+    note: "Models by region and deployment type (global, data zone, regional) are residency facts in the register."
+  - product: Service Bus
+    homes:
+      - {kind: skill, skill: A3}
+      - {kind: card, skill: A3, path: references/azure-services/service-bus.md}
+    milestone: M2
+    status: planned
+    note: "A3 is a pilot skill (M2); the card is checked at the M5 exit."
+  - product: Event Grid
+    homes:
+      - {kind: skill, skill: A3}
+      - {kind: card, skill: A3, path: references/azure-services/event-grid.md}
+    milestone: M2
+    status: planned
+  - product: Event Hubs
+    homes:
+      - {kind: skill, skill: A3}
+      - {kind: card, skill: A3, path: references/azure-services/event-hubs.md}
+    milestone: M2
+    status: planned
+  - product: APIM
+    homes:
+      - {kind: skill, skill: A4}
+      - {kind: card, skill: A4, path: references/azure-services/api-management.md}
+    milestone: M5
+    status: planned
+  - product: Logic Apps
+    homes:
+      - {kind: skill, skill: A3}
+      - {kind: card, skill: A3, path: references/azure-services/logic-apps.md}
+    milestone: M2
+    status: planned
+  - product: Functions
+    homes:
+      - {kind: skill, skill: A3}
+      - {kind: card, skill: A3, path: references/azure-services/functions.md}
+    milestone: M2
+    status: planned
+  - product: Container Apps
+    homes:
+      - {kind: skill, skill: A7}
+      - {kind: card, skill: A7, path: references/azure-services/container-apps.md}
+    milestone: M5
+    status: planned
+  - product: App Service
+    homes:
+      - {kind: skill, skill: A7}
+      - {kind: card, skill: A7, path: references/azure-services/app-service.md}
+    milestone: M5
+    status: planned
+  - product: SQL
+    homes:
+      - {kind: skill, skill: A7}
+      - {kind: card, skill: A7, path: references/azure-services/sql.md}
+    milestone: M5
+    status: planned
+  - product: Cosmos DB
+    homes:
+      - {kind: skill, skill: A7}
+      - {kind: card, skill: A7, path: references/azure-services/cosmos-db.md}
+    milestone: M5
+    status: planned
+  - product: Storage
+    homes:
+      - {kind: skill, skill: A7}
+      - {kind: card, skill: A7, path: references/azure-services/storage.md}
+    milestone: M5
+    status: planned
+  - product: Data Factory
+    homes:
+      - {kind: skill, skill: A3}
+      - {kind: card, skill: A3, path: references/azure-services/data-factory.md}
+    milestone: M2
+    status: planned
+    note: "A3 lists Data Factory; its relation to Fabric pipelines is a naming and status question for the M1.1 inventory."
+  - product: Fabric
+    homes:
+      - {kind: skill, skill: A6}
+      - {kind: card, skill: A6, path: references/azure-services/fabric.md}
+    milestone: M5
+    status: planned
+  - product: Purview
+    homes:
+      - {kind: skill, skill: A6}
+      - {kind: card, skill: A6, path: references/azure-services/purview.md}
+      - {kind: skill, skill: F6}
+    milestone: M5
+    status: planned
+    note: "A6 covers the catalogue; F6 covers classification and data governance (F6 is built in M3, the card in M5)."
+  - product: Defender
+    homes:
+      - {kind: skill, skill: A8}
+      - {kind: card, skill: A8, path: references/azure-services/defender.md}
+    milestone: M5
+    status: planned
+  - product: Key Vault
+    homes:
+      - {kind: skill, skill: A8}
+      - {kind: card, skill: A8, path: references/azure-services/key-vault.md}
+    milestone: M5
+    status: planned
+  - product: Front Door and WAF
+    homes:
+      - {kind: skill, skill: A1}
+      - {kind: card, skill: A1, path: references/azure-services/front-door-waf.md}
+    milestone: M5
+    status: planned
+  - product: Monitor
+    homes:
+      - {kind: skill, skill: A9}
+      - {kind: card, skill: A9, path: references/azure-services/monitor.md}
+    milestone: M5
+    status: planned
+  - product: Entra
+    homes:
+      - {kind: skill, skill: A2}
+      - {kind: card, skill: A2, path: references/azure-services/entra.md}
+    milestone: M5
+    status: planned
+  - product: generative pages
+    homes:
+      - {kind: skill, skill: P1}
+    milestone: M4
+    status: planned
+  - product: Code Apps
+    homes:
+      - {kind: skill, skill: P1}
+    milestone: M4
+    status: planned
+  - product: Power Pages
+    homes:
+      - {kind: skill, skill: P3}
+    milestone: M4
+    status: planned
+  - product: Power Automate
+    homes:
+      - {kind: skill, skill: P4}
+    milestone: M4
+    status: planned
+  - product: AI Builder
+    homes:
+      - {kind: reference, skill: P4}
+    milestone: M4
+    status: planned
+    note: "A reference under P4 (ROADMAP: AI Builder reference)."
+  - product: business skills feature
+    homes:
+      - {kind: reference, skill: P5}
+    milestone: M2
+    status: planned
+    note: "The Dataverse business skills feature for agents; whether it exists as described is verified in P5's research (ROADMAP P5). Not to be confused with the business analysis skills, which are S2 (next row)."
+  - product: business skills (business analysis)
+    homes:
+      - {kind: skill, skill: S2}
+    milestone: M6
+    status: planned
+    note: "Business analysis enough for an architect, owner decision 2."
+  - product: Dataverse
+    homes:
+      - {kind: skill, skill: P2}
+    milestone: M4
+    status: planned
+
+# Products and services named elsewhere in the roadmap (section 3 skill lines), mapped so none is left without a home.
+also_named:
+  - {product: Power BI, kind: skill, skill: A6, milestone: M5, status: planned}
+  - {product: Sentinel, kind: skill, skill: A8, milestone: M5, status: planned}
+  - {product: Application Insights, kind: skill, skill: A9, milestone: M5, status: planned}
+  - {product: External ID, kind: skill, skill: A2, milestone: M5, status: planned}
+  - {product: Foundry IQ, kind: skill, skill: A5, milestone: M5, status: planned}
+  - {product: Content Safety, kind: skill, skill: A5, milestone: M5, status: planned}
+  - {product: Link (Dataverse data export), kind: skill, skill: A6, milestone: M5, status: planned}
+  - {product: Managed Environments, kind: skill, skill: P6, milestone: M4, status: planned}
+
+# Open until the taxonomy lock: scope not yet decided. Each item is settled in the milestone named, and then moves to a skill home or to non_goals.
+open_scope:
+  - product: Microsoft 365 Copilot
+    reason: "Open until M1.3 (ROADMAP M1.3 decides which skill owns Microsoft 365 Copilot extensibility, declarative agents). Until then no decision skill is planned for it. M1.2 records its processing location as a residency baseline item, and any skill that touches it cites those facts."
+    status: open
+    milestone: M1.3
+
+# Stated non-goals (ROADMAP section 0: no mirroring of Microsoft documentation, no project facts inside skills, no skills for products the owner does not architect).
+non_goals:
+  - product: Product documentation mirrors
+    reason: "ROADMAP non-goal: skills hold decisions, not copies of Microsoft documentation; volatile facts live in the register with a source and excerpt."
+    milestone: M0

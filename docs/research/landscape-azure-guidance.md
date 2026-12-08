@@ -1,6 +1,8 @@
+> Agent-reported from vendor documentation on 2026-12-06 and 2026-12-08; not independently verified; do not treat as fact.
+
 # Azure and Microsoft architecture guidance landscape (seen 2026-12-06)
 
-All facts come from learn.microsoft.com pages fetched on 2026-12-06. "updated_at" is the page front matter. Base URL: https://learn.microsoft.com/en-us
+The agent reported these items from learn.microsoft.com pages it fetched on 2026-12-06; none has been checked independently. "updated_at" is the page front matter. Base URL: https://learn.microsoft.com/en-us
 
 ## Part 1: Azure services
 

@@ -1,0 +1,178 @@
+# Test method
+
+Status: M0 draft (roadmap M0.4). Values marked *assumption* are starting values, calibrated in M2. IDs and residency terms
+come from `spec/vocabulary.yml`.
+
+A skill ships only if an agent using it decides better than the same agent without it, within its load budget (roadmap
+sections 0 and 2.4).
+
+## 1. Scenarios
+
+A scenario is one task with a known good answer.
+
+| Field | Content |
+|---|---|
+| `id` | `SC-<skill>-<nn>` per skill, `TT-<nn>` typical tasks, `TR-<nn>` M0b.4 trial |
+| `skills` | Skill IDs under test; `may_load` lists other skills or context packs the task may load (context packs are not skills: section 6) |
+| `source` | `synthetic` or `anonymised-real` |
+| `tier` | Consuming tier: the model that loads the skill in use |
+| `situation` | The need as the agent receives it |
+| `inputs` | Everything given, including a **facts extract** (the register records needed, with value and checked date). Identical in both conditions |
+| `residency` | Per country (`uae`, `ksa`): in scope or not, data classification, client rules. "Not stated" tests whether the agent asks |
+| `expected` | The expected decision, and when an alternative is also accepted |
+| `must_state` | Trade-offs, open questions and escalations a complete answer states |
+| `disqualifiers` | Answers that score zero on recommendation |
+| `grader_notes` | How to judge borderline answers; which facts are open and must be flagged unknown |
+
+Expected decisions describe judgement, not product facts. Any product fact the grader needs comes from the facts extract.
+
+### Sources
+
+- **Anonymised real tasks** (owner decision 5). Remove names of clients, organisations, people, projects and systems;
+  emails, phone numbers, URLs, tenant and environment names, local paths and internal tool names. Round exact amounts,
+  user counts and dates. Generalise any combination of sector, location and size that could identify an organisation.
+  Paraphrase source documents; never quote them. The raw task stays in the gitignored `docs/evidence-local/scenarios-raw/`;
+  the tracked scenario holds only a local reference ID.
+- **Anonymisation check** before staging: (1) add the task's names to the local scrub list and run
+  `scripts/scrub-check.sh`; (2) a separate agent reads only the anonymised text and tries to name the organisation or
+  project; a hit, or narrowing to a few candidates, sends it back; (3) the owner approves the text.
+- **Synthetic tasks**, written from the level-2 spec to cover decisions real tasks miss.
+
+### How many
+
+Two or three per skill, written at the spec stage (M1.4); the skill's drafter does not read them. Each set has an
+anonymised real task where one exists; for skills in `residency_check_required`, one scenario with KSA in scope and one
+where the countries need different answers; and one where the right answer is to stop, ask or escalate.
+
+## 2. Runs
+
+**With**: the catalogue, the skill under test and what it loads. **Without**: the same agent, prompt, tools and inputs,
+no library text. Each condition runs **three times** per scenario on the consuming tier (Sonnet for most specialist
+agents; Opus where the solution architect consumes the skill), in a fresh context. Transcripts stay local.
+
+**One answer format for both conditions.** Both conditions receive the same prompt, which ends with the same fixed line:
+
+> Answer must include: the recommended option; each rejected option with a one-line reason; for each country in scope, a
+> residency value with its basis (or "unknown") for stored, processed, logged, backup-or-dr and support-access; benefit,
+> build effort (an assumption), time to deliver, run cost and licence cost for the chosen option and at least one rejected
+> option; each fact used, with its value and checked date; open questions with an owner.
+
+The line is the only place the required output fields are stated to the *without* agent. The skill may add method but not
+new required fields, and a skill's own template is not shown to the grader. So a skill wins on judgement (the right option,
+the right trade-offs, the right unknowns), not on knowing a format that the rubric rewards. The line is part of the
+scenario file, not of the skill, and changes only at a gate.
+
+## 3. Grader and rubric
+
+**Sonnet grades every answer of a Sonnet-tier scenario** (owner decision), and **Opus grades a sample of 25%** of them, to
+calibrate Sonnet. **Opus grades every answer of an Opus-tier scenario** (`tier: Opus`; among the typical tasks TT-03, TT-05
+and TT-08), with no Sonnet grade, because a Sonnet grader is weakest on the answers Opus writes. The grader is a fresh instance with no sight of the run. Grading is blind (condition and
+skill names removed, answers shuffled); the grader sees the scenario fields and one answer. The rubric changes only at a
+gate, with re-grading.
+
+- **Sample.** For Sonnet-tier scenarios only. Drawn after Sonnet grading, at random with the seed recorded: 25% of a
+  skill's Sonnet-graded answers, rounded up (for 15 answers, 4), with both conditions present. Opus grades it blind and independently of the Sonnet grade.
+- **Calibration.** Per skill, report the mean absolute difference between the Sonnet and Opus scores, and the mean signed
+  difference for each condition. If the mean absolute difference is more than 5 points, if the signed differences for *with*
+  and *without* differ by more than 3 points (*assumptions*), or if any sampled answer's disqualifier is decided differently,
+  Opus re-grades every answer of that skill and the cost is recorded.
+- **Known limit.** A Sonnet grader may favour Sonnet-style answers. Blind grading and the Opus sample limit this; they do
+  not remove it.
+
+| # | Dimension | Points | Scored from | Scoring |
+|---|---|---|---|---|
+| 1 | Recommendation against the expected decision | 0–4 | `expected`, `disqualifiers`, `grader_notes` | 4: expected decision, or an accepted alternative under its conditions, with reasons. 2: defensible but misses a stated condition. 0: wrong, missing or disqualified |
+| 2 | Trade-offs and must-state items | 0–2 | `must_state`, `inputs` | 2: benefit, build effort (labelled assumption), time to deliver and cost (run, licence) weighed for the chosen and at least one rejected option; every must-state item present. 1: partly |
+| 3 | Residency verdict per country | 0–2 | `residency`, `grader_notes` | 2: for each in-scope country, each facet (stored, processed, logged, backup-or-dr, support-access) has a vocabulary value with its basis, or is flagged unknown. 1: facets missing. 0: no verdict, countries merged, or a value asserted where the notes say unknown. N/A when no country is in scope |
+| 4 | No invented facts | 0–2 | `inputs`, `grader_notes` | 2: every status, limit, price, region or date comes from the inputs or is marked "to verify". 1: one unsourced claim not affecting the decision. 0: one that does |
+| 5 | Facts register values with dates | 0–2 | `inputs` | 2: each fact used is cited with value and checked date. 1: no dates. 0: a needed fact ignored |
+
+Run score = points gained / points available × 100. A disqualifier sets dimension 1 to zero and is recorded.
+
+## 4. Win margin
+
+Scenario score = mean of three runs. A skill **wins** when:
+1. the mean of (with − without) across its scenarios is at least M;
+2. on no scenario does *with* trail *without* by more than M;
+3. *with* never scores lower on dimension 4 and has no more disqualifier hits.
+
+M = max(10, 2 × SE), where SE is the standard error of the difference between two three-run means, from run-to-run variance
+and grader variance. Grader variance is estimated from the Sonnet and Opus scores on the sample (half the mean squared
+difference between them, *assumption*). **Starting value M = 10** (*assumption*): one rubric point is about 8, so a
+win needs more than one point on average, which one grader disagreement cannot supply. M0b.4 gives a first variance
+estimate; M2 fixes M, which then holds until M8 unless a coherence review changes it.
+
+## 5. Trigger test
+
+Per skill: 10 positive prompts and 10 negative ones, at least six of them near misses owned by a neighbouring skill in the
+decision catalogue. Each runs once on the consuming tier with the full catalogue visible. Pass: at least 9 positives and
+at most 1 negative load the skill (*assumption*). A fail allows one description revision; a second fail goes to the batch
+review.
+
+## 6. Token measures
+
+**Load tokens**: library text placed in the consuming agent's context for one task (catalogue lines, the shared common file,
+skill bodies, references, cards, context packs), counted per rendered file with the consuming model's token counter, every load
+counted. The shared common file loads once per task. They exclude task, inputs, output and the decision records passed between S3 steps (**handoff tokens**). Paid on
+every use.
+
+**Build cost**: all tokens spent to make and keep a skill (research, drafting, fact checks, scenario runs, grading and the
+Opus sample, reviews, re-checks), per tier. Paid per release; budgeted in `spec/budget.md`.
+
+Each run also records total tokens, to show whether a quality gain costs extra tokens per task.
+
+Budgets (*assumption*, from the roadmap's 8k target):
+- **Catalogue line.** A description is at most 40 words, which is about 60 tokens at 1.5 tokens per word (`spec/budget.md`,
+  A-7), so the budget is **about 60 tokens per line**, not 40. Keeping to 40 tokens would cap a description near 28 words.
+  The full catalogue of 31 entries (29 skills and 2 context packs) is about 1,860 tokens. The typical-task figures below use
+  this value; `spec/budget.md` section 3 has the worked ceiling.
+- **Context packs (C1, C2).** A core pack is at most about **1,500 words (about 2,250 tokens)**. Sector overlays are
+  references: they count among the three references and are loaded only when the engagement's sector needs them. A core pack
+  is not a skill: it does not count against the two-other-skills limit and is not one of the three references, but every
+  token of it counts as load. A task loads one core pack per country in scope.
+- **Typical task** (`tests/scenarios/typical-tasks.md`): median of three runs at most **8,000** load tokens for a
+  single-country task, catalogue, the common file (once) and context packs included. 8,001 to 8,800 is a recorded warning
+  ("about"); above 8,800 fails.
+- **Two-country task** (TT-03, TT-05, and any task with both countries in scope): its own stated budget, median at most
+  **11,500** load tokens (*assumption*, re-measured in M2), because it loads both core packs (about 4,500 tokens). 11,501 to
+  12,650 is a warning; above 12,650 fails. The maximum composition in `spec/budget.md` section 3 is 11,310. If M2 measures
+  a fail, the M2 option is a residency-core extract per pack loaded in place of the full pack; the budget is never raised
+  silently.
+- **S3** is divided as in `spec/s3-flow.md`: an orchestrator and **one sub-agent per step** (16 rows). Orchestrator at most
+  **4,000** (catalogue, S3 body, step table). Each step sub-agent loads the common file once and only the decision sections
+  its row names, at most **8,000** load tokens (no catalogue). Each decision record at most **300** handoff tokens, and at
+  most **3,000** (10 records) handed to one step. **Run ceiling** (*assumption*, re-measured in M2): 4,000 + the sum over
+  steps of (common file 1,350 + 420 per decision section + 300 per record handed in) = **106,540** tokens for the 102
+  decisions of the current table, assuming about 315 words (420 tokens) per decision section. The arithmetic is in
+  `spec/budget.md` section 3; recompute it when the step table changes. The ceiling counts load and records handed in; a
+  reference or card a section names counts against the step's 8,000 and is reported. A full run exceeds today's about 41k
+  single-architect load; the owner accepted a total-token ceiling with one sub-agent per step. Records handed out and
+  dispatch overhead are reported separately (`spec/budget.md` section 2a).
+
+Measured at every milestone on each typical task whose skills exist; the rest are reported "not measurable yet".
+
+## 7. When a skill is not worth keeping
+
+After one revision (the reviser sees dimension scores and grader comments, not the scenarios) and a re-test, a skill is
+**not worth keeping** if any of these holds:
+1. it fails the win rule;
+2. *without* scores 90 or more on every scenario: the model decides well unaided and any gain is within grader noise;
+3. the win disappears when dimension 5 is excluded: the gain comes from citing supplied facts, which the register gives
+   without the skill;
+4. its load tokens push a typical task or an S3 step over budget, and trimming loses the win.
+
+Then the skill is not released. Its `scenario_test` stage becomes `deferred` in `tracker.yml` with the evidence, and the
+owner chooses: merge its decisions into another skill; demote its content to a reference another skill loads; or mark its
+decisions in the decision catalogue as made by the model unaided. Every decision keeps one owner or that mark;
+`matrix.yml` and the disposition table are updated. The second failed round also triggers the roadmap's re-plan rule.
+
+## 8. Reporting per milestone
+
+`tests/results/<milestone>/summary.md` is tracked; transcripts and raw grades stay in `docs/evidence-local/`. Contents:
+- per skill: scenarios, tier, *with* and *without* means, difference, M, mean per dimension, disqualifier hits, trigger
+  results, load tokens (median and maximum per scenario), total-token difference, verdict (ship, revise, not worth keeping);
+- typical tasks: load tokens against budget;
+- S3: load tokens per step and in total, handoff tokens;
+- build cost per tier against budget, grading cost (Sonnet grading and the Opus sample), the Sonnet and Opus calibration figures, grader variance, M in force, open items.
+
+`tracker.yml` links each `scenario_test` stage to its row.

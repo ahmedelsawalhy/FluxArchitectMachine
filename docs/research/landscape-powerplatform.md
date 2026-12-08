@@ -1,6 +1,8 @@
+> Agent-reported from vendor documentation on 2026-12-06 and 2026-12-08; not independently verified; do not treat as fact.
+
 # Power Platform and Dynamics 365 capability inventory (checked 2026-12-06)
 
-Sources: Microsoft Learn pages fetched on 2026-12-06. URLs below are relative to https://learn.microsoft.com/en-us. "upd" is the page's updated_at date. Status is as stated on the page, not inferred.
+Sources: Microsoft Learn pages the agent reported fetching on 2026-12-06. URLs below are relative to https://learn.microsoft.com/en-us. "upd" is the page's updated_at date. Status is as stated on the page, not inferred.
 
 **Release model caveat.** Microsoft stopped publishing release plans. The 2026 wave 1 plan (Apr-Sep 2026) is archived since Oct 2026, and the 2026 wave 2 plan URL returns 404. Current guidance is the AI at Work roadmap (aka.ms/AIatWorkRoadmap) plus "what's new" pages. The GA-deployment page now speaks of two releases a year (April, October); the October 2026 release reached UAE on 2-5 Oct 2026 (`/power-platform/admin/general-availability-deployment`, upd 2026-11-18). I could not obtain a "wave 2 headline items" list from any official page.
 

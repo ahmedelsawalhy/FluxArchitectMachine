@@ -1,0 +1,637 @@
+# Tracker: source of truth for milestones, gates, owner decisions and per-skill pipeline status.
+# Names come from spec/vocabulary.yml (milestones, gates, gate_verdicts, tracker_status, pipeline.stages).
+# Nothing is marked done without its evidence (ROADMAP section 5). Evidence links are empty until a stage has evidence.
+# Token budget fields are in tokens. M0 is set from spec/budget.md section 4; the other milestones stay empty until their own P gate fixes them (planning figures: spec/budget.md).
+
+version: 0.1.0
+vocabulary_version: 0.1.0
+updated: "2026-12-08"
+
+# Gate object: status uses tracker_status; verdict uses gate_verdicts (null until a verdict exists).
+# entry_basis: roadmap = stated for this milestone; standard = ROADMAP 4 standard entry for M1 to M7; inferred = not stated, set from the order of milestones.
+milestones:
+  - id: M0a
+    title: "KB load baseline and quick wins"
+    size: null
+    status: not-started
+    entry: "M0a.1 (measuring) runs early as the baseline; M0a.2 to M0a.4 start when M2.5a is under way."
+    entry_basis: roadmap
+    exit: "Tokens before and after reported, tests green, verifier comparison reported, gates D, P, I, R passed, owner approves the merge."
+    models: "Sonnet edits and measures; Opus reviews"
+    scope: []
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "Deferred by the owner (2026-12-06): build it right, not first; touches production. M0a.2 to M0a.4 run together with the bridge (M2.5a) and the cutover (M7) in a reviewed worktree."
+  - id: M0
+    title: "Design"
+    size: M
+    status: in-progress
+    entry: "Roadmap approved."
+    entry_basis: roadmap
+    exit: "Deliverables reviewed, owner answers recorded, gates D and P passed, and the milestone-end coherence review passed."
+    models: "Opus drafts format and method; Sonnet writes tracker and matrix; fresh Opus reviews"
+    scope: []
+    gates:
+      D: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true, rounds: 2}
+      P: {status: done, verdict: approve-with-changes, date: "2026-12-08", changes_applied: true}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true, note: "combined with gate D"}
+    token_budget: {haiku: 100000, sonnet: 600000, opus: 1350000}
+    token_actual: {haiku: 0, sonnet: 804000, opus: 1260000, basis: "sum of sub-agent totals reported at completion, excluding orchestration; approximate"}
+    open_findings:
+      - id: F-000
+        text: "Sonnet spend is about 34% over the M0 budget (stop rule is 25%). Cause: two review-fix rounds were not budgeted. Owner to acknowledge; M0b and M1 budgets to be set with fix rounds included."
+        status: open
+    note: "P gate 2026-12-08 and D gate plus coherence review 2026-12-09, each approve-with-changes with changes applied. Merge needs owner approval."
+  - id: M0b
+    title: "Tooling"
+    size: M
+    status: not-started
+    entry: "M0 closed."
+    entry_basis: inferred
+    exit: "Tools tested, spike findings reported, gates I and R passed."
+    models: "Sonnet builds; fresh Opus reviews"
+    scope: []
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: ""
+  - id: M1
+    title: "Inventory, residency baseline, taxonomy lock and specs"
+    size: M
+    status: not-started
+    entry: "M0b closed (standard entry: the previous milestone has closed)."
+    entry_basis: standard
+    exit: "Baseline reviewed, open questions listed for the owner, level-2 specs approved for all 29 skills; milestone gates passed."
+    models: "Sonnet research and verification; Opus review"
+    scope: []
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "Produces the spec stage of every skill (M1.4)."
+  - id: M2
+    title: "Pilot: F5, F7, P5, A3, the S3 flow, and the bridge"
+    size: L
+    status: not-started
+    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
+    entry_basis: standard
+    exit: "Every pilot skill beats its baseline, residency and cost verdicts present, each task under budget, bridge proven; full coherence review (the format may change)."
+    models: "Pipeline models per ROADMAP 4.1; Opus review"
+    scope: [F5, F7, P5, A3, S3]
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "Includes M2.5a (KB-side bridge code, owner approval per change), M2.6 (bridge end to end), M2.7 (measure re-check cost and accuracy); measured figures replace the planning figures."
+  - id: M3
+    title: "Foundations and context packs"
+    size: L
+    status: not-started
+    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
+    entry_basis: standard
+    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget. C1 and C2 items labelled not legal advice, confirm with the client or legal, and sourced from official issuers."
+    models: "Pipeline models per ROADMAP 4.1; Opus review"
+    scope: [F1, F2, F3, F4, F6, C1, C2]
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "Also sector overlays (references)."
+  - id: M4
+    title: "Power Platform"
+    size: L
+    status: not-started
+    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
+    entry_basis: standard
+    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget."
+    models: "Pipeline models per ROADMAP 4.1; Opus review"
+    scope: [P1, P2, P3, P4, P6]
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: ""
+  - id: M5
+    title: "Azure"
+    size: L
+    status: not-started
+    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
+    entry_basis: standard
+    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget. Extra check: each named service has a card and at least one rule that selects it."
+    models: "Pipeline models per ROADMAP 4.1; Opus review"
+    scope: [A1, A2, A4, A5, A6, A7, A8, A9]
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "Also all Azure service cards, including those for the A3 services."
+  - id: M6
+    title: "Delivery and ALM"
+    size: L
+    status: not-started
+    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
+    entry_basis: standard
+    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget."
+    models: "Pipeline models per ROADMAP 4.1; Opus review"
+    scope: [X1, S1, S2, S4, S5, S6, S3]
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "S3 here means the final S3 flow (first built in M2)."
+  - id: M7
+    title: "Specialist agents and KB cutover"
+    size: M
+    status: not-started
+    entry: "Previous milestone closed and the role-file specs approved."
+    entry_basis: standard
+    exit: "A full KB dispatch per role passes the KB checks; token cost per role reported; owner approves the cutover."
+    models: "Pipeline models per ROADMAP 4.1; Opus review"
+    scope: []
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "Role files of at most about 500 words; finish the KB map; retire the remaining old packs."
+  - id: M8
+    title: "Release"
+    size: M
+    status: not-started
+    entry: "M7 closed."
+    entry_basis: inferred
+    exit: "Full fact sweep done, measured token report, usage guide, plugin packaging, final coherence review, requirements matrix closed (R1 to R16 each mapped to evidence); owner approves publication."
+    models: "Sonnet sweeps; fresh Opus reviews"
+    scope: []
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: ""
+  - id: M9
+    title: "Maintain"
+    size: null
+    status: not-started
+    entry: "M8 published."
+    entry_basis: inferred
+    exit: "Ongoing, no exit: scheduled re-check script, monthly what's-new review, re-release rule (any change to a volatile fact releases a patch version with Opus review of the diff)."
+    models: "Sonnet runs re-checks; Opus reviews each patch diff"
+    scope: []
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings: []
+    note: "Gates apply to each patch release."
+
+# Open findings. Item shape: {id, milestone, gate, source, summary, severity, status, owner, evidence}. Status uses tracker_status.
+# milestone is the milestone that must close the finding. Add an item when a gate returns a finding that is not yet fixed.
+open_findings:
+  - {id: F-001, milestone: M0b, gate: D, source: "M0 gate D review, round 2", summary: "D-P6-02 and D-P6-03 sit in S3 step 1d but need the connectors and AI features chosen in steps 6 and 7. Lint cannot see inputs written in prose. Reconsider their placement at the M1.3 taxonomy lock.", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-002, milestone: M0b, gate: D, source: "M0 gate D review, round 2", summary: "Stale comment in spec/vocabulary.yml (volatility classes): '60 to 90 days' for volatile facts; the roadmap now says 90.", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-003, milestone: M0b, gate: D, source: "M0 gate D review, round 2", summary: "C1 and C2 are absent from pipeline.stage_id_pattern in spec/vocabulary.yml, so context packs have no stage IDs.", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-004, milestone: M0b, gate: D, source: "M0 gate D review, round 2", summary: "tracker_status has no not-applicable value, so gates that do not apply (M0 gates I and R) can never close.", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-005, milestone: M1, gate: D, source: "M0 gate D review, round 2", summary: "Define the format of residency-baseline.md and whether it duplicates the facts register.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-006, milestone: M1, gate: D, source: "M0 gate D review, round 2", summary: "Two-country pack size: set the core pack size, or a residency-core extract, so that TT-03 and TT-05 fit the 11,500 two-country budget.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-007, milestone: M1, gate: D, source: "M0 gate D review, round 2", summary: "Research sovereign or partner-operated cloud offerings per country (D-F7-05) and national digital identity options; both add to the M1.2 load.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
+
+# Risks carried by the plan (ROADMAP 4.3). Item shape: {id, summary, measured_in, trigger, response, status}.
+risks:
+  - {id: RK-01, summary: "Two-country tasks exceed their stated load budget (median at most 11,500 tokens; single-country tasks stay at 8,000).", measured_in: M2, trigger: "Median above 12,650 on TT-03 or TT-05.", response: "Load a residency-core extract per context pack in place of the full pack.", status: open}
+  - {id: RK-02, summary: "A full S3 run exceeds its 106,540-token ceiling (one sub-agent per step; 420 tokens per decision section assumed).", measured_in: M2, trigger: "Measured run above the ceiling, or a step above 8,000 load tokens.", response: "Shorten decision sections or move options into per-decision references; recompute the ceiling.", status: open}
+  - {id: RK-03, summary: "Projected build cost (about 14.7M Sonnet, 9.8M Opus, 1.1M Haiku) is above the roadmap's order of magnitude.", measured_in: M2, trigger: "Pilot spend 25% over its milestone budget.", response: "Stop and re-plan; the owner acknowledges the totals or cuts scope.", status: open}
+
+# Owner decisions recorded in ROADMAP section 6.
+owner_decisions:
+  - {id: OD1, decision: "S1 Pre-sales and proposal is in scope.", date: "2026-12-06", status: received, note: ""}
+  - {id: OD2, decision: "Business skills: business analysis enough for an architect, inside S2, scope as written in S2.", date: "2026-12-06", status: received, note: ""}
+  - {id: OD3, decision: "UAE and KSA scope covers all sectors.", date: "2026-12-06", status: received, note: "Who confirms regulatory items is an assumption, not stated by the owner: the owner or the client's legal team, since items are labelled not legal advice, confirm."}
+  - {id: OD4, decision: "Order: M0a is not first; build it right. M0 Design starts first.", date: "2026-12-06", status: received, note: ""}
+  - {id: OD5, decision: "Scenario tasks: anonymised real tasks may be used, with client names and identifying details removed before use.", date: "2026-12-06", status: received, note: ""}
+  - {id: OD6, decision: "Repository: FluxArchitectMachine, public, on the owner's GitHub. Concrete KB details stay local and untracked.", date: "2026-12-08", status: received, note: "Listed in ROADMAP section 6 under decisions received 2026-12-06; the decision itself is dated 2026-12-08."}
+
+# Context packs C1 and C2 follow the same pipeline, but the stage ID pattern in the vocabulary covers skills only (F, P, A, X, S).
+# Their stage IDs are not defined until the vocabulary adds them; status is tracked here at pack level.
+context_packs:
+  - {id: C1, slug: uae-context, built_in: M3, status: not-started, evidence: ""}
+  - {id: C2, slug: ksa-context, built_in: M3, status: not-started, evidence: ""}
+
+# Per-skill pipeline (ROADMAP 4.1). Stage ID: <milestone>.<skill>.<stage>, the milestone being the one that builds the skill.
+# owner_model: sonnet | opus | haiku+sonnet (haiku for excerpt-presence and link checks, sonnet for whether a source supports a claim)
+#   | consuming-tier (the tier that will use the skill, may be opus; a different model grades against the fixed rubric).
+# The release stage owner is not stated in ROADMAP 4.1; sonnet is assumed. The spec stage is produced in M1.4 for every skill.
+# S3 is first built in M2 and finished in M6: its second pass is in rework_m6.
+skills:
+  - id: F1
+    slug: framing-vision-business-case
+    built_in: M3
+    residency_check_required: false
+    stages:
+      - {id: M3.F1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M3.F1.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M3.F1.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M3.F1.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: F2
+    slug: cost-licensing-capacity
+    built_in: M3
+    residency_check_required: false
+    stages:
+      - {id: M3.F2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M3.F2.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M3.F2.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M3.F2.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: F3
+    slug: governance-operating-model-adoption
+    built_in: M3
+    residency_check_required: false
+    stages:
+      - {id: M3.F3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F3.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M3.F3.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M3.F3.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M3.F3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: F4
+    slug: quality-attributes-well-architected-review
+    built_in: M3
+    residency_check_required: false
+    stages:
+      - {id: M3.F4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M3.F4.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M3.F4.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M3.F4.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: F5
+    slug: decisions-risks-options-appraisal
+    built_in: M2
+    residency_check_required: false
+    stages:
+      - {id: M2.F5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.F5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2.F5.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2.F5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2.F5.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2.F5.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.F5.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: F6
+    slug: responsible-ai-data-governance
+    built_in: M3
+    residency_check_required: false
+    stages:
+      - {id: M3.F6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M3.F6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M3.F6.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M3.F6.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M3.F6.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: F7
+    slug: residency-sovereignty
+    built_in: M2
+    residency_check_required: false
+    stages:
+      - {id: M2.F7.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.F7.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2.F7.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.F7.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2.F7.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2.F7.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.F7.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: P1
+    slug: platform-app-selection
+    built_in: M4
+    residency_check_required: true
+    stages:
+      - {id: M4.P1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P1.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
+      - {id: M4.P1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M4.P1.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M4.P1.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M4.P1.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: P2
+    slug: dataverse-design
+    built_in: M4
+    residency_check_required: true
+    stages:
+      - {id: M4.P2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M4.P2.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M4.P2.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M4.P2.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: P3
+    slug: power-pages-external-apps
+    built_in: M4
+    residency_check_required: true
+    stages:
+      - {id: M4.P3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P3.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M4.P3.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M4.P3.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M4.P3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: P4
+    slug: power-automate-process-automation
+    built_in: M4
+    residency_check_required: true
+    stages:
+      - {id: M4.P4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M4.P4.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M4.P4.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M4.P4.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: P5
+    slug: copilot-studio-agents
+    built_in: M2
+    residency_check_required: true
+    stages:
+      - {id: M2.P5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.P5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2.P5.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.P5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2.P5.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2.P5.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.P5.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: P6
+    slug: platform-administration-governance
+    built_in: M4
+    residency_check_required: true
+    stages:
+      - {id: M4.P6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M4.P6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M4.P6.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M4.P6.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M4.P6.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A1
+    slug: azure-landing-zone-networking
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A1.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A1.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A1.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A2
+    slug: azure-identity
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A2.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A2.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A2.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A3
+    slug: azure-integration-messaging
+    built_in: M2
+    residency_check_required: true
+    stages:
+      - {id: M2.A3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.A3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2.A3.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2.A3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2.A3.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2.A3.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.A3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A4
+    slug: azure-api-management-ai-gateway
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A4.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A4.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A4.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A5
+    slug: azure-foundry-ai-platform
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A5.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A5.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A5.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A5.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A6
+    slug: azure-data-analytics
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A6.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A6.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A6.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A7
+    slug: azure-app-hosting-data-stores
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A7.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A7.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A7.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A7.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A7.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A7.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A7.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A8
+    slug: azure-security-threat-modelling
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A8.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A8.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A8.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A8.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A8.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A8.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A8.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: A9
+    slug: azure-observability-operations-resilience
+    built_in: M5
+    residency_check_required: true
+    stages:
+      - {id: M5.A9.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A9.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A9.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M5.A9.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M5.A9.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M5.A9.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M5.A9.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: X1
+    slug: alm-devops
+    built_in: M6
+    residency_check_required: true
+    stages:
+      - {id: M6.X1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.X1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.X1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.X1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M6.X1.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M6.X1.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.X1.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: S1
+    slug: presales-proposal
+    built_in: M6
+    residency_check_required: false
+    stages:
+      - {id: M6.S1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M6.S1.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M6.S1.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.S1.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: S2
+    slug: discovery-requirements-fit-gap
+    built_in: M6
+    residency_check_required: false
+    stages:
+      - {id: M6.S2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M6.S2.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M6.S2.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.S2.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: S3
+    slug: design-a-solution
+    built_in: M2
+    finalised_in: M6
+    residency_check_required: true
+    stages:
+      - {id: M2.S3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.S3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2.S3.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.S3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2.S3.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2.S3.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2.S3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+    rework_m6:
+      - {id: M6.S3.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.S3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M6.S3.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M6.S3.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.S3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: S4
+    slug: test-acceptance
+    built_in: M6
+    residency_check_required: false
+    stages:
+      - {id: M6.S4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M6.S4.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M6.S4.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.S4.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: S5
+    slug: data-platform-migration
+    built_in: M6
+    residency_check_required: true
+    stages:
+      - {id: M6.S5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S5.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M6.S5.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M6.S5.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.S5.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+  - id: S6
+    slug: release-cutover-hypercare-operate
+    built_in: M6
+    residency_check_required: false
+    stages:
+      - {id: M6.S6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M6.S6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M6.S6.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M6.S6.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M6.S6.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}

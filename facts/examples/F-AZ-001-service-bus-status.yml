@@ -1,0 +1,18 @@
+# Valid example: a product-status fact. The excerpt was read on the source page on the accessed date.
+# Pending the independent fact_check stage (ROADMAP 4.1, step 4) before any skill release relies on it.
+id: F-AZ-001
+kind: status
+subject:
+  name: Azure Service Bus
+  type: service
+claim: Azure Service Bus is a current, fully managed Azure message broker offering queues and publish-subscribe topics.
+value: Current and fully managed; the overview page carries no preview or retirement notice
+source:
+  type: microsoft
+  url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+  publisher: Microsoft
+accessed: 2026-12-08
+excerpt: Azure Service Bus is a fully managed enterprise message broker with message queues and publish-subscribe topics.
+status: verified
+volatility: semi-stable
+recheck_by: 2027-06-06

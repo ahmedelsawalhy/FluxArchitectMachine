@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "facts/fact.schema.json",
+  "title": "Fact record",
+  "description": "One record of the facts register (ROADMAP 2.3). A register file facts/<area>.yml holds a YAML list of these records; each list item is validated against this schema. Field meanings are in spec/facts-schema.md. Names come from spec/vocabulary.yml.",
+  "$comment": "Checked by the linter, not by this schema: the area in id matches the file it sits in; recheck_by is not later than accessed plus the volatility period (vocabulary volatility_classes); ids are unique and never reused; see_fact targets exist; illustrative records sit only under facts/examples/; subject.name is a current name in facts/aliases.yml; for list-price facts, value states the same amount, currency, unit, region and as_of date as price.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "subject",
+    "claim",
+    "value",
+    "source",
+    "accessed",
+    "excerpt",
+    "status",
+    "volatility",
+    "recheck_by"
+  ],
+  "properties": {
+    "id": {
+      "description": "Fact ID, F-<area>-<number> (vocabulary fact_ids.pattern). Never reused.",
+      "type": "string",
+      "pattern": "^F-(FND|PP|AZ|ALM|DLV|CTX)-[0-9]{3,}$"
+    },
+    "kind": {
+      "description": "What sort of fact this is. Drives the conditional rules below.",
+      "type": "string",
+      "enum": ["status", "capability", "limit", "list-price", "date", "residency", "regulation"]
+    },
+    "subject": {
+      "description": "The product, service, feature, model, regulation or guidance the fact is about, by its current name.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["product", "service", "feature", "model", "regulation", "guidance"]
+        }
+      }
+    },
+    "claim": {
+      "description": "The statement the fact supports, in one sentence.",
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "description": "The text the render build substitutes for the {{F:id}} marker.",
+      "type": ["string", "number"],
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url", "publisher"],
+      "properties": {
+        "type": {
+          "description": "Vocabulary source_types[].type.",
+          "type": "string",
+          "enum": ["microsoft", "official-issuer", "standard"]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "publisher": {
+          "description": "Organisation that publishes the page, for example Microsoft or a named regulator.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "accessed": {
+      "description": "Date the source was last read and the excerpt found on it. Rendered as the checked date.",
+      "$ref": "#/$defs/date"
+    },
+    "excerpt": {
+      "description": "Verbatim text from the source, at most 25 words. Used as the presence test at re-check.",
+      "type": "string",
+      "pattern": "^\\s*(\\S+\\s+){0,24}\\S+\\s*$"
+    },
+    "status": {
+      "description": "Vocabulary fact_status.",
+      "type": "string",
+      "enum": ["verified", "assumption", "unverified"]
+    },
+    "volatility": {
+      "description": "Vocabulary volatility_classes[].class.",
+      "type": "string",
+      "enum": ["stable", "semi-stable", "volatile", "residency"]
+    },
+    "recheck_by": {
+      "description": "Date by which the fact must be re-checked: accessed plus the volatility period, or earlier.",
+      "$ref": "#/$defs/date"
+    },
+    "note": {
+      "description": "Free text for the reviewer. Required for assumptions (what is assumed and why).",
+      "type": "string",
+      "minLength": 1
+    },
+    "illustrative": {
+      "description": "True only for teaching examples in facts/examples/. Such a record is never cited by a released skill.",
+      "type": "boolean"
+    },
+    "price": {
+      "description": "Required for list-price facts. Contract prices are never stored; they are an owner input.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency", "unit", "region", "as_of"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": {
+          "description": "ISO 4217 code.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "unit": {
+          "description": "What the amount buys, for example 'per million operations' or 'per user per month'.",
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "description": "Azure region or price geography the list price applies to.",
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of": {
+          "description": "Date the price was shown at the source.",
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "residency": {
+      "description": "Required for residency facts, forbidden on other kinds. Judged per country.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["configuration", "uae", "ksa", "evidence"],
+      "properties": {
+        "configuration": {
+          "description": "The setup the record describes (tier, region choice, features on or off). Residency depends on it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "uae": { "$ref": "#/$defs/country" },
+        "ksa": { "$ref": "#/$defs/country" },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["confidence", "note"],
+          "properties": {
+            "confidence": {
+              "description": "high: every facet backed by a first-party excerpt; medium: some facets inferred from first-party text; low: facets mostly unknown or inferred.",
+              "type": "string",
+              "enum": ["high", "medium", "low"]
+            },
+            "note": {
+              "description": "Which facets the excerpt supports, which rest on other facts (see_fact) and what is inferred.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "residency" } } },
+      "then": {
+        "required": ["residency"],
+        "properties": {
+          "volatility": { "const": "residency" },
+          "subject": { "properties": { "type": { "enum": ["service", "feature", "model"] } } }
+        }
+      },
+      "else": { "not": { "required": ["residency"] } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "list-price" } } },
+      "then": { "required": ["price"], "properties": { "volatility": { "const": "volatile" } } },
+      "else": { "not": { "required": ["price"] } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "assumption" } } },
+      "then": { "required": ["note"] }
+    },
+    {
+      "if": { "properties": { "illustrative": { "const": true } }, "required": ["illustrative"] },
+      "then": { "properties": { "status": { "const": "unverified" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "regulation" } } },
+      "then": { "properties": { "source": { "properties": { "type": { "enum": ["official-issuer", "standard"] } } } } }
+    }
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "factRef": {
+      "type": "string",
+      "pattern": "^F-(FND|PP|AZ|ALM|DLV|CTX)-[0-9]{3,}$"
+    },
+    "facetValue": {
+      "description": "Vocabulary residency.values[].value.",
+      "type": "string",
+      "enum": ["in-country", "in-country-with-exceptions", "leaves-the-country", "unknown"]
+    },
+    "facet": {
+      "description": "One residency facet for one country. unknown needs a note phrased as the open question.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "value": { "$ref": "#/$defs/facetValue" },
+        "note": { "type": "string", "minLength": 1 },
+        "see_fact": {
+          "description": "Another fact whose excerpt supports this facet, when this record's own excerpt does not.",
+          "$ref": "#/$defs/factRef"
+        }
+      },
+      "if": { "properties": { "value": { "const": "unknown" } } },
+      "then": { "required": ["note"] }
+    },
+    "exception": {
+      "description": "A documented case where data for one facet leaves the country.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facet", "what", "destination", "controlling_setting"],
+      "properties": {
+        "facet": {
+          "type": "string",
+          "enum": ["stored", "processed", "logged", "backup-or-dr", "support-access"]
+        },
+        "what": { "description": "Which data or operation crosses the border.", "type": "string", "minLength": 1 },
+        "destination": { "description": "Where it goes, as precisely as the source says.", "type": "string", "minLength": 1 },
+        "controlling_setting": {
+          "description": "The setting that turns the exception on or off, or 'none' if the source names no setting.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "country": {
+      "description": "Residency for one country (UAE or KSA). A workload of one country in the other country's region leaves the country.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regions_available",
+        "stored",
+        "processed",
+        "logged",
+        "backup-or-dr",
+        "support-access",
+        "cross_border_exceptions",
+        "controlling_setting"
+      ],
+      "properties": {
+        "regions_available": {
+          "description": "In-country regions where the subject is offered. An empty list means the source confirms none; 'unknown' means not established.",
+          "oneOf": [
+            { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+            { "const": "unknown" }
+          ]
+        },
+        "stored": { "$ref": "#/$defs/facet" },
+        "processed": { "$ref": "#/$defs/facet" },
+        "logged": { "$ref": "#/$defs/facet" },
+        "backup-or-dr": { "$ref": "#/$defs/facet" },
+        "support-access": { "$ref": "#/$defs/facet" },
+        "model_deployment_type": {
+          "description": "For model facts only: the deployment type this record describes (vocabulary residency.model_deployment_types).",
+          "type": "string",
+          "enum": ["global", "data-zone", "regional"]
+        },
+        "cross_border_exceptions": {
+          "description": "Every documented exception. Must not be empty when any facet is in-country-with-exceptions.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/exception" }
+        },
+        "controlling_setting": {
+          "description": "The main setting that keeps data in the country (for example the resource region), or 'none'.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "anyOf": [
+          { "properties": { "stored": { "properties": { "value": { "const": "in-country-with-exceptions" } } } } },
+          { "properties": { "processed": { "properties": { "value": { "const": "in-country-with-exceptions" } } } } },
+          { "properties": { "logged": { "properties": { "value": { "const": "in-country-with-exceptions" } } } } },
+          { "properties": { "backup-or-dr": { "properties": { "value": { "const": "in-country-with-exceptions" } } } } },
+          { "properties": { "support-access": { "properties": { "value": { "const": "in-country-with-exceptions" } } } } }
+        ]
+      },
+      "then": { "properties": { "cross_border_exceptions": { "minItems": 1 } } }
+    }
+  }
+}

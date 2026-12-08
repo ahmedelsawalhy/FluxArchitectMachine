@@ -1,0 +1,110 @@
+# Alias map: product and term names that changed (ROADMAP 2.3). Rules are in spec/facts-schema.md.
+# Once an entry is verified, the linter rejects any name listed under `previous` in a skill, reference or card; skills use `current`.
+# Enforcement: an entry with status `unverified` or relation `unknown` is warn-only; it never fails a lint run. Only `verified`
+# entries (with a fact_id) are enforced as errors. See spec/lint-rules.md.
+# Seeded from docs/research/ (agent-reported, 2026-12-06). Every entry is unverified until M1.1 backs it
+# with a fact record (fact_id) from a first-party source. `changed: unknown` means the date is not established.
+
+version: 0.1.0
+
+relations:
+  unknown: The relation between the two names is not established. The entry is documentation only and is never enforced.
+  renamed: Same product or term under a new name.
+  folded-into: The product continues as part of another product, under the current name.
+  replaced-by: The old product or feature is withdrawn or closed to new use; the current entry is its successor.
+
+aliases:
+  - current: Microsoft Foundry
+    previous: [Azure AI Foundry, Azure AI Studio]
+    relation: renamed
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-azure-guidance.md
+
+  - current: Foundry Tools
+    previous: [Azure AI Services]
+    relation: renamed
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-azure-guidance.md
+
+  - current: Foundry IQ
+    previous: [Azure AI Search]
+    relation: unknown
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-azure-guidance.md
+    note: "unverified; warn-only. The relation is not established. The Learn page title reads \"Foundry IQ (Azure AI Search)\", which may describe a product built on the search service rather than a rename. Do not enforce until M1.1 confirms the relation."
+
+  - current: Azure OpenAI in Microsoft Foundry Models
+    previous: [Azure OpenAI Service]
+    relation: folded-into
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-azure-guidance.md
+
+  - current: workload landing zone
+    previous: [application landing zone]
+    relation: renamed
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-azure-guidance.md
+    note: Cloud Adoption Framework term; the research note dates it to October 2026 without an excerpt.
+
+  - current: data policies
+    previous: [data loss prevention policies, DLP policies]
+    relation: renamed
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-powerplatform.md
+    note: Power Platform admin term.
+
+  - current: Copilot Credits
+    previous: [Copilot Studio messages]
+    relation: renamed
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-powerplatform.md
+    note: Billing unit. The research note gives 2025-09-01 without an excerpt.
+
+  - current: Work IQ
+    previous: [Dataverse intelligence]
+    relation: renamed
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-powerplatform.md
+    note: An environment setting name, previously shown with a "(preview)" suffix.
+
+  - current: Microsoft Entra External ID
+    previous: [Azure AD B2C]
+    relation: replaced-by
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-azure-guidance.md
+    note: Not a rename. B2C is closed to new customers but still supported; skills may name B2C only when discussing existing tenants (linter exception to be decided in M0b.2).
+
+  - current: Microsoft 365 Copilot in model-driven apps
+    previous: [Copilot chat in model-driven apps]
+    relation: replaced-by
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-powerplatform.md
+
+  - current: Microsoft Copilot harness
+    previous: [GitHub Copilot harness]
+    relation: unknown
+    changed: unknown
+    status: unverified
+    fact_id: null
+    seed: docs/research/landscape-powerplatform.md
+    note: "unverified; warn-only. Copilot Studio harness name. Learn pages disagree (a URL and a billing page use the other name), so neither the direction nor the existence of a rename is confirmed."

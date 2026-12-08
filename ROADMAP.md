@@ -1,7 +1,8 @@
 # PP + Azure architecture skills library: vision and roadmap (v3, draft for owner approval)
 
-Status: reviewed twice by Opus (design and plan gate, rounds 1 and 2; round 2: approve with changes, applied here). Not yet
-approved by the owner. Nothing is built.
+Status: reviewed twice by Opus (design and plan gate, rounds 1 and 2; round 2: approve with changes, applied here). Approved by the
+owner on 2026-12-08; M0 Design is under way. This repository is public: no client or engagement names, local paths or internal tool
+details are tracked here.
 Standing instructions are in section 1 and are checked at every gate. Evidence is in `audit/` and `research/`
 (scratchpad copies; they move into the repository at M0).
 
@@ -12,7 +13,8 @@ Dynamics 365 and Azure solution, for work mostly in the UAE and KSA. It covers t
 architecture (value, governance, adoption, risk, responsible AI, cost). A few specialist agents compose the skills.
 
 Measures (all tested, not asserted):
-- **Cheap:** a typical task loads at most about 8k tokens of skill text (the solution architect pays about 41k today).
+- **Cheap:** a typical single-country task loads at most about 8k tokens of skill text, a two-country task at most about
+  11.5k (the solution architect pays about 41k today).
   "Typical" is defined by the scenario tasks of M0 and measured at every milestone.
 - **True:** every volatile fact has a first-party Microsoft source, a verbatim excerpt, a date and a re-check date. Open
   questions are recorded as open, never filled by guesswork.
@@ -46,18 +48,23 @@ Non-goals: mirroring Microsoft documentation; project facts inside skills; skill
 ## 2. Design of the library
 
 ### 2.1 Loading tiers
-1. **Catalogue line** per skill: name plus trigger sentence (about 40 tokens), always visible.
+1. **Catalogue line** per skill: name plus description sentence (at most 40 words, about 60 tokens), always visible.
 2. **Skill body**, at most about 1,200 words.
-3. **References** (comparison tables, question banks, Azure service cards of 150 to 250 words), loaded only when a step names
-   them. A stage skill loads at most two other skills and three references.
+3. **References** (comparison tables, question banks), loaded only when a step names them. A stage skill loads at most two other
+   skills and three references.
+4. **Cards**: a card is a fixed-shape reference of 150 to 250 words (for example an Azure service card), loaded only when a step
+   names it; it counts within the three references.
+5. A shared **common file** (about 900 words) loads once per task and is not one of the three references.
 
 ### 2.2 A skill is a decision aid
-Frontmatter lists the **decisions it owns**, its inputs, outputs, assumptions, fact IDs, Microsoft source, owner and review date.
+Frontmatter has `name` and `description` only (the description is the catalogue line). The other fields live in a sidecar, `skill.meta.yml`, next to `SKILL.md`: the **decisions it owns**, its inputs, outputs, assumptions, fact IDs, Microsoft source, owner and review date. The linter reads the sidecar; it is never shipped.
 Body, in this order:
 1. **Inputs** needed, with what to do when one is missing (ask, assume and label, or stop).
 2. **Decisions**: for each, a decision tree or rules, options with fit criteria and disqualifiers.
-3. **Residency check** (mandatory in every design skill: all P and A skills, X1, S3, S5; the F skills point to F7): classify the data; map where each option stores, processes and logs
-   it (UAE, KSA, in-geography with exceptions, leaves the country, unknown); unknown is an open question, never an assumption.
+3. **Residency check** (mandatory in every design skill: all P and A skills, X1, S3, S5; the F skills point to F7): classify the data; judge each option per country (UAE and KSA
+   separately) on five facets: where data is stored, processed and logged, the backup or disaster-recovery location, and support
+   access. Each facet takes one value: in-country, in-country-with-exceptions, leaves-the-country or unknown. Unknown is an open
+   question, never an assumption.
 4. **Appraisal**: one shared table with benefit, build effort, time to deliver, run cost, licence cost, risk, residency fit.
    Effort is a T-shirt size labelled as an assumption; prices come from the facts register with region and date.
 5. **Output**: a recommendation record (feeds an ADR) and the artefact template.
@@ -70,56 +77,60 @@ Skill **S3 "Design a solution"** is the top-level flow: constraints (residency, 
 roll-up and ADRs. It is a routing table that passes short decision records, never whole skill bodies.
 
 ### 2.3 Facts register
-`facts/<area>.yml`, one record per fact: id, claim, value, source with a **source type** (`microsoft`: Learn or another Microsoft
+`facts/<area>.yml`, one record per fact: id (`F-<AREA>-<NNN>`; areas FND, PP, AZ, ALM, DLV, CTX), claim, value, source with a **source type** (`microsoft`: Learn or another Microsoft
 publication, including PDFs; `official-issuer`: a UAE or KSA regulator or government publication, ranked above law-firm or
 press pages; `standard`), URL, accessed date, 25-word-or-fewer verbatim excerpt, status (verified, assumption, unverified), volatility class
-(stable: yearly; semi-stable: 180 days; volatile: 60 to 90 days; residency: 60 days) and, for services and features, a
-**residency record**: UAE and KSA regions available, where data is stored, processed and logged, model deployment type
-(global, data zone, regional), cross-border exceptions and the setting that controls each.
+(stable: yearly; semi-stable: 180 days; volatile: 90 days; residency: 60 days). Residency is its own fact kind: every service,
+feature or model has a residency fact with a required per-country record (UAE and KSA regions available, where data is stored,
+processed and logged, backup or disaster-recovery location, support access, model deployment type (global, data zone, regional),
+cross-border exceptions and the setting that controls each), and the linter checks that every named service has one.
 - Skills mark facts explicitly (`{{F:id}}`); a build step renders value plus checked date into the skill so an agent reads one file.
 - An expired fact is a warning day to day and a failure at release. Re-checks group by URL and use the excerpt as a
   presence test. Facts are researched in the milestone that needs them, not up front.
-- Skills never state a status, limit, price or date outside the register, nor a product name that changed in the last 24 months
-  (an alias map lists old and new names; the linter checks against it).
+- Skills never state a status, limit, price or date outside the register, nor a product name that changed in the last 24 months:
+  old names are rejected and current names used, through the alias map (it lists old and new names; the linter checks against it).
 - List prices are stored with currency, region and date; contract prices are an owner input. Residency facts are re-checked
   when a skill uses them, not only on the 60-day cycle.
-- The source skill and its rendered copy cannot drift: the linter rejects edits to rendered files. The plugin format must accept
-  the extra frontmatter fields, or they nest under `metadata:` (checked in M0b).
+- The source skill and its rendered copy cannot drift: the linter rejects edits to rendered files. Whether the plugin format
+  accepts frontmatter fields beyond `name` and `description` stays open until M0b.1; the sidecar design does not depend on it.
 
 ### 2.4 Proving a skill is worth having
 Each skill has two or three scenario tasks (anonymised owner tasks and synthetic ones). Each runs at least three times per condition,
-with and without the skill, on the model tier that will consume it (a win margin is fixed in M0.6). A different model grades against a fixed rubric (recommendation quality, trade-offs stated,
-residency verdict, no invented facts). Ship only if the skill beats the baseline. Each description also gets a trigger test.
+with and without the skill. The consuming tier (the model that will use the skill) runs the task and a different model grades against
+a fixed rubric (recommendation quality, trade-offs stated, residency verdict, no invented facts). The same facts extract goes to
+both conditions. Ship only if the skill beats the baseline by the win margin, which has a starting value set in M0.4 and is fixed in M2. Each description also gets a trigger test.
 Measured tokens per task are recorded.
 
 ### 2.5 The KB bridge (designed in M0, proven in M2)
-The KB pins a tagged release of the library and copies a built snapshot into a guarded KB folder (a `skills sync --ref vX` command in the KB tooling).
+The KB pins a tagged release of the library and copies a built snapshot into a guarded KB folder (a `library sync --ref vX` command in the KB tooling; not `skills sync`, which would be confused with the KB's own playbook folder).
 The snapshot goes to `agents/library/` (not the KB's top-level `skills/`, which holds the run playbook). A KB-side map (role to skill,
-load level) replaces the pack `roles`/`load` fields. `pack_hosts` (the AR-03 and AR-06 citation allow-list) reads its hosts from the
-facts register. The KB's pack lint accepts the new format and the folder joins `INTEGRITY_PATHS`; because `run.py` stops every
+load level) replaces the pack `roles`/`load` fields. the citation-host allow-list reads its hosts from the
+facts register. The KB's pack lint accepts the new format. The KB's existing agents path already covers the library folder, so the hazards are an
+ignored snapshot path, an uncommitted sync and non-LF line endings. Retirements need a dangling-name check beyond the role files, and the
+citation-host allow-list must not go empty (an empty list disables the check). Because the KB's run check stops every
 agent run on any lint error, each of these KB changes needs KB tests, review in a worktree and the owner's approval (WP M2.5a).
 Old packs retire milestone by milestone, with a disposition table. Context packs for engagement facts stay in the KB.
 
 ## 3. Skill catalogue (29 skills, 2 core context packs)
 
-Each skill is named by the decisions it makes. Level-2 specs for every skill are written in M0 (WP M0.4).
+Each skill is named by the decisions it makes. Level-2 specs for every skill are written in M1.4, from the template defined in M0.3.
 
 **Foundations (7)**, Microsoft source in brackets
 - F1 Framing, vision and business case: scope, outcomes, value, stakeholders [CAF Foundation, WAF architect role]
 - F2 Cost, licensing and capacity: licence posture, capacity, FinOps, regional price [FinOps, licensing guides]
 - F3 Governance, operating model and adoption: decision rights, CoE or platform team, support model, skills, change [Power Platform adoption guidance, Dynamics 365 Implementation Guide, Agents maturity model]
-- F4 Quality attributes and Well-Architected review: targets, trade-offs, review method [WAF and Power Platform WAF pillar sets]
+- F4 Quality attributes and Well-Architected review: targets, trade-offs, pillar review method and verdict (S3 gives the overall design readiness) [WAF and Power Platform WAF pillar sets]
 - F5 Decisions, risks and options appraisal: the shared appraisal and ADR template, risk and assumption method
 - F6 Responsible AI and data governance: classification, Purview, AI risk controls [Responsible AI, Purview]
-- F7 Residency and sovereignty (new): classify, map flows, region and deployment-type choice, evidence of residency
+- F7 Residency and sovereignty (new): classify, map flows, region and geography per country, evidence of residency (A5 keeps the model deployment type)
 
 **Power Platform (6)**
 - P1 Platform and app selection: canvas, model-driven, Code Apps, generative pages, Pages, Automate, Copilot Studio versus Foundry or Azure custom
 - P2 Dataverse design: model, security, extensibility, elastic and virtual tables, search, capacity
-- P3 Power Pages and external apps: identity, permissions, anonymous traffic, edge
+- P3 Power Pages and external apps: identity, permissions, anonymous access (the edge and WAF decision is A1's)
 - P4 Power Automate and process automation: flow type, limits, governance (AI Builder reference)
 - P5 Copilot Studio and agents: harness choice, knowledge, tools and MCP, channels, governance (the Dataverse business skills feature for agents is a reference here; to verify in P5's research)
-- P6 Administration and platform governance: environments and geography, Managed Environments, data policies
+- P6 Administration and platform governance: environment strategy, Managed Environments, data policies, tenant settings (the geography per country is set by F7)
 
 **Azure (9)**, decision skills plus service cards in `references/azure-services/<service>.md` (each: use for, avoid when, Power Platform connection path, residency summary, fact IDs)
 - A1 Landing zone, networking, edge and Power Platform connectivity (Front Door and WAF)
@@ -137,7 +148,7 @@ Each skill is named by the decisions it makes. Level-2 specs for every skill are
 **Delivery, on the Success by Design phases (6)**
 - S1 Pre-sales and proposal: tender reading, proposal shaping, estimation (in scope, confirmed by the owner)
 - S2 Discovery, requirements and fit-gap, including business analysis enough for an architect: understand business documents, infer processes and requirements from vague or obscure notes, decide with incomplete requirements, and write a quick requirements document from scattered notes and poor requirement documents when no analyst is available (not in-depth BA; Dynamics 365 fit-gap is a reference here)
-- S3 Design a solution (top-level flow, documentation, design review; views are a reference)
+- S3 Design a solution (top-level flow, documentation, design readiness verdict; the pillar review method is F4's; views are a reference)
 - S4 Test and acceptance
 - S5 Data and platform migration (generic reference for Customer Engagement on-premises to online)
 - S6 Release, cutover, hypercare and operate
@@ -153,13 +164,14 @@ reference; generative pages and Code Apps P1; every Azure service in the owner's
 ## 4. Roadmap
 
 Gates at **every** milestone: **D** design, **P** plan, **I** implementation, **R** release, each by a fresh Opus without the
-drafting context (light version when the milestone is small), then a **coherence review** by Opus at milestone end. Reviewers read
+drafting context (light version when the milestone is small), then a **coherence review** by Opus at milestone end. M0 includes its own milestone-end coherence review and its own budget
+(`spec/budget.md`), with the same stop at 25% over. Reviewers read
 catalogue, decision catalogue, diffs, lint output, test scores and token measurements, and sample skill bodies within a token
 budget. A milestone closes only when its exit criteria hold and the tracker shows no open items. Two failed fix rounds stop the
 work for a re-plan. Release of anything the KB runs in production needs the owner's explicit approval.
 
-**Standard entry and exit for M1 to M7.** Entry: the previous milestone has closed, this milestone's skill specs are approved
-and its facts are researched. Exit: every skill released with evidence (lint clean, facts verified, scenario scores beat the
+**Standard entry and exit for M1 to M7.** Entry: the previous milestone has closed (M1's entry is "M0b closed", since M1 produces
+the specs), this milestone's skill specs are approved and its facts are researched. Exit: every skill released with evidence (lint clean, facts verified, scenario scores beat the
 baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget.
 
 Effort labels (S, M, L) are planning assumptions, replaced by measured figures at M2. M0 starts first. The owner decided that the KB
@@ -171,14 +183,13 @@ the bridge (M2.5a) and the cutover (M7), so the KB's packs change once, properly
 the daily KB runs keep their current token load until then.
 Goal: cut daily token cost with no content rewrite. Corrected against the KB code by Opus round 2.
 - M0a.1 Measure tokens per role before, and run one solution-architect dispatch as the before-sample for verifier findings.
-- M0a.2 Demote to on-demand `d365-onprem-to-online` and `architecture-review` for the architect (about 11.6k tokens saved). Owner decides
-  whether to also demote `power-platform-d365-architecture`, `quality-attributes` and `arch-decisions-adr`. (`uae-gov-context` is already
-  on demand and `claim-verification` is verifier-only, so they change nothing.) The always-loaded packs of the business analyst are
-  `business-analysis-core` and `project-governance-reporting`; decide on them with audit C in hand.
-- M0a.3 Run the KB's agent-pack sync command so the role-file skills blocks match (a stale block raises `skills-block-stale` and stops every agent
-  run); fix the `_common.md` defects without changing behaviour.
+- M0a.2 Demote to on-demand loading the two packs that the architect role loads on every dispatch and rarely needs (about 11.6k tokens
+  saved). The owner decides whether to demote three more of the same kind. Two further packs are already on demand or used only by
+  the verifier, so they change nothing. The two packs that the business analyst role always loads are decided with audit C in hand.
+- M0a.3 Run the KB's role-file sync so the generated skills blocks in the role files match the packs (a stale block stops every agent
+  run); fix the defects in the shared rules text that the packs rely on, without changing behaviour.
 - M0a.4 Measure after; run tests, the KB pack check and page validation; repeat the solution-architect dispatch and compare verifier findings
-  (tests cannot show whether dropping architecture-review lowers page quality).
+  (tests cannot show whether demoting those packs lowers page quality).
 - Entry (M0a.2 to M0a.4): M2.5a under way. Exit: tokens before and after reported, tests green, verifier comparison reported, gates
   D, P, I, R passed, owner approves the merge. Models: Sonnet edits and measures; Opus reviews. Worktree `claude/skill-load-wins`.
 
@@ -194,10 +205,11 @@ Goal: cut daily token cost with no content rewrite. Corrected against the KB cod
   method (judgement); Sonnet writes tracker and matrix; fresh Opus reviews.
 
 ### M0b Tooling (size M; after M0)
-- M0b.1 Repository scaffold (git, worktrees, plugin packaging; check the plugin format accepts the frontmatter fields).
+- M0b.1 Repository scaffold (git, worktrees, plugin packaging; check what the plugin format accepts in frontmatter beyond `name` and `description`).
 - M0b.2 Render build and linters: structure and size budget, `{{F:id}}` markers, alias-map names, link check, expiry (warn, fail at release),
   trigger description, edits to rendered files.
-- M0b.3 Bridge spike: can dispatched KB agents read a copied folder, and how do the write guard, integrity checks and `pack_hosts` behave.
+- M0b.3 Bridge spike: can dispatched KB agents read a copied folder, and how do the write guard, integrity checks (an ignored snapshot path,
+  an uncommitted sync, non-LF line endings), the dangling-name check on retirements and the citation-host allow-list (it must not go empty) behave.
 - M0b.4 Trial of the test method on two existing packs (gives the baseline) and scripts added to the owner's shared Scripts folder with its index updated.
 - Exit: tools tested, spike findings reported, gates I and R passed. Models: Sonnet builds; fresh Opus reviews.
 
@@ -205,18 +217,23 @@ Goal: cut daily token cost with no content rewrite. Corrected against the KB cod
 - M1.1 Names and status inventory of every catalogue product (names only).
 - M1.2 UAE and KSA baseline: Power Platform geography, Dataverse and Copilot Studio data movement, Foundry and Azure OpenAI deployment types by
   region (UAE and KSA), Microsoft 365 Copilot and other AI features' processing location, region availability of each Azure service in the
-  catalogue. Output `residency-baseline.md`, every item verified or open, fact count reported (to size the 60-day re-check load; re-checks
-  group by Microsoft's per-product residency pages).
-- M1.3 Taxonomy lock.
+  catalogue. Also verify sovereign or partner offerings per country, the national digital identity schemes, tenant-level data
+  location and the data location of each Dynamics 365 module. Output `residency-baseline.md`, every item verified or open, fact
+  count reported (to size the 60-day re-check load; re-checks group by Microsoft's per-product residency pages).
+- M1.3 Taxonomy lock. Decisions to make here: which skill owns Arabic and right-to-left language support and localisation; which owns
+  SharePoint or Microsoft 365 versus Dataverse for documents and content; which owns Microsoft 365 Copilot extensibility (declarative
+  agents); which owns notification services (email, SMS, voice); and the section 3 scope wording that conflicts with the decision
+  catalogue: region per country belongs to F7, edge and WAF to A1, and design review is split between F4 (method) and S3 (the review itself).
 - M1.4 Level-2 spec for each of the 29 skills (decisions owned, inputs, outputs, sources to check, scenario tasks), after the lock.
 - Exit: baseline reviewed, open questions listed for the owner, specs approved. Models: Sonnet research and verification; Opus review.
 
 ### M2 Pilot: F5, F7, P5, A3, the S3 flow, and the bridge (size L)
 Proves format, facts pipeline, tests and the KB bridge on representative skills. Pilot skills research their own price facts.
 - M2.1 to M2.5 Pipeline (4.1) for F5, F7, P5, A3 and the S3 flow.
-- M2.5a KB-side bridge code, each with KB tests and owner approval: pack check in `agents.py`, `pack_hosts` from the register, `curate` paths,
-  `agents/library/` in `INTEGRITY_PATHS`, the new `skills sync` command.
-- M2.6 Bridge end to end: a real solution-architect dispatch that passes AR-03.
+- M2.5a KB-side bridge code, each with KB tests and owner approval: the KB's pack check, the citation-host allow-list from the register, packet paths,
+  the dangling-name check for retired packs (beyond the role files), tests that the integrity check covers `agents/library/` (the existing
+  agents path already does), the new `library sync` command.
+- M2.6 Bridge end to end: a real solution-architect dispatch that passes the KB's citation check.
 - M2.7 Measure: re-check cost and accuracy on 20 volatile facts (Haiku against Sonnet), linter false positives, tokens per task.
 - Exit: every pilot skill beats its baseline, residency and cost verdicts present, each task under budget, bridge proven. Full coherence
   review; the format may change.
@@ -245,20 +262,21 @@ Scheduled re-check script (parameterised, indexed in the shared Scripts folder),
 ### 4.1 Per-skill pipeline (stage IDs `<milestone>.<skill>.<stage>`)
 1. **Spec** (from M1.4): Sonnet. 2. **Research** into the facts register: Sonnet with web access. 3. **Draft**: Sonnet; Opus for the
 decision rules of P1, P5, A5, F7 and S3. 4. **Fact check** by a different agent: Haiku for excerpt-presence and link checks, Sonnet for
-whether a source supports a claim. 5. **Scenario test** with and without the skill, graded by another model (the consuming tier, which
-may be Opus when the solution architect is the consumer). 6. **Opus batch review** (all skills of the batch). 7. **Release** to the tracker.
+whether a source supports a claim. 5. **Scenario test** with and without the skill: the consuming tier runs the task (it may be Opus when the solution architect is the
+consumer) and a different model grades it; the same facts extract goes to both conditions; the win margin is the M0.4 starting value until M2 fixes it. 6. **Opus batch review** (all skills of the batch). 7. **Release** to the tracker.
 
 ### 4.2 Cost control (assumption, replaced by measurement at M2)
 About 300k Sonnet tokens per skill (research, draft, fact check, tests), 29 skills; about 150k Opus tokens per review, and about 50 reviews
-(four gates plus a coherence review across 11 milestones, lighter for small ones): order of 9M Sonnet and 7M Opus tokens, plus scenario
-tests on the consuming tier. Budget is split by tier and by milestone; S3 is budgeted per decision step and as a whole, each step run as a
-sub-agent. Reviews batch skills and read diffs, lint and scores, not whole bodies. Haiku does mechanical checks. Stop and re-plan at 25%
+(four gates plus a coherence review across 11 milestones, lighter for small ones): order of 9M Sonnet and 7.5M Opus tokens (about 50 reviews at about 150k), plus scenario
+tests on the consuming tier. Not yet counted: context packs C1 and C2 count as about two extra skill-equivalents, the S3 second pass
+as about one, scenario tests on the Opus tier are unbudgeted until M2, and M9 has no review allocation yet (set at its P gate). Grading (Sonnet grades Sonnet-tier scenarios with a 25% Opus sample; Opus grades Opus-tier scenarios such as TT-03, TT-05 and TT-08 in full: about 3.9M Sonnet and 1.3M Opus) and the S3 test runs (about 1.1M Sonnet) are costed in `spec/budget.md`. **Projected totals: about 14.7M Sonnet (13.5M without S3 test runs), 9.8M Opus and 1.1M Haiku**, well above the order of magnitude above; the owner acknowledges this or cuts scope. They are driven by 300k Sonnet per skill, 150k Opus per review and 6.5k per grade, all assumptions re-measured in M2. The 8k
+single-country and 11.5k two-country targets depend on measured scenarios, because the structural caps alone allow about 15k. Budget is split by tier and by milestone; S3 runs **one sub-agent per step**, which loads the common file once and only the decision sections in its row; its run ceiling is 106,540 tokens (assumption, arithmetic in `spec/budget.md`). Reviews batch skills and read diffs, lint and scores, not whole bodies. Haiku does mechanical checks. Stop and re-plan at 25%
 over budget in any milestone. Every milestone report states actual against budget.
 
 ### 4.3 Risks carried by this plan
 KB lint and integrity coupling (a slip in M0a or the bridge halts every KB agent run: worktree, tests, owner approval); residency fact
 volume on a 60-day cycle (counted in M1); legal exposure from C1 and C2 (labelling, official sources, owner or legal confirmation);
-source and rendered copies drifting apart (linter); S3 becoming the most expensive task (per-step budget).
+source and rendered copies drifting apart (linter); S3 becoming the most expensive task (per-step budget). Two risks are measured in M2, not settled in M0: a full S3 run may exceed its 106,540-token ceiling (the 420 tokens per decision section is an assumption), and two-country tasks may exceed their 11.5k median, in which case each context pack is loaded as a residency-core extract (decided on M2 measurements).
 
 ## 5. Reporting and tracking
 `tracker.yml` is the source of truth (skill by stage, status, evidence link). After every gate I report: milestone, what closed,
@@ -277,4 +295,4 @@ Owner decisions (all received 2026-12-06):
    labelled "not legal advice; confirm" (assumption, not stated by the owner).
 4. Order: M0a is not first; build it right (see M0a). M0 Design starts first.
 5. Scenario tasks: anonymised real tasks may be used (client names and identifying details removed before use).
-6. Repository: FluxArchitectMachine, private, on the owner's GitHub; local copy in `E:\Drive\Git`.
+6. Repository: FluxArchitectMachine, public, on the owner's GitHub (owner decision 2026-12-08). Concrete KB details stay local and untracked.
