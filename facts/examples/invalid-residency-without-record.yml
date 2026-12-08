@@ -1,0 +1,17 @@
+# Invalid example: kind is residency but the residency record is missing. Expected failure: required residency.
+id: F-AZ-902
+kind: residency
+subject:
+  name: Azure Service Bus
+  type: service
+claim: "Example only: Service Bus keeps UAE workload data in the UAE."
+value: "EXAMPLE, NOT A FINDING: in-country"
+source:
+  type: microsoft
+  url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+  publisher: Microsoft
+accessed: 2026-12-08
+excerpt: Once the broker accepts the message, it always holds the message durably in triple-redundant storage.
+status: unverified
+volatility: residency
+recheck_by: 2027-02-06

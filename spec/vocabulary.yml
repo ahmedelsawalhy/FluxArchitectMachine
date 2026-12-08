@@ -1,0 +1,465 @@
+# Shared vocabulary for the skills library.
+# Every other artefact (schemas, templates, tracker, matrix, decision catalogue, linters) takes its names from this file.
+# A name not listed here is not valid in another artefact. Change a name here first, then everywhere it is used.
+# Source: ROADMAP.md sections 1 to 4 (v3). Status: M0 draft; the skill taxonomy is provisional until the M1.3 lock.
+
+version: 0.1.0
+
+# ---------------------------------------------------------------------------
+# Layers. Each skill belongs to exactly one layer. The id_prefix is the letter of the skill ID.
+# fact_area is the area code used in fact IDs and in facts/<area>.yml (see fact_ids below).
+# ---------------------------------------------------------------------------
+layers:
+  - name: foundations
+    id_prefix: F
+    fact_area: FND
+  - name: power-platform
+    id_prefix: P
+    fact_area: PP
+  - name: azure
+    id_prefix: A
+    fact_area: AZ
+  - name: cross-cutting
+    id_prefix: X
+    fact_area: ALM
+  - name: delivery
+    id_prefix: S
+    fact_area: DLV
+  - name: context
+    id_prefix: C
+    fact_area: CTX
+
+# ---------------------------------------------------------------------------
+# Skills: the 29 skills of ROADMAP section 3. The slug is the skill's name field and folder name.
+# ---------------------------------------------------------------------------
+skills:
+  # Foundations (7)
+  - id: F1
+    slug: framing-vision-business-case
+    title: Framing, vision and business case
+    layer: foundations
+  - id: F2
+    slug: cost-licensing-capacity
+    title: Cost, licensing and capacity
+    layer: foundations
+  - id: F3
+    slug: governance-operating-model-adoption
+    title: Governance, operating model and adoption
+    layer: foundations
+  - id: F4
+    slug: quality-attributes-well-architected-review
+    title: Quality attributes and Well-Architected review
+    layer: foundations
+  - id: F5
+    slug: decisions-risks-options-appraisal
+    title: Decisions, risks and options appraisal
+    layer: foundations
+  - id: F6
+    slug: responsible-ai-data-governance
+    title: Responsible AI and data governance
+    layer: foundations
+  - id: F7
+    slug: residency-sovereignty
+    title: Residency and sovereignty
+    layer: foundations
+
+  # Power Platform (6)
+  - id: P1
+    slug: platform-app-selection
+    title: Platform and app selection
+    layer: power-platform
+  - id: P2
+    slug: dataverse-design
+    title: Dataverse design
+    layer: power-platform
+  - id: P3
+    slug: power-pages-external-apps
+    title: Power Pages and external apps
+    layer: power-platform
+  - id: P4
+    slug: power-automate-process-automation
+    title: Power Automate and process automation
+    layer: power-platform
+  - id: P5
+    slug: copilot-studio-agents
+    title: Copilot Studio and agents
+    layer: power-platform
+  - id: P6
+    slug: platform-administration-governance
+    title: Administration and platform governance
+    layer: power-platform
+
+  # Azure (9)
+  - id: A1
+    slug: azure-landing-zone-networking
+    title: Landing zone, networking, edge and Power Platform connectivity
+    layer: azure
+  - id: A2
+    slug: azure-identity
+    title: Identity
+    layer: azure
+  - id: A3
+    slug: azure-integration-messaging
+    title: Integration and messaging
+    layer: azure
+  - id: A4
+    slug: azure-api-management-ai-gateway
+    title: API management and AI gateway
+    layer: azure
+  - id: A5
+    slug: azure-foundry-ai-platform
+    title: Foundry and AI platform
+    layer: azure
+  - id: A6
+    slug: azure-data-analytics
+    title: Data and analytics
+    layer: azure
+  - id: A7
+    slug: azure-app-hosting-data-stores
+    title: Application hosting and data stores
+    layer: azure
+  - id: A8
+    slug: azure-security-threat-modelling
+    title: Security and threat modelling
+    layer: azure
+  - id: A9
+    slug: azure-observability-operations-resilience
+    title: Observability, operations and resilience
+    layer: azure
+
+  # Cross-cutting (1)
+  - id: X1
+    slug: alm-devops
+    title: ALM and DevOps
+    layer: cross-cutting
+
+  # Delivery, on the Success by Design phases (6)
+  - id: S1
+    slug: presales-proposal
+    title: Pre-sales and proposal
+    layer: delivery
+  - id: S2
+    slug: discovery-requirements-fit-gap
+    title: Discovery, requirements and fit-gap
+    layer: delivery
+  - id: S3
+    slug: design-a-solution
+    title: Design a solution
+    layer: delivery
+  - id: S4
+    slug: test-acceptance
+    title: Test and acceptance
+    layer: delivery
+  - id: S5
+    slug: data-platform-migration
+    title: Data and platform migration
+    layer: delivery
+  - id: S6
+    slug: release-cutover-hypercare-operate
+    title: Release, cutover, hypercare and operate
+    layer: delivery
+
+# Skills that must carry a residency check in the body (ROADMAP 2.2, body item 3).
+# The F skills other than F7 point to F7 instead of carrying their own check.
+residency_check_required: [P1, P2, P3, P4, P5, P6, A1, A2, A3, A4, A5, A6, A7, A8, A9, X1, S3, S5]
+
+# ---------------------------------------------------------------------------
+# Context packs and sector overlays (ROADMAP section 3, "Core context packs").
+# ---------------------------------------------------------------------------
+context_packs:
+  - id: C1
+    slug: uae-context
+    title: UAE regulatory and residency context
+    layer: context
+    country: uae
+  - id: C2
+    slug: ksa-context
+    title: KSA regulatory and residency context
+    layer: context
+    country: ksa
+
+# Sector overlays are references loaded only when the engagement's sector needs them.
+sector_overlays:
+  provisional: true
+  provisional_until: M1.3
+  slugs:
+    - banking-finance
+    - health
+    - government
+    - telecom
+    - energy
+    - education
+    - other-regulated
+
+# ---------------------------------------------------------------------------
+# Residency. Judged per country: anything outside the named country leaves it, including a region in the other country,
+# a Microsoft geography or data zone spanning more than one country, and a global service.
+# Every facet takes exactly one value. "unknown" is an open question, never an assumption.
+# The procedure is in common/library-common.md, section 2.
+# ---------------------------------------------------------------------------
+residency:
+  countries:
+    - code: uae
+      name: United Arab Emirates
+    - code: ksa
+      name: Kingdom of Saudi Arabia
+  facets:
+    - stored
+    - processed
+    - logged
+    - backup-or-dr
+    - support-access
+  values:
+    - value: in-country
+      meaning: The data stays inside the named country for this facet, with no exception.
+    - value: in-country-with-exceptions
+      meaning: The data stays inside the named country except for named exceptions, each recorded with the setting that controls it. A geography or data zone wider than the country does not count as in the country.
+    - value: leaves-the-country
+      meaning: The data, or a copy of it, goes outside the named country for this facet and no recorded setting keeps it in. Any location outside the country, including the other country in scope or a multi-country geography or data zone, is this value.
+    - value: unknown
+      meaning: Not established from a source. Recorded as an open question; never filled by assumption.
+  # Model deployment types named in ROADMAP 2.3; the facts schema (T2) uses these values.
+  model_deployment_types:
+    - global
+    - data-zone
+    - regional
+
+# ---------------------------------------------------------------------------
+# Effort scale used in the shared appraisal table (ROADMAP 2.2, body item 4).
+# The meanings are assumptions to calibrate against measured figures in M2.
+# Milestone sizes in ROADMAP section 4 (S, M, L) are a separate, coarser planning label and do not use this scale.
+# ---------------------------------------------------------------------------
+effort_scale:
+  status: assumption
+  calibrate_in: M2
+  sizes:
+    - size: XS
+      meaning: Up to 2 person-days. A configuration change or a single small component; no new integration.
+    - size: S
+      meaning: 3 to 10 person-days. One component or integration of known type, built by one person.
+    - size: M
+      meaning: 2 to 6 person-weeks. Several components or one new integration pattern; a small team.
+    - size: L
+      meaning: 6 to 12 person-weeks. A subsystem with several integrations, or a pattern new to the team.
+    - size: XL
+      meaning: More than 12 person-weeks. Split it into smaller options before appraisal if possible.
+
+# ---------------------------------------------------------------------------
+# Milestones and gates (ROADMAP section 4).
+# ---------------------------------------------------------------------------
+milestones: [M0a, M0, M0b, M1, M2, M3, M4, M5, M6, M7, M8, M9]
+
+gates:
+  - id: D
+    name: design
+  - id: P
+    name: plan
+  - id: I
+    name: implementation
+  - id: R
+    name: release
+  - id: coherence
+    name: coherence review
+
+gate_verdicts:
+  - approve
+  - approve-with-changes
+  - reject
+
+# ---------------------------------------------------------------------------
+# Per-skill pipeline (ROADMAP 4.1). Stage ID: <milestone>.<skill>.<stage>, skill by ID, e.g. M2.P5.draft.
+# ---------------------------------------------------------------------------
+pipeline:
+  stages:
+    - spec
+    - research
+    - draft
+    - fact_check
+    - scenario_test
+    - opus_review
+    - release
+  stage_id_format: "<milestone>.<skill>.<stage>"
+  stage_id_example: M2.P5.draft
+  stage_id_pattern: '^(M0a|M0b|M[0-9])\.(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])\.(spec|research|draft|fact_check|scenario_test|opus_review|release)$'
+
+# Status values for tracker.yml items (skill stages, milestones, findings).
+tracker_status:
+  - not-started
+  - in-progress
+  - blocked
+  - in-review
+  - changes-requested
+  - done
+  - deferred
+# Note: `deferred` is also the status of a skill's scenario_test stage when the scenario test showed the skill is not
+# worth keeping (spec/test-method.md section 7); the tracker item then carries the evidence.
+
+# ---------------------------------------------------------------------------
+# Decisions and recommendation records (spec/decision-catalogue.md, spec/appraisal-template.md).
+# ---------------------------------------------------------------------------
+decision_id:
+  pattern: '^D-(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])-[0-9]{2}$'
+  meaning: The ID of one decision in the decision catalogue, D-<owning skill id>-<nn>, for example D-P5-01; never reused.
+
+# Verdict per country: the worst value among the facets in scope, worst first.
+residency_verdict_order: [leaves-the-country, unknown, in-country-with-exceptions, in-country]
+
+# Facets in scope: per country, the subset of residency.facets that the requirement covers for the data class. Set by F7 in
+# D-F7-01, never assumed. Only these facets set the verdict and meets_requirement; the others are recorded but do not count.
+# Carried in the decision record as residency.<country>.facets_in_scope (a list of residency.facets values, at least one).
+residency_facets_in_scope:
+  field: facets_in_scope
+  set_by: D-F7-01
+  min_items: 1
+
+# Written instead of a verdict for a country with no workload in the solution.
+residency_not_in_scope: not-in-scope
+
+# Values in the decision record's per-country residency block.
+meets_requirement:
+  - value: "yes"
+    meaning: The option meets the country's residency requirement on every facet in scope.
+  - value: "no"
+    meaning: The option breaks the country's residency requirement on at least one facet in scope. Rule D1 disqualifies it for that country.
+  - value: open
+    meaning: Not decided, because a facet in scope is unknown or the requirement itself is unconfirmed; an open question is recorded.
+
+recommendation_status:
+  - proposed
+  - accepted
+  - superseded
+
+# Decision rules in a skill (spec/skill-format.md section 5): disqualify rules all apply in order; select rules, first match
+# wins; then the default. rule_fired in a record is a select rule ID or "default"; an S3 record for a decision that does not
+# apply (spec/s3-flow.md) uses "not-applicable".
+decision_rules:
+  disqualify_id_pattern: '^D[1-9][0-9]*$'
+  select_id_pattern: '^S[1-9][0-9]*$'
+  default: default
+  not_applicable: not-applicable
+
+# Decision record fields (spec/appraisal-template.md section 5.1), shared by every skill and by S3, in this order.
+# run_cost and licence_cost are per country ({uae, ksa}), because prices depend on each country's region. Each value is a
+# register fact marker with quantity and period, an owner-contract reference, or unknown with an open-question id;
+# a country with no workload is written not-in-scope. residency is per country: {facets_in_scope, verdict, meets_requirement}.
+# The recommendation record (section 5.3) adds the ADR fields; the one-line form uses the same fields as one flow mapping.
+decision_record_fields:
+  - decision
+  - chosen
+  - rejected
+  - rule_fired
+  - benefit
+  - effort
+  - time
+  - run_cost
+  - licence_cost
+  - risk
+  - residency
+  - depends_on
+  - open_questions
+recommendation_record_extra_fields:
+  - skill
+  - date
+  - status
+  - supersedes
+  - context
+  - drivers
+  - rationale
+  - facts
+  - assumptions
+  - open_question_details
+  - consequences
+  - revisit_when
+  - escalations
+
+# ---------------------------------------------------------------------------
+# Facts register (ROADMAP 2.3).
+# ---------------------------------------------------------------------------
+source_types:
+  - type: microsoft
+    meaning: Microsoft Learn or another Microsoft publication, including PDFs.
+  - type: official-issuer
+    meaning: A UAE or KSA regulator or government publication; ranked above law-firm or press pages.
+  - type: standard
+    meaning: A published standard from a standards body.
+
+# Re-check periods in days. These are the roadmap's planning values; ROADMAP 2.3 gives volatile as 60 to 90 days,
+# and 90 is used here, with residency facts on their own 60-day class.
+volatility_classes:
+  status: planning-values
+  classes:
+    - class: stable
+      recheck_days: 365
+    - class: semi-stable
+      recheck_days: 180
+    - class: volatile
+      recheck_days: 90
+    - class: residency
+      recheck_days: 60
+
+fact_status:
+  - verified
+  - assumption
+  - unverified
+
+# Kinds of fact (facts/fact.schema.json). The kind drives the conditional rules: a residency fact needs a residency record,
+# and the linter checks that every named service has one.
+fact_kinds:
+  - status
+  - capability
+  - limit
+  - list-price
+  - date
+  - residency
+  - regulation
+
+# Confidence of a residency record's evidence (facts/fact.schema.json, residency.evidence.confidence).
+residency_confidence:
+  - high
+  - medium
+  - low
+
+# Relations in the alias map (facts/aliases.yml).
+alias_relations:
+  - renamed
+  - folded-into
+  - replaced-by
+  - unknown
+
+# Fact ID: F-<area>-<number>. Area is a layer's fact_area code; number is three or more digits, never reused.
+# Facts live in facts/<area>.yml with the area code in lower case (for example facts/pp.yml). Skills cite a fact as {{F:F-PP-001}}.
+fact_ids:
+  format: "F-<area>-<number>"
+  areas: [FND, PP, AZ, ALM, DLV, CTX]
+  pattern: '^F-(FND|PP|AZ|ALM|DLV|CTX)-[0-9]{3,}$'
+  example: F-PP-001
+  marker_format: "{{F:<fact-id>}}"
+
+# ---------------------------------------------------------------------------
+# Load tiers (ROADMAP 2.1). A card is a reference of a fixed shape (an Azure service card).
+# ---------------------------------------------------------------------------
+load_tiers:
+  - tier: catalogue
+    meaning: Name plus description (one sentence, at most 40 words, about 60 tokens), always visible.
+  - tier: body
+    meaning: The skill body, at most about 1,200 words, loaded when the skill triggers.
+  - tier: reference
+    meaning: A comparison table, question bank or similar, at most about 1,500 words, loaded only when a step names it.
+  - tier: card
+    meaning: An Azure service card of 150 to 250 words in references/azure-services/, loaded only when a step names it.
+
+# Loading limits per stage skill (ROADMAP 2.1). The common file is loaded once per task and is not one of the references.
+load_limits:
+  max_other_skills: 2
+  max_references: 3
+
+# ---------------------------------------------------------------------------
+# Files and layout (spec/skill-format.md sections 1, 2 and 8).
+# ---------------------------------------------------------------------------
+files:
+  common: common/library-common.md            # loaded once per task, at most about 900 words
+  skill: skills/<slug>/SKILL.md                # frontmatter: name and description only
+  sidecar: skills/<slug>/skill.meta.yml        # every other field; read by the linter, never shipped
+  rendered_sidecar: render-meta/skills/<slug>/skill.meta.yml   # sidecar plus rendered key; outside dist/
+  frontmatter_schema: spec/skill-frontmatter.schema.json
+  sidecar_schema: spec/skill-meta.schema.json

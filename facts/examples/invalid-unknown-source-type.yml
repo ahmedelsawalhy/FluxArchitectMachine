@@ -1,0 +1,18 @@
+# Invalid example: source type 'blog' is not in the vocabulary (microsoft, official-issuer, standard).
+# Expected failure: source.type enum.
+id: F-AZ-903
+kind: status
+subject:
+  name: Azure Service Bus
+  type: service
+claim: Azure Service Bus is a fully managed message broker.
+value: Current and fully managed
+source:
+  type: blog
+  url: https://example.com/service-bus-review
+  publisher: Example blog
+accessed: 2026-12-08
+excerpt: Azure Service Bus is a fully managed enterprise message broker.
+status: unverified
+volatility: semi-stable
+recheck_by: 2027-06-06

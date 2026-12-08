@@ -1,0 +1,17 @@
+# Invalid example: the excerpt has 28 words (limit 25). Expected failure: excerpt pattern.
+id: F-AZ-901
+kind: capability
+subject:
+  name: Azure Service Bus
+  type: service
+claim: Service Bus holds accepted messages durably in triple-redundant storage.
+value: Accepted messages are held in triple-redundant storage
+source:
+  type: microsoft
+  url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+  publisher: Microsoft
+accessed: 2026-12-08
+excerpt: Messages in queues are ordered and timestamped on arrival. Once the broker accepts the message, it always holds the message durably in triple-redundant storage, spread across availability zones.
+status: unverified
+volatility: stable
+recheck_by: 2027-12-08

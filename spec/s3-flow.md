@@ -1,0 +1,119 @@
+# S3 "Design a solution": flow outline
+
+Status: provisional until M1.3 (taxonomy lock); the final flow is built in M6. Decision IDs are from
+`spec/decision-catalogue.md`; skill IDs from `spec/vocabulary.yml`.
+
+S3 is a routing table. Each step runs as one sub-agent that loads the common file once and the decision sections its row
+names, takes those decisions, and returns short decision records. S3 keeps only the records.
+
+## Steps
+
+Entry to S3: a requirements record from S2 (D-S2-01, D-S2-03) or, failing that, the brief with gaps labelled. These two are
+the only entry records.
+
+| # | Step | Owning skill: decisions | Entry condition |
+|---|---|---|---|
+| 1a | Framing, targets and appraisal rule | F1: D-F1-01, D-F1-02, D-F1-03; S3: D-S3-01; F4: D-F4-01, D-F4-02; F5: D-F5-01 | Requirements record |
+| 1b | Data governance and residency per country | F6: D-F6-01, D-F6-02, D-F6-03; F7: D-F7-01, D-F7-05, D-F7-02 (reads C1, C2, sector overlay) | Countries in scope named |
+| 1c | Operating model, team and cost basis | F3: D-F3-01, D-F3-02, D-F3-03; F2: D-F2-03 | Team, partner and agreements known or labelled unknown |
+| 1d | Security baseline and platform guardrails | A8: D-A8-04, D-A8-01; P6: D-P6-05, D-P6-02, D-P6-03 | 1a to 1c records |
+| 2 | Platform choice | P1: D-P1-01 to D-P1-06; F2: D-F2-01 | Step 1 records |
+| 3 | Identity | A2: D-A2-01 to D-A2-05; P3: D-P3-01 | Step 2 records |
+| 4 | Data | P2: D-P2-01 to D-P2-06; A7: D-A7-02; A6: D-A6-01 to D-A6-04; P3: D-P3-02 | D-P1-04 |
+| 5 | Networking and connectivity | A1: D-A1-01, D-A1-02, D-A1-03 | Systems to reach listed in the requirements record |
+| 6 | Integration | A3: D-A3-01 to D-A3-05; P4: D-P4-01 to D-P4-03; A4: D-A4-01, D-A4-04 | Interfaces listed in the requirements record |
+| 7 | AI | A5: D-A5-01 to D-A5-05; P5: D-P5-01 to D-P5-05; A4: D-A4-02, D-A4-03; P4: D-P4-04 | D-P1-03 names an AI use case |
+| 8 | Hosting | P3: D-P3-03, D-P3-04; A1: D-A1-04; A7: D-A7-01, D-A7-03; P6: D-P6-01, D-P6-04 | Components from steps 2 to 7 |
+| 9 | Security | A8: D-A8-02, D-A8-03 | Steps 3 to 8 records |
+| 10 | Operations and resilience | A9: D-A9-01 to D-A9-04 | Steps 4 to 9 records |
+| 11 | ALM | X1: D-X1-01 to D-X1-05 | D-P6-01, D-A1-01 |
+| 12 | Cost-benefit roll-up | F2: D-F2-02, D-F2-04, D-F2-05; F5: D-F5-02; F1: D-F1-04 | Every applicable step has a record |
+| 13 | ADRs, review and readiness | F5: D-F5-03; F7: D-F7-03, D-F7-04; F4: D-F4-03; S3: D-S3-03, D-S3-04 | D-F1-04 is proceed |
+
+
+A row is one sub-agent. It takes the decisions in the order shown and receives the earlier records its decisions read. Outside the table: D-S3-02 (loop-back) can be taken at any step, and F7 takes D-F7-03 whenever
+a loop-back needs an exception; D-S2-02, D-F3-04 and the S1, S4, S5 and S6 decisions belong to other phases. Needs in the
+catalogue's "open until M1.3" list have no step: S3 records them as open questions.
+
+Every step judges its options against D-F7-01 and D-F7-02 for each country separately. Anything outside the country is
+`leaves-the-country`, so a KSA workload in a UAE region leaves the country; a solution serving both countries needs a
+verdict for each.
+
+### Step order rule
+
+**A decision's inputs come only from earlier steps.** Each decision ID in a decision's key inputs (catalogue) or in its
+record's `depends_on` must be an entry record or appear earlier in this table: in an earlier row, or earlier in the same
+row. A breach is a design error, not a loop-back. Lint check: expand each row into its ordered list ("X to Y" means every
+ID between); fail on any input that is neither an entry record nor earlier, on a skill absent from the vocabulary, and on a
+decision placed in no row, in two rows, or in a row and the outside list.
+
+## Decision record
+
+Each decision returns the decision record of `spec/appraisal-template.md` section 5.1, with exactly its field names and
+shapes; the template wins on any difference. The full options table is drawn up only when two or more options differ
+materially; otherwise `rejected` may be empty, but every other field is filled.
+
+```yaml
+decision: D-A3-03
+chosen: <option>
+rejected: [{option: <option>, reason: "<D rule | not selected | appraisal>: <one line>"}]
+rule_fired: <S rule id | default>
+benefit: "<H|M|L>: <drivers met>"
+effort: <XS|S|M|L|XL> (assumption)   # vocabulary effort_scale; an assumption until M2
+time: "<low to high weeks> (assumption): <critical path>"
+run_cost: {uae: <cost>, ksa: <cost>}
+licence_cost: {uae: <cost>, ksa: <cost>}
+risk: "<H|M|L>: <main risk>"
+residency:
+  uae: {facets_in_scope: [<facets>], verdict: <residency value>, meets_requirement: <yes|no|open>}
+  ksa: {facets_in_scope: [<facets>], verdict: <residency value>, meets_requirement: <yes|no|open>}
+depends_on: [<decision IDs from earlier steps>]
+open_questions: [<OQ-n>]          # ids only; the details are in open_question_details
+```
+
+Costs are per country because prices depend on each country's region. A country with no workload is `not-in-scope` in the
+cost and residency fields. A `<cost>` is a register fact marker with quantity and period (`{{F:F-<AREA>-<NNN>}} x 4 per
+month`), `owner-contract: <reference>`, or `unknown (OQ-<n>)`; never an estimate. `facets_in_scope` comes from D-F7-01; `verdict`
+is the worst value among them; `unknown` is an open question with an owner. `open_questions` lists ids only; their details are in `open_question_details`
+(template 5.3), which S3 collects into one list. `depends_on` lists only records actually used, so loop-backs are traceable.
+
+**Step 12 roll-up**, computed from the records:
+
+- Cost per country: the sums of `run_cost` and `licence_cost`. Any `unknown` makes a total incomplete; it then lists the
+  open questions instead of a figure.
+- Effort: records per size. Time: the longest `depends_on` chain, adding low and high `time`.
+- Benefit against cost: records with benefit L and effort L or XL go to D-F2-05 and D-F1-04.
+- Risk: every H `risk` and open question goes to D-F5-02.
+- Residency: `meets_requirement: no` is a disqualifier; `open` goes to D-F7-04 and D-S3-04.
+
+## When the flow loops back
+
+S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
+
+- **Residency.** Every option a step has is `meets_requirement: no` for one country, judged on its facets in scope. S3 follows `depends_on` to the earliest cause, usually D-F7-05, D-F7-02, D-P1-01, D-P1-03 or D-A5-01,
+  and re-runs that step without the disqualified option. If no compliant option exists, F7 takes D-F7-03 and the owner signs off.
+- **Budget.** The roll-up exceeds the D-F1-03 envelope: S3 re-runs the step holding the largest cost item with its
+  next-best option, or F1 re-scopes (D-F1-04).
+- **Late fact change.** Every record citing the fact in a cost field, or naming a service it covers, is re-opened.
+- Re-runs touch only steps downstream of the re-opened decision. After two loop-backs on the same disqualifier, S3 stops
+  and escalates to the owner.
+
+## Steps that do not apply
+
+For each decision D-S3-01 marks not applicable, S3 writes a record with `chosen: not-applicable` and
+`rule_fired: not-applicable`, and loads no skill. `benefit`, `effort`, `time` and `risk` are `n/a`; costs and both
+residency entries are `not-in-scope`; `open_questions` is empty. The reason is the single entry in `open_question_details`
+(`id: not-applicable`, `question` stating why). The roll-up skips these records. Typical cases:
+
+- No AI use case: step 7 is dropped; D-P6-03 in step 1d still runs, because AI features can be on by default.
+- No Azure components: Azure decisions in A1, A7 and A9 are dropped, except D-A1-03 when on-premises systems are reached.
+- No Dataverse: P2 is dropped. No Azure stores: D-A7-02. No analytics: A6. No Dynamics 365: D-P1-05.
+- No external users: P3 and D-A2-05 are dropped.
+
+Steps 1a to 1d, 2, 9, 12 and 13 always run; residency (step 1b) is never dropped.
+
+## Load-token rule
+
+S3 passes records, never skill bodies or the full requirements text. A step's sub-agent loads the common file once and,
+per decision in its row, only that decision's section (body subsection or per-decision reference) and any reference or card
+it names. Budgets: `spec/test-method.md` section 6; run ceiling arithmetic: `spec/budget.md` section 3.

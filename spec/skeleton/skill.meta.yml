@@ -1,0 +1,54 @@
+# Sidecar metadata for the skeleton skill (spec/skill-meta.schema.json). Read by the linter; never shipped in dist/.
+id: A3
+title: Integration and messaging
+decisions_owned:
+  - D-A3-02
+  - D-A3-03
+inputs:
+  - Integration style per interface (D-A3-01)
+  - Delivery model (D-F3-02)
+  - Connectivity per system reached (D-A1-03)
+  - Message purpose (business record to process, or notice that something happened)
+  - Ordering, once-only processing and transaction needs
+  - Consumers and whether each must receive every message
+  - Replay from a point in time
+  - Volume and peak rate
+  - Logic beyond mapping and routing
+  - Data classification, countries in scope, requirement and region per country (F7)
+  - Contract prices (owner input)
+outputs:
+  - Decision record per decision per interface (common/library-common.md, section 4)
+  - Integration design note
+assumptions:
+  - Effort sizes are assumptions until the effort scale is calibrated in M2
+  - D-A3-01 has set the integration style of each interface before this skill runs
+fact_ids:
+  - F-AZ-001
+  - F-AZ-002
+  - F-AZ-003
+source:
+  - Azure Architecture Center technology decision guides
+  - Azure Service Bus overview (Microsoft Learn)
+  - Azure Event Grid delivery and retry (Microsoft Learn)
+owner: library maintainer (integration architecture)
+reviewed: "2026-12-08"
+load_tier: body
+references:
+  - messaging-comparison.md
+  - azure-services/service-bus.md
+  - azure-services/logic-apps.md
+rule_triggers:
+  - {decision: D-A3-02, rule: D1, trigger_input: "KSA requires stored data in the country (facets in scope: stored, processed) and the option's only region is in the UAE, so stored is leaves-the-country and meets_requirement is no."}
+  - {decision: D-A3-02, rule: D2, trigger_input: "D-A1-03 requires private connectivity and an option's card fact shows it cannot reach a private endpoint."}
+  - {decision: D-A3-02, rule: S1, trigger_input: "A nightly bulk copy between systems (style batch or file)."}
+  - {decision: D-A3-02, rule: S2, trigger_input: "A workflow that must transform a payload with custom code."}
+  - {decision: D-A3-02, rule: S3, trigger_input: "A Dataverse event handled by makers in the business (D-F3-02), with simple logic."}
+  - {decision: D-A3-02, rule: S4, trigger_input: "A workflow between systems with low or bursty volume and no private connectivity."}
+  - {decision: D-A3-02, rule: default, trigger_input: "A steady-volume workflow behind private connectivity, with no custom logic and owned by IT."}
+  - {decision: D-A3-03, rule: D1, trigger_input: "KSA requires processed data in the country and the option processes KSA messages in a UAE region, so meets_requirement is no for KSA."}
+  - {decision: D-A3-03, rule: D2, trigger_input: "Invoices must be processed in order; F-AZ-003 says Event Grid does not guarantee delivery order, so Event Grid is out for the invoices."}
+  - {decision: D-A3-03, rule: S1, trigger_input: "One interface carries both invoice records and status notices."}
+  - {decision: D-A3-03, rule: S2, trigger_input: "A high-volume telemetry stream that consumers must replay from a point in time."}
+  - {decision: D-A3-03, rule: S3, trigger_input: "Approved invoices posted to one finance system, with no notices and no replay."}
+  - {decision: D-A3-03, rule: S4, trigger_input: "Notices that each consumer follows up by fetching details, where order does not matter."}
+  - {decision: D-A3-03, rule: default, trigger_input: "Notices where order matters and no select rule chooses, so the Service Bus queue is taken."}

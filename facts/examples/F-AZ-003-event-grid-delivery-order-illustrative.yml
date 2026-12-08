@@ -1,0 +1,21 @@
+# Valid example: a capability fact. ILLUSTRATIVE ONLY and unverified: it shows the shape of a capability record used by a
+# disqualify rule. The excerpt was read on the source page on the accessed date; the record still needs the independent
+# fact_check stage (ROADMAP 4.1) before any released skill may rely on a fact like it.
+id: F-AZ-003
+kind: capability
+illustrative: true
+subject:
+  name: Azure Event Grid
+  type: service
+claim: Azure Event Grid push delivery to event subscriptions does not guarantee the order in which events arrive.
+value: "Event delivery order is not guaranteed; subscribers may receive events out of order (push delivery)"
+source:
+  type: microsoft
+  url: https://learn.microsoft.com/en-us/azure/event-grid/delivery-and-retry
+  publisher: Microsoft
+accessed: 2026-12-08
+excerpt: Event Grid doesn't guarantee order for event delivery, so subscribers might receive events out of order.
+status: unverified
+volatility: semi-stable
+recheck_by: 2027-06-06
+note: "Example record. The page describes push delivery to event subscriptions; pull delivery from namespace topics is not covered by this excerpt."

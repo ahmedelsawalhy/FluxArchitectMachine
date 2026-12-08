@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spec/skill-frontmatter.schema.json",
+  "title": "Skill frontmatter",
+  "description": "Frontmatter of a skill's SKILL.md, source and rendered (ROADMAP 2.2). Only the native fields name and description; every other field is in the sidecar skill.meta.yml (spec/skill-meta.schema.json).",
+  "$comment": "Vocabulary link checked by the linter: name must be one skills[].slug in spec/vocabulary.yml, paired with the sidecar's id. Whether the plugin format accepts more frontmatter fields, and whether metadata: accepts lists, is unverified and checked in M0b.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description"],
+  "properties": {
+    "name": {
+      "description": "The skill's slug: skills[].slug in the vocabulary, and the skill's folder name.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "description": {
+      "description": "The catalogue line: one sentence, at most 40 words, ending with a full stop, saying when an agent should load the skill. About 60 tokens.",
+      "$comment": "The pattern allows at most 40 whitespace-separated words, no sentence break inside, and a final full stop. Abbreviations such as 'e.g.' followed by a space count as a sentence break; write 'for example'.",
+      "type": "string",
+      "pattern": "^(?![^\\n]*[.!?]\\s)(\\S+\\s+){0,39}\\S*\\.$"
+    }
+  }
+}

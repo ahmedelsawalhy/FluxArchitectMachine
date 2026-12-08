@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spec/skill-meta.schema.json",
+  "title": "Skill sidecar metadata",
+  "description": "skill.meta.yml, the sidecar next to a skill's SKILL.md (ROADMAP 2.2). It holds every field except name and description. The linter reads it; it is never shipped in dist/.",
+  "$comment": "Vocabulary links (spec/vocabulary.yml), checked by the linter rather than by $ref: id and the SKILL.md name must be one skills[] entry (id and slug as a pair); fact_ids follow fact_ids.pattern; load_tier is one of load_tiers[].tier; references obey load_limits.max_references. A source sidecar must not carry rendered; only the rendered sidecar the build writes outside dist/ does.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "decisions_owned",
+    "inputs",
+    "outputs",
+    "assumptions",
+    "fact_ids",
+    "owner",
+    "reviewed",
+    "load_tier"
+  ],
+  "properties": {
+    "id": {
+      "description": "The skill's ID: skills[].id in the vocabulary.",
+      "type": "string",
+      "pattern": "^(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])$"
+    },
+    "title": {
+      "description": "One-line title: skills[].title in the vocabulary.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[^\\n]+$"
+    },
+    "decisions_owned": {
+      "description": "The decisions this skill owns; each appears once in spec/decision-catalogue.md with this skill as its single owner.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "$comment": "Pattern is decision_id.pattern in the vocabulary.",
+      "items": { "type": "string", "pattern": "^D-(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])-[0-9]{2}$" }
+    },
+    "inputs": {
+      "description": "Inputs the skill needs. The body says, for each, what to do when it is missing (ask, assume and label, or stop).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "outputs": {
+      "description": "Outputs the skill produces, such as the decision records and the artefact template.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "assumptions": {
+      "description": "Assumptions the skill makes, each stated so a reviewer can check it. May be empty.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "fact_ids": {
+      "description": "Facts register IDs the body cites with {{F:id}} markers. May be empty.",
+      "$comment": "Pattern is fact_ids.pattern in the vocabulary.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^F-(FND|PP|AZ|ALM|DLV|CTX)-[0-9]{3,}$"
+      }
+    },
+    "source": {
+      "description": "Microsoft guidance the skill maps to (ROADMAP section 3, in brackets). Optional: some skills have none.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "owner": {
+      "description": "Role or handle accountable for the skill's content. No personal or client names in this public repository.",
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed": {
+      "description": "Date of the last review that passed, ISO 8601 (YYYY-MM-DD).",
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "load_tier": {
+      "description": "Tier at which this file loads: load_tiers[].tier in the vocabulary. A skill file is normally body.",
+      "type": "string",
+      "enum": ["catalogue", "body", "reference", "card"]
+    },
+    "references": {
+      "description": "Reference or card files the body may load, written exactly as the body names them: <name>.md for the skill's own references folder, azure-services/<service>.md for a shared card. At most three (load_limits.max_references).",
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*\\.md$"
+      }
+    },
+    "rule_triggers": {
+      "description": "One entry per decision rule (every D and S rule, and the default) of each owned decision: an input that fires it. Optional in this schema; lint rule L15 requires it from M2. Each decision must be in decisions_owned.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["decision", "rule", "trigger_input"],
+        "properties": {
+          "decision": {
+            "description": "The decision ID.",
+            "type": "string",
+            "pattern": "^D-(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])-[0-9]{2}$"
+          },
+          "rule": {
+            "description": "A disqualify rule ID (D1, D2 ...), a select rule ID (S1, S2 ...) or default (decision_rules in the vocabulary).",
+            "type": "string",
+            "pattern": "^(D[1-9][0-9]*|S[1-9][0-9]*|default)$"
+          },
+          "trigger_input": {
+            "description": "One sentence naming an input that fires the rule. For a select rule or the default, it is an input where no earlier select rule chooses and this one does.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^\\n]+$"
+          }
+        }
+      }
+    },
+    "rendered": {
+      "description": "Present only in the rendered sidecar the build writes outside dist/. A source sidecar must not carry it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from_commit", "rendered_at"],
+      "properties": {
+        "from_commit": {
+          "description": "Git commit of the source the copy was rendered from.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "rendered_at": {
+          "description": "Render time, ISO 8601 date-time with offset.",
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

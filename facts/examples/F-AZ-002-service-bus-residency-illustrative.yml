@@ -1,0 +1,66 @@
+# Valid example: a residency fact. ILLUSTRATIVE ONLY. The facet values show the shape of the record;
+# they are not research findings and must not be cited by a released skill. Real values come from M1.2.
+id: F-AZ-002
+kind: residency
+illustrative: true
+subject:
+  name: Azure Service Bus
+  type: service
+claim: "Example only: where Azure Service Bus stores, processes and logs message data for UAE and KSA workloads."
+value: "EXAMPLE, NOT A FINDING: UAE in-country for stored and processed data if the namespace is in a UAE region; logging and support access unknown; KSA unknown"
+source:
+  type: microsoft
+  url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+  publisher: Microsoft
+accessed: 2026-12-08
+excerpt: Once the broker accepts the message, it always holds the message durably in triple-redundant storage, spread across availability zones if the namespace is zone-enabled.
+status: unverified
+volatility: residency
+recheck_by: 2027-02-06
+residency:
+  configuration: "Example: Premium namespace in one region, zone redundancy on, geo-replication off unless stated."
+  uae:
+    regions_available: [uaenorth]
+    stored:
+      value: in-country
+      note: "Example: messages held in the namespace's region."
+    processed:
+      value: in-country
+      note: "Example: broker runs in the namespace's region."
+    logged:
+      value: unknown
+      note: "Open question: where are diagnostic and platform logs for the namespace held, and does the Log Analytics workspace region decide it?"
+    backup-or-dr:
+      value: in-country-with-exceptions
+      note: "Example: in-country unless geo-replication targets a region outside the UAE."
+    support-access:
+      value: unknown
+      note: "Open question: from which countries can Microsoft support engineers reach message data, and is Customer Lockbox available?"
+    cross_border_exceptions:
+      - facet: backup-or-dr
+        what: Replicated messages and metadata when geo-replication is on
+        destination: The secondary region the customer picks
+        controlling_setting: Geo-replication secondary region
+    controlling_setting: Namespace region
+  ksa:
+    regions_available: unknown
+    stored:
+      value: unknown
+      note: "Open question: is Service Bus offered in a KSA region? If not, a KSA workload in a UAE namespace leaves the country."
+    processed:
+      value: unknown
+      note: "Open question: as for stored."
+    logged:
+      value: unknown
+      note: "Open question: as for the UAE, once a KSA region is confirmed."
+    backup-or-dr:
+      value: unknown
+      note: "Open question: which secondary regions keep a KSA namespace in the country?"
+    support-access:
+      value: unknown
+      note: "Open question: as for the UAE."
+    cross_border_exceptions: []
+    controlling_setting: Namespace region
+  evidence:
+    confidence: low
+    note: "Example record. The excerpt supports durable storage only; no facet value here is established by a source."
