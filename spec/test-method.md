@@ -144,7 +144,7 @@ Budgets (*assumption*, from the roadmap's 8k target):
   **4,000** (catalogue, S3 body, step table). Each step sub-agent loads the common file once and only the decision sections
   its row names, at most **8,000** load tokens (no catalogue). Each decision record at most **300** handoff tokens, and at
   most **3,000** (10 records) handed to one step. **Run ceiling** (*assumption*, re-measured in M2): 4,000 + the sum over
-  steps of (common file 1,350 + 420 per decision section + 300 per record handed in) = **106,540** tokens for the 102
+  steps of (common file 1,350 + 420 per decision section + 300 per record handed in) = **108,220** tokens for the 106
   decisions of the current table, assuming about 315 words (420 tokens) per decision section. The arithmetic is in
   `spec/budget.md` section 3; recompute it when the step table changes. The ceiling counts load and records handed in; a
   reference or card a section names counts against the step's 8,000 and is reported. A full run exceeds today's about 41k

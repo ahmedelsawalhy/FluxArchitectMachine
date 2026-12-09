@@ -38,13 +38,13 @@ class RealCatalogue(unittest.TestCase):
     def setUpClass(cls):
         cls.cat = load_catalogue(REPO)
 
-    def test_holds_120_decisions_as_the_prose_says(self):
-        self.assertEqual(len(self.cat.decisions), 120)
-        self.assertEqual(self.cat.declared_total, 120)
+    def test_holds_124_decisions_as_the_prose_says(self):
+        self.assertEqual(len(self.cat.decisions), 124)
+        self.assertEqual(self.cat.declared_total, 124)
 
     def test_section_counts_match_the_prose(self):
         counts = Counter(d.section for d in self.cat.decisions.values())
-        self.assertEqual(dict(counts), {"Foundations": 27, "Power Platform": 30, "Azure": 38, "Cross-cutting": 5, "Delivery": 20})
+        self.assertEqual(dict(counts), {"Foundations": 27, "Power Platform": 33, "Azure": 39, "Cross-cutting": 5, "Delivery": 20})
         self.assertEqual(self.cat.declared_by_section, dict(counts))
 
     def test_every_id_matches_the_pattern_and_its_owner_is_the_id_prefix(self):

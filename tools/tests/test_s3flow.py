@@ -46,7 +46,7 @@ class RealFlow(unittest.TestCase):
 
     def test_ranges_are_expanded_and_order_inside_a_row_is_kept(self):
         step2 = self.flow.steps[4]
-        self.assertEqual(step2.decisions[:7], ("D-P1-01", "D-P1-02", "D-P1-03", "D-P1-04", "D-P1-05", "D-P1-06", "D-F2-01"))
+        self.assertEqual(step2.decisions[:8], ("D-P1-01", "D-P1-02", "D-P1-03", "D-P1-04", "D-P1-05", "D-P1-06", "D-P1-07", "D-F2-01"))
         step1b = self.flow.steps[1]
         self.assertEqual(step1b.decisions, ("D-F6-01", "D-F6-02", "D-F6-03", "D-F7-01", "D-F7-05", "D-F7-02"))  # not numeric order
         self.assertEqual([g.skill for g in step2.groups], ["P1", "F2"])
@@ -82,11 +82,11 @@ class RealFlow(unittest.TestCase):
                     self.assertIn(d, self.cat.decisions)
                     self.assertEqual(self.cat.decisions[d].skill, g.skill, d)
 
-    def test_row_and_outside_and_entry_account_for_all_120(self):
+    def test_row_and_outside_and_entry_account_for_all_124(self):
         in_rows = sum(len(s.decisions) for s in self.flow.steps)
         outside = [d for d, p in self.flow.placements(self.cat).items() if p == ["outside"]]
         entry = [d for d, p in self.flow.placements(self.cat).items() if p == ["entry"]]
-        self.assertEqual((in_rows, len(entry), len(outside)), (102, 2, 16))
+        self.assertEqual((in_rows, len(entry), len(outside)), (106, 2, 16))
         self.assertEqual(in_rows + len(entry) + len(outside), len(self.cat.decisions))
 
     def test_step_lines_point_at_the_table_rows(self):

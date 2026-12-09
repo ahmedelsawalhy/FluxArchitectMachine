@@ -185,7 +185,7 @@ class L09RealSpecs(Case):
             self.put(rel, (REPO / rel).read_text(encoding="utf-8"))
         rep = self.both()
         self.assertEqual(rep.findings, [])
-        self.assertEqual(rep.checked["L09"], 120)
+        self.assertEqual(rep.checked["L09"], 124)
 
 
 if __name__ == "__main__":

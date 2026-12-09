@@ -43,7 +43,7 @@ class Decision:
 @dataclass
 class Catalogue:
     decisions: dict[str, Decision] = field(default_factory=dict)
-    declared_total: int | None = None                       # "holds **120 decisions**" in the prose
+    declared_total: int | None = None                       # "holds **124 decisions**" in the prose
     declared_by_section: dict[str, int] = field(default_factory=dict)   # "Foundations 27, Power Platform 30, ..."
 
     def by_skill(self, skill: str) -> list[Decision]:

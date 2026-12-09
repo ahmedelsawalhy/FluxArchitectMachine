@@ -125,17 +125,17 @@ Each skill is named by the decisions it makes. Level-2 specs for every skill are
 - F7 Residency and sovereignty (new): classify, map flows, region and geography per country, evidence of residency (A5 keeps the model deployment type)
 
 **Power Platform (6)**
-- P1 Platform and app selection: canvas, model-driven, Code Apps, generative pages, Pages, Automate, Copilot Studio versus Foundry or Azure custom
-- P2 Dataverse design: model, security, extensibility, elastic and virtual tables, search, capacity
+- P1 Platform and app selection: canvas, model-driven, Code Apps, generative pages, Pages, Automate, Copilot Studio versus Foundry or Azure custom; language and localisation (Arabic and right-to-left)
+- P2 Dataverse design: model, security, extensibility, elastic and virtual tables, search, capacity; where documents and content live (SharePoint or Microsoft 365, Dataverse, Azure Storage)
 - P3 Power Pages and external apps: identity, permissions, anonymous access (the edge and WAF decision is A1's)
 - P4 Power Automate and process automation: flow type, limits, governance (AI Builder reference)
-- P5 Copilot Studio and agents: harness choice, knowledge, tools and MCP, channels, governance (the Dataverse business skills feature for agents is a reference here; to verify in P5's research)
+- P5 Copilot Studio and agents: harness choice, knowledge, tools and MCP, channels, Microsoft 365 Copilot extensibility (declarative agents), governance (the Dataverse business skills feature for agents is a reference here; to verify in P5's research)
 - P6 Administration and platform governance: environment strategy, Managed Environments, data policies, tenant settings (the geography per country is set by F7)
 
 **Azure (9)**, decision skills plus service cards in `references/azure-services/<service>.md` (each: use for, avoid when, Power Platform connection path, residency summary, fact IDs)
 - A1 Landing zone, networking, edge and Power Platform connectivity (Front Door and WAF)
 - A2 Identity (Entra ID, External ID, managed identities, Agent ID)
-- A3 Integration and messaging (Service Bus, Event Grid, Event Hubs, Logic Apps, Functions, Data Factory)
+- A3 Integration and messaging (Service Bus, Event Grid, Event Hubs, Logic Apps, Functions, Data Factory; notification services for email, SMS and voice)
 - A4 API management and AI gateway (APIM, MCP exposure)
 - A5 Foundry and AI platform (Foundry, Azure OpenAI, Foundry IQ, Content Safety; models by region and deployment type)
 - A6 Data and analytics (Fabric, Power BI, Link, Purview catalogue)
@@ -270,13 +270,13 @@ About 300k Sonnet tokens per skill (research, draft, fact check, tests), 29 skil
 (four gates plus a coherence review across 11 milestones, lighter for small ones): order of 9M Sonnet and 7.5M Opus tokens (about 50 reviews at about 150k), plus scenario
 tests on the consuming tier. Not yet counted: context packs C1 and C2 count as about two extra skill-equivalents, the S3 second pass
 as about one, scenario tests on the Opus tier are unbudgeted until M2, and M9 has no review allocation yet (set at its P gate). Grading (Sonnet grades Sonnet-tier scenarios with a 25% Opus sample; Opus grades Opus-tier scenarios such as TT-03, TT-05 and TT-08 in full: about 3.9M Sonnet and 1.3M Opus) and the S3 test runs (about 1.1M Sonnet) are costed in `spec/budget.md`. **Projected totals: about 14.7M Sonnet (13.5M without S3 test runs), 9.8M Opus and 1.1M Haiku**, well above the order of magnitude above; the owner acknowledges this or cuts scope. They are driven by 300k Sonnet per skill, 150k Opus per review and 6.5k per grade, all assumptions re-measured in M2. The 8k
-single-country and 11.5k two-country targets depend on measured scenarios, because the structural caps alone allow about 15k. Budget is split by tier and by milestone; S3 runs **one sub-agent per step**, which loads the common file once and only the decision sections in its row; its run ceiling is 106,540 tokens (assumption, arithmetic in `spec/budget.md`). Reviews batch skills and read diffs, lint and scores, not whole bodies. Haiku does mechanical checks. Stop and re-plan at 25%
+single-country and 11.5k two-country targets depend on measured scenarios, because the structural caps alone allow about 15k. Budget is split by tier and by milestone; S3 runs **one sub-agent per step**, which loads the common file once and only the decision sections in its row; its run ceiling is 108,220 tokens (assumption, arithmetic in `spec/budget.md`). Reviews batch skills and read diffs, lint and scores, not whole bodies. Haiku does mechanical checks. Stop and re-plan at 25%
 over budget in any milestone. Every milestone report states actual against budget.
 
 ### 4.3 Risks carried by this plan
 KB lint and integrity coupling (a slip in M0a or the bridge halts every KB agent run: worktree, tests, owner approval); residency fact
 volume on a 60-day cycle (counted in M1); legal exposure from C1 and C2 (labelling, official sources, owner or legal confirmation);
-source and rendered copies drifting apart (linter); S3 becoming the most expensive task (per-step budget). Two risks are measured in M2, not settled in M0: a full S3 run may exceed its 106,540-token ceiling (the 420 tokens per decision section is an assumption), and two-country tasks may exceed their 11.5k median, in which case each context pack is loaded as a residency-core extract (decided on M2 measurements).
+source and rendered copies drifting apart (linter); S3 becoming the most expensive task (per-step budget). Two risks are measured in M2, not settled in M0: a full S3 run may exceed its 108,220-token ceiling (the 420 tokens per decision section is an assumption), and two-country tasks may exceed their 11.5k median, in which case each context pack is loaded as a residency-core extract (decided on M2 measurements).
 
 ## 5. Reporting and tracking
 `tracker.yml` is the source of truth (skill by stage, status, evidence link). After every gate I report: milestone, what closed,

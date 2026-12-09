@@ -1,12 +1,12 @@
 # Decision catalogue
 
-Status: **provisional until M1.3 (taxonomy lock).** Skill IDs come from `spec/vocabulary.yml`. Source: ROADMAP 2.2 and section 3.
+Status: **locked at M1.3 (taxonomy lock, `docs/m1/taxonomy-lock.md`), subject to the owner's answers to its questions.** Skill IDs come from `spec/vocabulary.yml`. Source: ROADMAP 2.2 and section 3.
 
 **No residency fact is asserted in this catalogue.** The residency column says what each decision's residency verdict depends
 on. Each entry is a question for M1.2 (the UAE and KSA baseline) to answer from sourced facts in the register, or a rule the
 owner has set. Until a fact exists, the verdict for that facet is `unknown`, with an open question.
 
-The catalogue holds **120 decisions** owned by the 29 skills: Foundations 27, Power Platform 30, Azure 38, Cross-cutting 5,
+The catalogue holds **124 decisions** owned by the 29 skills: Foundations 27, Power Platform 33, Azure 39, Cross-cutting 5,
 Delivery 20. Every decision has exactly one owning skill, and every skill owns at least one decision. A skill's
 `decisions_owned` frontmatter lists the IDs below. Other skills may use a decision's record as an input; they never re-decide it.
 
@@ -66,12 +66,14 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-P1-04 | Choose the operational data platform: Dataverse, an Azure data store, or the existing system of record | Data volume, relational and security needs, D-P1-01 | P2, A7, A6 | Where each candidate store holds data, per country |
 | D-P1-05 | Choose the Dynamics 365 apps and modules for the components D-P1-01 assigns to Dynamics 365 | D-P1-01, S2 fit-gap D-S2-03, D-F1-03 | P2, F2, X1, S5 | Where each app and module stores and processes data, and whether any differs from the environment's geography (M1.2) |
 | D-P1-06 | Choose the offline and mobile strategy per experience: offline-capable model-driven or canvas app, a custom mobile app, or online only | D-P1-02, devices, connectivity where users work, D-F6-01 | P2, A2, A8, X1 | Where offline copies are held, which depends on where devices are used and on device policy |
+| D-P1-07 | Choose the language and localisation approach per experience: Arabic and right-to-left layout, multilingual content, translation, regional formats | Audiences per country, D-P1-02, S2 requirements | P2, P3, P5, A5, S4 | Where translation and language features process text, per country |
 | D-P2-01 | Choose the data model: tables, relationships, standard or custom tables | S2 requirements, D-P1-04 | P3, P4, A6, S5 | - |
 | D-P2-02 | Choose the Dataverse security model: business units, roles, teams, row and column security | Organisation structure, D-F6-01, D-A2-04 | P3, P5, A8 | - |
 | D-P2-03 | Choose the table type per data set: standard, elastic or virtual | Volume, access pattern, audit needs | A3, A7, F2 | Where each table type's data is held; for virtual tables, where the source holds it |
 | D-P2-04 | Choose the extensibility mechanism: Power Fx, low-code or code plug-ins, custom APIs | Logic complexity, D-F3-02 | X1, A3 | Where any service called from the logic runs |
 | D-P2-05 | Choose the search, retention and storage-capacity design (Dataverse search, long-term retention, file storage) | Volumes, D-F6-02 | F2, A9 | Where search indexes and retained data are held, per feature |
 | D-P2-06 | Choose the throughput approach under Dataverse service protection limits (batching, concurrency, retry) | Peak load, D-F4-01 | A3, P4, S5 | - |
+| D-P2-07 | Choose where documents and content live: SharePoint or Microsoft 365, Dataverse file and image columns, or Azure Storage, and how records link to them | Document volumes and types, D-P1-04, D-F6-02, D-P2-05 | A7, P5, F2 | Where each store holds files and their search index, per country |
 | D-P3-01 | Choose the Power Pages authentication set-up per external audience, using the identity provider from D-A2-01 | D-A2-01, D-A2-05, audiences | A8 | - |
 | D-P3-02 | Choose the Power Pages permission model (table permissions, web roles, merged security roles) | D-P2-02, audiences | A8, S4 | - |
 | D-P3-03 | Choose the anonymous access scope and abuse controls (rate limits, bot protection) | Public content, threat model D-A8-01 | A1, A8 | - |
@@ -85,6 +87,7 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-P5-03 | Choose the agent's tools (connectors, MCP, agent-to-agent, flows, computer use) and how each authenticates | Tools each agent needs, D-A2-03 | A4, A2, A8 | The region of each tool's endpoint |
 | D-P5-04 | Choose the channels and publishing targets (Teams, Microsoft 365 Copilot, web, voice) | Audience, D-F2-01 | A2, F2 | Where each channel service processes messages |
 | D-P5-05 | Choose the agent-level controls: authentication mode, sharing, maker restrictions, generative settings | D-F6-03, D-P6-02 | A8, S4 | - |
+| D-P5-06 | Choose the extension approach when Microsoft 365 Copilot is a channel: declarative agent, API plugin or MCP tool, Copilot connector, or a Copilot Studio agent published to it | D-P5-04, D-P5-03, D-F6-03 | A4, A8, F2 | Where Microsoft 365 Copilot processes prompts for each country, and where each plugin or connector endpoint runs |
 | D-P6-01 | Choose the environment strategy: number, types, purpose, Managed Environments, developer environments | D-F7-02, D-P6-05, D-F3-01, ALM needs | X1, S4, S5 | Rule: each environment is created in the geography D-F7-02 sets |
 | D-P6-02 | Choose the data policies: connector classification, endpoint filtering, tenant isolation | D-F6-02, connectors named in the requirements record | P4, P5, A4, A8 | Where each allowed connector's service processes data |
 | D-P6-03 | Choose the tenant and environment settings for AI and cross-geography data movement | D-F7-01, D-F7-02, AI features used | P5, P1, F7 | Which features these settings control and where each feature processes data with them on or off |
@@ -109,6 +112,7 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-A3-03 | Choose the messaging service and tier: Service Bus, Event Grid, Event Hubs | D-A3-01, volume, ordering needs | A9, F2 | Where each service and tier stores messages and replicates them, per country |
 | D-A3-04 | Choose the reliability pattern: retries, dead-lettering, idempotency, ordering | D-A3-03, D-F4-01 | A9, S4 | - |
 | D-A3-05 | Choose how Dataverse events reach Azure (service endpoint, webhook, flow) | D-P2-04, D-A3-03 | P2, A9 | - |
+| D-A3-06 | Choose the notification service per channel (email, SMS, voice): Power Automate connectors, Azure Communication Services, or a third-party platform | D-A3-01, D-A3-02, volumes | P4, F2, A9 | Where each service processes and stores content and delivery logs, per country, and whether it reaches national numbers |
 | D-A4-01 | Choose whether and how APIs are fronted by API Management (tier, internal or external, workspaces) | D-A3-01, consumers, D-A1-02 | A1, A8, F2 | Where the gateway runs and where its analytics are held, per country |
 | D-A4-02 | Choose the AI gateway policies: token limits, load balancing across deployments, semantic caching, content safety calls | D-A5-02, D-F6-03 | A5, A9, F2 | Where semantic caches and prompt logs hold prompts, per country |
 | D-A4-03 | Choose the MCP server exposure and governance (expose a REST API as MCP, govern an existing server) | D-P5-03, D-A5-04 | A5, A8, X1 | - |
@@ -169,15 +173,10 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-S6-02 | Choose the hypercare model, duration and exit criteria | D-F3-03, D-A9-04 | F3, A9 | Who has support access during hypercare, and from which country |
 | D-S6-03 | Choose the release cadence and how platform updates are absorbed after go-live | D-X1-05, Microsoft release cycle | X1, F3 | - |
 
-## Open until M1.3
+## Needs decided at the lock
 
-These needs have no owner and no decision ID yet. M1.3 assigns each an owning skill and adds its decisions here; until then,
-S3 records any need in these areas as an open question, and no skill decides them.
-
-- Arabic and right-to-left language support and localisation.
-- SharePoint or Microsoft 365 versus Dataverse for documents and content.
-- Microsoft 365 Copilot extensibility (declarative agents).
-- Notification services (email, SMS, voice).
+The four needs left open at M0 each have one owner and one decision (`docs/m1/taxonomy-lock.md`): Arabic and right-to-left support and localisation (D-P1-07),
+documents and content stores (D-P2-07), Microsoft 365 Copilot extensibility (D-P5-06) and notification services (D-A3-06).
 
 ## Cross-skill handoffs
 

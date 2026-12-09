@@ -343,13 +343,10 @@ also_named:
   - {product: Content Safety, kind: skill, skill: A5, milestone: M5, status: planned}
   - {product: Link (Dataverse data export), kind: skill, skill: A6, milestone: M5, status: planned}
   - {product: Managed Environments, kind: skill, skill: P6, milestone: M4, status: planned}
+  - {product: Microsoft 365 Copilot, kind: skill, skill: P5, milestone: M4, status: planned}
 
-# Open until the taxonomy lock: scope not yet decided. Each item is settled in the milestone named, and then moves to a skill home or to non_goals.
-open_scope:
-  - product: Microsoft 365 Copilot
-    reason: "Open until M1.3 (ROADMAP M1.3 decides which skill owns Microsoft 365 Copilot extensibility, declarative agents). Until then no decision skill is planned for it. M1.2 records its processing location as a residency baseline item, and any skill that touches it cites those facts."
-    status: open
-    milestone: M1.3
+# Open until the taxonomy lock: nothing is open after M1.3 (Microsoft 365 Copilot has its home in P5, D-P5-06).
+open_scope: []
 
 # Stated non-goals (ROADMAP section 0: no mirroring of Microsoft documentation, no project facts inside skills, no skills for products the owner does not architect).
 non_goals:

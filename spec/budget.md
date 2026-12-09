@@ -23,7 +23,7 @@ Two different costs are tracked and never added together:
 | A-9 | Grading of Sonnet-tier scenarios: Sonnet grades every answer and Opus grades a random 25% sample (`spec/test-method.md` section 3). A skill has 2.5 scenarios on average, 3 runs per condition and 2 conditions, so 15 answers. One grade costs 5k to 8k tokens (reviewer's estimate; midpoint 6.5k). One revision and re-test across the library adds 25%. Per-skill scenarios are assumed Sonnet-tier until the M1.4 specs set their tiers; each skill whose scenarios turn out Opus-tier moves about 120k from Sonnet to about 120k Opus. | Measured at M0b.4: 18k a grade when a general-purpose agent grades 8 answers in one call (80k fixed overhead); about 8.5k with the minimal agent type (A-16, section 2b). Use the minimal type; batching is then optional |
 | A-16 | The fixed cost of a spawned agent depends on its type: about 80k (general-purpose, Opus, trial), 54k (general-purpose, Sonnet), 151k (documentation-guide), about 4k (minimal fetch-only type, either model). Grading uses the Read-only type (20k alone, 11k batched); a run costs 11k to 24k (section 2b). | Measured at M0b.4 and M1 (one trivial task per type); M1 T0 measured the Read-only type for grading and running (section 2b) |
 | A-13 | Opus-tier scenarios are graded in full by Opus, with no Sonnet grade. Among the typical tasks these are TT-03, TT-05 and TT-08 (18 of the 54 answers per scoring round). | Owner decision, round 2 of gate D |
-| A-10 | S3 runs one sub-agent per step (16 steps). Records handed in (300 each, at most 10 per step) count in the run ceiling (section 3). Outside it: 300 per record handed out (102 records) and about 1,000 per step for the dispatch prompt and task (assumed). | `spec/test-method.md` section 6; dispatch figure assumed |
+| A-10 | S3 runs one sub-agent per step (16 steps). Records handed in (300 each, at most 10 per step) count in the run ceiling (section 3). Outside it: 300 per record handed out (106 records) and about 1,000 per step for the dispatch prompt and task (assumed). | `spec/test-method.md` section 6; dispatch figure assumed |
 | A-11 | C1 and C2 core packs are at most about 1,500 words (2,250 tokens) each; sector overlays are references. | `spec/test-method.md` section 6 |
 | A-12 | The shared common file loads once per task and is at most about 900 words (1,350 tokens). In S3 it loads once per step sub-agent. | `spec/skill-format.md` section 6 |
 | A-14 | A decision section (scope line, rules, default, options) is about 315 words, so about 420 tokens at A-7 (the skeleton's two decisions average about this). An S3 step loads one per decision in its row. | Assumption; M2 measures |
@@ -60,7 +60,7 @@ Comparison with ROADMAP 4.2 ("order of 9M Sonnet and 7.5M Opus"): Sonnet is 8.7M
 
 | Tier | Build (section 2) | Grading (section 2a) | S3 test runs (section 2a) | Total |
 |---|---|---|---|---|
-| Sonnet | 9,600k | 3,948k | 1,103k | **14,651k (about 14.7M)** |
+| Sonnet | 9,600k | 3,948k | 1,123k | **14,671k (about 14.7M)** |
 | Opus | 8,460k | 1,308k | 0 | **9,768k (about 9.8M)** |
 | Haiku | 1,060k | 0 | 0 | **1,060k (about 1.1M)** |
 
@@ -75,20 +75,20 @@ Per skill (A-9): 15 answers, each graded once by Sonnet (15 x 6.5k = 98k, plus 2
 (4 answers x 6.5k = 26k, plus 25% = 33k, **33k Opus**). Typical tasks (9 tasks, 54 answers) are scored at M2 and at M6 (assumption). Each time: the six
 Sonnet-tier tasks give 36 answers, graded by Sonnet (36 x 6.5k = 234k) with a 25% Opus sample (9 x 6.5k = 58.5k); the three Opus-tier tasks give 18
 answers graded by Opus only (A-13; 18 x 6.5k = 117k). So 234k Sonnet and 175.5k Opus each time.
-The S3 full-run test (A-10) costs per run the run ceiling (section 3, 106,540) plus 102 records handed out x 300 = 30,600 and 16 dispatches x 1,000 = 16,000:
-**153,140 per run**, on the consuming tier (assumed Sonnet). Two S3 scenarios x 3 runs gives 919k at M6; at M2 only a fifth of the flow exists (assumption),
-so 184k. S3 answers are graded within the skill grading above.
+The S3 full-run test (A-10) costs per run the run ceiling (section 3, 108,220) plus 106 records handed out x 300 = 31,800 and 16 dispatches x 1,000 = 16,000:
+**156,020 per run**, on the consuming tier (assumed Sonnet). Two S3 scenarios x 3 runs gives 936k at M6; at M2 only a fifth of the flow exists (assumption),
+so 187k. S3 answers are graded within the skill grading above.
 
 | Milestone | Skills tested | Sonnet grading | Opus sample | Typical tasks (Sonnet / Opus) | S3 test runs (Sonnet) |
 |---|---|---|---|---|---|
-| M2 | 5 | 600k | 165k | 234k / 176k | 184k |
+| M2 | 5 | 600k | 165k | 234k / 176k | 187k |
 | M3 | 5 | 600k | 165k | | |
 | M4 | 5 | 600k | 165k | | |
 | M5 | 8 | 960k | 264k | | |
-| M6 | 6 | 720k | 198k | 234k / 175k | 919k |
-| **Total** | 29 | **3,480k** | **957k** | **468k / 351k** | **1,103k** |
+| M6 | 6 | 720k | 198k | 234k / 175k | 936k |
+| **Total** | 29 | **3,480k** | **957k** | **468k / 351k** | **1,123k** |
 
-Grading totals: Sonnet 3,948k and Opus 1,308k (stop at 125%: 4,935k and 1,635k). The S3 test runs are extra Sonnet build cost of 1,103k (stop at 1,379k). Revision re-tests beyond the 25%
+Grading totals: Sonnet 3,948k and Opus 1,308k (stop at 125%: 4,935k and 1,635k). The S3 test runs are extra Sonnet build cost of 1,123k (stop at 1,404k). Revision re-tests beyond the 25%
 allowance, and any full Opus re-grade triggered by the calibration rule, are not included; the milestone report records them.
 
 ### 2b. Spawn overhead and the test runner (measured at M0b.4 and M1)
@@ -174,22 +174,22 @@ a roll-up table and count at the cap.
 | 1b | 6 | 1 | 3,870 | 300 | 4,170 |
 | 1c | 4 | 6 | 3,030 | 1,800 | 4,830 |
 | 1d | 5 | 8 | 3,450 | 2,400 | 5,850 |
-| 2 | 7 | 9 | 4,290 | 2,700 | 6,990 |
+| 2 | 8 | 9 | 4,710 | 2,700 | 7,410 |
 | 3 | 6 | 9 | 3,870 | 2,700 | 6,570 |
-| 4 | 12 | 10 | 6,390 | 3,000 | 9,390 |
+| 4 | 13 | 10 | 6,810 | 3,000 | 9,810 |
 | 5 | 3 | 9 | 2,610 | 2,700 | 5,310 |
-| 6 | 10 | 10 | 5,550 | 3,000 | 8,550 |
-| 7 | 13 | 10 | 6,810 | 3,000 | 9,810 |
+| 6 | 11 | 10 | 5,970 | 3,000 | 8,970 |
+| 7 | 14 | 10 | 7,230 | 3,000 | 10,230 |
 | 8 | 7 | 10 | 4,290 | 3,000 | 7,290 |
 | 9 | 2 | 7 | 2,190 | 2,100 | 4,290 |
 | 10 | 4 | 7 | 3,030 | 2,100 | 5,130 |
 | 11 | 5 | 10 | 3,450 | 3,000 | 6,450 |
 | 12 | 5 | 10 | 3,450 | 3,000 | 6,450 |
 | 13 | 6 | 10 | 3,870 | 3,000 | 6,870 |
-| **Sum** | **102** | **127** | **64,440** | **38,100** | **102,540** |
+| **Sum** | **106** | **127** | **66,120** | **38,100** | **104,220** |
 
-Ceiling = orchestrator 4,000 + 102,540 = **106,540** tokens per full run (16 x 1,350 = 21,600; 102 x 420 = 42,840; 127 x 300 = 38,100). Every step's load
-is within the 8,000 step cap (largest: step 7, 6,810), leaving room for a reference or card. Recompute when the step table changes. Records handed out
+Ceiling = orchestrator 4,000 + 104,220 = **108,220** tokens per full run (16 x 1,350 = 21,600; 106 x 420 = 44,520; 127 x 300 = 38,100). Every step's load
+is within the 8,000 step cap (largest: step 7, 7,230), leaving room for a reference or card. Recompute when the step table changes. Records handed out
 and dispatch (A-10) are outside the ceiling and costed in section 2a.
 
 By consuming tier: Haiku (mechanical checks), Sonnet (research, drafting, most roles) and Opus (solution architect, review) all use the same 8k target. The roadmap sets no
@@ -229,7 +229,7 @@ Each milestone report states actual against budget (ROADMAP 4.2). Copy the table
 |---|---|---|---|
 | Typical task, skill text loaded (tokens) | 8k | | |
 | Largest scenario task (tokens) | 8k; two-country 11.5k | | |
-| S3, per step and in total (once S3 exists) | 8,000 per step; run ceiling 106,540 (section 3) | | |
+| S3, per step and in total (once S3 exists) | 8,000 per step; run ceiling 108,220 (section 3) | | |
 
 | Report item | Value |
 |---|---|
