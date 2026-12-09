@@ -11,7 +11,7 @@ description: Use when choosing integration style and service per interface, mess
 |---|---|---|---|---|---|
 | D-A3-01 | Integration style | body | synchronous API; messaging; events; batch or file | none known; drafted at M2 | none known; drafted at M2 |
 | D-A3-02 | Integration service | body | Power Automate; Logic Apps Consumption; Logic Apps Standard; Functions; Data Factory; Fabric pipelines | D1 residency | none known; drafted at M2 |
-| D-A3-03 | Messaging service and tier | body | Service Bus; Event Grid; Event Hubs | D1 residency | none known; drafted at M2 |
+| D-A3-03 | Messaging service and tier | body | Service Bus; Event Grid; Event Hubs | D1 residency; D2: private network required rules out the cheaper Service Bus tier (fact cited at M2) | Recommend the higher tier and show the extra cost; rest drafted at M2 |
 | D-A3-04 | Reliability pattern | per-decision | retries; dead-lettering; idempotency; ordering | none known; drafted at M2 | none known; drafted at M2 |
 | D-A3-05 | Dataverse events to Azure | per-decision | service endpoint; webhook; flow | none known; drafted at M2 | none known; drafted at M2 |
 | D-A3-06 | Notification service | per-decision | Power Automate connectors; Azure Communication Services; third-party platform | D1 residency; no reach to required national numbers | none known; drafted at M2 |
@@ -78,7 +78,7 @@ description: Use when choosing integration style and service per interface, mess
 
 ## Estimate and ownership
 - Build cost: 300k Sonnet tokens (assumption; measured in M2)
-- Owner model tier for drafting: Sonnet, product-page rules
+- Owner model tier for drafting: Sonnet
 - Retires or trims old packs: integration architecture pack
 
 ## Open questions

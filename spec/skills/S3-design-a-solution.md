@@ -10,9 +10,9 @@ description: Use when designing a solution end to end: choose which design steps
 | Decision ID | Statement | Placement (body or per-decision) | Options to compare | Disqualify rules known now | Select rules known now |
 |---|---|---|---|---|---|
 | D-S3-01 | Which steps apply, and design depth | body | per step: outline, standard or full depth; not-applicable | D1: steps 1a to 1d, 2, 9, 12, 13 cannot be not-applicable | none known; drafted at M2 |
-| D-S3-02 | Loop back, and to which step | body | loop to earliest cause; re-run with next-best option; re-scope via F1; escalate; continue | D1 residency: continue is out when every option has meets_requirement no for a country | s3-flow causes: earliest cause; largest cost item; re-open D-P6-02 or D-P6-03; escalate after two loop-backs. Order at M2 |
+| D-S3-02 | Loop back, and to which step | body | loop to earliest cause; re-run with next-best option; re-scope via F1; escalate; continue | D1 residency: continue is out when every option has meets_requirement no for a country; dropping a compliant item to save money is out | s3-flow causes: earliest cause; largest cost item; re-open D-P6-02 or D-P6-03; escalate after two loop-backs. Order at M2. A largest cost item that also meets a residency requirement stays: show the overrun, ask the owner to raise the budget or cut scope elsewhere |
 | D-S3-03 | Documentation set and views for the audience | per-decision | ADR log and records only; design document with views; client evidence pack | D1: a set without the D-F7-04 residency evidence | none known; drafted at M2 |
-| D-S3-04 | Ready for build, with open questions | body | ready; ready with accepted open questions; not ready | D1: open residency questions block ready unless the owner accepts | none known; drafted at M2 |
+| D-S3-04 | Ready for build, with open questions | body | ready; ready with accepted open questions; not ready | D1: verdict per country; "ready with accepted open questions" needs written client acceptance (F5 shared rule) of every open residency item for that country, else that country is "not ready" while the other can be ready | none known; drafted at M2 |
 
 ## Inputs
 | Input | From (decision ID, skill or owner) | If missing: ask, assume and label, or stop |
@@ -67,8 +67,8 @@ description: Use when designing a solution end to end: choose which design steps
 
 ## Estimate and ownership
 - Build cost: 300k Sonnet tokens plus 60k Opus for the decision rules (assumption; measured in M2)
-- Owner model tier for drafting: Opus, decision rules drafted by Opus; this spec lists options and known rules only
-- Retires or trims old packs: none; S3 receives no pack (spec/disposition.md)
+- Owner model tier for drafting: Opus
+- Retires or trims old packs: none (spec/disposition.md)
 
 ## Open questions
 | Question | Owner | Blocks |

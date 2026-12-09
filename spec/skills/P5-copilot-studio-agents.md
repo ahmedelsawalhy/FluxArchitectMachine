@@ -12,7 +12,7 @@ description: Use when designing a Copilot Studio agent for a UAE or KSA solution
 |D-P5-01|Harness and agent decomposition|body|Microsoft Copilot, standard or Customer Conversation harness; single, child or connected agents|D1 residency per country (harness feature processing)|none known; drafted at M2|
 |D-P5-02|Knowledge sources and grounding|body|Copilot Studio knowledge sources; Dataverse business skills; Copilot connectors; Foundry index (D-A5-03)|D1 residency per country (grounding queries, indexes)|none known; drafted at M2|
 |D-P5-03|Agent tools and authentication|body|connectors; MCP; agent-to-agent; flows; computer use|D1 residency (tool endpoint region); D2: connector or feature not allowed by D-P6-02 or D-P6-03 is out until re-opened|none known; drafted at M2|
-|D-P5-04|Channels and publishing targets|per-decision|Teams; Microsoft 365 Copilot; web; voice|D1 residency per country (channel processing)|none known; drafted at M2|
+|D-P5-04|Channels and publishing targets|per-decision|Teams; Microsoft 365 Copilot; web; voice|D1 residency per country (channel processing); unconfirmed Saudi processing is "not confirmed" (F5 shared rule): the agent goes live for Saudi data only after a named client owner accepts the risk in writing, and is held back until then|none known; drafted at M2|
 |D-P5-05|Agent-level controls|per-decision|authentication mode; sharing; maker restrictions; generative settings|none known|none known; drafted at M2|
 |D-P5-06|Extension approach for Microsoft 365 Copilot|per-decision|declarative agent; API plugin or MCP tool; Copilot connector; Copilot Studio agent published to it|D1 residency per country (Copilot processing, endpoints)|none known; drafted at M2|
 

@@ -12,7 +12,7 @@ description: Use when a solution must set data residency requirements per class,
 | D-F7-01 | Residency requirement per class, country, facet | body | All five facets in scope; named subset; no requirement | none known; drafted at M2 | none known; drafted at M2 |
 | D-F7-02 | Target geography and region per country | body | In-country region; other country's region; multi-country geography | D1: a region outside the country leaves it (KSA workload in a UAE region) | none known; drafted at M2 |
 | D-F7-05 | Cloud deployment model per country | body | Public cloud region; sovereign or partner offering; hybrid | none known; drafted at M2 | none known; drafted at M2 |
-| D-F7-03 | Whether a cross-border exception is acceptable, and sign-off | per-decision | No exception; documented exception; exception with compensating controls | D1: never by assumption; per country | none known; drafted at M2 |
+| D-F7-03 | Whether a cross-border exception is acceptable, and sign-off | per-decision | No exception; documented exception; exception with compensating controls | D1: never by assumption; per country | Needs client sign-off (F5 shared rule). Until then the design excludes the exception and tracks it as a pending risk with a named owner; the architect never accepts it; rest drafted at M2 |
 | D-F7-04 | Residency evidence given to client or regulator | per-decision | Verdict table; table with sources; full pack | none known; drafted at M2 | none known; drafted at M2 |
 
 ## Inputs
@@ -86,4 +86,3 @@ description: Use when a solution must set data residency requirements per class,
 | No decision owns data-flow mapping or the support-access facet | Owner | D-F7-01 |
 | No verified KSA record; most UAE facets open | Research | D-F7-02 |
 | Sovereign offering scope; support access | Research | D-F7-05 |
-| Who signs off exceptions | Owner | D-F7-03 |

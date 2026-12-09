@@ -8,9 +8,9 @@ One line per spec: what it decides, the milestone that drafts it, who drafts it,
 | F2 Cost, licensing and capacity | M3 | 5: D-F2-01 to D-F2-05 | Sonnet | 2; Do billing or entitlements differ by region for UAE or KSA |
 | F3 Governance, operating model and adoption | M3 | 4: D-F3-01 to D-F3-04 | Sonnet | 3; Rules for all four decisions |
 | F4 Quality attributes and Well-Architected review | M3 | 3: D-F4-01 to D-F4-03 | Sonnet | 3; Azure Well-Architected and accessibility standard URLs not in inventory |
-| F5* Decisions, risks and options appraisal | M2 | 3: D-F5-01 to D-F5-03 | Sonnet | 4; Default weights, or none, when the owner gives no priorities |
+| F5* Decisions, risks and options appraisal | M2 | 3: D-F5-01 to D-F5-03 | Sonnet | 3; ADR threshold (cost, risk or residency level) |
 | F6 Responsible AI and data governance | M3 | 3: D-F6-01 to D-F6-03 | Sonnet | 4; Do C1 and C2 or sector overlays supply class names |
-| F7* Residency and sovereignty | M2 | 5: D-F7-01 to D-F7-05 | Opus | 5; Requirements per class (C1, C2) |
+| F7* Residency and sovereignty | M2 | 5: D-F7-01 to D-F7-05 | Opus | 4; Requirements per class (C1, C2) |
 | P1 Platform and app selection | M4 | 7: D-P1-01 to D-P1-07 | Opus | 4; Which page lists Power Platform and Dynamics 365 regions |
 | P2 Dataverse design | M4 | 7: D-P2-01 to D-P2-07 | Sonnet | 3; Which page gives Dataverse regions and backup location |
 | P3 Power Pages and external apps | M4 | 4: D-P3-01 to D-P3-04 | Sonnet | 3; Which Learn pages cover Power Pages authentication and anonymous access limits |

@@ -10,13 +10,13 @@ description: Use when a design step must compare options on the shared appraisal
 | Decision ID | Statement | Placement (body or per-decision) | Options to compare | Disqualify rules known now | Select rules known now |
 |---|---|---|---|---|---|
 | D-F5-01 | Appraisal scoring rule and disqualifiers | body | Weighted score; disqualify then rank by owner priority; unweighted table, no total | D1: residency result that breaks D-F7-01 for any country disqualifies the option | none known; drafted at M2 |
-| D-F5-02 | Treatment and owner per risk and assumption | body | Accept; mitigate; transfer; avoid | D1: unknown residency cannot be treated as an assumption; it is a risk with an owner | none known; drafted at M2 |
+| D-F5-02 | Treatment and owner per risk and assumption | body | Accept; mitigate; transfer; avoid | D1: unknown residency cannot be treated as an assumption; it is a risk with an owner | Shared residency rule, which the other specs point to: an unknown or unconfirmed residency fact gets the verdict "not confirmed". Only a named client owner can accept it, in writing, for that country, stating the date and exactly what is accepted; the solution architect cannot accept it for the client. An acceptance covers only the facts it names, and is re-checked when Microsoft confirms or changes a named fact or the fact's recheck date passes; rest drafted at M2 |
 | D-F5-03 | Which decisions become ADRs, and status | body | ADR for every decision; ADR above a threshold; record only | D1: an ADR that drops the per-country residency verdict is not valid | none known; drafted at M2 |
 
 ## Inputs
 | Input | From (decision ID, skill or owner) | If missing: ask, assume and label, or stop |
 |---|---|---|
-| Owner priorities (benefit, time, cost, risk) | Owner | ask; if no answer, assume equal weight and label |
+| Owner priorities (benefit, time, cost, risk) | Owner | stop and ask; never assume weights |
 | Trade-off priority when targets conflict | D-F4-02 | assume and label, then raise as open question |
 | Step records with risks and open questions | S3 | stop; nothing to treat |
 | Residency requirement per country | D-F7-01 | assume nothing; mark residency fit open |
@@ -70,7 +70,6 @@ description: Use when a design step must compare options on the shared appraisal
 ## Open questions
 | Question | Owner | Blocks |
 |---|---|---|
-| Default weights, or none, when the owner gives no priorities | Owner | D-F5-01 select rules |
 | ADR threshold (cost, risk or residency level) | Owner | D-F5-03 options |
 | Microsoft ADR guidance URL | Research | Sources table |
 | Who may own a risk in a client engagement | Owner | D-F5-02 rules |
