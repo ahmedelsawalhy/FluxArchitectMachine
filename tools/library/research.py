@@ -237,12 +237,37 @@ def verify_records(records: list[dict], cache_dir: Path | None, today: str, open
     return out
 
 
-def support_sheet(records: list[dict]) -> str:
-    """What the support checker reads: local ID, claim and excerpt only, for records whose excerpt was found. One line each."""
+def _context(rec: dict, pages: dict, cache_dir: Path | None, today: str, opener, width: int) -> str:
+    """The page text around the excerpt: `width` characters either side, the excerpt in [[double brackets]]. Empty when the page or the excerpt cannot be found."""
+    url = str((rec.get("source") or {}).get("url", ""))
+    if url not in pages:
+        try:
+            pages[url] = fetch_page(url, cache_dir, today, opener)
+        except FetchError:
+            pages[url] = None
+    page = pages[url]
+    needle = normalise(str(rec["excerpt"]))
+    at = page.text.find(needle) if page and needle else -1
+    if at < 0:
+        return ""
+    before = page.text[max(0, at - width):at]
+    after = page.text[at + len(needle):at + len(needle) + width]
+    return f"{before}[[{needle}]]{after}"
+
+
+def support_sheet(records: list[dict], context: int = 0, cache_dir: Path | None = None, today: str = "", opener=None) -> str:
+    """What the support checker reads, one line per record whose excerpt was found: local ID, claim and excerpt. With `context`
+    (characters), a fourth column holds the page text around the excerpt, so a table row or a sentence that depends on its
+    heading can be judged where it stands. The excerpt stays the proof that the text is on the page; the context only lets the
+    checker read it as the page does."""
     lines = []
+    pages: dict = {}
     for rec in records:
         if (rec.get("check") or {}).get("excerpt_found"):
-            lines.append(f"{rec['local_id']} | {' '.join(str(rec['claim']).split())} | {' '.join(str(rec['excerpt']).split())}")
+            line = f"{rec['local_id']} | {' '.join(str(rec['claim']).split())} | {' '.join(str(rec['excerpt']).split())}"
+            if context:
+                line += f" | {_context(rec, pages, cache_dir, today, opener, context)}"
+            lines.append(line)
     return "\n".join(lines) + ("\n" if lines else "")
 
 
@@ -383,3 +408,74 @@ def merge_records(root: Path, records: list[dict], support: dict[str, str], toda
                 path.write_text(old, encoding="utf-8", newline="\n")
         raise
     return MergeResult(ids, written, verified, len(records) - verified)
+
+
+# ---------------------------------------------------------------- confirm
+
+_NOT_VERIFIED = re.compile(r"\s*Not verified: the support check says (?:does-not-support|unclear|nothing: it was not run)\.")
+
+
+@dataclass
+class ConfirmResult:
+    confirmed: list[str]
+    skipped: dict[str, str]          # fact ID -> why it stayed as it was
+
+
+def confirm_facts(root: Path, support: dict[str, str], cache_dir: Path | None, today: str, opener=None) -> ConfirmResult:
+    """Make `unverified` facts `verified` when a later support check (with page context) says `supports` and the excerpt is
+    still on the page today. All or nothing: the register is restored if it fails its own checks. Raises MergeError."""
+    vocab = load_vocabulary(root)
+    periods = {c["class"]: c["recheck_days"] for c in vocab["volatility_classes"]["classes"]}
+    bad = sorted({v for v in support.values() if v not in SUPPORT_VERDICTS})
+    if bad:
+        raise MergeError(f"support verdict {bad[0]!r} is not one of {', '.join(SUPPORT_VERDICTS)}")
+    files = [f for f in read_fact_files(root) if not f.example and isinstance(f.records, list)]
+    index = {item["id"]: (f, item) for f in files for item in f.records if isinstance(item, dict) and isinstance(item.get("id"), str)}
+    unknown = sorted(set(support) - set(index))
+    if unknown:
+        raise MergeError(f"{unknown[0]} is not in the register")
+    confirmed: list[str] = []
+    skipped: dict[str, str] = {}
+    pages: dict[str, Page | None] = {}
+    touched: dict[str, object] = {}
+    for fact_id, verdict in support.items():
+        fact_file, rec = index[fact_id]
+        if rec.get("status") != "unverified":
+            skipped[fact_id] = f"status is {rec.get('status')}, not unverified"
+            continue
+        if verdict != "supports":
+            skipped[fact_id] = f"the support check says {verdict}"
+            continue
+        url = str((rec.get("source") or {}).get("url", ""))
+        if url not in pages:
+            try:
+                pages[url] = fetch_page(url, cache_dir, today, opener)
+            except FetchError:
+                pages[url] = None
+        page = pages[url]
+        if page is None or not find_excerpt(page.text, str(rec.get("excerpt", ""))):
+            skipped[fact_id] = "the excerpt was not found on the page today"
+            continue
+        rec["status"] = "verified"
+        rec["accessed"] = page.fetched
+        rec["recheck_by"] = (date.fromisoformat(page.fetched) + timedelta(days=periods[rec["volatility"]])).isoformat()
+        note = _NOT_VERIFIED.sub("", str(rec.get("note", ""))).strip()
+        if note:
+            rec["note"] = note
+        else:
+            rec.pop("note", None)
+        confirmed.append(fact_id)
+        touched.setdefault(fact_file.rel, fact_file)
+    originals = {root / rel: (root / rel).read_text(encoding="utf-8") for rel in touched}
+    try:
+        for rel, fact_file in touched.items():
+            (root / rel).write_text(yaml.safe_dump(fact_file.records, sort_keys=False, allow_unicode=True, width=10000, default_flow_style=False),
+                            encoding="utf-8", newline="\n")
+        findings, _ = register_findings(root, "L18")
+        if findings:
+            raise MergeError(f"the register fails its own checks after the change: {findings[0].text()}")
+    except BaseException:
+        for path, old in originals.items():
+            path.write_text(old, encoding="utf-8", newline="\n")
+        raise
+    return ConfirmResult(confirmed, skipped)

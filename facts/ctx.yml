@@ -1,0 +1,568 @@
+- id: F-CTX-001
+  kind: status
+  subject:
+    name: Abu Dhabi Government sovereign cloud agreement with Microsoft and Core42
+    type: guidance
+  claim: The Abu Dhabi Department of Government Enablement announced on 2025-03-18 a multi-year agreement with Microsoft and Core42 to implement a sovereign cloud system for government services.
+  value: Multi-year agreement announced 2025-03-18; target environment handles more than 11 million daily digital interactions
+  source:
+    type: official-issuer
+    url: https://www.dge.gov.ae/en/news/microsoft-g42
+    publisher: Department of Government Enablement - Abu Dhabi
+  accessed: '2026-12-09'
+  excerpt: The agreement will create a unified, high-performance sovereign cloud computing environment capable of processing more than 11 million daily digital interactions
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Describes an agreement and a target (''will create''), not a delivered service. Not verified: the support check says does-not-support.'
+- id: F-CTX-002
+  kind: capability
+  subject:
+    name: Core42 Sovereign Public Cloud
+    type: service
+  claim: A G42 quote in the Abu Dhabi Department of Government Enablement release says Core42's Sovereign Public Cloud is powered by Azure and enhanced by Core42's Insight controls platform.
+  value: Core42 Sovereign Public Cloud on Azure with Core42 Insight sovereign controls platform (statement attributed to the G42 Group CEO)
+  source:
+    type: official-issuer
+    url: https://www.dge.gov.ae/en/news/microsoft-g42
+    publisher: Department of Government Enablement - Abu Dhabi
+  accessed: '2026-12-09'
+  excerpt: Core42's Sovereign Public Cloud, powered by Azure and enhanced by our sovereign controls platform, Insight, enables government entities to maintain data sovereignty
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: Vendor quotation inside a government release; it is not a statement by the regulator about data location.
+- id: F-CTX-003
+  kind: status
+  subject:
+    name: PIF, SITE and Microsoft sovereign-cloud memorandum of understanding
+    type: guidance
+  claim: PIF's press release of 2025-11-19 says PIF, SITE and Microsoft signed an MoU to explore delivering Microsoft's sovereign-cloud services in Saudi Arabia.
+  value: Exploratory MoU signed 2025-11-19; not a delivered service
+  source:
+    type: official-issuer
+    url: https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/pif-site-and-microsoft-sign-mou-to-explore-sovereign-cloud-services-in-saudi-arabia/
+    publisher: Public Investment Fund (PIF)
+  accessed: '2026-12-09'
+  excerpt: memorandum of understanding (MoU) to explore the delivery of Microsoft's sovereign-cloud services in Saudi Arabia
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: PIF is a state investment fund; its gov.sa site is used as the official-issuer source for this announcement.
+- id: F-CTX-004
+  kind: status
+  subject:
+    name: PIF, SITE and Microsoft sovereign-cloud memorandum of understanding
+    type: guidance
+  claim: PIF's press release says the MoU is non-binding and subject to necessary requirements and regulatory approvals.
+  value: Non-binding; subject to requirements and regulatory approvals as applicable
+  source:
+    type: official-issuer
+    url: https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/pif-site-and-microsoft-sign-mou-to-explore-sovereign-cloud-services-in-saudi-arabia/
+    publisher: Public Investment Fund (PIF)
+  accessed: '2026-12-09'
+  excerpt: The non-binding MoU is subject to satisfying certain necessary requirements and regulatory approvals, as applicable.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-005
+  kind: capability
+  subject:
+    name: Microsoft Entra External ID custom OpenID Connect federation
+    type: feature
+  claim: Microsoft Learn says an external tenant can federate with a custom-configured OpenID Connect identity provider so users sign up and sign in with their existing accounts at that provider.
+  value: Custom OIDC identity provider federation; applies to external tenants. The page names no national identity scheme.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: By setting up federation with a custom-configured OpenID Connect (OIDC) identity provider, you enable users to sign up and sign in to your applications
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Searched this page, the External ID identity providers page and the customer authentication methods page for UAE PASS, Nafath, Absher and national ID: no match. No Microsoft page read names these schemes.'
+- id: F-CTX-006
+  kind: limit
+  subject:
+    name: Microsoft Entra External ID custom OpenID Connect federation
+    type: feature
+  claim: Microsoft Learn lists a well-known endpoint, issuer URI, client ID, client authentication method, client secret, scope and response type among the settings needed to configure OIDC federation.
+  value: Needs the provider's well-known endpoint and issuer URI, client credentials, scope and response type
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Well-known endpoint Issuer URI Client ID Client Authentication Method Client Secret Scope Response Type Claims mapping
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-007
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS developer documentation says UAE PASS is a nationwide digital identity and digital signature platform using the OAuth 2.0 framework.
+  value: Nationwide digital identity and digital signature platform; OAuth 2.0 framework
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/overview
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: a Nationwide Digital Identity and Digital Signature platform using the OAuth 2.0 framework
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-008
+  kind: status
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation says the platform is part of the Smart Government National Plan initiative managed by Digital Dubai, TDRA and Abu Dhabi Digital Authority.
+  value: Managed by Digital Dubai (DDA), TDRA and Abu Dhabi Digital Authority (ADDA)
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: managed by Digital Dubai (DDA), Telecommunications and Digital Government Regulatory Authority (TDRA), & Abu Dhabi Digital Authority (ADDA)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-009
+  kind: status
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The TDRA Information and Digital Government page says the National Digital Identity (UAE Pass) was developed with Digital Dubai to provide a unified digital identity for secure access to government services.
+  value: National Digital Identity (UAE Pass), developed and implemented in collaboration with Digital Dubai
+  source:
+    type: official-issuer
+    url: https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government
+    publisher: Telecommunications and Digital Government Regulatory Authority (TDRA)
+  accessed: '2026-12-09'
+  excerpt: was developed and implemented in collaboration with Digital Dubai to provide a unified digital identity that enables secure access to government services
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-010
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation says authentication is available to government entities and private organisations.
+  value: 'Authentication: government entities and private organisations'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Authentication (Available for Government Entities and Private Organizations)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-011
+  kind: limit
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation says the data and document sharing capability is available to private organisations only, and that government entities integrate document sharing through GSB.
+  value: 'Data and document sharing: private organisations only; government entities via GSB'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Data & Document Sharing (Available for Private Organizations Only)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-012
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The TDRA DGOV page says UAE Pass enables login for citizens, residents and visitors in the UAE.
+  value: Citizens, residents and visitors in the UAE
+  source:
+    type: official-issuer
+    url: https://dgov.tdra.gov.ae/services/uae-pass
+    publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
+  accessed: '2026-12-09'
+  excerpt: UAE Pass enables immediate and secure login for citizens, residents and visitors in the UAE
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: The FAQ on the same DGOV page describes UAE Pass as an identity for citizens and residents; the developer FAQ marks visitor support as upcoming in one line and describes visitor registration in another. See b5-47 and b5-48.
+- id: F-CTX-013
+  kind: limit
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The TDRA DGOV page says UAE citizens and residents need a valid Emirates ID and an active UAE mobile number to register.
+  value: 'Citizens and residents: valid Emirates ID and active UAE mobile number'
+  source:
+    type: official-issuer
+    url: https://dgov.tdra.gov.ae/services/uae-pass
+    publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
+  accessed: '2026-12-09'
+  excerpt: For UAE citizens and residents, you must have a valid Emirates ID and an active UAE mobile number.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-014
+  kind: limit
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The TDRA DGOV page says visitors can use the app by authenticating with other official identity documents, including passports.
+  value: 'Visitors: passport or other official identity document; GCC citizens and residents: National ID'
+  source:
+    type: official-issuer
+    url: https://dgov.tdra.gov.ae/services/uae-pass
+    publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
+  accessed: '2026-12-09'
+  excerpt: Visitors can use the app by authenticating their information through other official identity documents, including passports
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-015
+  kind: status
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The UAE PASS developer FAQ describes UAE PASS as the national digital identity for citizens, residents and visitors, with visitors marked as upcoming.
+  value: Citizens, residents and visitors (visitors marked upcoming in this FAQ line)
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/faq
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: UAE PASS is the first national digital identity for all citizens, residents, and visitors (upcoming).
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: Another FAQ line on the same page says visitors can register with a passport or GCC ID (b5-50). The FAQ pages are undated; the DGOV page (b5-46, b5-48) is the more recent-looking statement.
+- id: F-CTX-016
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The UAE PASS developer FAQ says visitors can register and upgrade their account using a passport or a GCC ID.
+  value: Visitors register and upgrade with passport or GCC ID
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/faq
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Visitor can register and upgrade their account using Passport or GCC ID on UAE PASS.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-017
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS developer documentation lists standard OAuth 2.0 authorization, token, userinfo and logout endpoints for staging (stg-id.uaepass.ae) and production (id.uaepass.ae).
+  value: 'OAuth 2.0 endpoints under https://id.uaepass.ae/idshub (production) and https://stg-id.uaepass.ae/idshub (staging): authorize, token, userinfo, logout'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/feature-guides/authentication/web-application/endpoints
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Since the integration is based on OAuth 2.0, below are the standard endpoints of UAE PASS for Staging and Production environment.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: The page lists the four endpoints but no OpenID Connect discovery (well-known) URL. Whether one exists is not established by any page read.
+- id: F-CTX-018
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS token documentation says an ID token is returned if the openid scope was requested.
+  value: Access token returned; ID token only if the openid scope is requested
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/feature-guides/authentication/web-application/2.-obtaining-the-access-token
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: JSON object containing the access token, associated information and (if the scope was openid requested) an ID token.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-019
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS mobile integration documentation says an app starts OAuth 2.0 authorization or OpenID Connect authentication with UAE PASS in a web view.
+  value: 'Mobile apps: OAuth 2.0 or OpenID Connect in a WebView, with app-to-app hand-off to the UAE PASS app'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/feature-guides/authentication/mobile-application/requirements
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Start OAuth 2.0 authorization (or OpenID Connect authentication) with UAEPass in the WebView.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-020
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation defines the acr_values parameter as the way to set minimum authentication levels or specific flows.
+  value: acr_values sets authentication conditions; the sample request uses urn:safelayer:tws:policies:authentication:level:low
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/feature-guides/authentication/web-application/1.-obtaining-the-oauth2-access-code
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Defines conditions for authenticating the user (minimum levels or specific flows) who must authorize the access.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-021
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation lists userType (SOP1, SOP2, SOP3) as the level of assurance attribute returned to relying parties.
+  value: userType attribute carries the level of assurance (SOP1, SOP2, SOP3)
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/resources/attributes-list
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: User Type userType Level of assurance.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-022
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation says a SOP1 basic account is unverified, with email and mobile number verified by OTP.
+  value: 'SOP1 Basic: unverified; email and mobile verified by OTP; limited access to services'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: This account type is unverified. Email and mobile number are both verified using OTP.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-023
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation says a SOP2 advanced account is verified through SmartPass, previous Dubai ID accounts or Emirates ID PIN registration.
+  value: 'SOP2 Advanced: verified; advanced signature level'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: choose to continue with verification either by SmartPass or Dubai ID previous accounts OR Emirates ID PIN Registration
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-024
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS documentation says a SOP3 qualified account is verified with finger or face biometrics.
+  value: 'SOP3 Qualified: verified by finger or face biometrics; qualified signature level'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: User can create this account with Emirates ID, and choose to continue with verification either by finger biometrics or face biometrics
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-025
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS onboarding starts with the service provider requesting integration through the Developer Portal and stating whether it is a government or private entity.
+  value: Request through the UAE PASS Developer Portal; entity type Government or Private
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/initiation-phase
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Service provider to initiate the request for integration with UAEPASS through the Developer Portal
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-026
+  kind: limit
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS onboarding asks private entities for a valid UAE trade licence, with onboarding guided by the emirate of registration.
+  value: Valid UAE trade licence for private entities
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/initiation-phase
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Acknowledge and request for valid UAE Trade license for private entities.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-027
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: 'UAE PASS onboarding includes an agreement step: a Service Provider Agreement for private entities and an MOU for government entities.'
+  value: 'Private: Service Provider Agreement (SPA); government: MOU; staging credentials issued during the development phase'
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/development-phase
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Initiate the SPA/MOU signing process (For private entities-Service Provider Agreement, MOU for Government entities).
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-028
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: UAE PASS onboarding requires the service provider to submit a go-live form for the feature it integrated before production credentials are issued.
+  value: Go-live form per integrated feature; then the onboarding team issues production credentials and a production assessment follows
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/go-live-phase
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: Service Provider to share the relevant Go Live form based on the feature integrated.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-029
+  kind: capability
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The TDRA DGOV page lists a nine-step process for government entities to request UAE Pass access, including signing an MOU and approval by TDRA.
+  value: 'Government entities: virtual training, use case, MOU, preparation test and evaluation, go-live request approved by TDRA'
+  source:
+    type: official-issuer
+    url: https://dgov.tdra.gov.ae/services/uae-pass
+    publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
+  accessed: '2026-12-09'
+  excerpt: Step 4 Sign a UAE Pass MOU Step 5 Pass the preparation test Step 6 Pass the preparation evaluation
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-030
+  kind: status
+  subject:
+    name: UAE PASS
+    type: service
+  claim: The UAE PASS developer FAQ states there are currently no charges for integrating with UAE PASS.
+  value: No integration charge stated; the FAQ line is undated and mentions a review in 2021
+  source:
+    type: official-issuer
+    url: https://docs.uaepass.ae/faq
+    publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
+  accessed: '2026-12-09'
+  excerpt: There are currently no charges for integrating with UAE PASS.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: The same FAQ line adds that a review would be done in 2021, so the statement may be out of date. Treat as unconfirmed.
+- id: F-CTX-031
+  kind: capability
+  subject:
+    name: Absher
+    type: service
+  claim: The Absher site offers e-services for citizens, residents and visitors.
+  value: E-services for citizens, residents and visitors; separate Individuals, Business and Government entries on the site
+  source:
+    type: official-issuer
+    url: https://www.absher.sa
+    publisher: Absher (Saudi Arabia)
+  accessed: '2026-12-09'
+  excerpt: E-Services for citizens, residents and visitors
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-032
+  kind: capability
+  subject:
+    name: Absher Business
+    type: service
+  claim: The Absher Business login page offers Login with Nafath alongside Login with Absher.
+  value: 'Absher Business login methods: Absher account or Nafath'
+  source:
+    type: official-issuer
+    url: https://www.absher.sa/wps/portal/business/Home
+    publisher: Absher (Saudi Arabia)
+  accessed: '2026-12-09'
+  excerpt: Choose one of the following methods to Login to Absher Login with Nafath Login with Absher
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-033
+  kind: capability
+  subject:
+    name: Absher Business
+    type: service
+  claim: The Absher Business site says existing Absher account holders use the same credentials to log in to Absher Business.
+  value: Same login credentials as Absher Individuals
+  source:
+    type: official-issuer
+    url: https://www.absher.sa/wps/portal/business/Home
+    publisher: Absher (Saudi Arabia)
+  accessed: '2026-12-09'
+  excerpt: If you already have an Absher account, please use the same login credentials to login in Absher Business.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-034
+  kind: status
+  subject:
+    name: Absher Business
+    type: service
+  claim: The Absher Business site footer says the platform is powered by the National Information Center.
+  value: Powered by National Information Center
+  source:
+    type: official-issuer
+    url: https://www.absher.sa/wps/portal/business/Home
+    publisher: Absher (Saudi Arabia)
+  accessed: '2026-12-09'
+  excerpt: Powered by National Information Center
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-CTX-035
+  kind: capability
+  subject:
+    name: Absher Business
+    type: service
+  claim: The Absher Business about page says the platform serves owners of companies and establishments in the kingdom.
+  value: For owners of companies and establishments in the kingdom
+  source:
+    type: official-issuer
+    url: https://www.absher.sa/wps/portal/business/Home/homepublic/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi3QM8PN0N3A18LDyDTAwcnfxMTSxdnIwM_A30C7IdFQHA0d9H/?uri=nm:oid:absher.about
+    publisher: Absher (Saudi Arabia)
+  accessed: '2026-12-09'
+  excerpt: Absher Business e-Platform serves the owners of companies and establishments in the kingdom, enabling them to carry out their worker's e-transactions quickly and safely.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'

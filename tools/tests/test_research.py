@@ -245,6 +245,111 @@ class SupportSheetTests(unittest.TestCase):
         self.assertNotIn("learn.microsoft.com", sheet, "the checker judges the excerpt, not the source")
 
 
+class ConfirmTests(TreeCase):
+    """facts/az.yml holds F-AZ-010 (excerpt on the page) and F-AZ-011 (excerpt not on the page), both unverified after a support check that said no."""
+
+    def setUp(self):
+        super().setUp()
+        self.cache = self.tmp / "cache"
+        for local, fid, excerpt in (("a", "F-AZ-010", record()["excerpt"]), ("b", "F-AZ-011", "This sentence is not on the page at all, honestly")):
+            rec = record(local, excerpt=excerpt, claim=f"Claim {local}.")
+            rec.pop("local_id")
+            rec.pop("area")
+            rec.update({"id": fid, "status": "unverified", "note": "Reviewer remark. Not verified: the support check says does-not-support.",
+                        "accessed": "2026-12-01", "recheck_by": "2027-05-30"})
+            self._add(rec)
+
+    def _add(self, rec):
+        path = self.src / "facts" / "az.yml"
+        records = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+        records.append(rec)
+        path.write_text(yaml.safe_dump(records, sort_keys=False, allow_unicode=True, width=10000), encoding="utf-8", newline="\n")
+
+    def facts(self):
+        return {f["id"]: f for f in yaml.safe_load((self.src / "facts" / "az.yml").read_text(encoding="utf-8"))}
+
+    def confirm(self, support):
+        return research.confirm_facts(self.src, support, self.cache, TODAY, good_net())
+
+    def test_a_supported_fact_whose_excerpt_is_still_on_the_page_becomes_verified(self):
+        result = self.confirm({"F-AZ-010": "supports"})
+        fact = self.facts()["F-AZ-010"]
+        self.assertEqual(result.confirmed, ["F-AZ-010"])
+        self.assertEqual((fact["status"], fact["accessed"]), ("verified", TODAY))
+        self.assertEqual(fact["recheck_by"], "2027-06-07")                    # accessed plus 180 days (semi-stable)
+        self.assertEqual(fact["note"], "Reviewer remark.")                    # only the automatic sentence is removed
+
+    def test_the_automatic_note_is_dropped_when_it_was_the_only_text(self):
+        self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace("Reviewer remark. ", ""))
+        self.confirm({"F-AZ-010": "supports"})
+        self.assertNotIn("note", self.facts()["F-AZ-010"])
+
+    def test_other_verdicts_leave_the_fact_alone(self):
+        result = self.confirm({"F-AZ-010": "unclear"})
+        self.assertEqual(result.confirmed, [])
+        self.assertIn("unclear", result.skipped["F-AZ-010"])
+        self.assertEqual(self.facts()["F-AZ-010"]["status"], "unverified")
+
+    def test_an_excerpt_that_is_no_longer_on_the_page_stays_unverified(self):
+        result = self.confirm({"F-AZ-011": "supports"})
+        self.assertEqual(result.skipped["F-AZ-011"], "the excerpt was not found on the page today")
+        self.assertEqual(self.facts()["F-AZ-011"]["status"], "unverified")
+
+    def test_an_already_verified_fact_is_not_touched(self):
+        self.confirm({"F-AZ-010": "supports"})
+        result = self.confirm({"F-AZ-010": "supports"})
+        self.assertEqual(result.confirmed, [])
+        self.assertIn("status is verified", result.skipped["F-AZ-010"])
+
+    def test_an_unknown_fact_or_verdict_is_refused_before_anything_changes(self):
+        before = self.read(self.src, "facts/az.yml")
+        with self.assertRaises(research.MergeError):
+            self.confirm({"F-AZ-010": "supports", "F-AZ-099": "supports"})
+        with self.assertRaises(research.MergeError):
+            self.confirm({"F-AZ-010": "yes"})
+        self.assertEqual(self.read(self.src, "facts/az.yml"), before)
+
+    def test_the_command_prints_each_result(self):
+        support = self.tmp / "s.yml"
+        support.write_text("F-AZ-010: supports\nF-AZ-011: supports\n", encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = cli.main(["confirm-facts", str(support), "--root", str(self.src), "--today", TODAY, "--cache", str(self.cache)], opener=good_net())
+        self.assertEqual(rc, 0)
+        self.assertIn("F-AZ-010 verified", out.getvalue())
+        self.assertIn("F-AZ-011 left as it was", out.getvalue())
+        self.assertIn("confirmed 1 of 2 facts", out.getvalue())
+
+
+class SupportSheetContextTests(TreeCase):
+    def setUp(self):
+        super().setUp()
+        self.cache = self.tmp / "cache"
+
+    def test_context_shows_the_page_text_around_the_excerpt_with_the_excerpt_marked(self):
+        rec = checked("a", excerpt="It is available in UAE North.", source={"type": "microsoft", "url": URL, "publisher": "Microsoft"})
+        sheet = research.support_sheet([rec], context=60, cache_dir=self.cache, today=TODAY, opener=good_net())
+        claim, excerpt, context = sheet.strip().split(" | ")[1:]
+        self.assertIn("[[It is available in UAE North.]]", context)
+        self.assertTrue(context.index("[[") > 0, "text before the excerpt is included")
+        self.assertLessEqual(len(context), 60 + 60 + len("[[It is available in UAE North.]]") + 80)
+
+    def test_the_page_is_fetched_once_for_many_records(self):
+        net = good_net()
+        recs = [checked("a", excerpt="It is available in UAE North.", source={"type": "microsoft", "url": URL, "publisher": "Microsoft"}),
+                checked("b", excerpt="It is available in UAE North.", source={"type": "microsoft", "url": URL, "publisher": "Microsoft"})]
+        research.support_sheet(recs, context=40, cache_dir=self.cache, today=TODAY, opener=net)
+        self.assertEqual(len(net.calls), 1)
+
+    def test_an_unreachable_page_gives_an_empty_context_not_a_failure(self):
+        rec = checked("a", source={"type": "microsoft", "url": URL, "publisher": "Microsoft"})
+        sheet = research.support_sheet([rec], context=40, cache_dir=self.cache, today=TODAY, opener=FakeNet(error=OSError("down")))
+        self.assertTrue(sheet.rstrip("\n").endswith(" | "))
+
+    def test_without_context_the_sheet_has_three_columns(self):
+        self.assertEqual(len(research.support_sheet([checked("a")]).strip().split(" | ")), 3)
+
+
 class MergeTests(TreeCase):
     def merge(self, records, support=None, today=TODAY):
         return research.merge_records(self.src, records, support or {}, today)

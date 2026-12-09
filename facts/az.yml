@@ -381,10 +381,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Foundry Tools help developers and organizations rapidly create intelligent, cutting-edge, market-ready, and responsible applications
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-028
   kind: status
   subject:
@@ -784,10 +783,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: The Link to Microsoft Fabric feature built into Power Apps makes all your Dynamics 365 and Power Apps data available in Microsoft OneLake
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-053
   kind: status
   subject:
@@ -801,10 +799,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Azure Synapse Link for Dataverse was formerly known as Export to data lake.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-054
   kind: status
   subject:
@@ -818,10 +815,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Your existing links keep running with no migration or relink required.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-055
   kind: status
   subject:
@@ -981,10 +977,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Azure Key Vault is one of several key management solutions in Azure, and helps solve the following problems
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-065
   kind: status
   subject:
@@ -998,10 +993,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: 'Azure Key Vault offers two service tiers to meet different security and compliance requirements:'
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-AZ-066
   kind: status
   subject:
@@ -1063,10 +1057,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: After March 31, 2027, Microsoft Sentinel will no longer be supported in the Azure portal
-  status: unverified
+  status: verified
   volatility: volatile
   recheck_by: '2027-03-09'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-070
   kind: status
   subject:
@@ -1080,10 +1073,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: The Microsoft cloud security benchmark provides prescriptive best practices and recommendations to help improve the security of workloads, data, and services
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-071
   kind: status
   subject:
@@ -1193,10 +1185,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: An Azure landing zone is a proven and flexible architecture for governing, securing, and scaling a multi-subscription Azure environment.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-078
   kind: status
   subject:
@@ -1210,10 +1201,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: '"Application landing zones" are now called "Workload landing zones"'
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-079
   kind: status
   subject:
@@ -1227,10 +1217,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Whether you're delivering content and files or developing global applications and APIs, Azure Front Door enhances your user experience
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-080
   kind: status
   subject:
@@ -1532,10 +1521,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Microsoft today confirmed its Saudi Arabia East datacenter region will be available to customers in November 2026
-  status: unverified
+  status: verified
   volatility: volatile
   recheck_by: '2027-03-09'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-099
   kind: status
   subject:
@@ -1679,10 +1667,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Most Azure services enable you to specify the region where your customer data will be stored and processed.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-108
   kind: capability
   subject:
@@ -1728,10 +1715,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: 'Global types: May be processed in any Azure region'
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-111
   kind: capability
   subject:
@@ -1761,10 +1747,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Prompts and responses are processed within the customer-specified Azure geography and might be processed between regions within that geography
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-113
   kind: capability
   subject:
@@ -1778,10 +1763,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Data stored at rest remains in the designated Azure geography.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-114
   kind: capability
   subject:
@@ -1939,10 +1923,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Batch processing is a Global deployment type; data stored at rest remains in the designated Azure geography until processing capacity becomes available
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-124
   kind: capability
   subject:
@@ -1972,10 +1955,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: the training data, validation data, and/or custom model weights may be stored temporarily outside the selected Geo
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-AZ-126
   kind: capability
   subject:
@@ -2037,10 +2019,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Emergency scenarios that fall outside of standard operating procedures and require urgent action from Microsoft to restore access to online services
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-AZ-130
   kind: capability
   subject:
@@ -2246,7 +2227,3954 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: enabling government and private sector organizations to access supported Microsoft cloud and AI services and host eligible workloads and data locally in the Kingdom
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-143
+  kind: status
+  subject:
+    name: Microsoft Sovereign Cloud
+    type: product
+  claim: Microsoft Learn says Microsoft Sovereign Cloud is the current name of the offering formerly called Microsoft Cloud for Sovereignty.
+  value: Microsoft Sovereign Cloud (formerly Microsoft Cloud for Sovereignty)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/microsoft-sovereign-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Sovereign Cloud, formerly Microsoft Cloud for Sovereignty, is an evolution and expansion of the original offering.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-144
+  kind: status
+  subject:
+    name: Microsoft Sovereign Cloud
+    type: product
+  claim: Microsoft Learn states that Microsoft Sovereign Cloud is available across European datacenter regions for European customers; the page names no UAE or Saudi Arabia region.
+  value: Available across European datacenter regions for European customers; no UAE or Saudi Arabia region named on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/microsoft-sovereign-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Sovereign Cloud is available across European datacenter regions for European customers
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-145
+  kind: capability
+  subject:
+    name: Microsoft Sovereign Cloud
+    type: product
+  claim: Microsoft Learn says the technical capabilities to enforce data sovereignty are available worldwide, although the foundation targets European datacenter regions.
+  value: Technical sovereignty-enforcement capabilities available worldwide; foundation targets European regions
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/microsoft-sovereign-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Although the foundation targets European datacenter regions, technical capabilities to enforce data sovereignty are available worldwide.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-146
+  kind: capability
+  subject:
+    name: Sovereign Public Cloud
+    type: product
+  claim: Microsoft Learn describes Sovereign Public Cloud as hosted in Microsoft-operated datacenters within defined geopolitical boundaries, with EU Data Boundary given as the example.
+  value: 'Microsoft-operated datacenters within defined geopolitical boundaries (example given: EU Data Boundary)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/microsoft-sovereign-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This deployment model is hosted in Microsoft-operated datacenters within defined geopolitical boundaries (for example, EU Data Boundary).
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-147
+  kind: capability
+  subject:
+    name: Sovereign Private Cloud
+    type: product
+  claim: Microsoft Learn says Sovereign Private Cloud runs in customer-controlled or partner-operated datacenters and supports hybrid or disconnected operations.
+  value: Customer-controlled or partner-operated datacenters; hybrid or disconnected operations
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/microsoft-sovereign-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This model runs in customer-controlled or partner-operated datacenters, supporting hybrid or disconnected operations.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-148
+  kind: capability
+  subject:
+    name: National Partner Clouds
+    type: product
+  claim: Microsoft Learn says availability, scope and service coverage of National Partner Clouds vary by geography and align with national frameworks.
+  value: Availability, scope and service coverage vary by geography
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/microsoft-sovereign-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Availability, scope, and service coverage for National Partner Clouds vary by geography and align with national frameworks.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-149
+  kind: status
+  subject:
+    name: National Partner Clouds
+    type: product
+  claim: The Microsoft Learn National Partner Clouds page gives Bleu (France) and Delos Cloud (Germany) as examples and names no UAE or Saudi Arabia partner cloud.
+  value: 'Examples named: Bleu (France), Delos Cloud (Germany); none for UAE or Saudi Arabia'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/partner/overview-national-partner-clouds
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Bleu (France): A joint venture between Orange and Capgemini, designed to meet SecNumCloud requirements.'
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'The page names only France and Germany examples; absence of UAE or Saudi Arabia on this page is not proof that none exists (see b5-27 to b5-31). Not verified: the support check says does-not-support.'
+- id: F-AZ-150
+  kind: capability
+  subject:
+    name: Sovereign Public Cloud
+    type: product
+  claim: Microsoft Learn says Sovereign Public Cloud brings sovereignty capabilities to the existing Microsoft public cloud across Azure, Microsoft 365 and Dynamics 365.
+  value: Sovereignty capabilities added to the existing public cloud across Azure, Microsoft 365 and Dynamics 365
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Sovereign Public Cloud brings sovereignty capabilities to the existing Microsoft public cloud across Azure, Microsoft 365, and Dynamics 365
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-151
+  kind: limit
+  subject:
+    name: Sovereign Public Cloud
+    type: product
+  claim: Microsoft Learn says the controls and capabilities available under Sovereign Public Cloud vary by product, service, region, data type and configuration.
+  value: Controls vary by product, service, region, data type and configuration
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Available controls and capabilities vary by product, service, region, data type, and configuration.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-152
+  kind: limit
+  subject:
+    name: Data Guardian
+    type: feature
+  claim: The Sovereign Public Cloud overview says Data Guardian and Production Touch Ledger are provided for customers in the EU and EFTA cloud regions, subject to current availability and supported services.
+  value: Provided for customers in EU and EFTA cloud regions only, subject to current availability and supported services; no UAE or Saudi Arabia scope stated
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: provide additional operator-access capabilities for customers in the EU and EFTA cloud regions, subject to current availability and supported services
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-153
+  kind: status
+  subject:
+    name: Data Guardian
+    type: feature
+  claim: The Data Guardian page says the capability is being rolled out in phases and serves customers in the EU and EFTA regions.
+  value: Rolling out in phases; EU and EFTA regions; no UAE or Saudi Arabia scope stated
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/data-guardian
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This capability is being rolled out in phases and helps customers in the EU and EFTA regions address operational sovereignty objectives
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-154
+  kind: capability
+  subject:
+    name: Data Guardian
+    type: feature
+  claim: The Sovereign Public Cloud capabilities page describes Data Guardian generically as regional personnel approving and monitoring remote access by Microsoft personnel to sovereign-region services.
+  value: Authorised regional personnel approve and monitor Microsoft remote access; logged in a tamper-evident ledger
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/sovereign-public-cloud-capabilities
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Guardian enhances operational sovereignty by ensuring that authorized regional personnel approve and monitor remote access by Microsoft personnel
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: This page is generic ('regional'); the Data Guardian page (b5-11) and the overview (b5-10) scope it to EU and EFTA. Treat the narrower scope as the current statement.
+- id: F-AZ-155
+  kind: capability
+  subject:
+    name: Customer Lockbox
+    type: feature
+  claim: The Sovereign Public Cloud overview lists Customer Lockbox as the control that enables customer approval for qualifying access requests involving customer data.
+  value: Customer approval for qualifying Microsoft engineer access requests involving customer data
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customer Lockbox enables customer approval for qualifying access requests involving customer data.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-156
+  kind: capability
+  subject:
+    name: Customer Lockbox for Microsoft Azure
+    type: feature
+  claim: Microsoft Learn says Customer Lockbox for Microsoft Azure lets an organisation review and approve or reject customer data access requests.
+  value: Review, approve or reject Microsoft access requests to customer data; requires an Azure support plan of Developer or higher
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customer Lockbox for Microsoft Azure provides an interface for your organization to review and approve or reject customer data access requests.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-157
+  kind: status
+  subject:
+    name: Sovereign Control Panel
+    type: feature
+  claim: Microsoft Learn describes Sovereign Control Panel as a preview, hosted in Sweden, with public preview functionality geared towards customers in European cloud regions.
+  value: Public preview; global service hosted in Sweden; geared towards European cloud regions
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/sovereign-control-panel
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: SCP is a global service hosted in Sweden, with public preview functionality geared towards customers in European cloud regions.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-158
+  kind: capability
+  subject:
+    name: Sovereign Control Panel
+    type: feature
+  claim: Microsoft Learn says Sovereign Control Panel view data and associated metadata are stored in Sweden.
+  value: SCP view data and metadata stored in Sweden
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/sovereign-control-panel
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: SCP view data and associated metadata are stored in Sweden.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Recorded as a capability, not a residency record: the page gives one storage location for the service and does not address the five residency facets per country.'
+- id: F-AZ-159
+  kind: capability
+  subject:
+    name: Sovereign Private Cloud
+    type: product
+  claim: Microsoft Learn says all Sovereign Private Cloud solutions are built on and depend on Azure Local.
+  value: Built on and dependent on Azure Local in customer-managed environments
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: All Sovereign Private Cloud solutions are built on and depend on Azure Local to deliver Azure-consistent services in customer-managed environments.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-160
+  kind: status
+  subject:
+    name: Microsoft 365 Local
+    type: product
+  claim: Microsoft Learn says Microsoft 365 Local is generally available.
+  value: Generally available (page last read 2026-12-09); no country list on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft 365 Local is now generally available.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-161
+  kind: capability
+  subject:
+    name: Disconnected operations for Azure Local
+    type: feature
+  claim: Microsoft Learn says disconnected operations let you deploy and manage Azure Local instances without a connection to the Azure public cloud.
+  value: Deploy and manage Azure Local without a connection to the Azure public cloud, using a local control plane
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-local/manage/disconnected-operations-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Disconnected operations for Azure Local enable you to deploy and manage Azure Local instances without a connection to the Azure public cloud.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-162
+  kind: limit
+  subject:
+    name: Disconnected operations for Azure Local
+    type: feature
+  claim: Microsoft Learn says disconnected operations are available only in Azure Local 2602 or later.
+  value: Azure Local 2602 or later only
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-local/manage/disconnected-operations-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This feature is available only in Azure Local 2602 or later.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-163
+  kind: limit
+  subject:
+    name: Disconnected operations for Azure Local
+    type: feature
+  claim: Microsoft Learn says procuring disconnected operations needs an eligible agreement with Microsoft and that the Microsoft online subscription program (MOSA) is not eligible.
+  value: Eligible Microsoft agreement required; MOSA not eligible; also an active Standard-or-higher support plan and a valid business need
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-local/manage/disconnected-operations-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You need an eligible agreement with Microsoft. The Microsoft online subscription program (MOSA) isn't eligible.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-164
+  kind: limit
+  subject:
+    name: Disconnected operations for Azure Local
+    type: feature
+  claim: Microsoft Learn says disconnected operations require you to bring your own Azure Local hardware and deploy a dedicated management cluster.
+  value: Own hardware (premier solutions for Azure Local) plus a dedicated management cluster
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-local/manage/disconnected-operations-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You must bring your own Azure Local hardware and deploy a dedicated management cluster.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-165
+  kind: capability
+  subject:
+    name: Disconnected operations for Azure Local
+    type: feature
+  claim: Microsoft Learn says access to disconnected operations is by application through the account team, with a status notification within 10 business days.
+  value: Application via account team; status (approved, rejected, queued or need more information) within 10 business days
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-local/manage/disconnected-operations-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You receive a notification of your status (approved, rejected, queued, or need more information) within 10 business days.
   status: unverified
   volatility: volatile
   recheck_by: '2027-03-09'
   note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-166
+  kind: limit
+  subject:
+    name: Azure Local
+    type: product
+  claim: Microsoft Learn says a connected Azure Local deployment must sync successfully with Azure at least once per 30 consecutive days.
+  value: 'Connected mode: sync with Azure at least once per 30 consecutive days'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/azure-local/azure-local-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For connected deployments, at a minimum, Azure Local must sync successfully with Azure once per 30 consecutive days.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-167
+  kind: capability
+  subject:
+    name: Azure Local
+    type: product
+  claim: Microsoft Learn says Azure Local supports both connected and disconnected operations to meet regulatory, operational and connectivity requirements.
+  value: Connected and disconnected operations supported
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/azure-local/azure-local-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Local supports both connected and disconnected operations to meet regulatory, operational, and connectivity requirements.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-168
+  kind: status
+  subject:
+    name: Azure Saudi Arabia East region
+    type: service
+  claim: Microsoft's EMEA news site (February 2026) confirmed that customers will be able to run workloads from the Saudi Arabia East datacenter region from Q4 2026.
+  value: 'Announced (Microsoft news, February 2026): customers can run workloads from Q4 2026; Eastern Province, three availability zones'
+  source:
+    type: microsoft
+    url: https://news.microsoft.com/source/emea/2026/02/microsoft-confirms-saudi-arabia-datacenter-region-available-for-customers-to-run-cloud-workloads-from-q4-2026/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft today confirmed that customers will be able to run cloud workloads from its Saudi Arabia East datacenter region from Q4 2026
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Forward-looking statement made in February 2026. Compare with b5-27, the Azure regions list read on 2026-12-09. Not verified: the support check says does-not-support.'
+- id: F-AZ-169
+  kind: status
+  subject:
+    name: Azure Saudi Arabia East region
+    type: service
+  claim: The Microsoft Learn Azure regions list includes Saudi Arabia East (Dammam, 3 availability zones, programmatic name saudiarabiaeast).
+  value: 'Listed in the Azure regions list read 2026-12-09: Dammam, 3 availability zones, saudiarabiaeast'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Saudi Arabia East 3 N/A Dammam Saudi Arabia saudiarabiaeast
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: The page legend marks preview and restricted-access regions with icons that are not present in the extracted text, so this record cannot say whether Saudi Arabia East carries the preview or restricted marker. Check the rendered page.
+- id: F-AZ-170
+  kind: status
+  subject:
+    name: Azure UAE North region
+    type: service
+  claim: The Microsoft Learn Azure regions list includes UAE North (Dubai, 3 availability zones, paired with UAE Central, programmatic name uaenorth).
+  value: 'Listed in the Azure regions list read 2026-12-09: Dubai, 3 availability zones, paired region UAE Central, uaenorth'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE North 3 UAE Central Dubai UAE uaenorth
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: Preview and restricted-access icons are not in the extracted text; check the rendered page for markers.
+- id: F-AZ-171
+  kind: status
+  subject:
+    name: Azure UAE Central region
+    type: service
+  claim: The Microsoft Learn Azure regions list includes UAE Central (Abu Dhabi, no availability zones, paired with UAE North, programmatic name uaecentral).
+  value: 'Listed in the Azure regions list read 2026-12-09: Abu Dhabi, availability zones N/A, paired region UAE North, uaecentral'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE Central N/A UAE North Abu Dhabi UAE uaecentral
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: The page states that access to restricted regions is limited to specific customer scenarios; restricted markers are icons not present in the extracted text, so whether UAE Central is restricted is not established here.
+- id: F-AZ-172
+  kind: status
+  subject:
+    name: Azure geographies
+    type: guidance
+  claim: The azure.microsoft.com geographies page lists UAE North, UAE Central and Saudi Arabia East among the regions where Azure is available or coming soon.
+  value: Page says 'available or coming soon' and lists UAE North, UAE Central and Saudi Arabia East without distinguishing them
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Israel Central, Qatar Central, UAE North, UAE Central, and Saudi Arabia East.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'The same page says ''available or coming soon'' for the whole list, so it does not by itself separate live from planned regions. Not verified: the support check says unclear.'
+- id: F-AZ-173
+  kind: status
+  subject:
+    name: Microsoft Sovereign Public Cloud and Sovereign Private Cloud for the Middle East
+    type: product
+  claim: Microsoft's September 2026 Middle East announcement says Sovereign Public Cloud and Sovereign Private Cloud will support partnerships in Kuwait, Qatar, Saudi Arabia and the UAE where relevant and available.
+  value: Announced 2026-09-23, conditional on 'where relevant and available'; no per-country availability stated
+  source:
+    type: microsoft
+    url: https://blogs.microsoft.com/on-the-issues/2026/09/23/microsoft-strengthens-its-commitment-to-the-middle-east-by-investing-in-technology-digital-resilience-and-people/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: They will be supported by capabilities including Microsoft Sovereign Public Cloud, Sovereign Private Cloud, and Project Digital Shield, where relevant and available.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Blog post by Microsoft''s Vice Chair and President. It does not say which product is available in which of the four countries. Not verified: the support check says does-not-support.'
+- id: F-AZ-174
+  kind: status
+  subject:
+    name: Microsoft data-protection sovereignty and business continuity commitments
+    type: guidance
+  claim: Microsoft announced on 2026-09-23 that it will expand its existing data-protection sovereignty and business continuity commitments to eligible governments and customers in Kuwait, Qatar, Saudi Arabia and the UAE.
+  value: Announced (future tense), eligible governments and customers in Kuwait, Qatar, Saudi Arabia and the UAE; terms not stated
+  source:
+    type: microsoft
+    url: https://blogs.microsoft.com/on-the-issues/2026/09/23/microsoft-strengthens-its-commitment-to-the-middle-east-by-investing-in-technology-digital-resilience-and-people/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft will expand our existing commitments on data-protection sovereignty and business continuity to eligible governments and customers in Kuwait, Qatar, Saudi Arabia, and the UAE.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-175
+  kind: status
+  subject:
+    name: Project Digital Shield
+    type: product
+  claim: Microsoft's September 2026 Middle East blog post names Project Digital Shield as part of its sovereign-cloud portfolio for Kuwait, Qatar, Saudi Arabia and the UAE, without defining it or giving availability.
+  value: Named in the 2026-09-23 announcement; no definition, scope or availability date given on the page
+  source:
+    type: microsoft
+    url: https://blogs.microsoft.com/on-the-issues/2026/09/23/microsoft-strengthens-its-commitment-to-the-middle-east-by-investing-in-technology-digital-resilience-and-people/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: together with Project Digital Shield and other capabilities that support security, privacy, transparency, and operational resilience
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-176
+  kind: status
+  subject:
+    name: Core42 Sovereign Public Cloud
+    type: service
+  claim: Microsoft's Middle East and Africa news centre names the Core42 Sovereign Public Cloud, leveraging Microsoft Azure, as a sovereign public cloud for the UAE from Core42, a G42 company.
+  value: Partner offering named by Microsoft (May 2025 whitepaper release, Dubai); availability and service scope not stated on the page
+  source:
+    type: microsoft
+    url: https://news.microsoft.com/en-xm/2025/05/27/microsoft-and-core42-present-comprehensive-whitepaper-on-the-critical-role-of-sovereign-public-clouds-in-the-ai-era/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Balancing Innovation and Compliance in the AI Era: Core42 Sovereign Public Cloud Leveraging Microsoft Azure'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: Page is a 2025 press release; it does not state data location, service coverage or onboarding terms.
+- id: F-AZ-177
+  kind: status
+  subject:
+    name: Azure Communication Services
+    type: service
+  claim: The Azure Communication Services overview page uses this name and describes it as multichannel communication APIs.
+  value: Name in use; described as multichannel communication APIs
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/communication-services/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Communication Services offers multichannel communication APIs for adding voice, video, chat, text messaging/SMS, email, and more to all your applications.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-178
+  kind: status
+  subject:
+    name: Azure Communication Services
+    type: service
+  claim: The overview page carries a warning that Azure Communication Services is introducing breaking changes and some services are being retired.
+  value: Warning banner on the page; the page does not name which services are retired
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/communication-services/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Communication Services is introducing breaking changes, and some services are being retired.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-179
+  kind: status
+  subject:
+    name: Azure Communication Services Email
+    type: feature
+  claim: The email overview page describes Azure Communication Services as facilitating high-volume transactional, bulk and marketing emails.
+  value: Name in use; email is documented as a separate feature page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/email/email-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Communication Services facilitates high-volume transactional, bulk, and marketing emails.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-180
+  kind: status
+  subject:
+    name: Azure Communication Services SMS
+    type: feature
+  claim: The SMS concepts page describes sending and receiving SMS text messages by using the Communication Services SMS SDKs.
+  value: Name in use; SMS is documented as a separate feature page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/sms/concepts
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Communication Services enables you to send and receive short message service (SMS) text messages using the Communication Services SMS SDKs.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-181
+  kind: status
+  subject:
+    name: Azure Communication Services voice and video calling
+    type: feature
+  claim: The Calling SDK features page describes Azure Communication Services as enabling voice and video communication from browsers, apps and services.
+  value: Name in use; voice and video calling is documented as a separate feature area
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/voice-video-calling/calling-sdk-features
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Communication Services enables end-user browsers, apps, and services to drive voice and video communication.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-182
+  kind: status
+  subject:
+    name: Azure Communication Services voice and video calling
+    type: feature
+  claim: The Calling SDK features page says the Mute Others capability is in public preview.
+  value: Preview for the Mute Others capability only
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/voice-video-calling/calling-sdk-features
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The capability to Mute Others is currently in public preview.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-183
+  kind: status
+  subject:
+    name: Azure Translator in Foundry Tools
+    type: service
+  claim: The Translator overview page names the service Azure Translator in Foundry Tools and describes it as a cloud-based neural machine translation service.
+  value: Name on the page is Azure Translator in Foundry Tools; the page does not mention the name Azure AI Translator or a rename
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/translator/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Translator in Foundry Tools is a cloud-based neural machine translation service that's part of the Foundry Tools family
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-184
+  kind: status
+  subject:
+    name: Azure Notification Hubs
+    type: service
+  claim: The Notification Hubs overview page describes Azure Notification Hubs as a scaled-out push engine for sending notifications to any platform.
+  value: Name in use
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Notification Hubs provides an easy-to-use and scaled-out push engine that enables you to send notifications to any platform
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-185
+  kind: capability
+  subject:
+    name: Region availability for Foundry Models sold by Azure
+    type: feature
+  claim: The Middle East & Africa availability tables on the region availability page have columns only for South Africa North and UAE North; UAE Central and Saudi Arabia East have no column.
+  value: Only uaenorth (UAE) appears among the page tables for the UAE and Saudi Arabia; no uaecentral or saudiarabiaeast column.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model Version southafricanorth uaenorth gpt-4.1 2025-04-14 ✅ ✅ gpt-4.1-mini 2025-04-14 ✅ ✅
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-186
+  kind: capability
+  subject:
+    name: gpt-6.2-sol
+    type: model
+  claim: In the Global Standard tables, gpt-6.2-sol, gpt-6.2-astra, gpt-6.1-terra and gpt-chat-latest (2026-10-07) are marked available in uaenorth.
+  value: 'Global Standard, uaenorth: available (gpt-6.1-terra 2026-10-26; gpt-6.2-astra and gpt-6.2-sol 2026-11-17; gpt-chat-latest 2026-10-07).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: gpt-6.1-terra 2026-10-26 ✅ ✅ gpt-6.2-astra 2026-11-17 ✅ ✅ gpt-6.2-sol 2026-11-17 ✅ ✅ gpt-chat-latest 2026-10-07 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-187
+  kind: capability
+  subject:
+    name: gpt-4o-transcribe
+    type: model
+  claim: In the Global Standard tables, the gpt-4o transcribe models are marked available in uaenorth and not in southafricanorth.
+  value: 'Global Standard, uaenorth only: gpt-4o-mini-transcribe (2025-03-20, 2025-12-15) and gpt-4o-transcribe (2025-03-20).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: gpt-4o-mini-transcribe 2025-03-20 - ✅ gpt-4o-mini-transcribe 2025-12-15 - ✅ gpt-4o-transcribe 2025-03-20 - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-188
+  kind: capability
+  subject:
+    name: gpt-realtime-2.1
+    type: model
+  claim: In the Global Standard tables, the gpt-realtime-2.1 family and gpt-realtime-mini are marked available in uaenorth and not in southafricanorth.
+  value: 'Global Standard, uaenorth only: gpt-realtime-2.1 and gpt-realtime-2.1-mini (2026-07-07), gpt-realtime-mini (2025-10-06).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: gpt-realtime-2.1 2026-07-07 - ✅ gpt-realtime-2.1-mini 2026-07-07 - ✅ gpt-realtime-mini 2025-10-06 - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-189
+  kind: capability
+  subject:
+    name: gpt-image-2.5-flare
+    type: model
+  claim: In the Global Standard tables, gpt-image-2, gpt-image-2.5-flare and gpt-image-2.5-sunburst are marked available in uaenorth and not in southafricanorth.
+  value: 'Global Standard, uaenorth only: gpt-image-2 (2026-04-21), gpt-image-2.5-flare and gpt-image-2.5-sunburst (2026-09-08).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: gpt-image-2 2026-04-21 - ✅ gpt-image-2.5-flare 2026-09-08 - ✅ gpt-image-2.5-sunburst 2026-09-08 - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-190
+  kind: capability
+  subject:
+    name: model-router
+    type: model
+  claim: In the Global Standard tables, model-router and the three text-embedding models are marked available in uaenorth.
+  value: 'Global Standard, uaenorth: model-router 2025-11-18, text-embedding-3-large, text-embedding-3-small, text-embedding-ada-002 (version 2).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: model-router 2025-11-18 ✅ ✅ text-embedding-3-large 1 ✅ ✅ text-embedding-3-small 1 ✅ ✅ text-embedding-ada-002 2 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-191
+  kind: capability
+  subject:
+    name: DeepSeek-V4-Pro
+    type: model
+  claim: In the Global Standard tables for other Foundry Models sold by Azure, the DeepSeek-V4 models are marked available in uaenorth.
+  value: 'Global Standard, uaenorth: DeepSeek-V4-Flash (2026-04-23), DeepSeek-V4-Flash-0731 (2026-07-31), DeepSeek-V4-Pro (2026-04-23).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: DeepSeek-V4-Flash 2026-04-23 ✅ ✅ DeepSeek-V4-Flash-0731 2026-07-31 ✅ ✅ DeepSeek-V4-Pro 2026-04-23 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-192
+  kind: capability
+  subject:
+    name: grok-4.7
+    type: model
+  claim: In the Global Standard tables for other Foundry Models sold by Azure, the grok-4.3, grok-4.6 and grok-4.7 models are marked available in uaenorth.
+  value: 'Global Standard, uaenorth: grok-4.3, grok-4.6, grok-4.7 (version 1); Kimi-K2.5 also listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: grok-4.3 1 ✅ ✅ grok-4.6 1 ✅ ✅ grok-4.7 1 ✅ ✅ Kimi-K2.5 1 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-193
+  kind: capability
+  subject:
+    name: MAI-Image-2.6
+    type: model
+  claim: In the Global Standard tables for other Foundry Models sold by Azure, the MAI-Image models are marked available in uaenorth and not in southafricanorth.
+  value: 'Global Standard, uaenorth only: MAI-Image-2.5, MAI-Image-2.5-Flash, MAI-Image-2.5-Pro, MAI-Image-2.6 (and 2.6-Flash).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: MAI-Image-2.5 2026-06-02 - ✅ MAI-Image-2.5-Flash 2026-06-02 - ✅ MAI-Image-2.5-Pro 2026-06-19 - ✅ MAI-Image-2.6 2026-07-31 - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-194
+  kind: capability
+  subject:
+    name: Microsoft-Decision-1.1
+    type: model
+  claim: In the Global Standard tables for other Foundry Models sold by Azure, Microsoft-Decision-1.1 is marked not available in both southafricanorth and uaenorth, while MAI-Thinking-1 is available in both.
+  value: 'Global Standard, uaenorth: Microsoft-Decision-1.1 not available; MAI-Thinking-1 (2026-06-01) available.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: MAI-Thinking-1 2026-06-01 ✅ ✅ Microsoft-Decision-1.1 1 - - Mistral-Large-3 1 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-195
+  kind: capability
+  subject:
+    name: mistral-large-4-latest
+    type: model
+  claim: In the Global Standard tables for other Foundry Models sold by Azure, the listed Mistral models are marked available in uaenorth.
+  value: 'Global Standard, uaenorth: Mistral-Large-3, mistral-large-4-latest, mistral-medium-3-5, mistral-ocr-4-0 (version 1).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Mistral-Large-3 1 ✅ ✅ mistral-large-4-latest 1 ✅ ✅ mistral-medium-3-5 1 ✅ ✅ mistral-ocr-4-0 1 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-196
+  kind: capability
+  subject:
+    name: Cohere-command-a-plus-05-2026
+    type: model
+  claim: In the Global Standard tables for other Foundry Models sold by Azure, the listed Cohere models are marked available in uaenorth.
+  value: 'Global Standard, uaenorth: cohere-command-a, Cohere-command-a-plus-05-2026, Cohere-rerank-v4.0-fast, Cohere-rerank-v4.0-pro.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: cohere-command-a 1 ✅ ✅ Cohere-command-a-plus-05-2026 1 ✅ ✅ Cohere-rerank-v4.0-fast 1 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-197
+  kind: capability
+  subject:
+    name: Llama-4-Maverick-17B-128E-Instruct-FP8
+    type: model
+  claim: In the Global Standard tables for other Foundry Models sold by Azure, Llama-4-Maverick-17B-128E-Instruct-FP8 is marked available in uaenorth.
+  value: 'Global Standard, uaenorth: Llama-4-Maverick-17B-128E-Instruct-FP8 and Llama-3.3-70B-Instruct (several versions).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Llama-4-Maverick-17B-128E-Instruct-FP8 1 ✅ ✅ MAI-Image-2.5 2026-06-02 - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-198
+  kind: capability
+  subject:
+    name: gpt-5.6-luna
+    type: model
+  claim: The Flex processing preview for Global Standard lists the gpt-5.6 and gpt-6 model families as supported in uaenorth.
+  value: 'Flex processing on Global Standard (preview), uaenorth: gpt-5.6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-6 family and gpt-6.2 models.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model Version southafricanorth uaenorth gpt-5.6-luna 2026-07-09 ✅ ✅ gpt-5.6-sol 2026-07-09 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-199
+  kind: capability
+  subject:
+    name: Standard deployment type
+    type: feature
+  claim: In the Standard/Regional tables, only the embedding models and whisper are listed for uaenorth; text-embedding-3-small and whisper are not marked in southafricanorth.
+  value: 'Standard/Regional, uaenorth: text-embedding-3-large, text-embedding-3-small, text-embedding-ada-002 (version 2), whisper (001).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model Version southafricanorth uaenorth text-embedding-3-large 1 ✅ ✅ text-embedding-3-small 1 - ✅ text-embedding-ada-002 2 ✅ ✅ whisper 001 - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-200
+  kind: capability
+  subject:
+    name: Data Zone Standard
+    type: feature
+  claim: In the Data Zone Standard section, the Azure OpenAI tables end with a Not available entry after the Americas, Europe and Asia Pacific tables; no uaenorth column is shown.
+  value: 'Data Zone Standard: no UAE or Saudi Arabia region listed; the Middle East & Africa entry reads Not available (order-based reading of the flattened table).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: text-embedding-ada-002 2 ✅ ✅ ✅ ✅ ✅ Not available Availability for other Foundry Models sold by Azure
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-201
+  kind: capability
+  subject:
+    name: gpt-5.6-sol
+    type: model
+  claim: In the Global Provisioned Managed tables, gpt-5.6-sol is marked not available in southafricanorth and available in uaenorth, alongside gpt-5.5, gpt-5.6-luna and gpt-5.6-terra.
+  value: 'Global Provisioned, uaenorth: gpt-5.5, gpt-5.6-luna, gpt-5.6-sol and gpt-5.6-terra available (sol uaenorth only).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: gpt-5.5 2026-04-24 ✅ ✅ gpt-5.6-luna 2026-07-09 ✅ ✅ gpt-5.6-sol 2026-07-09 - ✅ gpt-5.6-terra 2026-07-09 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-202
+  kind: capability
+  subject:
+    name: DeepSeek-V3.2
+    type: model
+  claim: In the Global Provisioned Managed tables for other Foundry Models sold by Azure, DeepSeek-V3.2 and Llama-3.3-70B-Instruct (version 9) are marked available in uaenorth.
+  value: 'Global Provisioned, uaenorth: DeepSeek-V3.2 and Llama-3.3-70B-Instruct (9).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model Version southafricanorth uaenorth DeepSeek-V3.2 1 ✅ ✅ Llama-3.3-70B-Instruct 9 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-203
+  kind: capability
+  subject:
+    name: Data Zone Provisioned
+    type: feature
+  claim: In the Data Zone Provisioned Managed section, the Asia Pacific table is followed by a single Not available entry and no uaenorth column.
+  value: 'Data Zone Provisioned: no UAE or Saudi Arabia region listed (order-based reading of the flattened table).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: gpt-5.6-sol 2026-07-09 ✅ ✅ ✅ ✅ ✅ Not available
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-204
+  kind: capability
+  subject:
+    name: Regional Provisioned
+    type: feature
+  claim: In the Regional Provisioned Managed tables, uaenorth is marked available for gpt-4.1, the gpt-4o versions and others; the gpt-4.1 and gpt-4o 2024-08-06 rows show not available in southafricanorth.
+  value: 'Regional Provisioned, uaenorth: gpt-4.1, gpt-4o (three versions), gpt-5-mini, gpt-5.1, gpt-5.6-sol, gpt-6-sol, o1, o3-mini, o4-mini.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model Version southafricanorth uaenorth gpt-4.1 2025-04-14 - ✅ gpt-4o 2024-05-13 ✅ ✅ gpt-4o 2024-08-06 - ✅ gpt-4o 2024-11-20 - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-205
+  kind: capability
+  subject:
+    name: Global Batch
+    type: feature
+  claim: In the Global Batch tables the Middle East & Africa table has a southafricanorth column only; uaenorth is not listed for Global Batch.
+  value: 'Global Batch: no uaenorth, uaecentral or saudiarabiaeast column; only southafricanorth.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model Version southafricanorth gpt-4.1 2025-04-14 ✅ gpt-4.1-mini 2025-04-14 ✅ gpt-4.1-nano 2025-04-14 ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-206
+  kind: capability
+  subject:
+    name: Data Zone Batch
+    type: feature
+  claim: In the Data Zone Batch section the Europe table is followed by two Not available entries and no uaenorth column.
+  value: 'Data Zone Batch: no UAE or Saudi Arabia region listed (order-based reading of the flattened table).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: o4-mini 2025-04-16 ✅ ✅ ✅ ✅ ✅ Not available Not available Availability for other Foundry Models sold by Azure
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-207
+  kind: capability
+  subject:
+    name: Foundry Models from partners and community in Standard and Regional deployments
+    type: feature
+  claim: In the Standard/Regional section, the table for other Foundry Models sold by Azure shows Not available for all four areas, including Middle East & Africa.
+  value: 'Standard/Regional: no other Foundry Models sold by Azure are listed in any region, including uaenorth.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Middle East & Africa Not available Not available Not available Not available Global Provisioned Managed
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-208
+  kind: capability
+  subject:
+    name: Foundry Models data location by deployment type (region availability page)
+    type: feature
+  claim: 'The region availability page names four Azure geographies for data at rest: Americas, Europe, Asia Pacific, and Middle East and Africa; the deployment types page says only Azure geography without listing them.'
+  value: Data at rest stays in the designated Azure geography (Americas, Europe, Asia Pacific, Middle East and Africa). The page does not map the UAE or Saudi Arabia to a geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: data stored at rest remains in the designated Azure geography (Americas, Europe, Asia Pacific, and Middle East and Africa)
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-209
+  kind: capability
+  subject:
+    name: Foundry Models Standard and Regional deployment processing (region availability page)
+    type: feature
+  claim: The region availability page says Standard and Regional deployments process data in the region associated with the deployment; the deployment types page says processing may move between regions within the geography.
+  value: 'Standard/Regional: processed in the deployment region (region availability page). Disagrees in wording with F-AZ-112 on the deployment types page (within the geography, possibly between its regions).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Standard/Regional types: Processed in the region associated with your deployment (not available for batch deployments)'
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-210
+  kind: capability
+  subject:
+    name: Foundry Models Data Zone deployment processing (region availability page)
+    type: feature
+  claim: The region availability page names only the US, EU and Asia Pacific (APAC) as data zones; no Middle East data zone is named.
+  value: 'Data zones named: US, EU, APAC. No Middle East or Gulf data zone on this page.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Data Zone types: Processed anywhere within the Microsoft-specified data zone (US, EU, or Asia Pacific (APAC))'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-211
+  kind: capability
+  subject:
+    name: Foundry Models Data Zone Provisioned and Data Zone Batch zones
+    type: feature
+  claim: For Data Zone Provisioned and Data Zone Batch the region availability page names only the United States and European Union zones (APAC is named for Data Zone Standard only).
+  value: 'Data Zone Provisioned and Batch: US and EU zones only.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United States (data processed anywhere within the US) or European Union (data processed within any EU member nation).
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-212
+  kind: capability
+  subject:
+    name: Foundry Models Global deployment processing (region availability page)
+    type: feature
+  claim: The region availability page says Global deployment types might be processed in any Azure region where the model is deployed.
+  value: 'Global types: any Azure region where the model is deployed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Global types: Might be processed in any Azure region where the model is deployed'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-213
+  kind: capability
+  subject:
+    name: Foundry Models EU Data Zone
+    type: feature
+  claim: The deployment types page says the EU Data Zone follows the Azure EU Data Boundary, which can include EFTA countries.
+  value: EU Data Zone = Azure EU Data Boundary (can include Norway and Switzerland).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The EU Data Zone follows the Azure EU Data Boundary, which can include European Free Trade Association (EFTA) countries
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-214
+  kind: capability
+  subject:
+    name: Foundry Models APAC Data Zone
+    type: feature
+  claim: The deployment types page says the APAC Data Zone covers multiple Asia Pacific regions and does not list a Middle East zone.
+  value: 'APAC Data Zone: multiple Asia Pacific regions. Zones described: United States, European Union, Asia Pacific only.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The APAC Data Zone covers multiple Asia Pacific regions.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-215
+  kind: capability
+  subject:
+    name: Foundry Models US Data Zone
+    type: feature
+  claim: The deployment types page says the United States data zone processes data anywhere within the US.
+  value: 'US Data Zone: anywhere within the US.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'United States: The service processes data anywhere within the US.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-216
+  kind: capability
+  subject:
+    name: Foundry Models stored data features
+    type: feature
+  claim: Data stored by Foundry Models features (Files API, vector store, Responses API, Threads, stored completions) is stored at rest in the Foundry resource within the same geography as the resource.
+  value: Stored in the Foundry resource, in the customer tenant, same geography as the resource.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Is stored at rest in the Foundry resource in the customer's Azure tenant, within the same geography as the resource;
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-217
+  kind: capability
+  subject:
+    name: Foundry Models stateful entities
+    type: feature
+  claim: The data privacy page lists the Responses API, the Threads feature of the Assistants API and stored completions as features that automatically store data in the service.
+  value: Responses API, Assistants Threads and stored completions persist data; location follows the stored-data rule (same geography as the resource).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: or is automatically stored in connection with certain stateful entities such as the Responses API, the Threads feature of the Assistants API
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-218
+  kind: capability
+  subject:
+    name: Foundry Models customer-managed keys
+    type: feature
+  claim: Data stored by Foundry Models features is encrypted at rest by default and a customer-managed key is optional; some preview features may not support customer-managed keys.
+  value: Microsoft-managed keys by default; customer-managed key optional (not for every preview feature).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Is always encrypted at rest with Microsoft's AES-256-encryption by default, with the option of using a customer managed key
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-219
+  kind: capability
+  subject:
+    name: Foundry Models preview features
+    type: feature
+  claim: The data privacy page says models or features in preview might not support all of the stored-data conditions.
+  value: 'Preview models and features: stored-data conditions (geography, encryption, deletion) not guaranteed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Models or features in preview might not support all of the above conditions.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-220
+  kind: capability
+  subject:
+    name: Foundry Models fine-tuning
+    type: feature
+  claim: The data privacy page lists creating a fine-tuned model as a use of stored data, and says fine-tuned models are available exclusively to the customer whose data created them.
+  value: Fine-tuning data is stored data (same geography as the Foundry resource); fine-tuned models exclusive to the customer.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Fine-tuned models are exclusively available to the customer whose data was used to create the fine-tuned model
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-221
+  kind: capability
+  subject:
+    name: Foundry Models Responses API storage
+    type: feature
+  claim: The data privacy page says the Responses API does not support bring-your-own-data storage for its service-managed state.
+  value: 'Responses API state: service-managed storage only; no bring-your-own storage.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Responses API doesn't currently support bring-your-own-data storage for this service-managed state.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-222
+  kind: capability
+  subject:
+    name: Foundry Models GPT Realtime API
+    type: feature
+  claim: The data privacy page says the GPT Realtime API does not store input audio data.
+  value: 'GPT Realtime API: input audio not stored.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: GPT Realtime API for speech and audio doesn't store any input audio data.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-223
+  kind: capability
+  subject:
+    name: Foundry Models abuse monitoring data store
+    type: feature
+  claim: The abuse monitoring data store keeps prompts and generated content in the Azure geography where the customer Foundry resource is deployed.
+  value: 'Abuse monitoring store: customer resource geography, inside the Models sold by Azure service boundary.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: a customer's prompts and generated content are stored in the Azure geography where the customer's Foundry resource is deployed
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-224
+  kind: capability
+  subject:
+    name: Foundry Models abuse monitoring human review
+    type: feature
+  claim: The data privacy page names the location of human reviewers only for models deployed in the European Economic Area, where reviewers are located in the EEA; it gives no location for the UAE or Saudi Arabia.
+  value: Reviewer location stated for the EEA only; UAE and KSA not addressed on this page.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For Models sold by Azure deployed in the European Economic Area, the authorized Microsoft employees are located in the European Economic Area.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-225
+  kind: capability
+  subject:
+    name: Foundry Models abuse monitoring review method
+    type: feature
+  claim: Abuse monitoring review is automated by default (including by AI models), with human review as necessary.
+  value: Automated review by default; human review of flagged samples as necessary.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Review is conducted by automated means including by AI models such as LLMs by default, with additional reviews by human reviewers as necessary.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-226
+  kind: capability
+  subject:
+    name: Foundry Models modified abuse monitoring
+    type: feature
+  claim: For customers approved for modified abuse monitoring, the abuse monitoring data storage and human review process is not performed, although automated review may still be conducted.
+  value: 'Modified abuse monitoring (approval required): no abuse data store, no human review; automated review continues.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the data storage and human review process described above is not performed. However, automated review may still be conducted
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-227
+  kind: status
+  subject:
+    name: Foundry Models modified abuse monitoring
+    type: feature
+  claim: Modified abuse monitoring will no longer be available for models made available on or after 1 November 2026, from a date still to be announced.
+  value: Not available for models released from 1 November 2026 (start date to be announced; at least 30 days notice).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For models made available on or after November 1, 2026, Modified Abuse Monitoring will no longer be available
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-228
+  kind: capability
+  subject:
+    name: Foundry Models Azure OpenAI on your data
+    type: feature
+  claim: With the on your data feature the data remains in the data source and location the customer designates; no duplicate data store is created.
+  value: 'On your data: data stays in the customer-designated source and location.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The data remains stored in the data source and location you designate; Azure OpenAI does not create a duplicate data store.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-229
+  kind: capability
+  subject:
+    name: Foundry Agent Service
+    type: service
+  claim: The Agent Service supported regions table lists UAE North with Yes for the Responses API, agents, voice-based agents and private VNet; it has no row for UAE Central or Saudi Arabia East.
+  value: 'UAE North: Responses API Yes, Agents Yes, Voice-based agents Yes, Private VNet Yes. No UAE Central or Saudi Arabia East row.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/limits-quotas-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Switzerland West Yes Yes Yes Yes UAE North Yes Yes Yes Yes UK South Yes Yes Yes Yes
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-230
+  kind: capability
+  subject:
+    name: Foundry Agent Service Grounding with Bing Search
+    type: feature
+  claim: Grounding with Bing Search in a network-secured Agent Service setup is supported only in a listed set of regions, which includes UAE North.
+  value: UAE North is in the Bing grounding region list for private networking; Saudi Arabia East and UAE Central are not listed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/limits-quotas-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Only the following regions are supported: West Europe, Canada East, Switzerland North, Spain Central, UAE North, Korea Central'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-231
+  kind: capability
+  subject:
+    name: Foundry Agent Service private networking
+    type: feature
+  claim: With private networking, the Foundry resource must sit in the same region as its virtual network, while Cosmos DB, Foundry IQ and Storage may be in other regions.
+  value: 'Foundry resource and VNet: same region. Cosmos DB, Foundry IQ (Azure AI Search), Storage: may be in different regions.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/limits-quotas-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can deploy other Azure resources, such as Azure Cosmos DB, Foundry IQ (Azure AI Search), and Azure Storage, in different regions.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-232
+  kind: capability
+  subject:
+    name: Foundry Agent Service standard setup
+    type: feature
+  claim: Standard agent setup requires customer-owned Azure Storage, Foundry IQ and Azure Cosmos DB so that agent data stays in the customer Azure tenant.
+  value: 'Standard setup: BYO Storage, Foundry IQ, Cosmos DB; all agent data stays in the customer Azure tenant.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/environment-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Standard setups require you to Bring Your Own (BYO) resources so that all agent data stays in your Azure tenant.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-233
+  kind: capability
+  subject:
+    name: Foundry Agent Service standard setup storage
+    type: feature
+  claim: In standard setup, files go to BYO Azure Storage and vector stores to BYO Foundry IQ.
+  value: 'Files: Azure Storage (BYO). Vector stores: Foundry IQ (BYO Search).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Storage (BYO File Storage) Files uploaded by developers and end-users Foundry IQ (BYO Search) Vector stores created by the agent
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-234
+  kind: capability
+  subject:
+    name: Foundry Agent Service threads
+    type: feature
+  claim: In standard setup, messages, conversation history and agent metadata are stored in customer-owned Azure Cosmos DB.
+  value: 'Threads, conversation history and agent metadata: Azure Cosmos DB (BYO Thread Storage).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Cosmos DB (BYO Thread Storage) Messages, conversation history, and agent metadata
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-235
+  kind: capability
+  subject:
+    name: Foundry Agent Service standard setup data residency
+    type: feature
+  claim: The standard agent setup page says the customer keeps control of data residency, because agent state is stored in the customer own Azure resources.
+  value: 'Standard setup: customer controls data residency through the region of its own resources. The page names no country.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You maintain complete control over data residency and access.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-236
+  kind: capability
+  subject:
+    name: Foundry Agent Service basic setup
+    type: feature
+  claim: In basic setup, agent state is managed in the platform built-in storage; the page does not say where that storage is located.
+  value: 'Basic setup: platform-managed storage; location not stated on the page.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/environment-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Basic Setup: This setup is compatible with OpenAI Assistants and manages agent states using the platform''s built-in storage.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-237
+  kind: capability
+  subject:
+    name: Foundry Agent Service customer-managed keys
+    type: feature
+  claim: The setup comparison table shows customer-managed key support under the two Standard setup columns; the Basic column has no mark in the page text.
+  value: 'CMK: Standard setup (public or private networking); Basic setup not marked. Column reading is based on the flattened table.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/environment-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Support for Customer Managed Keys (CMK) ✅ ✅ Private Network Isolation (Bring your own virtual network)
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-238
+  kind: residency
+  subject:
+    name: Foundry Agent Service
+    type: service
+  claim: Foundry Agent Service is listed in UAE North and keeps agent data in customer-owned resources in standard setup; no page states the country of storage, processing or logs, and Saudi Arabia East is not listed.
+  value: 'UAE: available in UAE North; data facets unknown. KSA: not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/limits-quotas-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE North Yes Yes Yes Yes UK South Yes Yes Yes Yes West Central US
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Standard agent setup with customer-owned Azure Storage, Foundry IQ and Azure Cosmos DB; Foundry resource deployed in UAE North.
+    uae:
+      regions_available:
+      - UAE North
+      stored:
+        value: unknown
+        note: 'Open question: the page says agent data is stored in the customer Azure resources but not which country; is storage in the UAE when the BYO resources are in UAE regions?'
+        see_fact: F-AZ-232
+      processed:
+        value: unknown
+        note: 'Open question: where is agent and model processing done for a UAE North project? The page gives no processing location.'
+      logged:
+        value: unknown
+        note: 'Open question: where are Agent Service logs and traces held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: backup and DR location of the BYO resources and of platform state is not stated.'
+      support-access:
+        value: unknown
+        note: 'Open question: Microsoft support access to agent data is not addressed on these pages.'
+      cross_border_exceptions: []
+      controlling_setting: Region of the Foundry resource and of the BYO Storage, Foundry IQ and Cosmos DB resources
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: the Agent Service regions table has no Saudi Arabia East row.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for the UAE.'
+      cross_border_exceptions: []
+      controlling_setting: Region of the Foundry resource and BYO resources
+    evidence:
+      confidence: low
+      note: The regions table supports UAE North availability only. Storage rests with customer-owned resources whose region is the customer choice; no facet is stated as in-country by a page.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-239
+  kind: capability
+  subject:
+    name: Foundry IQ
+    type: service
+  claim: The Foundry IQ (Azure AI Search) region support page lists UAE North in its Middle East table, with Israel Central and Qatar Central; Saudi Arabia East and UAE Central are not listed.
+  value: 'Middle East table: Israel Central, Qatar Central, UAE North. No UAE Central or Saudi Arabia East row.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Israel Central 1 ✅ Qatar Central 1 ✅ ✅ ✅ ✅ UAE North 2 ✅ ✅ ✅ ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-240
+  kind: limit
+  subject:
+    name: Foundry IQ
+    type: service
+  claim: The footnote attached to UAE North in the Middle East table says the region is in high demand, which prevents the creation of new Dedicated Foundry IQ services.
+  value: 'UAE North: new Dedicated Foundry IQ services cannot be created (footnote 2; superscript attribution read from the flattened table). Choose a different region for a Dedicated service.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 2 This region is in high demand, which prevents the creation of new Dedicated Foundry IQ services.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-241
+  kind: capability
+  subject:
+    name: Foundry IQ confidential computing
+    type: feature
+  claim: Confidential computing for Foundry IQ is available in a listed set of regions that includes UAE North.
+  value: Confidential computing available in UAE North (not listed for UAE Central or Saudi Arabia East).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Norway East, South Africa North, Spain Central, Switzerland North, UAE North, UK South, and West Europe.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-242
+  kind: limit
+  subject:
+    name: Foundry IQ confidential computing
+    type: feature
+  claim: Confidential computing disables or restricts agentic retrieval, semantic ranker, query rewrite and skillset execution.
+  value: Confidential computing restricts agentic retrieval, semantic ranker, query rewrite, skillset execution.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Confidential computing disables or restricts certain features, including agentic retrieval, semantic ranker, query rewrite, and skillset execution.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-243
+  kind: capability
+  subject:
+    name: Azure Speech
+    type: service
+  claim: Azure Speech stores and processes speech data in the region where the customer creates the resource.
+  value: Speech data stored and processed in the resource region (Voice Live is an exception).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Speech stores and processes speech data in the region where you create your resource.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-244
+  kind: capability
+  subject:
+    name: Azure Speech Voice Live
+    type: feature
+  claim: 'Voice Live is an exception to in-region speech processing: speech recognition, HD voice synthesis and LLM inference have separate processing scopes and processing can occur outside the resource region.'
+  value: 'Voice Live: processing may occur outside the resource region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Voice Live is an exception: speech recognition, HD voice synthesis, and LLM inference have separate processing scopes. Processing can occur outside your resource region.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-245
+  kind: capability
+  subject:
+    name: Azure Speech
+    type: service
+  claim: The Azure Speech regions table lists UAE North (uaenorth) under the Middle East geography, next to Qatar Central; Saudi Arabia East and UAE Central are not listed.
+  value: 'UAE North: listed Azure Speech region. UAE Central and Saudi Arabia East: not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Middle East UAE North uaenorth South America Brazil South brazilsouth
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-246
+  kind: capability
+  subject:
+    name: Azure Speech Voice Live
+    type: feature
+  claim: In the Voice Live table, uaenorth shows Global processing scope for HD voices and mai-transcribe-2 and no mai-transcribe-2-streaming.
+  value: 'Voice Live, UAE North: HD voices Global, mai-transcribe-2 Global, mai-transcribe-2-streaming (preview) not available.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: switzerlandnorth Data zone Data zone - uaenorth Global Global - uksouth Global Global -
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-247
+  kind: capability
+  subject:
+    name: Guardrails in Microsoft Foundry
+    type: feature
+  claim: 'Guardrails follow the model or agent deployment configuration: regional deployments keep Guardrails processing in-region and global deployments use global processing.'
+  value: Guardrails processing scope follows the deployment type (regional = in-region; global = global).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Guardrails follow the model or agent deployment configuration: regional deployments keep Guardrails processing in-region, while global deployments use global processing.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-248
+  kind: capability
+  subject:
+    name: Guardrails in Microsoft Foundry
+    type: feature
+  claim: In the Guardrails in Foundry table, uaenorth shows content harms, prompt shields and protected material available and groundedness not available.
+  value: 'Foundry Guardrails, UAE North: content harms, prompt shields, protected material, task adherence, content provenance detection, block lists, PII available; groundedness not.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Guardrail southafricanorth uaenorth Content harms ✅ ✅ Prompt shields ✅ ✅ Protected material ✅ ✅ Groundedness - -
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-249
+  kind: limit
+  subject:
+    name: Guardrails Task Adherence
+    type: feature
+  claim: Task Adherence is marked as available only in Global, US Datazone and EU Datazone deployments, although the table marks uaenorth available.
+  value: 'Task Adherence: Global, US Datazone, EU Datazone deployments only (footnote), so not in a UAE regional deployment.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: PII ✅ ✅ *Only available in Global, US Datazone, and EU Datazone deployments.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-250
+  kind: capability
+  subject:
+    name: Azure AI Content Safety
+    type: service
+  claim: When using Azure AI Content Safety directly, the customer creates the resource in the region where data should be processed, and features that support regional processing stay in that region.
+  value: 'Direct Content Safety: processing in the resource region for features that support regional processing.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: create the resource in the region where you want data processed. Features that support regional processing remain within that region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-251
+  kind: capability
+  subject:
+    name: Azure AI Content Safety
+    type: service
+  claim: Some Content Safety features require global or data zone routing; customer data for those might be processed outside the resource region.
+  value: Some features may route and process data outside the resource region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: you can enable them in any supported Azure AI Content Safety region, customer data might be routed to and processed outside the resource's region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-252
+  kind: capability
+  subject:
+    name: Azure AI Content Safety
+    type: service
+  claim: In the direct Azure AI Content Safety table, uaenorth shows text and image content harms, prompt shields and protected material available and not available in southafricanorth; groundedness and task adherence not available.
+  value: 'Content Safety direct, UAE North: content harms text and image, prompt shields, protected material, content provenance detection available; groundedness and task adherence not.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Guardrail southafricanorth uaenorth Content harms text - ✅ Content harms image - ✅ Prompt shields - ✅ Protected material - ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-253
+  kind: capability
+  subject:
+    name: Azure Translator global endpoint
+    type: feature
+  claim: The Translator global endpoint processes requests in the closest available datacenter and a failure might move processing outside the originating geography.
+  value: 'Global endpoint: closest datacenter; may be processed outside the originating geography on failure.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/translator/region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Global: api.cognitive.microsofttranslator.com Closest available datacenter. If a datacenter failure occurs, the request might be processed outside the originating geography.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-254
+  kind: capability
+  subject:
+    name: Azure Translator geography endpoints
+    type: feature
+  claim: The Translator endpoint table lists geography endpoints for the Americas, Asia Pacific, Europe and Switzerland only; no Middle East endpoint is listed.
+  value: 'Geography endpoints: Americas (East US 2, West US 2), Asia Pacific (Japan East, Southeast Asia), Europe (France Central, West Europe), Switzerland. No Middle East endpoint.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/translator/region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Americas: api-nam.cognitive.microsofttranslator.com East US 2 or West US 2. Asia Pacific: api-apc.cognitive.microsofttranslator.com Japan East or Southeast Asia.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-255
+  kind: capability
+  subject:
+    name: Azure Document Translation
+    type: feature
+  claim: The region where the Translator resource is created determines where document content is processed and temporarily stored during translation.
+  value: 'Document Translation: processed and temporarily stored in the resource region; Global resources use the closest datacenter.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/translator/region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The region where you create the Translator resource determines where document content is processed and temporarily stored during translation.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-256
+  kind: capability
+  subject:
+    name: Azure Translator LLM-based translation
+    type: feature
+  claim: For LLM-based translation in Foundry, regional deployments process data in the deployment region, data zone deployments within the data zone and global deployments in any region where the model is deployed.
+  value: LLM-based translation follows the Foundry deployment type; regional = deployment region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/translator/region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Regional deployments process data in the deployment region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-257
+  kind: capability
+  subject:
+    name: Azure Document Intelligence
+    type: service
+  claim: Document Intelligence processes incoming data in the same region where the resource was created.
+  value: Processing in the resource region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/document-intelligence/data-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The incoming data is processed in the same region where the Document Intelligence resource was created.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-258
+  kind: capability
+  subject:
+    name: Azure Document Intelligence
+    type: service
+  claim: Document Intelligence stores submitted data and extracted results temporarily in Azure Storage in the same region, shared by all customers in that region with logical isolation.
+  value: Temporary storage in the resource region (shared, logically isolated).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/document-intelligence/data-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the data and extracted results are stored temporarily in Azure Storage in the same region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-259
+  kind: capability
+  subject:
+    name: Azure Document Intelligence custom models
+    type: feature
+  claim: Trained custom models are stored in Azure Storage in the same region and logically isolated by subscription and credentials; training data stays in the customer own blob storage.
+  value: Custom models stored in the resource region; training data in the customer blob storage.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/document-intelligence/data-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The trained custom models are stored in Azure storage in the same region and logically isolated with their Azure subscription and API credentials.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-260
+  kind: capability
+  subject:
+    name: Azure Document Intelligence
+    type: service
+  claim: Document Intelligence keeps submitted input data and analyze results for 24 hours after an analysis completes, then deletes them automatically.
+  value: 'Retention: 24 hours after the analysis completes.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/document-intelligence/data-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The service stores submitted input data and analyze results for 24 hours after an analysis operation completes.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-261
+  kind: capability
+  subject:
+    name: Azure Language encryption
+    type: feature
+  claim: Azure Language encrypts all content, including customer data, at rest.
+  value: Encrypted at rest; the page does not mention customer-managed keys.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/language-service/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Language encrypts all content, including customer data, at rest.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-262
+  kind: capability
+  subject:
+    name: Azure Language
+    type: service
+  claim: Data sent in synchronous or asynchronous Language calls may be temporarily stored for up to 48 hours and is then purged.
+  value: Temporary storage up to 48 hours, then purged; encrypted.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/language-service/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data sent in synchronous or asynchronous calls may be temporarily stored by Language for up to 48 hours only
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-263
+  kind: capability
+  subject:
+    name: Azure Language custom question answering
+    type: feature
+  claim: The Azure Language region support page lists UAE North for custom question answering with both authoring and prediction marked.
+  value: 'Custom question answering: UAE North, authoring and prediction. UAE Central and Saudi Arabia East not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/concepts/regional-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: SwitzerlandWest ✓ ✓ UaeNorth ✓ ✓ UKSouth ✓ ✓
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-264
+  kind: capability
+  subject:
+    name: Azure Language conversational language understanding
+    type: feature
+  claim: The Azure Language region support page lists UAE North for conversational language understanding, custom NER and custom text classification with one mark; the authoring or prediction column is not resolvable in the page text.
+  value: 'UAE North listed (one mark: authoring-only or prediction-only, not resolvable from the flattened table).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/concepts/regional-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: SwitzerlandNorth ✓ ✓ UAENorth ✓ UKSouth ✓ ✓ UKWest ✓
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-265
+  kind: capability
+  subject:
+    name: Azure Language
+    type: service
+  claim: The Azure Language region support page repeats that Language does not store or process customer data outside the region where the service instance is deployed.
+  value: Same rule as the data privacy page (b3-77).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/language-service/concepts/regional-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Note Language doesn't store or process customer data outside the region you deploy the service instance in.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-266
+  kind: residency
+  subject:
+    name: Foundry Models Standard and Regional Provisioned deployments
+    type: feature
+  claim: Standard and Regional Provisioned Foundry Models deployments are listed for UAE North; the two Microsoft pages describe the processing scope differently, so country-level storage and processing stay open.
+  value: UAE North listed (embeddings and whisper for Standard; GPT and o-series for Regional Provisioned). Data location facets unknown; Saudi Arabia East not listed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Standard/Regional For Standard/Regional deployments, Azure OpenAI processes prompts and responses in the region associated with your deployment.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Standard or Regional Provisioned deployment of a Foundry Model in UAE North (the model types in b3-15 and b3-20).
+    uae:
+      regions_available:
+      - UAE North
+      stored:
+        value: unknown
+        note: 'Open question: data at rest stays in the designated Azure geography; the availability page lists the geography as Middle East and Africa, while the regions list gives geography UAE (F-AZ-095). Which applies to stored data?'
+        see_fact: F-AZ-208
+      processed:
+        value: unknown
+        note: 'Open question: the availability page says processing is in the deployment region, the deployment types page says within the geography and possibly between regions. Does a UAE North deployment stay in UAE North?'
+        see_fact: F-AZ-209
+      logged:
+        value: unknown
+        note: 'Open question: the abuse monitoring store is in the geography of the Foundry resource; same geography question as for stored data.'
+        see_fact: F-AZ-223
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: no page read states backup or DR location for Foundry Models data.'
+      support-access:
+        value: unknown
+        note: 'Open question: human reviewer location is stated for the EEA only.'
+        see_fact: F-AZ-224
+      cross_border_exceptions: []
+      controlling_setting: Deployment type (Standard or Regional Provisioned) and the region of the Foundry resource
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is a Foundry Models Standard or Regional deployment offered in a Saudi Arabia East deployment, and where is data at rest held? No page read lists a Saudi Arabia region for it.'
+      processed:
+        value: unknown
+        note: 'Open question: is a Foundry Models Standard or Regional deployment offered in a Saudi Arabia East deployment, and where is processing held? No page read lists a Saudi Arabia region for it.'
+      logged:
+        value: unknown
+        note: 'Open question: is a Foundry Models Standard or Regional deployment offered in a Saudi Arabia East deployment, and where is logging held? No page read lists a Saudi Arabia region for it.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: is a Foundry Models Standard or Regional deployment offered in a Saudi Arabia East deployment, and where is backup or DR data held? No page read lists a Saudi Arabia region for it.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Region chosen at deployment
+    evidence:
+      confidence: low
+      note: UAE North availability is supported by the region tables. The two Microsoft pages word the processing scope differently and name different geography groupings, so no facet is set to in-country.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-267
+  kind: residency
+  subject:
+    name: Foundry Models Global deployments
+    type: feature
+  claim: Global Foundry Models deployments might process prompts and responses in any Azure region where the model is deployed, so processing is not held in the UAE or Saudi Arabia.
+  value: 'Global types: processing may leave the country; data at rest in the designated geography.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For Global deployments, prompts and responses can be processed in any Azure region where the model is deployed.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Global Standard or Global Provisioned deployment of a Foundry Model in UAE North.
+    uae:
+      regions_available:
+      - UAE North
+      stored:
+        value: unknown
+        note: 'Open question: data at rest stays in the designated geography, which the availability page lists as Middle East and Africa and the regions list as UAE (F-AZ-095).'
+        see_fact: F-AZ-208
+      processed:
+        value: leaves-the-country
+        note: Global types might be processed in any Azure region where the model is deployed, so processing is not held in the UAE.
+        see_fact: F-AZ-212
+      logged:
+        value: unknown
+        note: 'Open question: the abuse monitoring store follows the resource geography; see stored.'
+        see_fact: F-AZ-223
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: no backup or DR location stated.'
+      support-access:
+        value: unknown
+        note: 'Open question: reviewer location stated for the EEA only.'
+        see_fact: F-AZ-224
+      cross_border_exceptions: []
+      controlling_setting: 'Deployment type: choose Standard or Regional Provisioned instead of Global'
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is a Foundry Models Global deployment offered in a Saudi Arabia East deployment, and where is data at rest held? No page read lists a Saudi Arabia region for it.'
+      processed:
+        value: unknown
+        note: 'Open question: is a Foundry Models Global deployment offered in a Saudi Arabia East deployment, and where is processing held? No page read lists a Saudi Arabia region for it.'
+      logged:
+        value: unknown
+        note: 'Open question: is a Foundry Models Global deployment offered in a Saudi Arabia East deployment, and where is logging held? No page read lists a Saudi Arabia region for it.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: is a Foundry Models Global deployment offered in a Saudi Arabia East deployment, and where is backup or DR data held? No page read lists a Saudi Arabia region for it.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Region chosen at deployment
+    evidence:
+      confidence: medium
+      note: The processing statement is explicit that Global types can process in any Azure region where the model is deployed; "might" means it is permitted, not that it always happens. Other facets unestablished.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-268
+  kind: residency
+  subject:
+    name: Azure Speech
+    type: service
+  claim: Standard Azure Speech stores and processes speech data in the region where the resource is created, so a UAE North resource keeps it in UAE North; Voice Live is an exception.
+  value: 'UAE North resource: stored and processed in region, Voice Live excepted. KSA: not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Note Azure Speech stores and processes speech data in the region where you create your resource.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Standard Azure Speech resource created in UAE North; Voice Live not used.
+    uae:
+      regions_available:
+      - UAE North
+      stored:
+        value: in-country
+        note: The page says speech data is stored in the region where the resource is created; UAE North is in the UAE per F-AZ-095 (inferred from that record, not from this page).
+        see_fact: F-AZ-095
+      processed:
+        value: in-country-with-exceptions
+        note: Processed in the resource region, except Voice Live, whose processing can occur outside the region (Global scope for UAE North).
+        see_fact: F-AZ-244
+      logged:
+        value: unknown
+        note: 'Open question: where are Speech service logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: backup or DR location of stored speech data is not stated.'
+      support-access:
+        value: unknown
+        note: 'Open question: Microsoft support access to speech data is not addressed on this page.'
+      cross_border_exceptions:
+      - facet: processed
+        what: Voice Live speech recognition, HD voice synthesis and LLM inference
+        destination: Outside the resource region; Global scope shown for UAE North HD voices and mai-transcribe-2
+        controlling_setting: Do not use Voice Live, or use a deployment scope that stays in region
+      controlling_setting: Region of the Speech resource
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is Azure Speech offered in a Saudi Arabia East deployment, and where is data at rest held? No page read lists a Saudi Arabia region for it.'
+      processed:
+        value: unknown
+        note: 'Open question: is Azure Speech offered in a Saudi Arabia East deployment, and where is processing held? No page read lists a Saudi Arabia region for it.'
+      logged:
+        value: unknown
+        note: 'Open question: is Azure Speech offered in a Saudi Arabia East deployment, and where is logging held? No page read lists a Saudi Arabia region for it.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: is Azure Speech offered in a Saudi Arabia East deployment, and where is backup or DR data held? No page read lists a Saudi Arabia region for it.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Region chosen at deployment
+    evidence:
+      confidence: medium
+      note: Stored and processed rest on the region statement (this page) plus the region-to-country mapping in F-AZ-095. Logging, DR and support unknown. UAE North presence confirmed in the geographies table.
+- id: F-AZ-269
+  kind: residency
+  subject:
+    name: Azure AI Content Safety
+    type: service
+  claim: A UAE North Content Safety resource keeps regionally supported features in region, while features that need global or data zone routing might be processed outside it.
+  value: 'UAE North: processing in region for regional features; some features may route out. KSA: not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When you use Azure AI Content Safety directly, create the resource in the region where you want data processed.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Azure AI Content Safety resource created in UAE North and used directly.
+    uae:
+      regions_available:
+      - UAE North
+      stored:
+        value: unknown
+        note: 'Open question: the page does not say whether Content Safety stores submitted content.'
+      processed:
+        value: in-country-with-exceptions
+        note: Features that support regional processing stay in the resource region (UAE North, F-AZ-095); some features need global or data zone routing and might be processed outside it.
+        see_fact: F-AZ-095
+      logged:
+        value: unknown
+        note: 'Open question: log location is not stated.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: backup or DR not stated.'
+      support-access:
+        value: unknown
+        note: 'Open question: support access not addressed.'
+      cross_border_exceptions:
+      - facet: processed
+        what: Features that require global or data zone routing
+        destination: Outside the resource region
+        controlling_setting: Which Content Safety features are enabled
+      controlling_setting: Resource region and which features are enabled
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is Azure AI Content Safety offered in a Saudi Arabia East deployment, and where is data at rest held? No page read lists a Saudi Arabia region for it.'
+      processed:
+        value: unknown
+        note: 'Open question: is Azure AI Content Safety offered in a Saudi Arabia East deployment, and where is processing held? No page read lists a Saudi Arabia region for it.'
+      logged:
+        value: unknown
+        note: 'Open question: is Azure AI Content Safety offered in a Saudi Arabia East deployment, and where is logging held? No page read lists a Saudi Arabia region for it.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: is Azure AI Content Safety offered in a Saudi Arabia East deployment, and where is backup or DR data held? No page read lists a Saudi Arabia region for it.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Region chosen at deployment
+    evidence:
+      confidence: low
+      note: The page gives a general processing rule and a UAE North feature table; it does not name which UAE North features need global routing.
+- id: F-AZ-270
+  kind: residency
+  subject:
+    name: Azure Language
+    type: service
+  claim: Azure Language does not store or process customer data outside the region where the instance is deployed, so a UAE North instance keeps both in UAE North.
+  value: 'UAE North instance: stored and processed in region. KSA: not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/language-service/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Language doesn't store or process customer data outside the region where the customer deploys the service instance.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Azure Language resource deployed in UAE North.
+    uae:
+      regions_available:
+      - UAE North
+      stored:
+        value: in-country
+        note: Language does not store customer data outside the deployment region; UAE North is in the UAE per F-AZ-095 (inferred from that record).
+        see_fact: F-AZ-095
+      processed:
+        value: in-country
+        note: Language does not process customer data outside the deployment region; same inference through F-AZ-095.
+        see_fact: F-AZ-095
+      logged:
+        value: unknown
+        note: 'Open question: the page mentions aggregate telemetry but not where it is held.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: backup or DR location is not stated.'
+      support-access:
+        value: unknown
+        note: 'Open question: the page says authorised on-call engineers can access temporarily stored data for debugging, but not from which country.'
+      cross_border_exceptions: []
+      controlling_setting: Region of the Language resource
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is Azure Language offered in a Saudi Arabia East deployment, and where is data at rest held? No page read lists a Saudi Arabia region for it.'
+      processed:
+        value: unknown
+        note: 'Open question: is Azure Language offered in a Saudi Arabia East deployment, and where is processing held? No page read lists a Saudi Arabia region for it.'
+      logged:
+        value: unknown
+        note: 'Open question: is Azure Language offered in a Saudi Arabia East deployment, and where is logging held? No page read lists a Saudi Arabia region for it.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: is Azure Language offered in a Saudi Arabia East deployment, and where is backup or DR data held? No page read lists a Saudi Arabia region for it.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Region chosen at deployment
+    evidence:
+      confidence: medium
+      note: Stored and processed rest on the explicit in-region statement plus the region-to-country mapping in F-AZ-095. UAE North support is listed for several Language capabilities (b3-79, b3-80), not all.
+- id: F-AZ-271
+  kind: capability
+  subject:
+    name: Microsoft Foundry projects
+    type: service
+  claim: The Foundry feature availability page lists UAE North among the Azure regions where a Foundry project can be created; Saudi Arabia East and UAE Central are not in the list.
+  value: Foundry project regions include UAE North; no UAE Central or Saudi Arabia East entry.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/reference/region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Sweden Central Switzerland North UAE North UK South West Europe West US
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-272
+  kind: status
+  subject:
+    name: Microsoft Foundry projects
+    type: service
+  claim: The Foundry region list is described by the page as a documentation snapshot, to be checked against service-specific pages before production.
+  value: Region list is a snapshot; verify per service before rollout.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/reference/region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The region list in this article is a documentation snapshot.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-273
+  kind: capability
+  subject:
+    name: Codestral-2501
+    type: model
+  claim: 'In the Global Standard tables of the Foundry Models from partners and community page, the Middle East & Africa table lists six models for uaenorth: Codestral-2501, Llama-4-Scout-17B-16E-Instruct, Ministral-3B, Mistral-large, mistral-medium-2505, mistral-small-2503; no Claude model appears in it.'
+  value: 'Partner models in UAE North (Global Standard): Codestral-2501, Llama-4-Scout-17B-16E-Instruct, Ministral-3B, Mistral-large, mistral-medium-2505, mistral-small-2503.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model Version southafricanorth uaenorth Codestral-2501 2 ✅ ✅ Llama-4-Scout-17B-16E-Instruct 1 ✅ ✅ Ministral-3B 1 ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-274
+  kind: status
+  subject:
+    name: Foundry Models from partners and community
+    type: service
+  claim: Models from partners and community that are not sold by Azure are Non-Microsoft Products under the Product Terms.
+  value: Partner and community models are Non-Microsoft Products (not sold by Azure).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Models from partners and community that are not sold by Azure are Non-Microsoft Products under the Product Terms.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-275
+  kind: capability
+  subject:
+    name: Foundry fine-tuning Global training
+    type: feature
+  claim: Global training for fine-tuning does not offer data residency.
+  value: 'Global Managed Training: no data residency.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Global training provides more affordable training per token, but doesn't offer data residency.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-276
+  kind: limit
+  subject:
+    name: Foundry fine-tuning Global Managed Training in UAE North
+    type: feature
+  claim: UAE North supports Global Managed Training only for Qwen3.6-35B-A3B, Qwen3.8-27B, Muse-Glimmer-30B and gpt-oss-120b.
+  value: 'UAE North project region: Global Managed Training for four listed models only (no data residency for Global training).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE North supports Global Managed Training only for Qwen3.6-35B-A3B, Qwen3.8-27B, Muse-Glimmer-30B, and gpt-oss-120b.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-277
+  kind: capability
+  subject:
+    name: Foundry fine-tuning project regions
+    type: feature
+  claim: The fine-tuning supported regions table lists UAE North as a Foundry project region with Managed Training (footnote 4 restriction) and Programmed Training (preview) marked.
+  value: 'UAE North: Managed Training (restricted by footnote 4), Programmed Training (preview) marked. Saudi Arabia East and UAE Central not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Switzerland West ✅1 ❌ UAE North ✅4 ✅ UK South ✅ ✅ West Europe ✅1 ❌
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-278
+  kind: capability
+  subject:
+    name: Foundry fine-tuned model Standard deployment regions
+    type: feature
+  claim: The Supported Standard deployment regions table for fine-tuned models lists East US 2, North Central US and Sweden Central only; UAE North is not listed.
+  value: 'Standard deployment of fine-tuned models: East US 2, North Central US, Sweden Central (no UAE or Saudi region).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model ID East US 2 North Central US Sweden Central gpt-4o-mini ❌ ✅ ✅
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-279
+  kind: capability
+  subject:
+    name: Microsoft Foundry data at rest
+    type: service
+  claim: The Foundry architecture page says Foundry stores all data at rest in the designated Azure geography.
+  value: 'Data at rest: designated Azure geography (the page does not name geographies).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Foundry stores all data at rest in the designated Azure geography.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-280
+  kind: capability
+  subject:
+    name: Microsoft Foundry inferencing data
+    type: service
+  claim: The architecture page says data zone deployments stay within the US or EU zone and standard or regional deployments process in the deployment region.
+  value: 'Data zones named: US and EU (no Middle East). Standard/regional: deployment region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: data zone deployments stay within the US or EU zone, and standard or regional deployments process in the deployment region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-281
+  kind: capability
+  subject:
+    name: Foundry Models Standard and Regional Provisioned processing (architecture page)
+    type: feature
+  claim: The architecture page table gives the data processing of Standard and Regional Provisioned deployments as a single region, which is narrower than the geography wording on the deployment types page.
+  value: 'Standard and Regional Provisioned: single region (architecture page); geography with possible inter-region movement (F-AZ-112).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Standard Single region Pay-per-token Regional Provisioned Single region Hourly reserved capacity
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-282
+  kind: capability
+  subject:
+    name: Microsoft Foundry failover
+    type: service
+  claim: Foundry does not support automatic cross-region failover; multi-region availability needs separate Foundry resources in each region.
+  value: No automatic cross-region failover.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Foundry doesn't support automatic cross-region failover.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-283
+  kind: capability
+  subject:
+    name: Foundry Agent Service basic setup storage
+    type: feature
+  claim: With the basic agent setup, threads, messages and files are stored in Microsoft-managed multitenant storage with logical separation; the page does not give a location.
+  value: 'Basic setup: Microsoft-managed multitenant storage; location not stated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/concepts/architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: With the basic agent setup, the Agent service stores threads, messages, and files in Microsoft-managed multitenant storage, with logical separation.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-284
+  kind: capability
+  subject:
+    name: Microsoft Foundry customer-managed keys
+    type: feature
+  claim: Customer-managed key encryption in Foundry applies to data at rest in the resource associated storage accounts, including project artifacts, uploaded files and evaluation data.
+  value: 'CMK scope: associated storage accounts (project artifacts, uploaded files, evaluation data).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/concepts/encryption-keys-portal
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: CMK encryption applies to data at rest in the Foundry resource's associated storage accounts, including project artifacts, uploaded files, and evaluation data.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-285
+  kind: limit
+  subject:
+    name: Microsoft Foundry customer-managed keys
+    type: feature
+  claim: The key store and the Foundry resource must be deployed in the same Azure region.
+  value: Key Vault or Managed HSM must be in the same region as the Foundry resource.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/foundry/concepts/encryption-keys-portal
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Deploy the key store and the Foundry resource in the same Azure region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-286
+  kind: capability
+  subject:
+    name: Foundry IQ (Azure AI Search)
+    type: service
+  claim: The Foundry IQ (Azure AI Search) supported-regions page lists UAE North, and no Saudi Arabia East row, in its Middle East table.
+  value: UAE North listed (Middle East table); Saudi Arabia East not listed; UAE Central not listed
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Qatar Central 1 ✅ ✅ ✅ ✅ UAE North 2 ✅ ✅ ✅ ✅ ✅
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Checkmark columns (AI enrichment, agentic retrieval, Microsoft Retriever, auto initial pass, semantic ranker, serverless, availability zones, query rewrite) cannot be mapped to the five marks in the page text. Not verified: the support check says does-not-support.'
+- id: F-AZ-287
+  kind: status
+  subject:
+    name: Foundry IQ (Azure AI Search)
+    type: service
+  claim: In the Middle East table, UAE North carries a footnote saying high demand prevents creation of new Dedicated Foundry IQ services in that region.
+  value: 'UAE North: new Dedicated Foundry IQ services cannot be created (high demand, per footnote)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This region is in high demand, which prevents the creation of new Dedicated Foundry IQ services.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'The footnote number 2 is attached to UAE North in the Middle East table; the same text appears under other tables with other numbers. Not verified: the support check says does-not-support.'
+- id: F-AZ-288
+  kind: capability
+  subject:
+    name: Foundry IQ (Azure AI Search)
+    type: service
+  claim: The page lists UAE North among the regions where confidential computing for Foundry IQ (Azure AI Search) is available; Saudi Arabia East is not listed.
+  value: Confidential computing listed for UAE North; not listed for Saudi Arabia East
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-region-support
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Norway East, South Africa North, Spain Central, Switzerland North, UAE North, UK South, and West Europe.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-289
+  kind: capability
+  subject:
+    name: Microsoft Sentinel
+    type: service
+  claim: The Microsoft Sentinel supported-regions table has a UAE row listing UAE Central and UAE North, and no Saudi Arabia row.
+  value: UAE Central and UAE North listed; Saudi Arabia East not listed
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/sentinel/geographical-availability-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE • UAE Central • UAE North • UAE North • UAE Central • UAE North
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'The table has three columns (SIEM supported region, data lake separate onboarding, data lake built-in lake tier); the bullets cannot be mapped to columns in the page text. The Qatar row reads Qatar Central, Not supported, Not supported. Not verified: the support check says does-not-support.'
+- id: F-AZ-290
+  kind: residency
+  subject:
+    name: Microsoft Sentinel
+    type: service
+  claim: Microsoft Sentinel stores customer data in the same region as the associated Log Analytics workspace.
+  value: Stored in the Log Analytics workspace region; for the UAE this is in-country when the workspace is in a UAE region
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/sentinel/geographical-availability-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Sentinel stores data used by the service, including customer data, in the same region as the associated Azure Log Analytics workspace.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal (Defender portal onboarding changes where processed and configuration data go).
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: in-country
+        note: Stored in the workspace region; in-country only if the workspace is in UAE North or UAE Central (region-to-country mapping rests on the regions list, not on this page).
+      processed:
+        value: unknown
+        note: 'See b4-sentinel-res-02: the page says processing for workspaces outside Europe and Israel is in a US region.'
+        see_fact: F-AZ-291
+      logged:
+        value: unknown
+        note: 'Open question: where are Sentinel service logs and audit data held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: does the page say where Sentinel keeps backups or DR copies?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support staff reach Sentinel data?'
+      cross_border_exceptions: []
+      controlling_setting: Log Analytics workspace region
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: the supported-regions table has no Saudi Arabia row, so is Sentinel offered on a Saudi Arabia East workspace?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored; see b4-sentinel-res-02 for the general processing rule.'
+        see_fact: F-AZ-291
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: Log Analytics workspace region
+    evidence:
+      confidence: medium
+      note: Stored facet rests on the excerpt plus the assumption that UAE North and UAE Central are UAE regions (regions list). Processing is in the sibling record.
+- id: F-AZ-291
+  kind: residency
+  subject:
+    name: Microsoft Sentinel
+    type: service
+  claim: Microsoft Sentinel processes customer data in a US region for Log Analytics workspaces located outside Europe and Israel.
+  value: Processed in a US region for workspaces in locations other than Europe and Israel (this includes UAE workspaces by the page rule)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/sentinel/geographical-availability-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For workspaces located in any other location, Microsoft Sentinel processes customer data in a US region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal.
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: unknown
+        note: 'See b4-sentinel-res-01: stored in the workspace region.'
+        see_fact: F-AZ-290
+      processed:
+        value: leaves-the-country
+        note: The page names Europe and Israel as the only in-geography processing locations; any other workspace location is processed in a US region. The UAE is not named, so this applies the general rule.
+      logged:
+        value: unknown
+        note: 'Open question: where are Sentinel service logs held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where does Sentinel keep backups or DR copies?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support staff reach Sentinel data?'
+      cross_border_exceptions:
+      - facet: processed
+        what: Customer data processed by Sentinel
+        destination: A US region
+        controlling_setting: none
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: no Saudi Arabia row in the supported-regions table; see b4-sentinel-res-01.'
+        see_fact: F-AZ-290
+      processed:
+        value: unknown
+        note: 'Open question: the general rule would send a Saudi workspace to a US region, but the page does not show Sentinel is offered for Saudi Arabia East.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: Processed facet for the UAE applies the page general rule to a location the page does not name.
+- id: F-AZ-292
+  kind: capability
+  subject:
+    name: Azure Monitor Logs
+    type: service
+  claim: The workspace replication page lists a Middle East region group in which Qatar Central, UAE Central and UAE North are both primary and secondary regions; Saudi Arabia East is not listed.
+  value: 'Middle East group: Qatar Central, UAE Central, UAE North; Saudi Arabia East not listed'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-replication
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Middle East Qatar Central UAE Central UAE North Qatar Central UAE Central UAE North
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-293
+  kind: residency
+  subject:
+    name: Azure Monitor Logs
+    type: service
+  claim: With workspace replication, Azure Monitor processes and stores logs in the primary and secondary regions that the customer chooses.
+  value: Logs stored and processed in the customer-chosen primary and secondary regions; the Middle East group allows a Qatar Central secondary for a UAE primary
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-replication
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Monitor processes and stores logs in the primary and secondary regions that you choose.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Log Analytics workspace in UAE North or UAE Central with workspace replication to a secondary region in the Middle East region group.
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: in-country
+        note: Stored in the chosen primary region; in-country if the primary is a UAE region (region-to-country mapping rests on the regions list).
+      processed:
+        value: in-country
+        note: Processed in the chosen primary and secondary regions; in-country if both are UAE regions.
+      logged:
+        value: unknown
+        note: 'Open question: where are platform logs about the workspace itself held?'
+      backup-or-dr:
+        value: in-country-with-exceptions
+        note: The secondary can be UAE North or UAE Central, but the Middle East group also lists Qatar Central.
+        see_fact: F-AZ-292
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support staff reach workspace data?'
+      cross_border_exceptions:
+      - facet: backup-or-dr
+        what: Replicated logs in the secondary workspace
+        destination: Qatar Central, if chosen as secondary
+        controlling_setting: Secondary region chosen when replication is enabled
+      controlling_setting: Workspace region and replication secondary region
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: Saudi Arabia East is not in the replication region table; is Log Analytics offered in Saudi Arabia East and where do its logs go?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: no replication group is listed for Saudi Arabia East.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: Workspace region
+    evidence:
+      confidence: medium
+      note: Stored and processed rest on the excerpt plus the assumption that UAE regions are in the UAE; backup-or-dr rests on the region group table in b4-monitor-01. Applies when replication is enabled.
+- id: F-AZ-294
+  kind: capability
+  subject:
+    name: Azure Monitor Logs
+    type: service
+  claim: The Azure Monitor Logs availability-zone page lists UAE North in its supported regions table; Saudi Arabia East and UAE Central are not listed.
+  value: UAE North listed (two checkmarks); Saudi Arabia East and UAE Central not listed
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/availability-zones
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Israel Central ✅ ✅ ✅ Qatar Central ✅ UAE North ✅ ✅
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Columns are data resilience (shared clusters), data resilience (dedicated clusters) and service resilience; the two marks for UAE North cannot be mapped to columns in the page text. Not verified: the support check says does-not-support.'
+- id: F-AZ-295
+  kind: status
+  subject:
+    name: Azure Monitor Logs
+    type: service
+  claim: Microsoft says each Log Analytics workspace resides in a particular Azure region.
+  value: A workspace is bound to one region; separate workspaces per region are advised for geography requirements
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-design
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Each Log Analytics workspace resides in a particular Azure region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-296
+  kind: capability
+  subject:
+    name: Azure Container Apps
+    type: service
+  claim: The workload profiles page lists the confidential-compute DC-series dedicated profiles in UAENorth only, while D and E profiles are listed for all supported regions.
+  value: 'DC-series (confidential compute): UAENorth; D and E series: all supported regions'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/container-apps/workload-profiles-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Confidential Compute DC4, DC8, DC16, DC32, DC48, DC64, DC96 4-96 16-384 GiB None UAENorth per node
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-297
+  kind: capability
+  subject:
+    name: Azure Container Apps
+    type: service
+  claim: The confidential compute page says Azure Container Apps supports confidential compute in the UAE North region.
+  value: 'Confidential compute: UAE North'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/container-apps/confidential-compute
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Container Apps supports confidential compute in the UAE North region.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-298
+  kind: capability
+  subject:
+    name: Azure Container Apps
+    type: service
+  claim: The Container Apps express overview lists UAE North among its Express regions; Saudi Arabia East is not listed.
+  value: 'Express: UAE North listed; Saudi Arabia East not listed'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/container-apps/express-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Switzerland West UAE North UK South UK West West Central US West Europe
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-299
+  kind: capability
+  subject:
+    name: Azure Container Apps
+    type: service
+  claim: The dynamic sessions page lists UAE North under Middle East & Africa among supported regions; Saudi Arabia East is not listed.
+  value: 'Dynamic sessions: UAE North listed; Saudi Arabia East not listed'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/container-apps/sessions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Middle East & Africa Brazil South France Central Australia East South Africa North Canada Central France South Australia Southeast UAE North
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: The regions table is flattened in the page text; the columns are Americas, Europe, Asia Pacific, Middle East & Africa.
+- id: F-AZ-300
+  kind: capability
+  subject:
+    name: Azure Container Apps
+    type: service
+  claim: Container Apps zone redundancy is available in all regions that support Container Apps and availability zones.
+  value: Zone redundancy wherever Container Apps and availability zones are both available
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-container-apps
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Zone redundancy is available in all regions that support Container Apps and availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-301
+  kind: capability
+  subject:
+    name: Azure API Management
+    type: service
+  claim: The API Management v2 tiers and workspace gateways availability table lists UAE Central and UAE North; Saudi Arabia East is not listed.
+  value: 'v2 tiers table: UAE Central and UAE North listed (three marks each); Saudi Arabia East not listed'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/api-management/api-management-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE Central ✅ ✅ ✅ UAE North ✅ ✅ ✅ UK South ✅ ✅ ✅
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Columns are Basic v2, Standard v2, Premium v2 and Workspace gateway (Premium); the three marks cannot be mapped to columns in the page text. The page says v2 tiers are available in a subset of the regions where classic tiers are available. Not verified: the support check says does-not-support.'
+- id: F-AZ-302
+  kind: capability
+  subject:
+    name: Azure API Management
+    type: service
+  claim: API Management zone redundancy applies to Premium (classic), Premium v2 and Standard v2 tiers only in regions where the tier is available and the region supports availability zones.
+  value: Zone support needs tier availability in the region plus availability zones in the region
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-api-management
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: in regions where the API Management tier is available and the region supports availability zones
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-303
+  kind: capability
+  subject:
+    name: Azure App Service
+    type: service
+  claim: For App Service Premium v2 and v3 plans, zone redundancy is supported in any region that supports availability zones.
+  value: Zone redundancy in any region with availability zones
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-app-service
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: zone redundancy is supported in any region that supports availability zones
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-304
+  kind: capability
+  subject:
+    name: Azure App Service Environment
+    type: service
+  claim: The App Service Environment v3 regions table lists UAE Central and UAE North; Saudi Arabia East is not listed.
+  value: 'ASE v3: UAE Central one mark, UAE North two marks; Saudi Arabia East not listed'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/app-service/environment/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE Central ✅ UAE North ✅ ✅ UK South ✅ ✅
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'The table columns are Regional deployment support and Availability zone support; the single mark for UAE Central is read as regional deployment only and the two for UAE North as regional plus availability zone, which is an inference from the column order. The page also says the table does not indicate dedicated host availability. Not verified: the support check says does-not-support.'
+- id: F-AZ-305
+  kind: capability
+  subject:
+    name: Azure Functions
+    type: service
+  claim: Zone-redundant Azure Functions Premium plans can be deployed in a listed set of regions that includes UAE North; Saudi Arabia East is not listed.
+  value: 'Premium plan zone redundancy: UAE North listed; Saudi Arabia East and UAE Central not listed'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-functions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Middle East Qatar Central Middle East UAE North Africa South Africa North
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-306
+  kind: capability
+  subject:
+    name: Azure Functions
+    type: service
+  claim: For zone-redundant Flex Consumption plans, Microsoft points to the Azure CLI for the current list of supported regions rather than listing them.
+  value: No region list on the page; the Azure CLI gives the current list
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-functions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Use the Azure CLI to get the current list of supported regions.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-307
+  kind: capability
+  subject:
+    name: Azure Application Gateway
+    type: service
+  claim: Application Gateway supports availability zones for the Standard_v2 and WAF_v2 tiers in all Azure regions that support availability zones.
+  value: 'Standard_v2 and WAF_v2: zones in every region with availability zones'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-application-gateway-v2
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Application Gateway supports availability zones for the Standard_v2 and WAF_v2 tiers in all of the Azure regions that support availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-308
+  kind: capability
+  subject:
+    name: Azure Web Application Firewall
+    type: service
+  claim: The WAF_v2 tier of Application Gateway supports availability zones in all Azure regions that support availability zones.
+  value: 'WAF_v2 on Application Gateway: zones in every region with availability zones'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-application-gateway-v2
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Application Gateway supports availability zones for the Standard_v2 and WAF_v2 tiers in all of the Azure regions that support availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-309
+  kind: capability
+  subject:
+    name: Azure Data Factory
+    type: service
+  claim: Zone-redundant Data Factory resources can be deployed in any region that supports availability zones.
+  value: Zone redundancy wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-data-factory
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Zone-redundant Data Factory resources can be deployed in any region that supports availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-310
+  kind: capability
+  subject:
+    name: Azure Data Factory
+    type: service
+  claim: A data factory is deployed into a single Azure region and is unavailable if that region becomes unavailable.
+  value: Single-region deployment
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-data-factory
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Factory resources are deployed into a single Azure region. If the region becomes unavailable, your data factory is also unavailable.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-311
+  kind: capability
+  subject:
+    name: Azure Event Grid
+    type: service
+  claim: Event Grid zone redundancy is available in all Azure regions that support availability zones and cannot be enabled or disabled.
+  value: Zone redundancy automatic in regions with availability zones
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-event-grid
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Zone redundancy is available in all Azure regions that support availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-312
+  kind: capability
+  subject:
+    name: Azure Event Hubs
+    type: service
+  claim: Zone-redundant Event Hubs namespaces can be deployed into any Azure region that supports availability zones.
+  value: Zone redundancy wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-event-hubs
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Zone-redundant Event Hubs namespaces can be deployed into any Azure region that supports availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-313
+  kind: capability
+  subject:
+    name: Azure Event Hubs
+    type: service
+  claim: For Event Hubs geo-replication or geo-disaster recovery, any Azure region that supports Event Hubs can be primary or secondary, and Azure paired regions are not required.
+  value: Any Event Hubs region as primary or secondary; pairing not required
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-event-hubs
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can choose any Azure region that supports Event Hubs as your primary region or secondary regions.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-314
+  kind: capability
+  subject:
+    name: Azure Service Bus
+    type: service
+  claim: Zone-redundant Service Bus namespaces can be deployed into Azure regions that support availability zones.
+  value: Zone redundancy automatic in regions with availability zones
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-service-bus
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can deploy zone-redundant Service Bus namespaces into Azure regions that support availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-315
+  kind: capability
+  subject:
+    name: Azure Service Bus
+    type: service
+  claim: For Service Bus geo-replication or geo-disaster recovery, any Azure region that supports Service Bus can be primary or secondary, and Azure paired regions are not required.
+  value: Any Service Bus region as primary or secondary; pairing not required
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-service-bus
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can choose any Azure region that supports Service Bus as your primary or secondary region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-316
+  kind: capability
+  subject:
+    name: Azure Key Vault
+    type: service
+  claim: Key Vault enables zone redundancy by default in all Azure regions that support availability zones.
+  value: Zone redundancy by default wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-key-vault
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Key Vault enables zone redundancy by default in all Azure regions that support availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-317
+  kind: capability
+  subject:
+    name: Azure Logic Apps
+    type: service
+  claim: Consumption logic apps in any region that supports availability zones are automatically zone redundant, with Japan West as the stated exception.
+  value: Zone redundant automatically except Japan West
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-logic-apps
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Consumption logic apps deployed in any region that supports availability zones are automatically zone redundant. Japan West is the exception.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-318
+  kind: capability
+  subject:
+    name: Azure Cosmos DB
+    type: service
+  claim: Zone redundancy for Cosmos DB can be enabled in Azure regions that support availability zones.
+  value: Zone redundancy wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-cosmos-db
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can enable zone redundancy in Azure regions that supports availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-319
+  kind: capability
+  subject:
+    name: Azure Cosmos DB
+    type: service
+  claim: Any Azure region can be configured as a read or write region for a Cosmos DB account.
+  value: Any Azure region can be a read or write region
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-cosmos-db
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can configure any Azure region as a read or write region for your Azure Cosmos DB account.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-320
+  kind: capability
+  subject:
+    name: Azure SQL Database
+    type: service
+  claim: Azure SQL Database zone redundancy is available in all Azure regions that support availability zones.
+  value: Zone redundancy wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-sql-database
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Zone redundancy is available in all Azure regions that support availability zones.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-321
+  kind: capability
+  subject:
+    name: Azure SQL Database
+    type: service
+  claim: Active geo-replication for Azure SQL Database can be enabled in all Azure regions and does not require region pairs.
+  value: Geo-replication to any region; pairing not required
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-sql-database
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Active geo-replication can be enabled in all Azure regions and doesn't require you to use Azure region pairs.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-322
+  kind: capability
+  subject:
+    name: Azure SQL Database
+    type: service
+  claim: Failover groups for Azure SQL Database can be created across all Azure regions and do not require region pairs.
+  value: Failover groups across any region; pairing not required
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-sql-database
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Failover groups can be created across all Azure regions and don't require you to use Azure region pairs.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-323
+  kind: capability
+  subject:
+    name: Azure Blob Storage
+    type: service
+  claim: Zone-redundant Azure Storage accounts can be deployed in any region that supports availability zones.
+  value: ZRS wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-storage-blob
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can deploy zone-redundant Azure Storage accounts in any region that supports availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-324
+  kind: capability
+  subject:
+    name: Azure Blob Storage
+    type: service
+  claim: Azure Storage geo-redundant configurations replicate to the Azure paired region, which is set automatically and cannot be customised.
+  value: GRS secondary = the primary region pair; not customisable
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-storage-blob
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The secondary region is automatically determined based on your primary region selection and can't be customized.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-325
+  kind: capability
+  subject:
+    name: Azure Storage
+    type: service
+  claim: To support GZRS, a region must support availability zones and have a paired region.
+  value: GZRS needs both availability zones and a paired region
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To support GZRS, a region must support availability zones and have a paired region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: Page-level rule only. Combine with the regions list (UAE North has zones and UAE Central as pair; Saudi Arabia East has zones and no pair) outside this record; no storage-specific region table was readable.
+- id: F-AZ-326
+  kind: capability
+  subject:
+    name: Azure Private Link
+    type: service
+  claim: Zone-redundant Private Link services can be deployed in any region that supports availability zones.
+  value: Private Link service zone redundancy wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-private-link-service
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can deploy zone-redundant Private Link services in any region that supports availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-327
+  kind: capability
+  subject:
+    name: Azure Virtual Network
+    type: service
+  claim: Zone-redundant virtual networks can be deployed into any region that supports availability zones.
+  value: Zone redundancy wherever availability zones exist
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-virtual-network
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can deploy zone-redundant virtual networks into any region that supports availability zones.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-328
+  kind: capability
+  subject:
+    name: Azure Front Door
+    type: service
+  claim: Microsoft describes Azure Front Door as a global, nonregional layer 7 load balancer and CDN.
+  value: Global, nonregional service; no region to choose
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-front-door
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Front Door is a global, nonregional layer 7 load balancer and content delivery network (CDN) for HTTP and HTTPS applications.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-329
+  kind: capability
+  subject:
+    name: Azure Front Door
+    type: service
+  claim: The Front Door edge locations page lists Dubai, United Arab Emirates under Middle East; no Saudi Arabian location appears.
+  value: Dubai edge location listed; no Saudi Arabia location listed
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/frontdoor/edge-locations-by-region
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Tel Aviv, Israel Doha, Qatar (2) Istanbul, Türkiye Dubai, United Arab Emirates
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-330
+  kind: capability
+  subject:
+    name: Microsoft Defender for Cloud
+    type: service
+  claim: Microsoft Defender for Cloud is listed in the Azure nonregional services table.
+  value: Nonregional service; the global versus geographic column is not visible in the page text
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-nonregional-services
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Cost Management Microsoft Defender for Cloud Microsoft Defender for Identity Microsoft Defender for IoT
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-331
+  kind: capability
+  subject:
+    name: Microsoft Sentinel
+    type: service
+  claim: Microsoft Sentinel is listed in the Azure nonregional services table.
+  value: Nonregional service; the global versus geographic column is not visible in the page text
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-nonregional-services
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Graph Microsoft Intune Microsoft Sentinel
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-332
+  kind: capability
+  subject:
+    name: Microsoft Defender for Cloud
+    type: service
+  claim: Defender for Cloud lets the customer specify the workspace and region where data collected from machines is stored.
+  value: Machine data location set by the customer through the workspace and region choice
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can specify the workspace and region where data collected from your machines is stored.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: General rule; the default workspace geography table on the page does not name the UAE or Saudi Arabia.
+- id: F-AZ-333
+  kind: capability
+  subject:
+    name: Microsoft Defender for Cloud
+    type: service
+  claim: Defender for Storage stores artifacts regionally according to the location of the related Azure resource.
+  value: Defender for Storage artifacts follow the resource region
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Defender for Storage stores artifacts regionally according to the location of the related Azure resource.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-334
+  kind: capability
+  subject:
+    name: Microsoft Defender for Cloud
+    type: service
+  claim: Posture data collected by Defender for Cloud is stored in the Defender for Cloud backend and routed by tenant location; European tenants are stored in a Europe location.
+  value: Posture data routed by tenant location; only Europe is named
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-defender-for-servers-data-workspace
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data is routed based on the tenant location. European tenants are stored in a Europe location.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The page names no UAE or KSA location for posture data.
+- id: F-AZ-335
+  kind: capability
+  subject:
+    name: Azure SQL Database
+    type: service
+  claim: The feature availability by region page lists UAE North in the maintenance-window table for zone-redundant databases; Saudi Arabia East is not listed.
+  value: UAE North listed for zone-redundant maintenance windows; Saudi Arabia East not listed
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sql/database/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: France Central Germany West Central Sweden Central UAE North UK South
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'The table columns cannot be mapped to the single listing in the page text. Not verified: the support check says does-not-support.'
+- id: F-AZ-336
+  kind: capability
+  subject:
+    name: Azure ExpressRoute
+    type: service
+  claim: The ExpressRoute locations table lists the Abu Dhabi location (Etisalat KDC, zone 3) with UAE Central as the local Azure region and a tick in the ER Direct column.
+  value: 'Abu Dhabi: zone 3, local region UAE Central, ER Direct tick, provider Etisalat UAE'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Abu Dhabi Etisalat KDC 3 UAE Central ✓ Etisalat UAE
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-337
+  kind: capability
+  subject:
+    name: Azure ExpressRoute
+    type: service
+  claim: The ExpressRoute locations table lists the Dubai location (PCCS, zone 3) with UAE North as the local Azure region and a tick in the ER Direct column.
+  value: 'Dubai: zone 3, local region UAE North, ER Direct tick, provider Etisalat UAE'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dubai PCCS 3 UAE North ✓ Etisalat UAE
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-338
+  kind: capability
+  subject:
+    name: Azure ExpressRoute
+    type: service
+  claim: The ExpressRoute locations table lists the Dubai2 location (du datamena, zone 3) with UAE North as the local Azure region and a cross in the ER Direct column.
+  value: 'Dubai2: zone 3, local region UAE North, no ER Direct, providers du datamena, DE-CIX, Equinix and others'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dubai2 du datamena 3 UAE North ✗ DE-CIX du datamena Equinix GBI Lightstorm
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-339
+  kind: capability
+  subject:
+    name: Azure ExpressRoute
+    type: service
+  claim: The ExpressRoute locations table lists the Dammam center3 location (DDC352, zone 3) with Saudi Arabia East as the local Azure region and a tick in the ER Direct column.
+  value: 'Dammam center3: zone 3, local region Saudi Arabia East, ER Direct tick, provider Orange'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dammam center3 DDC352 3 Saudi Arabia East ✓ Orange
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-340
+  kind: capability
+  subject:
+    name: Azure ExpressRoute
+    type: service
+  claim: The ExpressRoute locations table lists the Dammam2 location (MIS Al Anwar, zone 3) with Saudi Arabia East as the local Azure region and a tick in the ER Direct column.
+  value: 'Dammam2: zone 3, local region Saudi Arabia East, ER Direct tick'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dammam2 MIS Al Anwar 3 Saudi Arabia East ✓
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-341
+  kind: capability
+  subject:
+    name: Azure ExpressRoute
+    type: service
+  claim: The ExpressRoute geopolitical-region table lists UAE with the Azure regions UAE Central and UAE North and the locations Abu Dhabi, Dubai and Dubai2.
+  value: 'UAE: regions UAE Central, UAE North; locations Abu Dhabi, Dubai, Dubai2'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-locations-providers
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE UAE Central UAE North Abu Dhabi Dubai Dubai2
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: The geopolitical-region table text shows no Saudi Arabia row, although the locations table lists Dammam locations for Saudi Arabia East. The page text does not say why.
+- id: F-AZ-342
+  kind: capability
+  subject:
+    name: Foundry IQ (Azure AI Search)
+    type: service
+  claim: The Private Link availability page lists Azure AI Search private endpoints as available in all public regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure AI Search All public regions GA Learn how to create a private endpoint for Azure AI Search
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-343
+  kind: capability
+  subject:
+    name: Azure Synapse Analytics
+    type: service
+  claim: The Private Link availability page lists Azure Synapse Analytics private endpoints as available in all public regions and all Government regions, GA, for the Proxy connection policy.
+  value: 'Private endpoints: All public regions, GA (Proxy connection policy)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Synapse Analytics All public regions All Government regions Supported for Proxy connection policy GA
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-344
+  kind: capability
+  subject:
+    name: Azure Event Hubs
+    type: service
+  claim: The Private Link availability page lists Azure Event Hubs private endpoints as available in all public and Government regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Event Hubs All public regions All Government regions GA Learn how to create a private endpoint for Azure Event Hubs.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-345
+  kind: capability
+  subject:
+    name: Azure Monitor Logs
+    type: service
+  claim: The Private Link availability page lists Azure Monitor (Log Analytics and Application Insights) private endpoints as available in all public regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Monitor (Log Analytics & Application Insights) All public regions GA Learn how to create a private endpoint for Azure Monitor.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-346
+  kind: capability
+  subject:
+    name: Azure Data Factory
+    type: service
+  claim: The Private Link availability page lists Azure Data Factory private endpoints as available in all public, Government and China regions, GA, with credentials stored in an Azure key vault.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Data Factory All public regions All Government regions All China regions Credentials need to be stored in an Azure key vault GA
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-347
+  kind: capability
+  subject:
+    name: Azure Functions
+    type: service
+  claim: The Private Link availability page lists Azure Functions private endpoints as available in all public regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Functions All public regions GA Learn how to create a private endpoint for Azure Functions.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-348
+  kind: capability
+  subject:
+    name: Azure Container Apps
+    type: service
+  claim: The Private Link availability page lists Azure Container Apps private endpoints as available in all public regions, as Public Preview, for workload profile environments.
+  value: 'Private endpoints: All public regions, Public Preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Container Apps All public regions Supported for workload profile environments for both Consumption and Dedicated plans. Public Preview
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-349
+  kind: capability
+  subject:
+    name: Azure SQL Database
+    type: service
+  claim: The Private Link availability page lists Azure SQL Database private endpoints as available in all public, Government and China regions, GA, for the Proxy connection policy.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure SQL Database All public regions All Government regions All China regions Supported for Proxy connection policy GA
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-350
+  kind: capability
+  subject:
+    name: Azure Cosmos DB
+    type: service
+  claim: The Private Link availability page lists Azure Cosmos DB private endpoints as available in all public, Government and China regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Cosmos DB All public regions All Government regions All China regions GA Learn how to create a private endpoint for Azure Cosmos DB.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-351
+  kind: capability
+  subject:
+    name: Azure Event Grid
+    type: service
+  claim: The Private Link availability page lists Azure Event Grid private endpoints as available in all public and Government regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Event Grid All public regions All Government regions GA Learn how to create a private endpoint for Azure Event Grid.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-352
+  kind: capability
+  subject:
+    name: Azure Service Bus
+    type: service
+  claim: The Private Link availability page lists Azure Service Bus private endpoints as available in all public and Government regions, supported with the Premium tier.
+  value: 'Private endpoints: all public regions, Premium tier only'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Service Bus All public region All Government regions Supported with premium tier of Azure Service Bus.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-353
+  kind: capability
+  subject:
+    name: Azure API Management
+    type: service
+  claim: The Private Link availability page lists Azure API Management private endpoints as available in all public regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure API Management All public regions GA Connect privately to API Management using a private endpoint.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-354
+  kind: capability
+  subject:
+    name: Azure Logic Apps
+    type: service
+  claim: The Private Link availability page lists Azure Logic Apps private endpoints as available in all public regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Logic Apps All public regions GA Learn how to create a private endpoint for Azure Logic Apps.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-355
+  kind: capability
+  subject:
+    name: Azure Key Vault
+    type: service
+  claim: The Private Link availability page lists Azure Key Vault private endpoints as available in all public and Government regions, GA.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Key Vault All public regions All Government regions GA Learn how to create a private endpoint for Azure Key Vault.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-356
+  kind: capability
+  subject:
+    name: Azure Application Gateway
+    type: service
+  claim: The Private Link availability page lists Azure Application Gateway Private Link as available in all public regions, GA.
+  value: 'Private Link: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Application Gateway All public regions GA Azure Application Gateway Private Link
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-357
+  kind: capability
+  subject:
+    name: Azure Blob Storage
+    type: service
+  claim: The Private Link availability page lists Azure Blob storage private endpoints as available in all public and Government regions, GA, for General Purpose V2 accounts only.
+  value: 'Private endpoints: All public regions, GA (General Purpose V2 only)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Blob storage (including Data Lake Storage Gen2) All public regions All Government regions Supported only on Account Kind General Purpose V2 GA
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-358
+  kind: capability
+  subject:
+    name: Azure App Service
+    type: service
+  claim: The Private Link availability page lists Azure App Service private endpoints as available in all public regions, for Basic, Standard, Premium v2, Premium v3 and Isolated v2 plans.
+  value: 'Private endpoints: All public regions, GA'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure App Service All public regions China North 2 & East 2 Supported with Basic, Standard, Premium v2, Premium v3, Isolated v2 App Service Plans
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.

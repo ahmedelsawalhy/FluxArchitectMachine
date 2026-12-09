@@ -1,14 +1,16 @@
-"""Command line: render, lint, check, specs, and the research commands fetch, verify-excerpts, support-sheet, merge-facts.
+"""Command line: render, lint, check, specs, baseline, and the research commands fetch, verify-excerpts, support-sheet, merge-facts.
 
     python -m tools.library.cli render [--tag vX.Y.Z] [--release] [--allow-dirty] [--root PATH] [--now ISO]
     python -m tools.library.cli lint   [--release] [--today YYYY-MM-DD] [--root PATH] [--rule L01 ...] [paths ...]
     python -m tools.library.cli check  [same options]   render, then lint
+    python -m tools.library.cli baseline [--check] [--root PATH]   write (or check) docs/residency-baseline.md from the register
     python -m tools.library.cli specs  [--complete] [--root PATH] [paths ...]   check spec/skills/*.md against the level-2 template
 
     python -m tools.library.cli fetch URL [--refresh] [--text | --find REGEX [--context N] | --links]   raw page text, cached per day (docs/evidence-local/cache)
     python -m tools.library.cli verify-excerpts BATCH.yml                    prove each excerpt is on its page; writes `check` into the batch
-    python -m tools.library.cli support-sheet BATCH.yml                      claim and excerpt lines for the support checker
+    python -m tools.library.cli support-sheet BATCH.yml [--context N]        claim and excerpt lines for the support checker (N characters of page text around each excerpt)
     python -m tools.library.cli merge-facts BATCH.yml [--support FILE.yml]   assign IDs and append to the register (all or nothing)
+    python -m tools.library.cli confirm-facts SUPPORT.yml                    make unverified register facts verified from a later support check (fact ID: verdict)
     (research commands also take --root, --today YYYY-MM-DD and --cache DIR)
 
 `paths` (lint and check) limits the report to findings in those files or folders, given relative to the root; the rules still
@@ -226,7 +228,27 @@ def cmd_verify_excerpts(args) -> int:
 
 def cmd_support_sheet(args) -> int:
     from .research import support_sheet
-    sys.stdout.write(support_sheet(_read_batch(args.batch)))
+    _, today, cache = _research_args(args)
+    sys.stdout.write(support_sheet(_read_batch(args.batch), context=max(args.context, 0), cache_dir=cache, today=today, opener=args.opener))
+    return 0
+
+
+def cmd_confirm_facts(args) -> int:
+    from .loaders import load_yaml_text, read_text
+    from .research import confirm_facts
+    root, today, cache = _research_args(args)
+    path = Path(args.support_file)
+    if not path.is_file():
+        raise UsageError(f"support file {path.name!r} does not exist")
+    support = load_yaml_text(read_text(path))
+    if not isinstance(support, dict):
+        raise UsageError("the support file must be a YAML mapping of fact ID to supports, does-not-support or unclear")
+    result = confirm_facts(root, {str(k): v for k, v in support.items()}, cache, today, args.opener)
+    for fact_id in result.confirmed:
+        print(f"{fact_id} verified")
+    for fact_id, why in result.skipped.items():
+        print(f"{fact_id} left as it was: {why}")
+    print(f"confirmed {len(result.confirmed)} of {len(support)} facts")
     return 0
 
 
@@ -239,6 +261,20 @@ def cmd_specs(args) -> int:
     _print_findings(findings)
     print(f"checked {checked} specs")
     return exit_code(findings)
+
+
+def cmd_baseline(args) -> int:
+    from . import baseline
+    root = _root(args.root)
+    if args.check:
+        if baseline.is_current(root):
+            print(f"{baseline.OUTPUT_FILE} is up to date")
+            return 0
+        print(f"{baseline.OUTPUT_FILE} differs from the register: run `baseline` to regenerate it", file=sys.stderr)
+        return 1
+    baseline.write(root)
+    print(f"wrote {baseline.OUTPUT_FILE}")
+    return 0
 
 
 def cmd_merge_facts(args) -> int:
@@ -274,13 +310,18 @@ def main(argv: list[str] | None = None, opener=None) -> int:
             sp.add_argument("--rule", action="append")
             sp.add_argument("paths", nargs="*")
         sp.set_defaults(fn=fn)
+    sp = sub.add_parser("baseline")
+    sp.add_argument("--root")
+    sp.add_argument("--check", action="store_true", help="fail when docs/residency-baseline.md differs from the register")
+    sp.set_defaults(fn=cmd_baseline)
     sp = sub.add_parser("specs")
     sp.add_argument("--root")
     sp.add_argument("--complete", action="store_true", help="also require a spec for every skill and context pack")
     sp.add_argument("paths", nargs="*")
     sp.set_defaults(fn=cmd_specs)
     for name, fn, extra in (("fetch", cmd_fetch, "url"), ("verify-excerpts", cmd_verify_excerpts, "batch"),
-                            ("support-sheet", cmd_support_sheet, "batch"), ("merge-facts", cmd_merge_facts, "batch")):
+                            ("support-sheet", cmd_support_sheet, "batch"), ("merge-facts", cmd_merge_facts, "batch"),
+                            ("confirm-facts", cmd_confirm_facts, "support_file")):
         sp = sub.add_parser(name)
         sp.add_argument(extra)
         sp.add_argument("--root")
@@ -293,6 +334,8 @@ def main(argv: list[str] | None = None, opener=None) -> int:
             sp.add_argument("--context", type=int, default=200)
             sp.add_argument("--max-matches", type=int, default=20)
             sp.add_argument("--links", action="store_true", help="print the page's https links")
+        if name == "support-sheet":
+            sp.add_argument("--context", type=int, default=0, help="add this many characters of page text either side of each excerpt")
         if name == "merge-facts":
             sp.add_argument("--support")
         sp.set_defaults(fn=fn)

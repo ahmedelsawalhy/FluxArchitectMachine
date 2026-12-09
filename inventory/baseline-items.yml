@@ -1,0 +1,175 @@
+# Items of the UAE and KSA residency baseline (M1.2). Each item names the fact subjects it covers in the register (facts/*.yml):
+# `subjects` are exact names and `prefixes` are name beginnings, both compared without regard to case or spacing.
+# `python -m tools.library.cli baseline` builds docs/residency-baseline.md from this list and the register, and lists every register
+# subject that no item covers, so a new fact subject must be added here (or to an existing prefix) before the baseline is current.
+items:
+- id: B-01
+  group: Power Platform and Dynamics 365
+  title: Geography, regions, data location and environments
+  roadmap: M1.2 Dynamics 365 and Power Platform region availability and data location
+  prefixes: [Dynamics 365 and Power Platform, Power Platform and Dynamics 365, Dynamics 365 datacenter, Dynamics Lifecycle, Power Platform geography, Power Platform home geo, Power Platform multi-geo, Power Platform Core Services, Product availability page, Content delivery network, Power Platform environments, Power Platform data, Power Platform requests, Data integration with external services, Application Insights export, Power Apps and Power Automate connected, data movement across regions, Move data across regions]
+  availability:
+    uae: [F-PP-011, F-PP-012, F-PP-013, F-PP-029]
+    ksa: [F-PP-012, F-PP-013, F-PP-029]
+- id: B-02
+  group: Power Platform and Dynamics 365
+  title: Governance, environments strategy, ALM and licensing
+  prefixes: [Managed Environments, developer environments, tenant isolation, solutions, Pipelines in Power Platform, Dataverse Git integration, CoE Starter Kit, Bicep, Azure DevOps, data policies, connector, advanced connector policies, Power Platform admin center, Power Platform Well-Architected, Power Platform adoption, Success by Design, agents maturity model, service protection API limits, Pay-as-you-go plan, Power Apps Premium, Power Apps per, Copilot Credits, Dynamics 365 Implementation Guide]
+- id: B-03
+  group: Power Platform and Dynamics 365
+  title: Dataverse (storage, files, search, retention, extensibility)
+  prefixes: [Dataverse, virtual tables, elastic tables, business units, column-level security]
+  availability:
+    uae: [F-PP-029]
+    ksa: [F-PP-029]
+- id: B-04
+  group: Power Platform and Dynamics 365
+  title: Power Apps (canvas, model-driven, Code Apps, generative pages, offline)
+  prefixes: [Power Apps, canvas apps, model-driven apps, Code Apps, generative pages, Power Fx]
+- id: B-05
+  group: Power Platform and Dynamics 365
+  title: Power Pages
+  prefixes: [Power Pages]
+- id: B-06
+  group: Power Platform and Dynamics 365
+  title: Power Automate (cloud, desktop and agent flows)
+  prefixes: [Power Automate, desktop flows, cloud flows, agent flows, computer use]
+- id: B-07
+  group: Power Platform and Dynamics 365
+  title: AI Builder
+  prefixes: [AI Builder]
+  availability:
+    uae: [F-PP-227, F-PP-228]
+    ksa: [F-PP-227, F-PP-228]
+- id: B-08
+  group: Power Platform and Dynamics 365
+  title: Copilot Studio (agents, harness, models, channels, analytics)
+  prefixes: [Copilot Studio, Microsoft Copilot harness, standard harness, Customer Conversation harness, Model Context Protocol, child agents, connected agents, knowledge sources, GPT models operated by OpenAI in Copilot Studio, GPT-5 Chat in Copilot Studio, Anthropic Claude models provider setting, Bing Search in Copilot Studio, Work IQ]
+  availability:
+    uae: [F-PP-031, F-PP-207, F-PP-213]
+    ksa: [F-PP-031, F-PP-207, F-PP-213]
+- id: B-09
+  group: Power Platform and Dynamics 365
+  title: Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing)
+  prefixes: [Copilots and generative AI features, Power Platform and Dynamics 365 generative AI, Data sharing for Dynamics 365 Copilot, Bing search checkbox, Generative AI settings, Copilot chat in model-driven apps, Microsoft 365 Copilot in model-driven apps, business skills feature]
+  availability:
+    uae: [F-PP-030]
+- id: B-10
+  group: Power Platform and Dynamics 365
+  title: Dynamics 365 applications
+  subjects: [Dynamics 365, Dynamics 365 Customer Engagement (on-premises)]
+- id: B-11
+  group: Power Platform and Dynamics 365
+  title: Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric)
+  prefixes: [Power BI, Microsoft Fabric, Copilot in Fabric, Fabric data agents, Fabric pipelines, Data Factory in Microsoft Fabric, Link to Microsoft Fabric, Azure Synapse Link for Dataverse]
+  availability:
+    uae: [F-PP-171, F-PP-190]
+- id: B-12
+  group: Microsoft 365
+  title: Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive)
+  prefixes: [Microsoft 365 Data Location, Microsoft 365 Advanced Data Residency, Microsoft 365 Multi-Geo, Microsoft 365 tenant, Microsoft 365 data location, Microsoft 365 core services, Microsoft 365 Primary, Microsoft 365 Local Region, Microsoft 365 Product Terms, Microsoft Entra ID tenant location, Microsoft Intune, SharePoint, OneDrive, Microsoft Teams]
+  subjects: [Microsoft 365]
+  availability:
+    uae: [F-PP-022, F-PP-024, F-PP-032, F-PP-129, F-PP-133]
+    ksa: [F-PP-022, F-PP-024, F-PP-032, F-PP-133]
+- id: B-13
+  group: Microsoft 365
+  title: Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors)
+  prefixes: [Microsoft 365 Copilot, Agent 365, declarative agents, Declarative agents for, MCP and API plugins, Microsoft Graph connectors]
+  availability:
+    uae: [F-PP-137, F-PP-138]
+    ksa: [F-PP-138]
+- id: B-14
+  group: Microsoft 365
+  title: Microsoft Copilot (Chat, web search, model routing, third-party models)
+  prefixes: [Microsoft Copilot, Researcher and Analyst, Claude models, Anthropic models with Data Retention, OpenAI operated models, Allow web search in Copilot policy]
+- id: B-15
+  group: Power Platform and Dynamics 365
+  title: Backup, disaster recovery, support access and Customer Lockbox for Power Platform
+  subjects: [Self-service disaster recovery in the United Arab Emirates, Self-service disaster recovery regional pairs, Power Platform Customer Lockbox, Power Platform data resiliency replication]
+  availability:
+    uae: [F-PP-238]
+- id: B-20
+  group: Azure platform
+  title: Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East)
+  roadmap: M1.2 region availability of each Azure service
+  prefixes: [Azure region, Azure UAE, Azure Saudi, Azure geograph, Azure regions with restricted access, Azure regional services, Azure single-region, Availability zones, Microsoft services in Saudi Arabia East, Azure Core Services, Azure landing zones, workload landing zone]
+  availability:
+    uae: [F-AZ-095, F-AZ-096, F-AZ-101, F-AZ-170, F-AZ-171]
+    ksa: [F-AZ-097, F-AZ-098, F-AZ-102, F-AZ-142, F-AZ-169]
+- id: B-21
+  group: Azure integration
+  title: Service Bus, Event Grid, Event Hubs, Logic Apps
+  prefixes: [Azure Service Bus, Service Bus, Azure Event Grid, Azure Event Hubs, Azure Logic Apps, Logic Apps]
+- id: B-22
+  group: Azure integration
+  title: API Management
+  prefixes: [Azure API Management, AI gateway in Azure API Management, MCP server in API Management, API Management workspaces]
+- id: B-23
+  group: Azure compute
+  title: Functions, App Service, Container Apps
+  prefixes: [Azure Functions, Functions, Azure App Service, Azure Container Apps]
+  availability:
+    uae: [F-AZ-305, F-AZ-296, F-AZ-297, F-AZ-298, F-AZ-299]
+    ksa: [F-AZ-305, F-AZ-298, F-AZ-299]
+- id: B-24
+  group: Azure data
+  title: Azure Data Factory, Synapse Analytics and Microsoft Purview
+  prefixes: [Azure Data Factory, Azure Synapse Analytics, Microsoft Purview]
+- id: B-25
+  group: Azure data
+  title: Storage, Cosmos DB and Azure SQL
+  prefixes: [Azure Storage, Azure Blob Storage, Azure Cosmos DB, Azure SQL]
+- id: B-26
+  group: Azure AI
+  title: Microsoft Foundry and Azure OpenAI (models, deployment types, data zones, agents, fine-tuning, abuse monitoring)
+  prefixes: [Microsoft Foundry, Foundry Models, Foundry Agent Service, Foundry prompt agent, Foundry content filters, Foundry fine-tun, Guardrails, Azure OpenAI, Global, Data Zone, Standard deployment type, Regional Provisioned, Developer deployment type, Region availability for Foundry Models, Microsoft Agent Framework, AI Red Teaming Agent, gpt-, DeepSeek, grok-, MAI-, Microsoft-Decision, mistral, Cohere, Llama, Codestral, model-router]
+  availability:
+    uae: [F-AZ-271, F-AZ-186, F-AZ-199, F-AZ-200, F-AZ-204, F-AZ-205, F-AZ-277, F-AZ-248]
+    ksa: [F-AZ-271, F-AZ-277, F-AZ-230, F-AZ-205]
+- id: B-27
+  group: Azure AI
+  title: Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator)
+  prefixes: [Azure Speech, Azure Language, Azure AI Content Safety, Azure Document, Azure Translator, Foundry Tools]
+  availability:
+    uae: [F-AZ-263, F-AZ-252, F-AZ-268, F-AZ-269, F-AZ-270]
+    ksa: [F-AZ-263, F-AZ-268, F-AZ-269, F-AZ-270]
+- id: B-28
+  group: Azure AI
+  title: Foundry IQ and Azure AI Search (agentic retrieval)
+  prefixes: [Foundry IQ, agentic retrieval, classic search]
+  availability:
+    uae: [F-AZ-239, F-AZ-240, F-AZ-241, F-AZ-288]
+    ksa: [F-AZ-239, F-AZ-241, F-AZ-288]
+- id: B-29
+  group: Azure security and identity
+  title: Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity)
+  prefixes: [Microsoft Entra, Azure AD B2C, managed identities, Azure RBAC, Privileged Identity Management, workload identity federation]
+- id: B-30
+  group: Azure security and identity
+  title: Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark
+  prefixes: [Azure Key Vault, Microsoft Defender, Microsoft Sentinel, Microsoft cloud security benchmark, Azure Policy]
+- id: B-31
+  group: Azure operations
+  title: Monitoring (Azure Monitor, Application Insights, Log Analytics)
+  prefixes: [Azure Monitor, Application Insights, Log Analytics workspace]
+  availability:
+    uae: [F-AZ-292, F-AZ-293]
+    ksa: [F-AZ-292]
+- id: B-32
+  group: Azure networking
+  title: Networking (Front Door, Application Gateway, WAF, Virtual Network, Private Link, ExpressRoute)
+  prefixes: [Azure Front Door, Azure Web Application Firewall, Azure Application Gateway, Application Gateway, Azure Virtual Network, Azure private endpoint, Azure Private Link, Azure ExpressRoute]
+  availability:
+    uae: [F-AZ-329, F-AZ-336, F-AZ-337, F-AZ-338, F-AZ-341]
+    ksa: [F-AZ-329, F-AZ-339, F-AZ-340]
+- id: B-33
+  group: Azure platform
+  title: Support access, Customer Lockbox, sovereign cloud and Azure Local
+  prefixes: [Customer Lockbox, Microsoft support engineers, Microsoft operations and support, Azure remote operation, Azure customer data location in access, Microsoft Online Services subprocessors, Microsoft Sovereign, Sovereign, National Partner Clouds, Data Guardian, Microsoft 365 Local, Disconnected operations, Azure Local, Microsoft data-protection sovereignty, Project Digital Shield, Core42]
+  availability:
+    uae: [F-AZ-176]
+- id: B-34
+  group: Azure integration
+  title: Notifications (Azure Communication Services, Notification Hubs, Power Automate and Power Apps notifications)
+  prefixes: [Azure Communication Services, Azure Notification Hubs, Power Automate Notifications connector, Power Apps Notification]

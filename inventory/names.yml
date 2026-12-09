@@ -250,6 +250,46 @@
   fact_id: F-AZ-094
   match: phrase
   residency_required: false
+- name: Azure Communication Services
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/communication-services/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-177
+  match: phrase
+  residency_required: true
+  note: The overview page carries a warning that some services are being retired (fact invc-02); it does not say which.
+- name: Azure Communication Services Email
+  kind: feature
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/communication-services/concepts/email/email-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-179
+  match: phrase
+  residency_required: true
+  note: Same retirement and breaking-changes warning banner as the overview page.
+- name: Azure Communication Services SMS
+  kind: feature
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/communication-services/concepts/sms/concepts
+  accessed: '2026-12-09'
+  fact_id: F-AZ-180
+  match: phrase
+  residency_required: true
+  note: Same retirement and breaking-changes warning banner as the overview page.
+- name: Azure Communication Services voice and video calling
+  kind: feature
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/communication-services/concepts/voice-video-calling/calling-sdk-features
+  accessed: '2026-12-09'
+  fact_id: F-AZ-181
+  match: phrase
+  residency_required: true
+  note: Mute Others capability is in public preview (fact invc-06). Same warning banner as the overview page.
 - name: Azure Data Factory
   kind: service
   skill: A3
@@ -296,6 +336,15 @@
   source: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
   accessed: '2026-12-09'
   fact_id: F-AZ-008
+  match: phrase
+  residency_required: true
+- name: Azure Notification Hubs
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-184
   match: phrase
   residency_required: true
 - name: Azure Service Bus
@@ -526,6 +575,16 @@
   match: phrase
   residency_required: true
   note: 'renamed to: Microsoft Foundry'
+- name: Azure AI Translator
+  kind: service
+  skill: A5
+  status: unverified
+  source: https://learn.microsoft.com/en-us/azure/ai-services/translator/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-183
+  match: phrase
+  residency_required: true
+  note: The overview page uses Azure Translator in Foundry Tools and does not mention this name or a rename, so the rename is not recorded as renamed_to.
 - name: Azure OpenAI
   kind: service
   skill: A5
@@ -546,6 +605,16 @@
   match: phrase
   residency_required: true
   note: No page says renamed. Folded-into relation not established; one page still uses this name, another uses Azure OpenAI in Microsoft Foundry models.
+- name: Azure Translator in Foundry Tools
+  kind: service
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-services/translator/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-183
+  match: phrase
+  residency_required: true
+  note: Name used by the current Learn overview page.
 - name: classic search
   kind: feature
   skill: A5
@@ -1404,6 +1473,25 @@
   match: phrase
   residency_required: true
   note: Background operations for custom APIs are preview
+- name: Dataverse file and image columns
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/image-column-data
+  accessed: '2026-12-09'
+  fact_id: F-PP-261
+  match: phrase
+  residency_required: true
+  note: Learn writes image columns and file columns as two column types; this row groups them for the decision.
+- name: Dataverse file columns
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/file-column-data
+  accessed: '2026-12-09'
+  fact_id: F-PP-262
+  match: phrase
+  residency_required: true
 - name: Dataverse long term retention
   kind: feature
   skill: P2
@@ -1441,6 +1529,15 @@
   match: phrase
   residency_required: true
   note: Bulk operation messages for elastic tables are preview
+- name: OneDrive
+  kind: product
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/sharepoint/onedrive-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-260
+  match: case-sensitive-phrase
+  residency_required: true
 - name: Power Fx
   kind: feature
   skill: P2
@@ -1461,6 +1558,16 @@
   match: phrase
   residency_required: false
   note: Platform limit, not a data-handling service
+- name: SharePoint in Microsoft 365
+  kind: product
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/sharepoint/introduction
+  accessed: '2026-12-09'
+  fact_id: F-PP-259
+  match: phrase
+  residency_required: true
+  note: The intro text writes SharePoint and OneDrive in Microsoft 365; the Learn docs section is titled SharePoint in Microsoft 365. A separate row named SharePoint already exists in names.yml.
 - name: virtual tables
   kind: feature
   skill: P2
@@ -1548,6 +1655,16 @@
   fact_id: F-PP-082
   match: phrase
   residency_required: true
+- name: Power Apps Notification
+  kind: feature
+  skill: P4
+  status: current
+  source: https://learn.microsoft.com/en-us/connectors/powerappsnotification/
+  accessed: '2026-12-09'
+  fact_id: F-PP-266
+  match: phrase
+  residency_required: true
+  note: Connector reference page lists Power Automate as a product that supports it.
 - name: Power Automate
   kind: product
   skill: P4
@@ -1557,6 +1674,16 @@
   fact_id: F-PP-044
   match: phrase
   residency_required: true
+- name: Power Automate Notifications connector
+  kind: feature
+  skill: P4
+  status: unverified
+  source: https://learn.microsoft.com/en-us/connectors/flowpush/
+  accessed: '2026-12-09'
+  fact_id: F-PP-263
+  match: phrase
+  residency_required: true
+  note: Page title and actions are marked [DEPRECATED] (facts invc-18, invc-19). The page does not use the word retired, so status is not set to retired.
 - name: business skills feature
   kind: feature
   skill: P5
@@ -1587,6 +1714,16 @@
   match: phrase
   residency_required: true
   note: Some connection types on the page (Foundry agents, Fabric data agents, Microsoft 365 Agents SDK agents) are preview
+- name: Copilot connectors
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-257
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form used in the page title and body.
 - name: Copilot Studio
   kind: product
   skill: P5
@@ -1604,6 +1741,15 @@
   source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
   accessed: '2026-12-09'
   fact_id: F-PP-060
+  match: phrase
+  residency_required: true
+- name: Declarative agents for Microsoft 365 Copilot
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent
+  accessed: '2026-12-09'
+  fact_id: F-PP-255
   match: phrase
   residency_required: true
 - name: GitHub Copilot harness
@@ -1626,6 +1772,46 @@
   match: case-sensitive-phrase
   residency_required: true
   note: Copilot Studio grounding
+- name: MCP and API plugins for declarative agents
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins
+  accessed: '2026-12-09'
+  fact_id: F-PP-256
+  match: phrase
+  residency_required: true
+  note: Actions inside a declarative agent, not standalone installable plugin packages.
+- name: Microsoft 365 Copilot API plugins
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins
+  accessed: '2026-12-09'
+  fact_id: F-PP-256
+  match: phrase
+  residency_required: true
+  note: Spelling used in the taxonomy decision; the Learn title is MCP and API plugins for declarative agents.
+- name: Microsoft 365 Copilot connectors
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-257
+  match: phrase
+  residency_required: true
+  note: Formerly Microsoft Graph connectors (fact invc-11).
+- name: Microsoft 365 Copilot declarative agents
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent
+  accessed: '2026-12-09'
+  fact_id: F-PP-255
+  match: phrase
+  residency_required: true
+  note: Spelling used in the taxonomy decision; the Learn title is Declarative agents for Microsoft 365 Copilot.
 - name: Microsoft Copilot harness
   kind: feature
   skill: P5
@@ -1636,6 +1822,17 @@
   match: phrase
   residency_required: true
   note: Alias map entry; a licensing page uses the name GitHub Copilot harness
+- name: Microsoft Graph connectors
+  kind: feature
+  skill: P5
+  status: renamed
+  renamed_to: Microsoft 365 Copilot connectors
+  source: https://learn.microsoft.com/en-us/graph/connecting-external-content-experiences
+  accessed: '2026-12-09'
+  fact_id: F-PP-258
+  match: phrase
+  residency_required: false
+  note: Previous name; used for spelling only.
 - name: Microsoft Teams
   kind: product
   skill: P5

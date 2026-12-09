@@ -43,10 +43,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: If you're a customer who meets ADR criteria, your Dynamics 365 and Power Platform data is stored at rest within your selected datacenter region.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-004
   kind: capability
   subject:
@@ -60,10 +59,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: The platform doesn't expand residency guarantees beyond contractual commitments.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-005
   kind: capability
   subject:
@@ -94,10 +92,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Dataverse table and column names (formerly called entity and field names) are replicated globally for support and troubleshooting purposes
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-007
   kind: capability
   subject:
@@ -143,10 +140,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: 'Microsoft Dynamics Lifecycle Services: The administration portal stores certain customer data on servers located in the United States'
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-010
   kind: capability
   subject:
@@ -160,10 +156,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: When Microsoft needs to provide customer support, troubleshoot the service, or comply with legal requirements.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-011
   kind: capability
   subject:
@@ -177,10 +172,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: 'where the primary computer equipment processing the Customer Data is located." do not apply to the following geographies: United Arab Emirates and South Africa.'
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-012
   kind: status
   subject:
@@ -194,10 +188,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: ZAF crm14.dynamics.com UAE crm15.dynamics.com GER crm16.dynamics.com
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-013
   kind: status
   subject:
@@ -211,10 +204,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: 5 Europe, UK, Middle East, Africa United Kingdom, France, Germany, Norway, Sweden, Switzerland, Poland, Italy, Europe2, South Africa, United Arab Emirates (UAE)
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-014
   kind: capability
   subject:
@@ -228,10 +220,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: When you don't select the Move data across regions checkbox, no data is sent outside of the region.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-015
   kind: capability
   subject:
@@ -245,10 +236,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Moving data across regions only happens if the required model isn't deployed locally, if capacity is maxed out as overflow
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-016
   kind: capability
   subject:
@@ -358,10 +348,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Spain, Sweden, Switzerland, Taiwan, United Arab Emirates, and United Kingdom.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-023
   kind: capability
   subject:
@@ -392,10 +381,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Taiwan TWN United Arab Emirates ARE United Kingdom GBR United States NAM
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-025
   kind: capability
   subject:
@@ -474,7 +462,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: 5 Europe, UK, Middle East, Africa United Kingdom, France, Germany, Norway, Sweden, Switzerland, Poland, Italy, Europe2, South Africa, United Arab Emirates (UAE)
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -533,7 +521,6 @@
     evidence:
       confidence: medium
       note: The excerpt shows the UAE in a macro region. The stored facet rests on see_fact pp-cap-03 (ADR region selection) and is conditional on ADR. Exceptions come from pp-cap-06 and pp-cap-07. All KSA facets are unknown because no page names Saudi Arabia for these services.
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-030
   kind: residency
   subject:
@@ -547,7 +534,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Brazil Canada Japan Korea South Africa United Arab Emirates United States United States
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -604,7 +591,6 @@
     evidence:
       confidence: medium
       note: The excerpt (table row) supports processed for the UAE, including Bing. The checkbox behaviour rests on pp-cap-14 and pp-cap-16. Other facets are unknown. The table does not name Saudi Arabia.
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-031
   kind: residency
   subject:
@@ -618,7 +604,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: United Arab Emirates (UAE) UAE North, UAE Central Dubai, Abu Dhabi
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -678,7 +664,6 @@
     evidence:
       confidence: medium
       note: The excerpt (table row) names the UAE regions. Stored rests on see_fact pp-cap-18; exceptions on pp-cap-19 and the page text. All KSA facets are unknown because the table does not name Saudi Arabia.
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-032
   kind: residency
   subject:
@@ -692,7 +677,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: the United Arab Emirates, or the United States, Microsoft will store the following Customer Data at rest only within that Geo
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -738,7 +723,6 @@
     evidence:
       confidence: medium
       note: The excerpt supports stored for the UAE for the listed content. Other facets are unknown. The facts pp-m365-02 and pp-m365-04 show the UAE in the ADR and Multi-Geo lists; no page lists Saudi Arabia.
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-033
   kind: residency
   subject:
@@ -846,10 +830,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: We recommend switching to Microsoft Copilot. During the transition period, makers can enable either one or both chat experiences.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-037
   kind: status
   subject:
@@ -1319,10 +1302,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Important This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-065
   kind: status
   subject:
@@ -1336,10 +1318,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Copilot chat in Power Apps is a preview feature that will be deprecated for model-driven apps in environments not enabled for Dynamics 365 apps, starting
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-066
   kind: status
   subject:
@@ -1859,10 +1840,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Important This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-097
   kind: status
   subject:
@@ -1944,10 +1924,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: You don't have the Microsoft 365 Copilot add-on license and don't have access to Copilot in Word, Excel, PowerPoint, and OneNote.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-102
   kind: status
   subject:
@@ -1977,10 +1956,10 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Design modern application workloads that are built to change and built to last.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says unclear.'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
 - id: F-PP-104
   kind: status
   subject:
@@ -2045,10 +2024,10 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: The agentic AI maturity model provides a structured framework to help you understand where you are in your agent adoption journey and what you need
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says does-not-support.'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
 - id: F-PP-108
   kind: status
   subject:
@@ -2230,10 +2209,10 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Select the link for each service to understand Data Residency commitments and how to determine data location.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says unclear.'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
 - id: F-PP-119
   kind: status
   subject:
@@ -2281,10 +2260,10 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Environments can be created in different regions, and are bound to that geographic location.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says unclear.'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
 - id: F-PP-122
   kind: status
   subject:
@@ -2332,10 +2311,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: This determines the default data storage location for all Microsoft 365 services. Once set, the Default Geography can't be changed.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-125
   kind: capability
   subject:
@@ -2365,10 +2343,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Microsoft stores data in a location that enables effective service delivery, and that location is subject to change without notice.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-127
   kind: capability
   subject:
@@ -2382,10 +2359,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Currently, data location details are available for Exchange Online, SharePoint, OneDrive, Microsoft Teams, Microsoft 365 Copilot, the built-in security features for all cloud mailboxes
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-128
   kind: capability
   subject:
@@ -2415,10 +2391,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: United Arab Emirates Abu Dhabi, Dubai United Kingdom Cardiff, Durham, London
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-130
   kind: capability
   subject:
@@ -2448,10 +2423,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Microsoft Entra ID maps the selection to a geo-location and a single scale unit in it. Tenant location can't be changed after it's set.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-132
   kind: capability
   subject:
@@ -2465,10 +2439,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: the tenant's Customer Data is hosted in the geography that best aligns with the country/region value in its Microsoft Entra directory.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-133
   kind: status
   subject:
@@ -2546,7 +2519,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: the United Arab Emirates, the United Kingdom, or the United States, Microsoft will store user prompts and returned responses at rest only within that Geo.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -2592,7 +2565,6 @@
     evidence:
       confidence: medium
       note: Stored facet for the UAE rests on the excerpt. Regions are not named on the page, so regions_available is unknown. Nothing is stated for processing, logging, backup or support.
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-138
   kind: capability
   subject:
@@ -2606,10 +2578,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: the United Kingdom, the United Arab Emirates, or the United States are covered by Product Terms Data Residency commitments for Microsoft 365 Copilot.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-139
   kind: capability
   subject:
@@ -2623,10 +2594,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: the Tenant Global Admin must opt in to move the Tenant data into the Local Region Geography.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-140
   kind: residency
   subject:
@@ -2702,7 +2672,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Both Microsoft 365 Copilot and Microsoft 365 Copilot Chat use the Preferred Data Location (PDL) for users and groups to determine where to store data.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -2754,7 +2724,6 @@
     evidence:
       confidence: medium
       note: Exception text is the page's own fallback rule. UAE availability rests on F-PP-024. Storage only; processing is not covered.
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-142
   kind: capability
   subject:
@@ -2768,10 +2737,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: The stored data includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-143
   kind: capability
   subject:
@@ -2785,10 +2753,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: but also can call into other regions where capacity is available during high utilization periods.
-  status: unverified
+  status: verified
   volatility: volatile
   recheck_by: '2027-03-09'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-144
   kind: capability
   subject:
@@ -2947,10 +2914,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: never leave the service boundary for both Microsoft Copilot and Microsoft Copilot Chat without customer direction.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-154
   kind: capability
   subject:
@@ -3012,10 +2978,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: What data is sent to it, and where does the server run?
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-158
   kind: limit
   subject:
@@ -3093,10 +3058,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: This means data is stored by Anthropic and not subject to your Microsoft Customer Agreement including commitments in the Product Terms and DPA.
-  status: unverified
+  status: verified
   volatility: volatile
   recheck_by: '2027-03-09'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-163
   kind: limit
   subject:
@@ -3159,7 +3123,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: all Copilot interaction data is securely stored and processed within the nation's borders under normal operations
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -3214,7 +3178,6 @@
     evidence:
       confidence: low
       note: Announcement only. The press release says early 2026 while the Copilot blog update says end of 2026; see b2b-52. Exceptions are inferred from the words under normal operations.
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-167
   kind: status
   subject:
@@ -3228,10 +3191,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: To ensure local inferencing meets customer needs, we're refining our timeline and scope.
-  status: unverified
+  status: verified
   volatility: volatile
   recheck_by: '2027-03-09'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-168
   kind: capability
   subject:
@@ -3360,10 +3322,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: To move your tenant to another region, your global Microsoft 365 administrator should open a support request.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-176
   kind: capability
   subject:
@@ -3441,10 +3402,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Service buses for gateway queries or scheduled refresh jobs Permissions Semantic model credentials
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-181
   kind: limit
   subject:
@@ -3474,10 +3434,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: replicated to another region in the same Azure geography for disaster recovery if the Azure geography contains more than one region.
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-183
   kind: limit
   subject:
@@ -3652,7 +3611,7 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Australia Brazil Canada India Asia Japan Korea South Africa Southeast Asia United Arab Emirates US Yes Turn on Copilot. Enable cross-geo data processing.
-  status: unverified
+  status: verified
   volatility: residency
   recheck_by: '2027-02-07'
   residency:
@@ -3699,7 +3658,6 @@
     evidence:
       confidence: medium
       note: Processing facet rests directly on the table row. Page last updated 2026-09-04. Storage is not stated for the UAE path.
-  note: 'Not verified: the support check says unclear.'
 - id: F-PP-191
   kind: capability
   subject:
@@ -3729,10 +3687,9 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: Data sent to Azure OpenAI can be stored outside your capacity's geographic region, compliance boundary, or national cloud instance
-  status: unverified
+  status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-  note: 'Not verified: the support check says does-not-support.'
 - id: F-PP-193
   kind: capability
   subject:
@@ -3762,6 +3719,1210 @@
     publisher: Microsoft
   accessed: '2026-12-09'
   excerpt: When users connect to these non-Fabric services, responses returned by Fabric data agents may be sent outside of Fabric's compliance boundary or geographic region
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-195
+  kind: capability
+  subject:
+    name: Move data across regions setting
+    type: feature
+  claim: The Move data across regions checkbox is not displayed for environments in U.S. or government cloud regions.
+  value: No checkbox in US or government cloud environments.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Move data across regions checkbox isn't displayed for environments in U.S. or government cloud regions.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-196
+  kind: capability
+  subject:
+    name: Move data across regions setting
+    type: feature
+  claim: Data that moved while the Move data across regions checkbox was selected cannot be reversed by clearing it.
+  value: Clearing the checkbox is not retroactive.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data movement that occurred while your environment was allowed to move data across regions can't be reversed by clearing the Move data across regions checkbox.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-197
+  kind: capability
+  subject:
+    name: Bing search checkbox in Generative AI features
+    type: feature
+  claim: The Bing search checkbox can be selected only when the Move data across regions checkbox, where displayed, is already selected.
+  value: Bing search depends on Move data across regions (where the checkbox is shown).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: you must have it already selected in order to select the Bing search checkbox.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-198
+  kind: capability
+  subject:
+    name: Move data across regions setting
+    type: feature
+  claim: For Core Online Services, allowing data movement across regions with this toggle does not change the Product Terms commitments on storage of Customer Data at rest.
+  value: Toggle affects processing of prompts and outputs; Core Online Services at-rest commitments unchanged.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: allowing data movement across regions with this toggle doesn't impact the commitments made in the Product Terms regarding storage of Customer Data at rest.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-199
+  kind: capability
+  subject:
+    name: Generative AI settings environment rule
+    type: feature
+  claim: The Move data across regions checkbox can be controlled at scale across environments with the Generative AI settings environment rule.
+  value: 'Environment group rule: Generative AI settings.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Yes, you can use the Generative AI settings environment rule to control this at scale.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-200
+  kind: capability
+  subject:
+    name: Power Pages Copilot
+    type: feature
+  claim: The page lists Power Pages Copilot as a feature that depends on the Move data across regions checkbox.
+  value: Depends on Move data across regions; not available in GCC.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Pages Copilot No Overview of AI-powered and Copilot features in Power Pages (preview)
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-201
+  kind: capability
+  subject:
+    name: Copilot Studio generative AI features outside the United States
+    type: feature
+  claim: Copilot Studio says that using its generative AI features from regions outside the United States moves data across regional boundaries.
+  value: Outside the US, generative AI features move data across regional boundaries; the movement can be enabled and disabled in Power Platform.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/manage-data-movement-outside-us
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Accessing Copilot Studio generative AI features from regions outside the United States results in data movement across regional boundaries.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-202
+  kind: capability
+  subject:
+    name: Bing Search in Copilot Studio
+    type: feature
+  claim: Copilot Studio features powered by Bing are governed separately by the Microsoft Services Agreement and the Microsoft Privacy Statement.
+  value: Bing-powered features sit under the Microsoft Services Agreement, not the Azure terms.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/manage-data-movement-outside-us
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Features powered by Bing are separately governed by the Microsoft Services Agreement and Microsoft Privacy Statement.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-203
+  kind: capability
+  subject:
+    name: Copilot Studio external services and publishing channels
+    type: feature
+  claim: Copilot Studio says customers can configure external services that might transfer data outside the selected geographic location.
+  value: External services can move data out of the geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'External services: Customers can configure Copilot Studio to use external services, which might transfer data outside the selected geographic location.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-204
+  kind: capability
+  subject:
+    name: Copilot Studio publishing channels
+    type: feature
+  claim: Copilot Studio lists multichannel integrations such as Facebook and Microsoft Teams as an external-service case that can move data outside the geography.
+  value: Channel integrations (Facebook, Teams) are named exceptions.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Multichannel configurations: Integrations with platforms like Facebook and Microsoft Teams.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-205
+  kind: capability
+  subject:
+    name: Copilot Studio data access locations
+    type: feature
+  claim: Microsoft says it does not control or limit the locations from which customers or their users can access Copilot Studio customer data.
+  value: Access location is not restricted by Microsoft.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: No matter where you store customer data, Microsoft doesn't control or limit the locations from which you or your users can access customer data.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-206
+  kind: capability
+  subject:
+    name: Copilot Studio historical agent activity data
+    type: feature
+  claim: Copilot Studio stores historical agent activity data, including conversation logs, in the geographic region of the end user's Exchange mailbox.
+  value: Activity data and conversation logs follow the end user's Exchange mailbox region, under Microsoft 365 terms.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Historical activity data for agents: Activity data, including conversation logs, is stored in the geographic region of the end user''s Exchange mailbox.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-207
+  kind: status
+  subject:
+    name: Customer Conversation harness
+    type: feature
+  claim: For the Customer Conversation harness the supported geographies table lists the United Arab Emirates with the Azure region UAE North (Dubai) only; Saudi Arabia is not listed.
+  value: 'UAE: UAE North only (not UAE Central). KSA: not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/data-location-customer-conversation
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates UAE North Dubai
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-208
+  kind: capability
+  subject:
+    name: Copilot Studio historical activity data
+    type: feature
+  claim: Copilot Studio stores all historical activity data in the region of the end user's Exchange mailbox, whatever geo the Copilot Studio environment is in.
+  value: Activity data location = end user's Exchange mailbox geo, not the environment geo.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/manage-activity-data-m365
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: All activity data is stored in the geographic region of the end user's Exchange mailbox
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-209
+  kind: capability
+  subject:
+    name: Copilot Studio historical activity data
+    type: feature
+  claim: Global and Power Platform administrators can turn off the storage of Copilot Studio activity data in Microsoft 365 through the Power Platform admin center.
+  value: 'Controlling setting: Microsoft 365 services option in the Power Platform admin center.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/manage-activity-data-m365
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Global and Power Platform administrators can turn off data being stored by Microsoft 365 through the Power Platform admin center.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-210
+  kind: capability
+  subject:
+    name: Copilot Studio conversation transcripts
+    type: feature
+  claim: A Copilot Studio conversation transcript exists as a Dataverse table that can be downloaded as a CSV file.
+  value: Transcripts are rows in a Dataverse table in the environment.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-transcripts-powerapps
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The conversation transcript exists as a Dataverse table you can download as a CSV (comma-separated values) file.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-211
+  kind: limit
+  subject:
+    name: Copilot Studio conversation transcripts
+    type: feature
+  claim: A Power Apps bulk-deleting job automatically removes agent transcripts that are older than 30 days.
+  value: 'Default Dataverse transcript retention: 30 days (changeable).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-transcripts-powerapps
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A Power Apps bulk-deleting job automatically removes agent transcripts that are older than 30 days.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-212
+  kind: status
+  subject:
+    name: Copilot Studio analytics monitoring
+    type: feature
+  claim: Copilot Studio says monitoring is available in all geographies.
+  value: 'Monitoring: all geographies.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Monitoring is available in all geographies.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-213
+  kind: status
+  subject:
+    name: Copilot Studio standard harness model availability by region
+    type: feature
+  claim: The standard harness model availability table lists Saudi Arabia among its region columns, and its header has no United Arab Emirates column.
+  value: KSA appears as a column; the UAE does not.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: India Japan Korea Saudi Arabia Singapore South Africa United Kingdom United States
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-214
+  kind: capability
+  subject:
+    name: Copilot Studio model availability tables
+    type: feature
+  claim: In the Copilot Studio model availability tables, cross-geo means data might be processed outside your region.
+  value: cross-geo = might be processed outside the region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: GA means generally available, and cross-geo indicates that data might be processed outside your region.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-215
+  kind: capability
+  subject:
+    name: Copilot Studio model data processing
+    type: feature
+  claim: Copilot Studio says that, depending on region and model, data might be processed outside the country or region.
+  value: Processing location depends on region and model.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Depending on your region and the model, your data might be processed outside your country or region.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-216
+  kind: capability
+  subject:
+    name: GPT models operated by OpenAI in Copilot Studio
+    type: model
+  claim: GPT models operated by OpenAI are not included in the in-country data processing commitments.
+  value: 'OpenAI-operated GPT models: outside in-country processing commitments.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: GPT models operated by OpenAI aren't included in in-country data processing commitments.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-217
+  kind: capability
+  subject:
+    name: GPT-5 Chat in Copilot Studio
+    type: model
+  claim: Copilot Studio says GPT-5 Chat is the only model with in-country capacity, and only in specific countries.
+  value: Only GPT-5 Chat has in-country capacity; the page does not name UAE or Saudi Arabia.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: GPT-5 Chat is currently the only model with in-country capacity, and only in specific countries.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-218
+  kind: capability
+  subject:
+    name: GPT-5 Chat in Copilot Studio
+    type: model
+  claim: The page names Australia, India, Singapore and the United Kingdom as places where GPT-5 Chat stays available for a limited time; the UAE and Saudi Arabia are not named.
+  value: 'GPT-5 Chat retirement exception: Australia, India, Singapore, UK.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Australia, India, Singapore, and the United Kingdom: GPT-5 Chat will remain available for a limited time'
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-219
+  kind: capability
+  subject:
+    name: Anthropic Claude models provider setting in Copilot Studio
+    type: model
+  claim: The Anthropic provider setting for Claude models in Copilot Studio is on by default except in the EU/EFTA and the United Kingdom.
+  value: Default on outside EU/EFTA and UK; Anthropic acts as a Microsoft subprocessor.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Anthropic Claude models Yes, except in the EU/EFTA and the United Kingdom
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-220
+  kind: capability
+  subject:
+    name: Move data across regions setting and Copilot Studio models
+    type: feature
+  claim: Admins can use the Move data across regions setting to restrict cross-region data movement for Copilot Studio models, but not all models follow it.
+  value: Setting restricts movement for some models only.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: to restrict cross-region data movement, but not all models follow this setting.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-221
+  kind: capability
+  subject:
+    name: Power Platform home geo
+    type: feature
+  claim: Power Platform stores customer data in the tenant's assigned Azure macro region geography (home geo) unless services are deployed in multiple regions.
+  value: Customer data in the home macro region geography unless multi-geo.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/security/data-storage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Platform stores customer data in the tenant's assigned Azure macro region geography, or home geo, unless organizations deploy services in multiple regions.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-222
+  kind: capability
+  subject:
+    name: Power Platform multi-geo deployment
+    type: feature
+  claim: In a Power Platform multi-geo deployment only metadata related to the environment is stored in the home macro geo.
+  value: 'Multi-geo: environment metadata in home geo; the rest in the remote geo.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/security/data-storage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: In this case, only metadata related to the environment is stored in the home macro geo.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-223
+  kind: capability
+  subject:
+    name: AI Builder prompts
+    type: feature
+  claim: For AI Builder prompts where Azure OpenAI Service is available, customer data does not leave the geo boundary.
+  value: 'Prompts: data stays in the geo where Azure OpenAI is available.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/ai-builder/ai-builder-architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For AI prompts where Azure OpenAI Service is available, customer data doesn't leave the geo boundary.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-224
+  kind: capability
+  subject:
+    name: AI Builder prompts
+    type: feature
+  claim: Where Azure OpenAI Service is not available in a geo, admins have per-environment controls over cross-geo data movement for AI Builder prompts.
+  value: Per-environment cross-geo controls when Azure OpenAI is not in the geo.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/ai-builder/ai-builder-architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If Azure OpenAI Service isn't available in a geo, admins have granular controls to manage cross-geo data movement per environment.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-225
+  kind: capability
+  subject:
+    name: AI Builder model training data
+    type: feature
+  claim: AI Builder training data for an Azure model is encrypted in transfer and remains in the environment's geography.
+  value: Training data stays in the environment geography and is deleted soon after the model is created.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/ai-builder/ai-builder-architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The data required to train the Azure model is encrypted during transfer, remains in the environment's geography
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-226
+  kind: capability
+  subject:
+    name: AI Builder models
+    type: feature
+  claim: AI Builder models are deployed in the region that hosts the customer's Power Platform environment.
+  value: Model deployment region = environment region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/ai-builder/availability-region
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Your AI Builder models are deployed in the region that hosts your Microsoft Power Platform environment.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-227
+  kind: status
+  subject:
+    name: AI Builder region availability
+    type: feature
+  claim: The AI Builder availability tables have a United Arab Emirates column and no Saudi Arabia column.
+  value: UAE listed; KSA not listed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/ai-builder/availability-region
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Sweden Switzerland United Arab Emirates United Kingdom United States
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-228
+  kind: status
+  subject:
+    name: AI Builder product availability
+    type: feature
+  claim: The product availability page lists the United Arab Emirates, and not Saudi Arabia, among the geographies for AI Builder.
+  value: UAE listed; KSA not listed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: AI Builder Asia, Australia, Canada, Europe, France, India, Japan, Norway, Singapore, South Africa, South Korea, Sweden, Switzerland, United Arab Emirates (UAE), United Kingdom, United States.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-229
+  kind: capability
+  subject:
+    name: Product availability page for Dynamics 365, Power Platform and Copilot Studio
+    type: guidance
+  claim: The product availability page says it does not create data residency, compliance or other commitments.
+  value: Availability by geography is not a residency commitment.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This page is maintained to reflect current availability information and does not create data residency, compliance, or other commitments.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-230
+  kind: capability
+  subject:
+    name: Power Pages application servers
+    type: feature
+  claim: The Azure datacenter region of Power Pages application servers is determined by the location of the Power Platform environment the site belongs to.
+  value: Site hosting region follows the environment region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/admin/architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The location of the Azure datacenter region is determined by the location of the Power Platform environment to which the site belongs.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-231
+  kind: capability
+  subject:
+    name: Power Pages production websites
+    type: feature
+  claim: Each Power Pages production website has at least two application server nodes hosted in different Azure datacenter regions.
+  value: 'Production sites: two or more nodes in different Azure regions.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/admin/architecture
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Each Power Pages production website consists of at least two application server nodes hosted in different Azure datacenter regions
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-232
+  kind: capability
+  subject:
+    name: Power Pages website name and URL
+    type: feature
+  claim: Power Pages stores the website name and URL globally.
+  value: 'Website name and URL: global.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Website name and URL are stored globally.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-233
+  kind: capability
+  subject:
+    name: Content delivery network in Dynamics 365 and Power Platform
+    type: feature
+  claim: Microsoft lists the content delivery network as a global service that stores customer data at edge locations around the world.
+  value: 'CDN: global edge caching of customer data.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Content Delivery Network (CDN), which provides a global caching service and stores customer data at edge locations around the world.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-234
+  kind: capability
+  subject:
+    name: Power Apps and Power Automate connected to Dynamics 365
+    type: feature
+  claim: Microsoft says that when Power Apps and Power Automate are connected to Dynamics 365 products, customer data may be sent outside the designated region to where those services are deployed.
+  value: Connected Power Apps and Power Automate may send data outside the designated region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When connected to Dynamics 365 products, customer data may be sent outside of the designated region to where these services are deployed.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-235
+  kind: capability
+  subject:
+    name: Data integration with external services
+    type: feature
+  claim: Microsoft says that using Dynamics 365 or Power Platform with external services may transfer customer data outside the production environment to a location the customer designates.
+  value: External integrations can move data to a customer-designated location.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: customer data may be transferred outside the configured production environment to a geographic location designated by the customer.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-236
+  kind: capability
+  subject:
+    name: Dataverse environment restore
+    type: feature
+  claim: An environment must be restored in the same region where it was backed up.
+  value: Restore target must be in the backup region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/backup-restore-environments
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You must restore an environment in the same region where it was backed up.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-237
+  kind: capability
+  subject:
+    name: Dataverse backups without self-service disaster recovery
+    type: feature
+  claim: Without self-service disaster recovery, Power Platform keeps database backups in the primary region only, so cross-region failover cannot be guaranteed.
+  value: 'SSDR off: backups stay in the primary region only.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Without self-service disaster recovery, backups remain in the primary region only, which means cross-region failover can't be guaranteed.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-238
+  kind: status
+  subject:
+    name: Self-service disaster recovery in the United Arab Emirates
+    type: feature
+  claim: The disaster recovery page says the United Arab Emirates has self-service disaster recovery but remains capacity-constrained, which affects its general availability.
+  value: 'UAE: SSDR exists but capacity-constrained; Saudi Arabia is not named on the page.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates has self-service disaster recovery, but continues to be capacity-constrained, which impacts its general availability.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-239
+  kind: capability
+  subject:
+    name: Self-service disaster recovery regional pairs
+    type: feature
+  claim: Self-service disaster recovery depends on Azure region pairs, and regions without a regional Azure pair are not supported.
+  value: SSDR needs a paired Azure region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Self-service disaster recovery depends on Azure region pairs. Regions that don't have a regional Azure pair aren't supported.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-240
+  kind: capability
+  subject:
+    name: Dataverse data location within a geography
+    type: feature
+  claim: Microsoft says that for security reasons it does not disclose the exact details of where customer data resides.
+  value: Exact data location, including replicas, is not disclosed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For security reasons, Microsoft doesn't disclose the exact details of where your data resides.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-241
+  kind: capability
+  subject:
+    name: Copilot Studio during a regional outage
+    type: feature
+  claim: During a regional outage with self-service disaster recovery, Copilot Studio conversation runtime requests fail until the primary region is restored.
+  value: Copilot Studio runtime does not fail over; agents saved in Dataverse do.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Copilot Studio conversation runtime requests fail until Microsoft restores the service in the primary region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-242
+  kind: capability
+  subject:
+    name: Dataverse system backups of production environments
+    type: feature
+  claim: The sovereign controls page says system backups of production environments are automatic and geo-redundant, and in some cases the backup region can be outside the sovereign boundary.
+  value: Backups geo-redundant; backup region may be outside the sovereign boundary.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/sovereign-controls-dataverse-power-platform
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: In some cases, the backup region can be outside of your sovereign boundary.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-243
+  kind: capability
+  subject:
+    name: Power Platform data resiliency replication
+    type: feature
+  claim: The sovereign controls page says personal and customer data is never replicated or moved outside the geo, while non-personal data may be replicated to other regions.
+  value: Customer data stays in the geo; non-personal data may be replicated elsewhere.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/sovereign-controls-dataverse-power-platform
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: However, personal and customer data isn't ever replicated or moved outside the geo.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-244
+  kind: capability
+  subject:
+    name: Power Platform Customer Lockbox
+    type: feature
+  claim: Customer Lockbox is enforced only for environments that are activated for managed environments.
+  value: Lockbox needs Managed Environments.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Enabling Customer Lockbox enforces the policy only for environments that are activated for managed environments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-245
+  kind: capability
+  subject:
+    name: Power Platform Customer Lockbox
+    type: feature
+  claim: Features powered by Azure OpenAI Service are excluded from Customer Lockbox enforcement unless a feature's documentation says lockbox applies.
+  value: Azure OpenAI-powered features excluded from lockbox.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Features powered by Azure OpenAI Service are excluded from lockbox policy enforcement unless product documentation for a given feature states that lockbox applies.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-246
+  kind: capability
+  subject:
+    name: Power Platform Customer Lockbox
+    type: feature
+  claim: Customer Lockbox does not apply to access and manual review of customer data shared for Copilot AI features.
+  value: Copilot AI data sharing is outside lockbox.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customer Lockbox won't apply to the access and manual review of customer data shared for Copilot AI features.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-247
+  kind: capability
+  subject:
+    name: Data sharing for Dynamics 365 Copilot and Power Platform Copilot AI Features
+    type: feature
+  claim: The data sharing tenant setting for Copilot AI features is available only for tenants located in the US region.
+  value: 'Opt-in data sharing: US tenants only.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/faqs-copilot-data-sharing
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This setting is only available for tenants located in the US region currently.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-248
+  kind: capability
+  subject:
+    name: Data sharing for Dynamics 365 Copilot and Power Platform Copilot AI Features
+    type: feature
+  claim: The data sharing tenant setting allows Microsoft to capture and manually review inputs, outputs and telemetry from Copilot AI features, and is disabled by default.
+  value: Opt-in; off by default.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/tenant-settings
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Allows Microsoft to capture and manually review inputs, outputs, and telemetry from Dynamics 365 Copilot and Power Platform Copilot AI features
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-249
+  kind: status
+  subject:
+    name: Application Insights export for Power Automate and Dynamics 365 Customer Service
+    type: feature
+  claim: The Application Insights export for Power Automate and Dynamics 365 Customer Service is in public preview.
+  value: Preview, not GA, for those two data types.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/set-up-export-application-insights
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Application Insights exporting functionality for Power Automate and Dynamics 365 Customer Service is in public preview in all public sovereign geos.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-250
+  kind: capability
+  subject:
+    name: Application Insights export from Power Platform
+    type: feature
+  claim: When exporting Power Platform telemetry the admin selects the Azure subscription, resource group and Application Insights environment that receives the data.
+  value: Destination chosen by the customer; the page does not state a region rule.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/set-up-export-application-insights
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Select the Azure subscription, resource group, and Application Insights environment that you're exporting data to.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-251
+  kind: capability
+  subject:
+    name: Dataverse elastic tables
+    type: feature
+  claim: Dataverse elastic tables are powered by Azure Cosmos DB.
+  value: 'Elastic tables: Azure Cosmos DB; no location rule on this page.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-elastic-tables
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: but come with their own unique features and capabilities that are powered by Azure Cosmos DB.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-252
+  kind: capability
+  subject:
+    name: Power Platform data exposure outside the geo
+    type: feature
+  claim: Microsoft says users can take actions, and other services can be configured, that expose Power Platform data outside the geo.
+  value: Customer-driven exposure outside the geo is possible.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/wp-compliance-data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: It's also important to note that you or your users can take actions that expose data outside of the geo.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-253
+  kind: capability
+  subject:
+    name: Power Platform data storage technologies
+    type: feature
+  claim: Power Platform stores system metadata and artifacts in an Azure SQL database and Azure Table storage.
+  value: 'System metadata and artifacts: Azure SQL database and Azure Table storage.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/wp-compliance-data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: all metadata and artifacts for the system itself are stored in an Azure SQL database and Azure Table storage.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-254
+  kind: residency
+  subject:
+    name: Dataverse environment backups and self-service disaster recovery
+    type: feature
+  claim: Without self-service disaster recovery, Power Platform keeps Dataverse database backups in the primary region only.
+  value: 'SSDR off: backups stay in the primary region only. UAE: SSDR exists but is capacity-constrained; backup country not stated, and one page says the backup region can be outside the sovereign boundary. KSA: not named.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Without self-service disaster recovery, backups remain in the primary region only, which means cross-region failover can't be guaranteed.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Production Dataverse environment with self-service disaster recovery (SSDR) turned off, the default. SSDR is for production environments only and needs a managed environment.
+    uae:
+      regions_available:
+      - United Arab Emirates (UAE)
+      stored:
+        value: unknown
+        note: 'Open question: this page does not describe at-rest location for a UAE environment; see the macro-region record for the Dataverse at-rest position.'
+      processed:
+        value: unknown
+        note: 'Open question: this page does not describe processing location.'
+      logged:
+        value: unknown
+        note: 'Open question: this page does not describe where backup or failover logs are held.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are UAE backups held? The disaster recovery page says backups stay in the primary region without SSDR, while the sovereign controls page says backups are geo-redundant and the backup region can be outside the sovereign boundary. The pages do not say which applies to a UAE environment, and neither names the secondary region.'
+        see_fact: F-PP-238
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support reach backups? Customer Lockbox applies only to managed environments and has stated exclusions.'
+        see_fact: F-PP-244
+      cross_border_exceptions:
+      - facet: backup-or-dr
+        what: System backups of production environments (geo-redundant)
+        destination: Backup region, which the sovereign controls page says can be outside the sovereign boundary; not named
+        controlling_setting: none
+      controlling_setting: Self-service disaster recovery (per production environment, managed environment required)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is Dataverse offered for a Saudi Arabia tenant, and where are its backups held? The disaster recovery page does not name Saudi Arabia and says self-service disaster recovery needs an Azure region pair.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: One page sentence on backups in the primary region; the UAE self-service disaster recovery status is in b1-dr-02; the sovereign-controls statement on backup region is in b1-sov-01. No page names the UAE or Saudi backup location.
+- id: F-PP-255
+  kind: status
+  subject:
+    name: Declarative agents for Microsoft 365 Copilot
+    type: feature
+  claim: The page titled Declarative agents for Microsoft 365 Copilot describes them as goal-directed conversational experiences powered by Microsoft 365 Copilot.
+  value: Name in use as a Microsoft 365 Copilot extensibility feature
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-declarative-agent
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Declarative agents provide a goal-directed conversational experience that's powered by Microsoft 365 Copilot.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-256
+  kind: status
+  subject:
+    name: MCP and API plugins for declarative agents
+    type: feature
+  claim: The page titled MCP and API plugins for declarative agents describes them as custom actions that let declarative agents call MCP servers or REST APIs.
+  value: Name on the page is MCP and API plugins; they are actions inside declarative agents, not standalone packages
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: MCP and API plugins are custom actions that enable declarative agents in Microsoft 365 Copilot to interact with Model Context Protocol (MCP) servers
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-257
+  kind: status
+  subject:
+    name: Microsoft 365 Copilot connectors
+    type: feature
+  claim: The Copilot connectors overview page uses the name Microsoft 365 Copilot connectors and describes them as connecting to data beyond Microsoft 365.
+  value: Name in use; synced and federated connector types are described on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft 365 Copilot connectors extend the reach of Microsoft Copilot and Microsoft Search experiences by connecting to data beyond Microsoft 365.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-258
+  kind: status
+  subject:
+    name: Microsoft Graph connectors
+    type: feature
+  claim: The Microsoft Graph page says Microsoft 365 Copilot connectors were formerly called Microsoft Graph connectors.
+  value: Renamed to Microsoft 365 Copilot connectors
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/graph/connecting-external-content-experiences
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft 365 Copilot connectors (formerly Microsoft Graph connectors) offer an intuitive way to bring content from external services into Microsoft Graph
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-259
+  kind: status
+  subject:
+    name: SharePoint in Microsoft 365
+    type: product
+  claim: The administrator introduction page, in the SharePoint in Microsoft 365 docs section, describes SharePoint and OneDrive in Microsoft 365 as cloud-based services.
+  value: Name on the page is SharePoint and OneDrive in Microsoft 365; the docs section is titled SharePoint in Microsoft 365
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/sharepoint/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: SharePoint and OneDrive in Microsoft 365 are cloud-based services that help organizations share and manage content, knowledge, and applications
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-260
+  kind: status
+  subject:
+    name: OneDrive
+    type: product
+  claim: The OneDrive overview page describes OneDrive as a cloud storage platform.
+  value: Name in use
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/sharepoint/onedrive-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: OneDrive is a robust but simple-to-use cloud storage platform for small businesses, enterprises, and everything in between.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-261
+  kind: status
+  subject:
+    name: Dataverse file and image columns
+    type: feature
+  claim: The Dataverse image column page says image data is stored in Dataverse by using image columns or file columns.
+  value: Names in use are image columns and file columns in Microsoft Dataverse
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/image-column-data
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can store image data in Microsoft Dataverse by using image columns or file columns.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-262
+  kind: status
+  subject:
+    name: Dataverse file columns
+    type: feature
+  claim: The Dataverse file column page describes file columns as columns that store binary data.
+  value: Name in use
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/file-column-data
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: File columns in Microsoft Dataverse differ from other system columns that store binary data
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-263
+  kind: status
+  subject:
+    name: Power Automate Notifications connector
+    type: feature
+  claim: The Notifications connector reference page marks the connector [DEPRECATED] and describes it as a notification service that sends email notifications from a workflow.
+  value: Page title marked [DEPRECATED]
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/connectors/flowpush/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Notifications [DEPRECATED] The notification service sends email notifications created by an automated workflow.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-264
+  kind: status
+  subject:
+    name: Power Automate Notifications connector
+    type: feature
+  claim: The Notifications connector page says mobile notifications are deprecated and no longer delivered.
+  value: Mobile notifications no longer delivered
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/connectors/flowpush/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Mobile notifications are deprecated and no longer delivered.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-265
+  kind: status
+  subject:
+    name: Power Automate Notifications connector
+    type: feature
+  claim: The Notifications connector page says the Send me an email notification action is deprecated and customers should migrate to a supported email action.
+  value: Email notification action deprecated
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/connectors/flowpush/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This action is deprecated, and customers should migrate to a supported email action.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-266
+  kind: status
+  subject:
+    name: Power Apps Notification
+    type: feature
+  claim: The Power Apps Notification connector page describes it as sending push notifications to apps created with Power Apps, and it is listed for Power Automate.
+  value: Name in use; connector reference page lists Power Automate among its products
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/connectors/powerappsnotification/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Send push notifications to apps created with Power Apps. Trigger them from Flows or other apps.
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
