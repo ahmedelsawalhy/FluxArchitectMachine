@@ -20,8 +20,8 @@ Two different costs are tracked and never added together:
 | A-6 | C1, C2 and the sector overlays have no line in ROADMAP 4.2. They are costed as two skill-equivalents (600k Sonnet) in M3. | Assumption; the owner may prefer a different figure |
 | A-7 | One word is about 1.5 tokens (markdown tables included), so 1,200 words is about 1.8k tokens. | Assumption; the load measurement at M0b.4 replaces it |
 | A-8 | Scenario test runs are included in the 300k per skill and run on the consuming tier. Extra Opus spend when Opus is the consuming tier is not budgeted here; it is measured at M2 and added to the plan then. Grading is not in the 300k: see A-9. | ROADMAP 4.2 says "plus scenario tests on the consuming tier"; runs read here as included, which needs confirming at M2 |
-| A-9 | Grading of Sonnet-tier scenarios: Sonnet grades every answer and Opus grades a random 25% sample (`spec/test-method.md` section 3). A skill has 2.5 scenarios on average, 3 runs per condition and 2 conditions, so 15 answers. One grade costs 5k to 8k tokens (reviewer's estimate; midpoint 6.5k). One revision and re-test across the library adds 25%. Per-skill scenarios are assumed Sonnet-tier until the M1.4 specs set their tiers; each skill whose scenarios turn out Opus-tier moves about 120k from Sonnet to about 120k Opus. | Measured at M0b.4 (Opus): one grade is about 18k tokens when a call grades 8 answers, and about 80k plus the answers when a call grades one, because every spawned agent carries a fixed overhead. Batch the grading: one call per pass over all answers of a skill, in a different shuffled order each pass |
-| A-16 | Every spawned agent costs a fixed overhead of about 80k Opus tokens before it reads the task, so a test run costs about 80k plus its pack and answer. Plan test budgets by the number of spawns, not by text size. | Measured at M0b.4: runs without a pack cost 80k to 86k |
+| A-9 | Grading of Sonnet-tier scenarios: Sonnet grades every answer and Opus grades a random 25% sample (`spec/test-method.md` section 3). A skill has 2.5 scenarios on average, 3 runs per condition and 2 conditions, so 15 answers. One grade costs 5k to 8k tokens (reviewer's estimate; midpoint 6.5k). One revision and re-test across the library adds 25%. Per-skill scenarios are assumed Sonnet-tier until the M1.4 specs set their tiers; each skill whose scenarios turn out Opus-tier moves about 120k from Sonnet to about 120k Opus. | Measured at M0b.4: 18k a grade when a general-purpose agent grades 8 answers in one call (80k fixed overhead); about 8.5k with the minimal agent type (A-16, section 2b). Use the minimal type; batching is then optional |
+| A-16 | The fixed cost of a spawned agent depends on its type: about 80k (general-purpose, Opus, trial), 54k (general-purpose, Sonnet), 151k (documentation-guide), about 4k (minimal fetch-only type, either model). Scenario runs and grading use the minimal type, so a run costs about 9k and a grade about 8.5k. | Measured at M0b.4 and M1 (one trivial task per type); calibrated in M1 T0 |
 | A-13 | Opus-tier scenarios are graded in full by Opus, with no Sonnet grade. Among the typical tasks these are TT-03, TT-05 and TT-08 (18 of the 54 answers per scoring round). | Owner decision, round 2 of gate D |
 | A-10 | S3 runs one sub-agent per step (16 steps). Records handed in (300 each, at most 10 per step) count in the run ceiling (section 3). Outside it: 300 per record handed out (102 records) and about 1,000 per step for the dispatch prompt and task (assumed). | `spec/test-method.md` section 6; dispatch figure assumed |
 | A-11 | C1 and C2 core packs are at most about 1,500 words (2,250 tokens) each; sector overlays are references. | `spec/test-method.md` section 6 |
@@ -91,23 +91,25 @@ so 184k. S3 answers are graded within the skill grading above.
 Grading totals: Sonnet 3,948k and Opus 1,308k (stop at 125%: 4,935k and 1,635k). The S3 test runs are extra Sonnet build cost of 1,103k (stop at 1,379k). Revision re-tests beyond the 25%
 allowance, and any full Opus re-grade triggered by the calibration rule, are not included; the milestone report records them.
 
-### 2b. Re-baseline needed before M2 (measured at M0b.4)
+### 2b. Spawn overhead and the test runner (measured at M0b.4 and M1)
 
-The trial measured two things that the figures above did not assume (A-9, A-16): a spawned agent costs about 80k Opus tokens before
-it reads the task, and a grade costs about 18k tokens when one call grades 8 answers, not 6.5k. Neither is measured on Sonnet; the
-overhead may differ, so these effects are estimates, not forecasts.
+The trial measured a general-purpose agent at about 80k Opus tokens before it reads the task. At M1 the same trivial task ("reply OK",
+no tools) was measured on other agent types: a general-purpose agent on Sonnet about 54k; the documentation-guide type about 151k
+(it loads reference material); the minimal fetch-only type about 4.0k on Sonnet and about 4.2k on Opus. The overhead depends on the
+agent type's system prompt and tool list, not on the model. So scenario runs and grading use the minimal type with "use no tools"
+in the prompt, unless a run needs files or web access. One measurement each, not a series.
 
-| Item | Section 2 or 2a figure | If every run is a spawned agent |
+| Item | Section 2 or 2a figure | Estimate with the minimal runner |
 |---|---|---|
-| Grading per skill (15 answers) | 98k, with the re-test 122k | 270k at 18k a grade |
-| Scenario runs per skill (15) | inside the 300k build budget (A-8) | about 1.35M at about 90k a run |
-| Whole library, test runs and grading | about 3.9M grading Sonnet | order of 45M for 29 skills |
+| One grade (scenario, answer and rubric in, a short score out) | 6.5k | about 8.5k (the trial's 144.5k for 8 answers, less 80k general overhead, plus 4k, divided by 8) |
+| One scenario run (prompt, facts extract, pack or skill, answer) | inside the 300k build budget (A-8) | about 9k |
+| Grading per skill (15 answers) | 98k, with re-test 122k | about 130k, with re-test 160k |
 
-M2 would break its budget with its first skill. The fix is a way of running tests that avoids the per-spawn overhead, not a smaller
-test. Options, to measure and decide in the M1 plan gate: (a) a script that calls the model API directly for runs and grades (needs
-an API key, the owner's decision); (b) a headless command-line run with a minimal prompt and no tools (measure its overhead first);
-(c) several runs in one spawn, which loses independence between runs. Until one is chosen and measured, section 2 and 2a stand as
-unproven, and the owner's 2026-12-09 acceptance of the projected grading cost was given on them.
+Grading in section 2a rises by about 30% (Sonnet 3.9M to about 5.1M, Opus 1.3M to about 1.7M); runs stay inside A-8. These are estimates
+until the M1 calibration (plan task T0) shows the minimal runner answers a scenario without fetching or changing the answer, and the
+M2 pilot measures real runs. If the calibration fails, the earlier warning stands: a general-purpose spawn per run would cost about
+1.35M per skill and the test method would have to change. The owner's 2026-12-09 acceptance of the grading cost was given on the
+older figures; the new ones are higher by about a third, not by a multiple.
 
 ## 3. Load tokens
 

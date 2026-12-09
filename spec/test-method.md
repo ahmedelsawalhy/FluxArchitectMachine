@@ -89,7 +89,7 @@ gate, with re-grading.
 
 Run score = points gained / points available × 100. A disqualifier sets dimension 1 to zero and is recorded.
 
-Batching: one grading call may cover all the answers of a pass, if their order is shuffled differently in each pass and the order is recorded. A call with one answer costs about 80k tokens of fixed overhead, so batching is the default (`spec/budget.md` A-9, A-16).
+Batching: one grading call may cover all the answers of a pass, if their order is shuffled differently in each pass and the order is recorded. With a general-purpose agent a call costs about 80k tokens before it reads anything, so batching is then the default; with the minimal agent type (about 4k, `spec/budget.md` A-16) one answer per call is fine and keeps grades independent.
 
 ## 4. Win margin
 
