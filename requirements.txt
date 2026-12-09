@@ -1,0 +1,5 @@
+# Tooling dependencies (M0b). No others: tests use the standard library unittest.
+# Python 3.10 or later. Point LIBRARY_PYTHON at an interpreter that has these installed.
+# Pinned: L10 compares the bytes of a YAML dump, so a PyYAML change could make every rendered file look stale.
+pyyaml==6.0.3
+jsonschema==4.26.0

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Blocks a commit whose staged content has a forbidden term or an absolute local path. See scripts/scrub-check.sh.
+exec bash "$(git rev-parse --show-toplevel)/scripts/scrub-check.sh" --staged
