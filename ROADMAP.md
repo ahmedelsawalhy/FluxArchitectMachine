@@ -1,7 +1,7 @@
 # PP + Azure architecture skills library: vision and roadmap (v3, draft for owner approval)
 
 Status: reviewed twice by Opus (design and plan gate, rounds 1 and 2; round 2: approve with changes, applied here). Approved by the
-owner on 2026-12-08; M0 and M0b are closed and M1 (inventory, baseline, specs) is in review. This repository is public: no client or engagement names, local paths or internal tool
+owner on 2026-12-08; M0, M0b and M1 (inventory, baseline, specs) are closed; M2 is next, not started. This repository is public: no client or engagement names, local paths or internal tool
 details are tracked here.
 Standing instructions are in section 1 and are checked at every gate. Evidence is in `audit/` and `research/`
 (scratchpad copies; they move into the repository at M0).

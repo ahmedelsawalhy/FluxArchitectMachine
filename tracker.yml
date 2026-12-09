@@ -74,7 +74,7 @@ milestones:
   - id: M1
     title: "Inventory, residency baseline, taxonomy lock and specs"
     size: M
-    status: in-progress
+    status: done
     entry: "M0b closed (standard entry: the previous milestone has closed)."
     entry_basis: standard
     exit: "Baseline reviewed, open questions listed for the owner, level-2 specs approved for all 29 skills; milestone gates passed."
@@ -89,7 +89,7 @@ milestones:
     token_budget: {haiku: 150000, sonnet: 3200000, opus: 950000}
     token_actual: {haiku: 0, sonnet: 4500000, opus: 1290000, basis: "lower bounds: sums of the totals each sub-agent reported at completion (Sonnet: inventory, residency batches, support checks, availability citations, 31 specs; Opus: T0 calibration 197k and gates P, D, I, R and coherence), main thread excluded. Both tiers are past the 25% stop line (Sonnet 4,000k, Opus 1,188k); see F-017"}
     open_findings: []
-    note: "Produces the spec stage of every skill (M1.4). Plan: docs/plans/m1-inventory-baseline-specs.md (v2, gate P applied)."
+    note: "Produces the spec stage of every skill (M1.4). Plan: docs/plans/m1-inventory-baseline-specs.md (v2, gate P applied). Closed 2026-12-10 after owner approval to merge; tooling tag tools-v0.2.0; owner decisions OD10 to OD14 recorded."
   - id: M2
     title: "Pilot: F5, F7, P5, A3, the S3 flow, and the bridge"
     size: L

@@ -4,7 +4,7 @@ A library of decision skills and specialist agents for architects of Power Platf
 built for work in the UAE and KSA where data residency is strict. Skills help an agent decide how to build a solution,
 weighing benefit against effort, time and cost.
 
-Status: tooling built (M0b); inventory, residency baseline, taxonomy lock and the 31 level-2 specs written (M1); the skills themselves are not written yet. The plan is in [ROADMAP.md](ROADMAP.md) and the
+Status: tooling built (M0b); inventory, residency baseline, taxonomy lock and the 31 level-2 specs written (M1, closed 2026-12-10, tag `tools-v0.2.0`); the skills themselves are not written yet. The plan is in [ROADMAP.md](ROADMAP.md) and the
 tracker is `tracker.yml`. Research notes are in `docs/research/` (agent-reported from vendor documentation and not independently
 verified unless a file says so).
 
