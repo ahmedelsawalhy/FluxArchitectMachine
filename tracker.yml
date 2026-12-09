@@ -74,7 +74,7 @@ milestones:
   - id: M1
     title: "Inventory, residency baseline, taxonomy lock and specs"
     size: M
-    status: not-started
+    status: in-progress
     entry: "M0b closed (standard entry: the previous milestone has closed)."
     entry_basis: standard
     exit: "Baseline reviewed, open questions listed for the owner, level-2 specs approved for all 29 skills; milestone gates passed."
@@ -82,7 +82,7 @@ milestones:
     scope: []
     gates:
       D: {status: not-started, verdict: null, date: null}
-      P: {status: not-started, verdict: null, date: null}
+      P: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "1 blocker (verified status needs raw-text excerpt check and a support check on every fact), 10 major; plan v2 applies them"}
       I: {status: not-started, verdict: null, date: null}
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
