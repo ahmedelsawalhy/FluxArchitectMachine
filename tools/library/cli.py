@@ -1,0 +1,181 @@
+"""Command line: render, lint, check.
+
+    python -m tools.library.cli render [--tag vX.Y.Z] [--release] [--allow-dirty] [--root PATH] [--now ISO]
+    python -m tools.library.cli lint   [--release] [--today YYYY-MM-DD] [--root PATH] [--rule L01 ...] [paths ...]
+    python -m tools.library.cli check  [same options]   render, then lint
+
+`paths` (lint and check) limits the report to findings in those files or folders, given relative to the root; the rules still
+read the whole library, because most of them compare files with each other.
+
+Exit codes: 0 clean or warnings only, 1 at least one error, 2 the check could not run (bad usage, an unreadable or malformed
+source file, a rule that crashed). The reason is one line on stderr, never a traceback. `--release` needs `--tag`."""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+from .findings import describe_error, exit_code
+from .lint import rule_modules, run as run_lint
+from .loaders import git
+from .render import render_tree
+
+RELEASE_TAG = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+$")
+SOURCE_FOLDERS = ("common", "skills", "references", "facts", "plugin")
+
+
+class UsageError(Exception):
+    """A bad option value: reported as one line, exit code 2."""
+
+
+def _root(arg: str | None) -> Path:
+    root = Path(arg).resolve() if arg else Path(__file__).resolve().parents[2]
+    if not root.is_dir():
+        raise UsageError(f"--root {root.name!r} is not a folder")
+    return root
+
+
+def _print_findings(findings) -> None:
+    for f in findings:
+        print(f.text())
+
+
+def _parse_now(text: str | None) -> str:
+    """The render clock: an ISO 8601 date-time with an offset, or the current local time."""
+    if text is None:
+        return datetime.now().astimezone().isoformat(timespec="seconds")
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        parsed = None
+    if parsed is None or parsed.tzinfo is None:
+        raise UsageError("--now must be an ISO 8601 date-time with an offset, for example 2026-12-09T10:00:00+04:00")
+    return text
+
+
+def _parse_today(text: str | None) -> date | None:
+    if text is None:
+        return None
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        raise UsageError("--today must be YYYY-MM-DD") from None
+
+
+def _check_tag(args) -> None:
+    if args.tag is not None and not RELEASE_TAG.match(args.tag):
+        raise UsageError("--tag must look like v1.2.3")
+    if args.release and args.tag is None:
+        raise UsageError("--release needs --tag vX.Y.Z (a release records its tag)")
+
+
+def _check_rules(rules: list[str] | None) -> set[str] | None:
+    if not rules:
+        return None
+    known = {m.ID for m in rule_modules()}
+    unknown = sorted(set(rules) - known)
+    if unknown:
+        raise UsageError(f"unknown rule {', '.join(unknown)} (rules: {', '.join(sorted(known))})")
+    return set(rules)
+
+
+def _scope(root: Path, paths: list[str] | None) -> list[str]:
+    """Root-relative forward-slash prefixes for the `paths` arguments."""
+    out = []
+    for raw in paths or []:
+        p = Path(raw)
+        if p.is_absolute():
+            try:
+                p = p.resolve().relative_to(root)
+            except ValueError:
+                raise UsageError(f"{raw!r} is outside the root") from None
+        rel = p.as_posix().strip("/")
+        if rel in ("", "."):
+            continue                # the whole library
+        if not (root / rel).exists():
+            raise UsageError(f"{raw!r} does not exist under the root")
+        out.append(rel)
+    return out
+
+
+def _in_scope(file: str, prefixes: list[str]) -> bool:
+    return not prefixes or any(file == p or file.startswith(p + "/") for p in prefixes)
+
+
+def cmd_render(args) -> int:
+    root = _root(args.root)
+    now = _parse_now(args.now)
+    _check_tag(args)
+    try:
+        commit = git(root, "rev-parse", "HEAD").strip()
+        if not args.allow_dirty and git(root, "status", "--porcelain", "--", *SOURCE_FOLDERS).strip():
+            print("render: source files have uncommitted changes (commit them, or pass --allow-dirty)", file=sys.stderr)
+            return 2
+    except RuntimeError as exc:
+        print(f"render: {exc}", file=sys.stderr)
+        return 2
+    findings = render_tree(root, root, commit=commit, now=now, ref=args.tag or "untagged", release=args.release)
+    _print_findings(findings)
+    return 1 if findings else 0
+
+
+def cmd_lint(args) -> int:
+    root = _root(args.root)
+    today = _parse_today(args.today)
+    only = _check_rules(args.rule)
+    prefixes = _scope(root, args.paths)
+    report = run_lint(root, release=args.release, today=today, only=only)
+    findings = [f for f in report.findings if _in_scope(f.file, prefixes)]
+    _print_findings(findings)
+    summary = ", ".join(f"{k}:{v}" for k, v in sorted(report.checked.items()))
+    print(f"checked {summary}" + (f"; not run in daily mode: {' '.join(report.skipped)}" if report.skipped else ""))
+    for line in report.errors:
+        print(f"lint: {line}", file=sys.stderr)
+    return 2 if report.errors else exit_code(findings)
+
+
+def cmd_check(args) -> int:
+    root = _root(args.root)         # every option is validated before anything is written
+    _parse_now(args.now)
+    _parse_today(args.today)
+    _check_tag(args)
+    _check_rules(args.rule)
+    _scope(root, args.paths)
+    rc = cmd_render(args)
+    if rc == 2:
+        return 2
+    rc_lint = cmd_lint(args)
+    return max(rc, rc_lint)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="library")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name, fn in (("render", cmd_render), ("lint", cmd_lint), ("check", cmd_check)):
+        sp = sub.add_parser(name)
+        sp.add_argument("--root")
+        sp.add_argument("--release", action="store_true")
+        if name in ("render", "check"):
+            sp.add_argument("--tag")
+            sp.add_argument("--allow-dirty", action="store_true")
+            sp.add_argument("--now")
+        if name in ("lint", "check"):
+            sp.add_argument("--today")
+            sp.add_argument("--rule", action="append")
+            sp.add_argument("paths", nargs="*")
+        sp.set_defaults(fn=fn)
+    args = p.parse_args(argv)
+    try:
+        return args.fn(args)
+    except UsageError as exc:
+        print(f"{args.cmd}: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:    # unreadable or malformed sources, a file lock that outlasted the retries, a bug: never a traceback
+        print(f"{args.cmd}: could not run: {describe_error(exc)}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

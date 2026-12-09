@@ -1,0 +1,281 @@
+"""Rules L01, L02, L03, L05, L12, L17. The known-good skill is the real skeleton; each test mutates it."""
+import re
+import unittest
+
+from tools.tests.helpers import SkeletonCase, SKELETON_SLUG
+
+
+def messages(report, rule, severity=None):
+    return [f.message for f in report.findings if f.rule == rule and (severity is None or f.severity == severity)]
+
+
+class Both:
+    """Run the same assertion daily and with --release (these rules do not depend on the mode)."""
+
+    def assert_same(self, rule, expected_errors, expected_warns=0):
+        for release in (False, True):
+            rep = self.lint(rule, release=release)
+            self.assertEqual(len(messages(rep, rule, "error")), expected_errors, (release, rep.findings))
+            self.assertEqual(len(messages(rep, rule, "warn")), expected_warns, (release, rep.findings))
+            self.assertGreater(rep.checked[rule], 0)
+
+
+class L01(Both, SkeletonCase):
+    def test_skeleton_is_clean(self):
+        self.assert_same("L01", 0)
+
+    def test_missing_section_is_an_error(self):
+        self.edit_skill(lambda s: s.replace("## Capability switch", "## Something else"))
+        self.assertTrue(any("Capability switch" in m for m in messages(self.lint("L01"), "L01", "error")))
+
+    def test_out_of_order_sections_are_an_error(self):
+        def swap(s):
+            return s.replace("## Appraisal", "## @@").replace("## Output", "## Appraisal").replace("## @@", "## Output")
+        self.edit_skill(swap)
+        self.assertTrue(any("out of order" in m for m in messages(self.lint("L01"), "L01", "error")))
+
+    def test_empty_section_is_an_error(self):
+        self.edit_skill(lambda s: re.sub(r"## Appraisal\n.*?\n## Output", "## Appraisal\n\n## Output", s, flags=re.S))
+        self.assertTrue(any("empty" in m for m in messages(self.lint("L01"), "L01", "error")))
+
+    def test_body_size_boundaries(self):
+        for words, errors, warns in ((1200, 0, 0), (1201, 0, 1), (1320, 0, 1), (1321, 1, 0)):
+            with self.subTest(words=words):
+                self.setUp()
+                self.pad_body_to(words)
+                self.assert_same("L01", errors, warns)
+
+    def test_common_file_boundaries(self):
+        for words, errors, warns in ((900, 0, 0), (990, 0, 1), (991, 1, 0)):
+            with self.subTest(words=words):
+                self.put("common/library-common.md", "# Common\n\n" + " ".join(["w"] * (words - 2)) + "\n")
+                self.assert_same("L01", errors, warns)
+
+    def test_card_boundaries_apply_in_both_directions(self):
+        cases = ((150, 0, 0), (250, 0, 0), (149, 0, 1), (135, 0, 1), (134, 1, 0), (251, 0, 1), (275, 0, 1), (276, 1, 0))
+        for words, errors, warns in cases:
+            with self.subTest(words=words):
+                self.put("references/azure-services/x.md", " ".join(["w"] * words) + "\n")
+                self.assert_same("L01", errors, warns)
+
+    def test_reference_and_per_decision_reference_limits(self):
+        self.put(f"skills/{SKELETON_SLUG}/references/messaging-comparison.md", " ".join(["w"] * 1500) + "\n")
+        self.assert_same("L01", 0)
+        self.put(f"skills/{SKELETON_SLUG}/references/messaging-comparison.md", " ".join(["w"] * 1651) + "\n")
+        self.assert_same("L01", 1)
+        self.put(f"skills/{SKELETON_SLUG}/references/messaging-comparison.md", "ok\n")
+        self.put("references/x/D-A3-01.md", " ".join(["w"] * 496) + "\n")
+        self.assert_same("L01", 1)
+
+
+class L02(Both, SkeletonCase):
+    def fm(self, **changes):
+        def edit(s):
+            head, body = s.split("\n---\n", 1)
+            lines = head.split("\n")
+            out = []
+            for line in lines:
+                key = line.split(":")[0]
+                if key in changes:
+                    if changes[key] is not None:
+                        out.append(f"{key}: {changes[key]}")
+                else:
+                    out.append(line)
+            for k, v in changes.items():
+                if k not in ("name", "description") and v is not None:
+                    out.append(f"{k}: {v}")
+            return "\n".join(out) + "\n---\n" + body
+        self.edit_skill(edit)
+
+    def test_skeleton_is_clean(self):
+        self.assert_same("L02", 0)
+
+    def test_extra_frontmatter_field(self):
+        self.fm(license="MIT")
+        self.assertTrue(any("only name and description" in m for m in messages(self.lint("L02"), "L02")))
+
+    def test_description_word_limit_boundary(self):
+        base = "Use when " + " ".join(["x"] * 30)
+        self.fm(description=base + " " + " ".join(["y"] * 0) + ".")
+        self.assert_same("L02", 0)
+        forty = "Use when " + " ".join(["x"] * 30)  # 32 words
+        self.fm(description="Use when " + " ".join(["w"] * 30) + " end.")  # 33 words
+        self.assert_same("L02", 0)
+        self.fm(description="Use when " + " ".join(["w"] * 38) + ".")  # 40 words
+        self.assert_same("L02", 0)
+        self.fm(description="Use when " + " ".join(["w"] * 39) + ".")  # 41 words
+        self.assertTrue(any("41 words" in m for m in messages(self.lint("L02"), "L02")))
+
+    def test_abbreviations_do_not_end_the_sentence(self):
+        for desc in ("Use when you choose a broker, e.g. a queue or a topic, for an interface.",
+                     "Use when you compare a managed service vs. a self-hosted one for the integration layer.",
+                     "Use when a limit applies, i.e. when volume is high, to a message route.",
+                     "Use when the cost, cf. the pricing page, decides between two tiers."):
+            with self.subTest(desc=desc):
+                self.fm(description=desc)
+                self.assert_same("L02", 0)
+
+    def test_a_second_sentence_after_an_abbreviation_is_still_found(self):
+        self.fm(description="Use when you choose a broker, e.g. a queue. Then do something else.")
+        self.assertTrue(any("one sentence" in m for m in messages(self.lint("L02"), "L02")))
+
+    def test_two_sentences(self):
+        self.fm(description="Use when a thing happens. Then do something else.")
+        self.assertTrue(any("one sentence" in m for m in messages(self.lint("L02"), "L02")))
+
+    def test_must_begin_with_use_when(self):
+        self.fm(description="Choose the integration service for a solution.")
+        self.assertTrue(any("Use when" in m for m in messages(self.lint("L02"), "L02")))
+
+    def test_name_must_equal_folder_and_be_in_the_vocabulary(self):
+        self.fm(name="some-other-name")
+        found = messages(self.lint("L02"), "L02")
+        self.assertTrue(any("folder slug" in m for m in found) and any("vocabulary" in m for m in found))
+
+    def test_missing_frontmatter(self):
+        self.edit_skill(lambda s: s.split("\n---\n", 1)[1])
+        self.assertTrue(any("no frontmatter" in m for m in messages(self.lint("L02"), "L02")))
+
+
+class L03(Both, SkeletonCase):
+    def test_skeleton_is_clean(self):
+        self.assert_same("L03", 0)
+
+    def test_missing_required_field_fails_the_schema(self):
+        self.edit_meta(lambda s: re.sub(r"^owner:.*\n", "", s, flags=re.M))
+        self.assertTrue(any("schema" in m for m in messages(self.lint("L03"), "L03")))
+
+    def test_unparsable_sidecar(self):
+        self.edit_meta(lambda s: "id: [unclosed\n" + s)
+        self.assertTrue(any("not valid" in m for m in messages(self.lint("L03"), "L03")))
+
+    def test_owned_decision_not_in_the_catalogue(self):
+        self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n  - D-A3-77\n", 1))
+        self.assertTrue(any("D-A3-77" in m for m in messages(self.lint("L03"), "L03")))
+
+    def test_owned_decision_belongs_to_another_skill(self):
+        self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n  - D-P1-01\n", 1))
+        self.assertTrue(any("D-P1-01" in m and "not A3" in m for m in messages(self.lint("L03"), "L03")))
+
+    def test_missing_sidecar(self):
+        (self.skill / "skill.meta.yml").unlink()
+        self.assertTrue(any("no skill.meta.yml" in m for m in messages(self.lint("L03"), "L03")))
+
+
+class L05(Both, SkeletonCase):
+    def test_skeleton_is_clean(self):
+        self.assert_same("L05", 0)
+
+    def test_malformed_markers(self):
+        for bad in ("{{F: F-AZ-001}}", "{{F:F-AZ-001", "{{F:bad-id}}", "{{f:F-AZ-001}}", "{{F:F-AZ-1}}", "{{ F:F-AZ-001}}"):
+            with self.subTest(marker=bad):
+                self.setUp()
+                self.edit_skill(lambda s: s + "\nExtra " + bad + " here.\n")
+                rep = self.lint("L05")
+                self.assertEqual(len(messages(rep, "L05", "error")), 1)
+
+    def test_every_file_the_render_reads_is_scanned(self):
+        """Any markdown file under skills/, references/ or common/ is rendered, so a malformed marker in it must be found."""
+        for rel in (f"skills/{SKELETON_SLUG}/notes.md", f"skills/{SKELETON_SLUG}/references/deep/more.md",
+                    "references/other/card.md"):
+            with self.subTest(file=rel):
+                self.put(rel, "A {{F:oops}} marker.\n")
+                found = [f for f in self.lint("L05").findings if f.file == rel]
+                self.assertEqual(len(found), 1, rel)
+
+    def test_reported_line_is_the_file_line(self):
+        self.edit_skill(lambda s: s + "\n{{F:oops}}\n")
+        rep = self.lint("L05")
+        total = len((self.skill / "SKILL.md").read_text(encoding="utf-8").split("\n"))
+        self.assertEqual([f.line for f in rep.findings], [total - 1])
+
+
+class L12(Both, SkeletonCase):
+    def test_skeleton_is_clean(self):
+        self.assert_same("L12", 0)
+
+    def test_four_references_listed(self):
+        self.edit_meta(lambda s: s.replace("  - azure-services/logic-apps.md\n", "  - azure-services/logic-apps.md\n  - azure-services/event-grid.md\n"))
+        self.assertTrue(any("4 references" in m for m in messages(self.lint("L12"), "L12")))
+
+    def test_body_names_a_file_the_sidecar_does_not_list(self):
+        self.edit_skill(lambda s: s + "\nAlso read `azure-services/event-grid.md` when events are in scope.\n")
+        self.assertTrue(any("event-grid.md" in m for m in messages(self.lint("L12"), "L12")))
+
+    def test_three_other_skills_named(self):
+        self.edit_skill(lambda s: s + "\nSee residency-sovereignty, cost-licensing-capacity and platform-app-selection.\n")
+        found = messages(self.lint("L12"), "L12")
+        self.assertTrue(any("3 other skills" in m for m in found), found)
+
+    def test_two_other_skills_named_is_fine(self):
+        self.edit_skill(lambda s: s + "\nSee cost-licensing-capacity and governance-operating-model-adoption.\n")
+        self.assert_same("L12", 0)
+
+
+class L17(Both, SkeletonCase):
+    DECISION = ("\n### {id} Another decision\n\nRun once.\n\n**Disqualify (apply all, in order)**\n\n- **D1.** x.\n\n"
+                "**Select (first match wins)**\n\n- **S1.** y.\n\n- **Default.** **A**: z.\n\n**Options**\n\n| a | b |\n|---|---|\n| A | B |\n")
+
+    def add_decisions(self, ids):
+        text = "".join(self.DECISION.format(id=i) for i in ids)
+        self.edit_skill(lambda s: s.replace("\n## Residency check", text + "\n## Residency check", 1))
+        self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n" + "".join(f"  - {i}\n" for i in ids), 1))
+
+    def test_skeleton_is_clean(self):
+        self.assert_same("L17", 0)
+
+    def test_three_ok_four_warns_five_errors(self):
+        self.add_decisions(["D-A3-01"])
+        self.assert_same("L17", 0)
+        self.add_decisions(["D-A3-04"])
+        self.assert_same("L17", 0, 1)
+        self.add_decisions(["D-A3-05"])
+        self.assert_same("L17", 1)
+
+    def test_incomplete_decision_section(self):
+        self.edit_skill(lambda s: s.replace("**Options**", "**Choices**", 1))
+        self.assertTrue(any("Options" in m for m in messages(self.lint("L17"), "L17", "error")))
+
+    def test_owned_decision_missing_from_the_body(self):
+        self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n  - D-A3-01\n", 1))
+        self.assertTrue(any("D-A3-01" in m for m in messages(self.lint("L17"), "L17", "error")))
+
+    REFERENCE = "# D-A3-01 Another decision\n\n" + DECISION.split("\n\n", 1)[1]
+
+    def own_by_reference(self, text):
+        """D-A3-01 moves out of the body into references/<slug>/D-A3-01.md with the given content, listed in one body line."""
+        self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n  - D-A3-01\n", 1))
+        self.put(f"references/{SKELETON_SLUG}/D-A3-01.md", text)
+        self.edit_skill(lambda s: s.replace("\n## Residency check", f"\nPer-decision reference: references/{SKELETON_SLUG}/D-A3-01.md (D-A3-01).\n\n## Residency check", 1))
+
+    def test_decision_in_a_listed_per_decision_reference_counts(self):
+        self.own_by_reference(self.REFERENCE)
+        self.assert_same("L17", 0)
+
+    def test_per_decision_reference_holding_only_a_scope_line_is_incomplete(self):
+        self.own_by_reference("Scope. Rules.\n")
+        for release in (False, True):
+            found = messages(self.lint("L17", release=release), "L17", "error")
+            self.assertTrue(any("D-A3-01" in m and "missing Disqualify" in m for m in found), found)
+            self.assertTrue(any("missing Options" in m for m in found), found)
+
+    def test_per_decision_reference_without_a_scope_line_is_an_error(self):
+        self.own_by_reference("# D-A3-01 Another decision\n\n" + self.REFERENCE.split("\n\n", 2)[2])
+        rep = self.lint("L17")
+        self.assertTrue(any("no scope line" in m for m in messages(rep, "L17", "error")), rep.findings)
+        self.assertEqual([f.file for f in rep.findings], [f"references/{SKELETON_SLUG}/D-A3-01.md"])
+
+    def test_per_decision_reference_missing_a_part_is_reported_against_the_reference_file(self):
+        self.own_by_reference(self.REFERENCE.replace("**Default.**", "**Fallback.**", 1))
+        rep = self.lint("L17")
+        self.assertEqual([(f.file, f.severity) for f in rep.findings], [(f"references/{SKELETON_SLUG}/D-A3-01.md", "error")])
+        self.assertIn("missing Default", rep.findings[0].message)
+
+    def test_decision_decided_in_the_body_but_not_owned(self):
+        self.add_decisions(["D-A3-01"])
+        self.edit_meta(lambda s: s.replace("  - D-A3-01\n", "", 1))
+        self.assertTrue(any("does not list as owned" in m for m in messages(self.lint("L17"), "L17", "error")))
+
+
+if __name__ == "__main__":
+    unittest.main()
