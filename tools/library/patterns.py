@@ -10,6 +10,8 @@ from pathlib import Path
 
 import yaml
 
+from .loaders import LoadError
+
 VOCABULARY = Path(__file__).resolve().parents[2] / "spec" / "vocabulary.yml"
 
 
@@ -23,9 +25,11 @@ def embeddable(pattern: str) -> str:
 def _read(section: str) -> str:
     try:
         data = yaml.safe_load(VOCABULARY.read_text(encoding="utf-8"))
-        return embeddable(data[section]["pattern"])
-    except (OSError, yaml.YAMLError, KeyError, TypeError) as exc:
-        raise RuntimeError(f"cannot read {section}.pattern from spec/vocabulary.yml: {type(exc).__name__}") from exc
+        pattern = embeddable(data[section]["pattern"])
+        re.compile(pattern)         # a pattern that does not compile is a vocabulary error, reported here with the file name
+        return pattern
+    except (OSError, UnicodeDecodeError, yaml.YAMLError, KeyError, TypeError, AttributeError, re.error) as exc:
+        raise LoadError(f"spec/vocabulary.yml: cannot read {section}.pattern ({type(exc).__name__})") from exc
 
 
 FACT_ID = _read("fact_ids")

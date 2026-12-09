@@ -1,5 +1,6 @@
 """L12 Reference limit: at most three references (a card counts as one) and two other skills named per skill; every file
-the body names is listed in the sidecar."""
+the body names is listed in the sidecar, except the skill's own per-decision references (`references/<slug>/<decision-id>.md`
+for an owned decision), which are not counted among the three."""
 from __future__ import annotations
 
 import re
@@ -27,7 +28,11 @@ def check(ctx) -> Result:
         if len(listed) > limits["max_references"]:
             res.findings.append(Finding(ID, f"{sk.rel}/skill.meta.yml", 1, ERROR,
                                         f"{len(listed)} references listed, the limit is {limits['max_references']}"))
-        named = {m.group(1) for m in MD_NAME.finditer(sk.body)} - {COMMON, "SKILL.md", "skill.meta.yml"}
+        # A per-decision reference of this skill is not one of the three references (spec/skill-format.md section 5): the sidecar
+        # cannot list it, and L17 requires the body to name it.
+        owned = {d for d in as_list(sk.meta.get("decisions_owned")) if isinstance(d, str)}
+        per_decision = {f"references/{sk.slug}/{d}.md" for d in owned}
+        named = {m.group(1) for m in MD_NAME.finditer(sk.body)} - {COMMON, "SKILL.md", "skill.meta.yml"} - per_decision
         for name in sorted(named - set(listed)):
             res.findings.append(Finding(ID, rel, 0, ERROR, f"body names {name}, which the sidecar does not list"))
         others = {slug for slug in slugs if slug != sk.slug and re.search(rf"(?<![\w-]){re.escape(slug)}(?![\w-])", sk.body)}

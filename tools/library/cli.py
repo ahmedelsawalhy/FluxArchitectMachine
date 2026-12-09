@@ -8,7 +8,8 @@
 read the whole library, because most of them compare files with each other.
 
 Exit codes: 0 clean or warnings only, 1 at least one error, 2 the check could not run (bad usage, an unreadable or malformed
-source file, a rule that crashed). The reason is one line on stderr, never a traceback. `--release` needs `--tag`."""
+source file, a rule that crashed). The reason is one line on stderr, never a traceback. `--release` needs `--tag` and cannot be
+combined with `--allow-dirty`. `lint --release` also fails when the library has no skill."""
 from __future__ import annotations
 
 import argparse
@@ -18,9 +19,10 @@ from datetime import date, datetime
 from pathlib import Path
 
 from .findings import describe_error, exit_code
-from .lint import rule_modules, run as run_lint
 from .loaders import git
-from .render import render_tree
+
+# The lint and render modules are imported inside the commands: importing them reads spec/vocabulary.yml, and a vocabulary that
+# is missing or malformed must end as one line and exit code 2 (main's handler), not as a traceback at import.
 
 RELEASE_TAG = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+$")
 SOURCE_FOLDERS = ("common", "skills", "references", "facts", "plugin")
@@ -69,11 +71,14 @@ def _check_tag(args) -> None:
         raise UsageError("--tag must look like v1.2.3")
     if args.release and args.tag is None:
         raise UsageError("--release needs --tag vX.Y.Z (a release records its tag)")
+    if args.release and args.allow_dirty:
+        raise UsageError("--release cannot be combined with --allow-dirty (the manifest names a commit, which must hold the rendered sources)")
 
 
 def _check_rules(rules: list[str] | None) -> set[str] | None:
     if not rules:
         return None
+    from .lint import rule_modules
     known = {m.ID for m in rule_modules()}
     unknown = sorted(set(rules) - known)
     if unknown:
@@ -116,6 +121,7 @@ def cmd_render(args) -> int:
     except RuntimeError as exc:
         print(f"render: {exc}", file=sys.stderr)
         return 2
+    from .render import render_tree
     findings = render_tree(root, root, commit=commit, now=now, ref=args.tag or "untagged", release=args.release)
     _print_findings(findings)
     return 1 if findings else 0
@@ -126,6 +132,7 @@ def cmd_lint(args) -> int:
     today = _parse_today(args.today)
     only = _check_rules(args.rule)
     prefixes = _scope(root, args.paths)
+    from .lint import run as run_lint
     report = run_lint(root, release=args.release, today=today, only=only)
     findings = [f for f in report.findings if _in_scope(f.file, prefixes)]
     _print_findings(findings)

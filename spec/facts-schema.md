@@ -90,4 +90,6 @@ file. For a residency fact only `value` is rendered; facets come from the record
 ## Linter checks beyond the schema
 
 ID area matches the file; IDs unique; `recheck_by` within the period; `see_fact` and `fact_id` targets exist; illustrative
-records stay in `facts/examples/`; subject names are current; list-price `value` agrees with `price`.
+records stay in `facts/examples/`; subject names are current; list-price `value` agrees with `price`. Rule L18
+(`spec/lint-rules.md`) runs the schema validation, the area check and the unique-ID check, and the render build refuses a
+register that fails them.

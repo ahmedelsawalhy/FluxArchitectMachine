@@ -15,7 +15,8 @@ from urllib.parse import urlparse
 
 import yaml
 
-from .findings import Finding, ERROR
+from .factcheck import register_findings
+from .findings import CouldNotRun, Finding, ERROR
 from .patterns import FACT_ID
 from .loaders import Register, load_register, load_yaml, line_of, read_text, split_frontmatter
 
@@ -239,6 +240,9 @@ def _sidecar_mapping(path: Path, root: Path) -> dict:
 def _render_into(src: Path, out: Path, *, commit: str, now: str, ref: str, release: bool) -> list[Finding]:
     today = datetime.fromisoformat(now).date()
     register = load_register(src)
+    problems, _ = register_findings(src, "L18")
+    if problems:        # the manifest exports hosts from the register: never from records that fail validation
+        raise CouldNotRun(f"the facts register fails validation ({len(problems)} problems, first: {problems[0].text()}); nothing was rendered, run lint")
     findings: list[Finding] = []
 
     used_all: set[str] = set()

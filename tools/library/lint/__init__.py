@@ -7,7 +7,8 @@
 `run()` discovers the modules, runs them in rule order and returns every finding plus, for each rule, how many files it
 checked (a rule that checks zero files is reported, so a glob bug cannot pass everything). A rule that raises, or a source file
 that cannot be loaded, does not end the run with a traceback: it is recorded in `Report.errors` (one line each) and the command
-exits 2, "could not run". A rule that knows it cannot do its job raises `CouldNotRun` with the reason."""
+exits 2, "could not run". A rule that knows it cannot do its job raises `CouldNotRun` with the reason. A release run of a library with no skill
+adds one `RELEASE` error: every skill rule would have checked nothing."""
 from __future__ import annotations
 
 import importlib
@@ -163,4 +164,6 @@ def run(root: Path, release: bool = False, today: date | None = None, only: set[
             continue
         findings += res.findings
         checked[mod.ID] = res.checked
+    if release and not ctx.skills:      # every skill rule would have checked nothing and passed: a release of nothing is not a release
+        findings.append(Finding("RELEASE", "skills", 0, ERROR, "the library has no skill, so there is nothing to release"))
     return Report(sorted(findings), checked, skipped, errors)

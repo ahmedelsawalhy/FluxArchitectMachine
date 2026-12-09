@@ -55,7 +55,7 @@ milestones:
   - id: M0b
     title: "Tooling"
     size: M
-    status: in-progress
+    status: in-review
     entry: "M0 closed."
     entry_basis: inferred
     exit: "Tools tested, spike findings reported, gates I and R passed."
@@ -65,8 +65,8 @@ milestones:
       D: {status: not-started, verdict: null, date: null}
       P: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true}
       I: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "1 blocker (public history; owner decision stands), 6 major, minors; all code and hygiene findings fixed and re-tested"}
-      R: {status: not-started, verdict: null, date: null}
-      coherence: {status: not-started, verdict: null, date: null}
+      R: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true}
+      coherence: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "register rule L18, per-decision reference rule, budget re-baseline (F-015), vocabulary and tracker fixes"}
     token_budget: {haiku: 150000, sonnet: 1300000, opus: 600000}
     token_actual: {haiku: null, sonnet: 1000000, opus: 1488000, basis: "partial and approximate (agent-reported totals): Opus is gate I 225k, gate R 269k and the trial 994k (approved separately); the P gate Opus spend was not recorded. Sonnet counts the fix, trial and orchestration agents only, not the T1, T4 or lint-batch agents or the main thread, so the 25% stop rule cannot be checked for Sonnet; reviews alone stayed inside the 600k Opus budget until the trial."}
     open_findings: []   # F-008 to F-016 are assigned to later milestones

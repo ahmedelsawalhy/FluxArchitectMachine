@@ -52,6 +52,8 @@ class L14(unittest.TestCase):
     def both(self):
         """The rule does not depend on the mode: the same findings daily and at release."""
         daily, release = self.lint(False), self.lint(True)
+        # the fixture tree holds no skill, so a release run also carries the library-wide RELEASE error: not this rule's finding
+        release.findings = [f for f in release.findings if f.rule != "RELEASE"]
         self.assertEqual(daily.findings, release.findings)
         self.assertEqual(daily.checked, release.checked)
         for f in daily.findings:

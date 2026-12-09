@@ -6,7 +6,7 @@ import re
 
 from . import Result
 from ..findings import Finding, ERROR, WARN
-from .util import as_list, headings, split_body
+from .util import as_list, headings, split_body, visible_text
 
 ID = "L17"
 RELEASE_ONLY = False
@@ -26,8 +26,10 @@ def _decisions_section(body: str) -> str:
 
 def _section_findings(did: str, text: str, rel: str) -> list[Finding]:
     """A decision section is complete when a scope line precedes the rules and all four parts are present, so S3 can load it alone.
-    Leading heading lines (a per-decision reference starts with its title) are not a scope line."""
+    Leading heading lines (a per-decision reference starts with its title) are not a scope line. A marker or scope text inside an
+    HTML comment or a code fence does not count: the agent does not read it as part of the decision."""
     out: list[Finding] = []
+    text = visible_text(text)
     scope = ""
     if "**Disqualify" in text:
         scope = "\n".join(l for l in text.split("**Disqualify")[0].split("\n") if not l.lstrip().startswith("#")).strip()

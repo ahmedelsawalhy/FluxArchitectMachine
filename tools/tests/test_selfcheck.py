@@ -1,7 +1,12 @@
 """T3 self-check: the repository's own specimen and shared files lint clean, and every rule really looked at something."""
 import json
+import os
+import subprocess
+import sys
+import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 
 import jsonschema
 import yaml
@@ -12,15 +17,44 @@ from tools.library.words import count_words
 from tools.tests.helpers import REPO, SkeletonCase
 
 TODAY = date(2026, 12, 9)
+ALL_RULES = [f"L{n:02d}" for n in range(1, 19)]
+HYGIENE = "L14"
+
+
+def term_list_present() -> bool:
+    """The public hygiene rule needs the local, untracked term list (a fresh public clone does not have it)."""
+    path = Path(os.environ.get("SCRUB_TERMS") or REPO / "docs" / "evidence-local" / "scrub-terms.txt")
+    return path.is_file() and path.stat().st_size > 0
+
+
+needs_term_list = unittest.skipUnless(term_list_present(), "the local term list is not present in this checkout, so the public hygiene rule (L14) cannot run on the real repository")
 
 
 class RealRepository(unittest.TestCase):
-    def test_all_seventeen_rules_exist(self):
-        self.assertEqual([m.ID for m in rule_modules()], [f"L{n:02d}" for n in range(1, 18)])
+    def test_all_eighteen_rules_exist(self):
+        self.assertEqual([m.ID for m in rule_modules()], ALL_RULES)
 
+    def test_repository_has_no_lint_errors_daily_apart_from_the_hygiene_rule(self):
+        report = run(REPO, release=False, today=TODAY, only=set(ALL_RULES) - {HYGIENE})
+        self.assertEqual(report.errors, [])
+        self.assertEqual([f for f in report.findings if f.severity == "error"], [])
+
+    @needs_term_list
     def test_repository_has_no_lint_errors_daily(self):
         report = run(REPO, release=False, today=TODAY)
+        self.assertEqual(report.errors, [])
         self.assertEqual([f for f in report.findings if f.severity == "error"], [])
+        self.assertGreater(report.checked[HYGIENE], 0)
+
+    def test_the_hygiene_rule_fails_closed_on_the_real_repository_without_a_term_list(self):
+        with tempfile.TemporaryDirectory(prefix="no-terms-") as tmp:
+            env = dict(os.environ, PYTHONPATH=str(REPO), PYTHONDONTWRITEBYTECODE="1", SCRUB_TERMS=str(Path(tmp) / "absent.txt"))
+            r = subprocess.run([sys.executable, "-m", "tools.library.cli", "lint", "--rule", HYGIENE],
+                               cwd=REPO, capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertEqual(len([l for l in r.stderr.splitlines() if l.strip()]), 1, r.stderr)
+        self.assertIn("term list", r.stderr)
 
     def test_shared_files_are_inside_their_word_budgets(self):
         self.assertLessEqual(count_words((REPO / "common" / "library-common.md").read_text(encoding="utf-8")), 900)
@@ -36,13 +70,13 @@ class RealRepository(unittest.TestCase):
     BOUND_TO_SKILLS = {"L02", "L03", "L08", "L10", "L12", "L13", "L15", "L16", "L17"}
 
     def test_every_rule_that_applies_to_the_repository_root_checked_something(self):
-        report = run(REPO, release=False, today=TODAY)
+        report = run(REPO, release=False, today=TODAY, only=set(ALL_RULES) - {HYGIENE})     # L14: see the hygiene tests above
         self.assertEqual(report.errors, [])
-        applies = {f"L{n:02d}" for n in range(1, 18)} - self.BOUND_TO_SKILLS
+        applies = set(ALL_RULES) - {HYGIENE} - self.BOUND_TO_SKILLS
         for rule in sorted(applies):
             with self.subTest(rule=rule):
                 self.assertGreater(report.checked[rule], 0)
-        self.assertEqual(sorted(report.checked), [f"L{n:02d}" for n in range(1, 18)])       # every rule ran, even if on nothing
+        self.assertEqual(sorted(report.checked), sorted(set(ALL_RULES) - {HYGIENE}))        # every rule ran, even if on nothing
 
     def test_invalid_fact_examples_fail_the_fact_schema_as_intended(self):
         schema = json.loads((REPO / "facts" / "fact.schema.json").read_text(encoding="utf-8"))
@@ -61,7 +95,7 @@ class RealRepository(unittest.TestCase):
 class SkeletonAsASkill(SkeletonCase):
     """Install the real skeleton as a skill: it must lint without errors daily and each applicable rule must examine it."""
 
-    RULES_WITHOUT_L14 = {f"L{n:02d}" for n in range(1, 18)} - {"L14"}  # L14 needs a git repository and the scrub script
+    RULES_WITHOUT_L14 = set(ALL_RULES) - {HYGIENE}  # L14 needs a git repository and the scrub script
 
     def setUp(self):
         super().setUp()

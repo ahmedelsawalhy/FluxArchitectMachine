@@ -211,6 +211,45 @@ class L12(Both, SkeletonCase):
         self.edit_skill(lambda s: s + "\nSee cost-licensing-capacity and governance-operating-model-adoption.\n")
         self.assert_same("L12", 0)
 
+    PER_DECISION = ("# {id} Another decision\n\nRun once.\n\n**Disqualify (apply all, in order)**\n\n- **D1.** x.\n\n"
+                    "**Select (first match wins)**\n\n- **S1.** y.\n\n- **Default.** **A**: z.\n\n**Options**\n\n| a | b |\n|---|---|\n| A | B |\n")
+
+    def own_by_reference(self, ids, body_slug=SKELETON_SLUG):
+        """Each id moves into references/<slug>/<id>.md, listed in one body line, with its rule_triggers entries."""
+        lines = "".join(f"Per-decision reference: references/{body_slug}/{i}.md ({i}).\n" for i in ids)
+        triggers = "".join(f"  - {{decision: {i}, rule: {r}, trigger_input: \"An input that fires {r}.\"}}\n"
+                           for i in ids for r in ("D1", "S1", "default"))
+        for i in ids:
+            self.put(f"references/{SKELETON_SLUG}/{i}.md", self.PER_DECISION.format(id=i))
+        self.edit_skill(lambda s: s.replace("\n## Residency check", "\n" + lines + "\n## Residency check", 1))
+        self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n" + "".join(f"  - {i}\n" for i in ids), 1)
+                       .replace("rule_triggers:\n", "rule_triggers:\n" + triggers, 1))
+
+    def test_per_decision_references_are_not_counted_or_forbidden(self):
+        self.own_by_reference(["D-A3-01", "D-A3-04", "D-A3-05"])
+        for release in (False, True):
+            rep = self.lint("L12", release=release)
+            self.assertEqual(rep.findings, [], release)
+            self.assertGreater(rep.checked["L12"], 0)
+
+    def test_a_per_decision_reference_of_a_decision_the_skill_does_not_own_is_still_named_but_unlisted(self):
+        self.own_by_reference(["D-A3-01"])
+        self.edit_skill(lambda s: s + f"\nAlso references/{SKELETON_SLUG}/D-A3-04.md and references/other-skill/D-A3-01.md.\n")
+        found = messages(self.lint("L12"), "L12", "error")
+        self.assertEqual(len(found), 2, found)
+        self.assertTrue(any("D-A3-04.md" in m for m in found) and any("other-skill" in m for m in found), found)
+
+    def test_l12_l15_and_l17_agree_on_a_skill_with_more_than_three_decisions(self):
+        """Five owned decisions: two in the body, three in per-decision references. Run together (as the real run does), clean."""
+        from datetime import date
+        from tools.library.lint import run
+        self.own_by_reference(["D-A3-01", "D-A3-04", "D-A3-05"])
+        for release in (False, True):
+            rep = run(self.src, release=release, today=date(2026, 12, 9), only={"L03", "L12", "L15", "L17"})
+            self.assertEqual(rep.errors, [])
+            self.assertEqual([f.text() for f in rep.findings if f.rule in ("L12", "L15", "L17")], [], release)
+            self.assertEqual(rep.checked["L17"], 1 + 3)         # the body, and each per-decision reference
+
 
 class L17(Both, SkeletonCase):
     DECISION = ("\n### {id} Another decision\n\nRun once.\n\n**Disqualify (apply all, in order)**\n\n- **D1.** x.\n\n"
@@ -235,6 +274,27 @@ class L17(Both, SkeletonCase):
     def test_incomplete_decision_section(self):
         self.edit_skill(lambda s: s.replace("**Options**", "**Choices**", 1))
         self.assertTrue(any("Options" in m for m in messages(self.lint("L17"), "L17", "error")))
+
+    def test_markers_in_a_comment_or_a_code_fence_do_not_make_a_section_complete(self):
+        """Each case removes a real part, leaving the marker only where a reader (and the agent) would not see it as part."""
+        cases = {
+            "comment": lambda s: s.replace("**Options**", "<!-- **Options** -->", 1),
+            "fence": lambda s: s.replace("**Options**", "```\n**Options**\n```", 1),
+            "tilde fence": lambda s: s.replace("**Select (first match wins)**", "~~~\n**Select (first match wins)**\n~~~", 1),
+            "multi-line comment": lambda s: s.replace("- **Default.** ", "<!--\n- **Default.** ", 1).replace("\n\n**Options**", "\n-->\n\n**Options**", 1),
+        }
+        for name, change in cases.items():
+            with self.subTest(case=name):
+                self.setUp()
+                self.edit_skill(change)
+                found = messages(self.lint("L17"), "L17", "error")
+                self.assertTrue(any("is incomplete: missing" in m for m in found), found)
+
+    def test_a_comment_is_not_the_scope_line(self):
+        self.edit_skill(lambda s: s.replace("Run once per interface whose style (D-A3-01) is synchronous API, batch or file, or a workflow between systems.",
+                                            "<!-- Run once per interface. -->", 1))
+        found = messages(self.lint("L17"), "L17", "error")
+        self.assertTrue(any("no scope line" in m for m in found), found)
 
     def test_owned_decision_missing_from_the_body(self):
         self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n  - D-A3-01\n", 1))

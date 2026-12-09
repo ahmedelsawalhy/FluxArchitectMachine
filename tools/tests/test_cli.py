@@ -3,6 +3,7 @@ import contextlib
 import io
 import os
 import re
+import shutil
 import subprocess
 import sys
 import unittest
@@ -56,6 +57,25 @@ class Cli(CliBase):
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("--release needs --tag", r.stderr)
         self.assertFalse((self.src / "dist").exists())     # nothing was written
+
+    def test_a_release_cannot_be_rendered_from_dirty_sources(self):
+        for command in ("render", "check"):
+            with self.subTest(command=command):
+                r = self.run_cli(command, "--release", "--tag", "v0.0.1", "--allow-dirty")
+                self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+                self.assertEqual(len([l for l in r.stderr.splitlines() if l.strip()]), 1, r.stderr)
+                self.assertIn("--allow-dirty", r.stderr)
+                self.assertNotIn("Traceback", r.stderr)
+                self.assertFalse((self.src / "dist").exists())
+
+    def test_release_lint_fails_when_the_library_has_no_skill_and_daily_lint_does_not(self):
+        shutil.rmtree(self.src / "skills")
+        daily = self.run_cli("lint", "--today", "2026-12-09", "--rule", "L02")
+        self.assertEqual(daily.returncode, 0, daily.stdout + daily.stderr)
+        release = self.run_cli("lint", "--release", "--today", "2026-12-09", "--rule", "L02")
+        self.assertEqual(release.returncode, 1, release.stdout + release.stderr)
+        self.assertNotIn("Traceback", release.stderr)
+        self.assertRegex(release.stdout, r"ERROR RELEASE skills .*no skill")
 
     def test_render_refuses_uncommitted_changes_in_the_plugin_template_too(self):
         self.put("plugin/plugin.json", '{"name": "example-plugin"}\n')
@@ -162,6 +182,37 @@ class CliCouldNotRun(CliBase):
         self.assertEqual(rc, 2)
         self.assertEqual(len(stderr.getvalue().strip().splitlines()), 1, stderr.getvalue())
         self.assertEqual({p: p.read_bytes() for p in (self.src / "dist").rglob("*") if p.is_file()}, before)
+
+    def run_with_vocabulary(self, vocabulary: bytes | None, *args):
+        """Run the tools from a copy of the package whose own spec/vocabulary.yml (read at import) is the given bytes or absent."""
+        pkg = self.tmp / "pkg"
+        shutil.rmtree(pkg, ignore_errors=True)
+        shutil.copytree(REPO / "tools", pkg / "tools", ignore=shutil.ignore_patterns("tests", "__pycache__"))
+        (pkg / "spec").mkdir(parents=True)
+        if vocabulary is not None:
+            (pkg / "spec" / "vocabulary.yml").write_bytes(vocabulary)
+        env = dict(os.environ, PYTHONPATH=str(pkg), PYTHONDONTWRITEBYTECODE="1")
+        return subprocess.run([sys.executable, "-m", "tools.library.cli", *args, "--root", str(self.src)],
+                              cwd=pkg, capture_output=True, text=True, env=env)
+
+    def test_a_missing_or_bad_vocabulary_is_one_line_and_exit_2_never_a_traceback(self):
+        bad = {"missing": None,
+               "not YAML": b"fact_ids: [unclosed\n",
+               "not UTF-8": b"\xff\xfe\x00 bad\n",
+               "not a mapping": b"- a list\n",
+               "no pattern": b"fact_ids: {}\ndecision_id: {}\n",
+               "pattern not a string": b"fact_ids: {pattern: 5}\ndecision_id: {pattern: 6}\n",
+               "pattern not a regular expression": b"fact_ids: {pattern: '^F-('}\ndecision_id: {pattern: '^D-'}\n"}
+        for name, content in bad.items():
+            for args in (("lint",), ("render", "--allow-dirty"), ("check", "--allow-dirty"), ("lint", "--rule", "L02")):
+                with self.subTest(vocabulary=name, args=args):
+                    r = self.run_with_vocabulary(content, *args)
+                    self.assert_could_not_run(r)
+                    self.assertIn("vocabulary.yml", r.stderr)
+
+    def test_the_same_package_with_the_real_vocabulary_runs(self):         # control for the test above
+        r = self.run_with_vocabulary((REPO / "spec" / "vocabulary.yml").read_bytes(), "lint", "--today", "2026-12-09", "--rule", "L02")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_missing_root_is_a_usage_error(self):
         env = dict(os.environ, PYTHONPATH=str(REPO), PYTHONDONTWRITEBYTECODE="1")

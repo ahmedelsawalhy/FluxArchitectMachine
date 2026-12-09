@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Iterable
 
 import yaml
 
+from ..factcheck import register_findings      # noqa: F401  (re-exported for L18)
 from ..findings import Finding, ERROR, WARN
 from ..loaders import line_of, load_yaml, split_frontmatter
 from ..render import MARKER_FORMAT, replace_markers, source_files
@@ -74,14 +75,21 @@ def blank_code_fences(text: str) -> str:
     return "\n".join(" " * len(line) if inside else line for line, inside in zip(lines, fenced_lines(lines)))
 
 
+def blank_html_comments(text: str) -> str:
+    """Replace every character of an HTML comment (newlines kept) with a space; length and line numbers are unchanged."""
+    return re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+
+
+def visible_text(text: str) -> str:
+    """The text a reader sees as markdown structure: HTML comments and fenced code blocks blanked, line numbers unchanged."""
+    return blank_code_fences(blank_html_comments(text))
+
+
 def headings(text: str, level: int) -> list[tuple[str, int]]:
     """(title, 1-based line) of every heading of exactly this level, ignoring fenced code and HTML comments."""
-    cleaned = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
-    lines = cleaned.split("\n")
+    lines = visible_text(text).split("\n")
     out = []
-    for i, (line, inside) in enumerate(zip(lines, fenced_lines(lines)), 1):
-        if inside:
-            continue
+    for i, line in enumerate(lines, 1):
         m = HEADING.match(line)
         if m and len(m.group(1)) == level:
             out.append((m.group(2), i))

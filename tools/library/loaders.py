@@ -87,31 +87,46 @@ class Register:
         return self.facts.get(fact_id)
 
 
-def _load_fact_file(root: Path, path: Path):
-    rel = path.relative_to(root).as_posix()
-    try:
-        return load_yaml_text(read_text(path, rel))
-    except yaml.YAMLError as exc:
-        raise LoadError(f"{rel}: not valid YAML ({str(exc).splitlines()[0]})") from exc
+@dataclass
+class FactFile:
+    """One file that holds fact records: `facts/<area>.yml` (a list of records, the register) or a teaching record under
+    `facts/examples/` (one record). `records` is the list of raw items, or None when a register file is not a list."""
+    rel: str
+    example: bool
+    text: str
+    records: list | None
+
+
+def read_fact_files(root: Path) -> list[FactFile]:
+    """Every register file, then every example that is not an `invalid-*` one, in file name order. The one place that decides
+    which files hold facts. Raises LoadError for a file that cannot be read or is not valid YAML."""
+    out: list[FactFile] = []
+    facts_dir = root / "facts"
+    for path in sorted(facts_dir.glob("*.yml")) + sorted((facts_dir / "examples").glob("*.yml")):
+        example = path.parent.name == "examples"
+        if (not example and path.name == "aliases.yml") or (example and path.name.startswith("invalid-")):
+            continue
+        rel = path.relative_to(root).as_posix()
+        text = read_text(path, rel)
+        try:
+            data = load_yaml_text(text)
+        except yaml.YAMLError as exc:
+            raise LoadError(f"{rel}: not valid YAML ({str(exc).splitlines()[0]})") from exc
+        if example:
+            records = [data] if data is not None else []
+        else:
+            records = [] if data is None else (data if isinstance(data, list) else None)
+        out.append(FactFile(rel, example, text, records))
+    return out
 
 
 def load_register(root: Path) -> Register:
     """Raises LoadError for a facts file that cannot be read or is not valid YAML."""
     reg = Register()
-    facts_dir = root / "facts"
-    for path in sorted(facts_dir.glob("*.yml")):
-        if path.name == "aliases.yml":
-            continue
-        data = _load_fact_file(root, path) or []
-        for item in data if isinstance(data, list) else []:
+    for fact_file in read_fact_files(root):
+        for item in fact_file.records or []:
             if isinstance(item, dict) and "id" in item:
-                reg.add(Fact(str(item["id"]), item, path.relative_to(root).as_posix(), bool(item.get("illustrative"))))
-    for path in sorted((facts_dir / "examples").glob("*.yml")):
-        if path.name.startswith("invalid-"):
-            continue
-        item = _load_fact_file(root, path)
-        if isinstance(item, dict) and "id" in item:
-            reg.add(Fact(str(item["id"]), item, path.relative_to(root).as_posix(), True))
+                reg.add(Fact(str(item["id"]), item, fact_file.rel, True if fact_file.example else bool(item.get("illustrative"))))
     return reg
 
 

@@ -8,7 +8,7 @@ ERROR, WARN = "error", "warn"
 
 @dataclass(frozen=True, order=True)
 class Finding:
-    rule: str          # L01..L17, or RENDER for build failures
+    rule: str          # L01..L18, RENDER for build failures, RELEASE for a release-wide failure
     file: str          # repository-relative, forward slashes
     line: int          # 1-based; 0 when the finding is about the whole file
     severity: str      # error | warn

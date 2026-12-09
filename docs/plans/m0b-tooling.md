@@ -2,7 +2,7 @@
 
 Status: gates I and R run; code and hygiene findings fixed; the milestone-end review is applied here. Merge needs the owner's approval.
 
-Spec: `ROADMAP.md` v3, section 4 (M0b); `spec/lint-rules.md` (L01 to L17), `spec/kb-bridge.md`, `spec/test-method.md`,
+Spec: `ROADMAP.md` v3, section 4 (M0b); `spec/lint-rules.md` (L01 to L18), `spec/kb-bridge.md`, `spec/test-method.md`,
 `tests/scenarios/m0b4-trial.md`. Branch `claude/m0b-tooling`. Gates: **P** (done), **I** (finished tools and findings), **R** (tag
 `tools-v0.1.0`), then the coherence review, then the owner approves the merge. The main thread is Sonnet 5.5 and is the only agent that
 commits; sub-agents hand back files or text. A fresh Opus reviews each gate.
@@ -69,7 +69,7 @@ Global constraints:
 - [ ] Fixes from the gate: manifest paths relative to the snapshot root; `--tag` input; an empty hosts list is an error with `--release`; render writes to a staging folder and swaps it in with retries; YAML dump settings pinned; a test on a CRLF source tree.
 - [ ] CLI `render [--tag vX.Y.Z] [--release]` refuses a dirty source tree unless `--allow-dirty`, and records the HEAD commit.
 
-### T3 Linters L01 to L17 (test first; batches may run as fresh Sonnet sub-agents that hand back files)
+### T3 Linters L01 to L18 (test first; batches may run as fresh Sonnet sub-agents that hand back files)
 - [ ] Batch A: L01, L02, L03, L05, L12, L17. Batch B: L04, L06, L07, L08, L10, L11. Batch C: L09, L13, L14, L15, L16.
 - [ ] Each rule: failing and passing fixtures (built at run time), a fixture per severity branch and boundary (L01 at 10%, L02 at 40 and 41 words, L06 verified and unverified, L08 section and fact, L17 at 3, 4 and 5 decisions, L13 counts), the same fixture run daily and with `--release`. L07 takes `--today`. L08 works without the M1.1 inventory. L14 calls the scrub script.
 - [ ] CLI `lint [--release] [--today D] [paths]`, `check` (render, then lint); text output only.
