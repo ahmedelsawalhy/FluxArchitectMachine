@@ -99,7 +99,7 @@ Load `messaging-comparison.md` only when the team proposes another service (for 
 
 ## Residency check
 
-Follow library-common, section 2. Residency facts per option:
+UAE and KSA separately, per library-common section 2:
 
 - Service Bus: {{F:F-AZ-002}}. Controlling settings: namespace region, geo-replication secondary region.
 - Every other option: no residency fact yet. Every facet is `unknown`, with one open question per option.

@@ -5,7 +5,7 @@
 
 version: 0.1.0
 vocabulary_version: 0.1.0
-updated: "2026-12-08"
+updated: "2026-12-09"
 
 # Gate object: status uses tracker_status; verdict uses gate_verdicts (null until a verdict exists).
 # entry_basis: roadmap = stated for this milestone; standard = ROADMAP 4 standard entry for M1 to M7; inferred = not stated, set from the order of milestones.
@@ -32,7 +32,7 @@ milestones:
   - id: M0
     title: "Design"
     size: M
-    status: in-progress
+    status: done
     entry: "Roadmap approved."
     entry_basis: roadmap
     exit: "Deliverables reviewed, owner answers recorded, gates D and P passed, and the milestone-end coherence review passed."
@@ -49,27 +49,28 @@ milestones:
     open_findings:
       - id: F-000
         text: "Sonnet spend is about 34% over the M0 budget (stop rule is 25%). Cause: two review-fix rounds were not budgeted. Owner to acknowledge; M0b and M1 budgets to be set with fix rounds included."
-        status: open
-    note: "P gate 2026-12-08 and D gate plus coherence review 2026-12-09, each approve-with-changes with changes applied. Merge needs owner approval."
+        status: closed
+        resolution: "Owner acknowledged on 2026-12-09; M0b and M1 budgets include fix rounds."
+    note: "P gate 2026-12-08 and D gate plus coherence review 2026-12-09, each approve-with-changes with changes applied. Merged to main on 2026-12-09 with the owner's approval."
   - id: M0b
     title: "Tooling"
     size: M
-    status: not-started
+    status: in-progress
     entry: "M0 closed."
     entry_basis: inferred
     exit: "Tools tested, spike findings reported, gates I and R passed."
-    models: "Sonnet builds; fresh Opus reviews"
+    models: "Sonnet builds (sub-agents for research, spike, lint batches and the trial); fresh Opus reviews"
     scope: []
     gates:
       D: {status: not-started, verdict: null, date: null}
-      P: {status: not-started, verdict: null, date: null}
+      P: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true}
       I: {status: not-started, verdict: null, date: null}
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
-    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_budget: {haiku: 150000, sonnet: 1300000, opus: 600000}
     token_actual: {haiku: null, sonnet: null, opus: null}
-    open_findings: []
-    note: ""
+    open_findings: [F-008, F-009, F-010, F-011, F-012, F-013]
+    note: "Trial scope decided by the owner 2026-12-09: two scenarios (TR-01, TR-03) on Opus, about 520k Opus tokens on top of the 600k review budget; TR-02 dropped. Tooling release tag: tools-vX.Y.Z; library snapshot tags: vX.Y.Z."
   - id: M1
     title: "Inventory, residency baseline, taxonomy lock and specs"
     size: M
@@ -252,12 +253,18 @@ open_findings:
   - {id: F-005, milestone: M1, gate: D, source: "M0 gate D review, round 2", summary: "Define the format of residency-baseline.md and whether it duplicates the facts register.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
   - {id: F-006, milestone: M1, gate: D, source: "M0 gate D review, round 2", summary: "Two-country pack size: set the core pack size, or a residency-core extract, so that TT-03 and TT-05 fit the 11,500 two-country budget.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
   - {id: F-007, milestone: M1, gate: D, source: "M0 gate D review, round 2", summary: "Research sovereign or partner-operated cloud offerings per country (D-F7-05) and national digital identity options; both add to the M1.2 load.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-008, milestone: M2, gate: I, source: "M0b L01 self-check", summary: "The size rule measures the rendered body, and rendering adds value, ID and date for every marker. The skeleton renders to 1,244 words from 1,182 source words (inside the 10% warn band). Decide at M1.3 or M2 whether the 1,200 budget counts source words or rendered words.", severity: minor, status: not-started, owner: "library maintainer", evidence: "tools/tests/test_selfcheck.py"}
+  - {id: F-009, milestone: M2, gate: P, source: "M0b spike (docs/research/bridge-spike-findings.md)", summary: "Bridge design changes from the spike: sync swaps by renaming the old folder aside (a delete cannot be undone); snapshot by archive, not clone; sync runs as a module from the worktree; new K9 line-ending attribute and long-path decision; packets carry the library root; coexistence with old packs is the expensive period for load tokens.", severity: major, status: not-started, owner: "library maintainer", evidence: "docs/research/bridge-spike-findings.md"}
+  - {id: F-010, milestone: M2, gate: I, source: "M0b T1 (docs/research/plugin-format.md)", summary: "Whether a skill body can reach common/ and shared references by relative path after plugin installation is unverified. Test with a session-only plugin directory before the M2 pilot release; if it fails, render plugin-root paths into the skill text.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-011, milestone: M1, gate: D, source: "M0b lint batches", summary: "Decide in M1.1 the path of the names-only inventory that L08 reads (placeholder inventory/names.yml); in M1.4 whether sidecars carry depends_on (L16 reads it; optional in the schema); the trigger test file layout is defined in spec/test-method.md section 5.", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-012, milestone: M2, gate: I, source: "M0b spike", summary: "Spike questions S1 and the rest of S2 need a real unattended dispatch (M2.6); S7 needs the pilot skills and the first register (M2).", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-013, milestone: M0b, gate: I, source: "M0b hygiene hardening", summary: "Early branch commits contain text the stricter scrub now flags (a renamed manifest field). Rebuild the branch history before the merge so that scripts/scrub-check.sh --added main..HEAD is clean; the branch is local and unpushed.", severity: major, status: open, owner: "main thread", evidence: ""}
 
 # Risks carried by the plan (ROADMAP 4.3). Item shape: {id, summary, measured_in, trigger, response, status}.
 risks:
   - {id: RK-01, summary: "Two-country tasks exceed their stated load budget (median at most 11,500 tokens; single-country tasks stay at 8,000).", measured_in: M2, trigger: "Median above 12,650 on TT-03 or TT-05.", response: "Load a residency-core extract per context pack in place of the full pack.", status: open}
   - {id: RK-02, summary: "A full S3 run exceeds its 106,540-token ceiling (one sub-agent per step; 420 tokens per decision section assumed).", measured_in: M2, trigger: "Measured run above the ceiling, or a step above 8,000 load tokens.", response: "Shorten decision sections or move options into per-decision references; recompute the ceiling.", status: open}
-  - {id: RK-03, summary: "Projected build cost (about 14.7M Sonnet, 9.8M Opus, 1.1M Haiku) is above the roadmap's order of magnitude.", measured_in: M2, trigger: "Pilot spend 25% over its milestone budget.", response: "Stop and re-plan; the owner acknowledges the totals or cuts scope.", status: open}
+  - {id: RK-03, summary: "Projected build cost (about 14.7M Sonnet, 9.8M Opus, 1.1M Haiku) is above the roadmap's order of magnitude.", measured_in: M2, trigger: "Pilot spend 25% over its milestone budget.", response: "Stop and re-plan; the owner acknowledges the totals or cuts scope.", status: open, acknowledged_by_owner: "2026-12-09"}
 
 # Owner decisions recorded in ROADMAP section 6.
 owner_decisions:

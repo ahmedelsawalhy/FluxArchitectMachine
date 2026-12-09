@@ -15,8 +15,7 @@ A skill is two files: `SKILL.md` and its sidecar `skill.meta.yml` in the same fo
   `spec/skill-meta.schema.json`. `decisions_owned` lists catalogue IDs this skill alone owns. `owner` is a role, never a
   person or client.
 
-**Open for M0b.1** (unverified): whether the plugin format accepts frontmatter fields beyond `name` and `description`, and
-whether a `metadata:` block accepts lists. Until then released frontmatter carries only `name` and `description`.
+Released frontmatter carries only `name` and `description`: valid in the plugin format and accepted everywhere (`docs/research/plugin-format.md`).
 
 ## 2. The common file
 
@@ -85,6 +84,8 @@ subsection or per-decision reference (`spec/s3-flow.md`). Lint rule L17 checks t
 
 ## 6. Size budgets
 
+A word is a whitespace-separated token; frontmatter and HTML comments are excluded, and table syntax counts.
+
 | Item | Budget | Measured on |
 |---|---|---|
 | Catalogue line (`description`) | about 60 tokens, at most 40 words | frontmatter |
@@ -136,7 +137,7 @@ rendered:
 ```
 
 A source sidecar must not carry `rendered`. The linter rejects any change to a file under `dist/` that does not match a fresh
-render of its source at `from_commit`. Released packages and the KB snapshot contain only `dist/`, with paths unchanged below
+render of its source. Released packages and the KB snapshot contain only `dist/`, with paths unchanged below
 it (so the common file is `common/library-common.md` from the snapshot root), and no sidecar ships. `spec/skeleton/` is a
 specimen and is excluded from the link check.
 

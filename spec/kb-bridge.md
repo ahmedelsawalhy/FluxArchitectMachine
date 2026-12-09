@@ -10,16 +10,23 @@ without weakening its safeguards. Library work never edits the KB directly.
 
 ## 2. Snapshot flow
 
-1. The library publishes a tag. The render build produces a **built snapshot**: skills, references and a manifest (tag, skill list, files with
+1. The library publishes a tag: the manifest tag is chosen first and written by the render (`--tag`), the tag is then created on that commit, and sync checks that
+   the two agree. The render build produces a **built snapshot**: skills, references and a manifest (tag, skill list, files with
    sizes, citation hosts).
-2. The KB pins that tag in its configuration. A sync command, run by a person in a KB worktree, copies the snapshot into the guarded folder
-   `agents/library/` (a sibling of the old pack folder) and refreshes the generated skills block in each role file.
+2. The KB pins that tag in its configuration. A sync command, run by a person in a KB worktree, copies the snapshot into a guarded
+   library folder (a sibling of the old pack folder) and refreshes the generated skills block in each role file.
 3. The change is committed and merged by review. Scheduled runs never fetch anything and never write the folder.
 4. **Rollback:** sync the previous tag, commit, merge (or revert the merge commit).
 
 Rules: the folder is replaced wholesale and holds nothing KB-owned; a failed sync leaves the old folder untouched; verification uses the tag,
 file names and sizes, never content hashing (a KB rule); files use LF line endings; no snapshot path may match a pattern the KB's version
 control ignores, because the integrity check would then stop every run.
+
+**Manifest.** `MANIFEST.yml` at the snapshot root. Fields: `release_tag`, `built_from_commit`, `rendered_at`, `skills` (`id`, `path`, `size`, `description`),
+`files` (`path`, `size`), `hosts`, `earliest_recheck_by`. Paths are relative to the snapshot root and sizes are bytes of the LF file; the manifest is
+not listed in `files`. A host is the lower-case host name of the URL of a verified register fact whose source type is `microsoft`, `official-issuer` or
+`standard`; illustrative facts are excluded, and the list covers the whole register, not only cited facts. An empty list is allowed in a daily
+build and is an error at release. Library release tags are `vX.Y.Z`.
 
 ## 3. Role-to-skill map
 
@@ -52,10 +59,11 @@ evidence from a throwaway prototype that is never merged.
 | K1 | Pack lint gains a library pass: manifest present, pinned tag matches, listed files exist with listed sizes, no stray files, no ignored paths. Dormant when no tag is pinned. | Old format rules reject native skills; a bad snapshot must fail loudly. | `library_snapshot_matches_manifest`; `library_size_mismatch_fails`; `library_pass_dormant_without_pin` | Revert; unset the pin | M2.5a |
 | K2 | Map loader; skills-for-role returns library rows; role blocks print library paths; `replaces` rule. | Load levels need a home outside the skill. | `map_adds_library_rows`; `unknown_role_or_skill_fails`; `replaced_pack_dropped_for_that_role` | Revert; regenerate role blocks first | M2.5a |
 | K3 | Work packets carry library rows with a kind field; comments-only packets stay empty. | Agents read the paths in their packet. | `packet_carries_library_skills`; `comments_only_packet_has_none` | Revert | M2.5a |
-| K4 | Citation-host allow-list reads the manifest hosts, unions with old packs; empty list with a pin is an error. | Retiring packs shrinks the list silently; empty disables the check. | `register_host_passes_without_pack`; `retiring_all_packs_keeps_register_hosts`; `open_hosts_stay_blocked`; `pinned_library_without_hosts_fails` | Revert; re-run page validation first | M2.5a |
+| K4 | Citation-host allow-list reads the manifest hosts, unions with old packs; empty list with a pin is an error. | Retiring packs shrinks the list silently; empty disables the check. | `register_host_passes_without_pack`; `retiring_all_packs_keeps_register_hosts`; `open_publishing_hosts_stay_blocked`; `pinned_library_without_hosts_fails` | Revert; re-run page validation first | M2.5a |
 | K5 | Prove the integrity check covers the library folder (it already covers the parent): modified, untracked, ignored and lint-failed states each stop a run; a clean committed snapshot does not. | The roadmap assumed a path must be added. | `uncommitted_library_file_stops_run`; `ignored_library_file_stops_run`; `clean_library_passes` | Tests only | M0b.3 (evidence), M2.5a (merge) |
 | K6 | Prove the write guard blocks the folder in the scheduled checkout and allows it in a worktree. | Agents must not edit instructions. | `guard_blocks_library_in_scheduled_checkout`; `worktree_may_write_library` | Tests only | M0b.3, M2.5a |
-| K7 | Sync command with check and status modes: tag-only pin, staged copy, verify, swap with retries, write the pin, refresh role blocks, print the diff. | One reproducible, reversible way in. | `sync_pins_and_copies`; `sync_removes_deleted_skills`; `bad_manifest_leaves_old_folder`; `sync_previous_tag_restores`; `unknown_tag_fails_cleanly` | Sync previous tag, or revert | M2.5a |
+| K7 | Sync command with check and status modes: tag-only pin, snapshot taken by archive from a local copy of the library repository (not a clone: line endings), staged copy, verify, swap by renaming the old folder aside and the staged folder into place (delete the old one last, rename back on failure: a delete cannot be undone), write the pin, refresh role blocks, print the diff. Started as a module from the worktree, or it refuses the scheduled checkout. | One reproducible, reversible way in. | `sync_pins_and_copies`; `sync_removes_deleted_skills`; `bad_manifest_leaves_old_folder`; `sync_previous_tag_restores`; `unknown_tag_fails_cleanly` | Sync previous tag, or revert | M2.5a |
+| K9 | A line-ending attribute (`text eol=lf`) for the library folder and a decision on long paths, because a fresh clone under the system default writes CRLF and every size check fails. | Spike S3, S10. | `library_files_are_lf_in_a_fresh_clone` | Revert | M2.5a |
 | K8 | Reference check extended to the shared role rules and the run playbook, and to library paths. | Retiring a pack must not leave unchecked dangling names. An empty-roles pack fails lint, so retirement means deletion. | `shared_rules_naming_missing_pack_fails`; `playbook_naming_missing_pack_fails`; `missing_library_skill_fails` | Revert | M2.5a (first merge) |
 
 ## 6. Open spike questions (M0b.3)
@@ -65,13 +73,13 @@ Sub-tasks, each in a throwaway KB worktree: **a** read test; **b** write-guard a
 
 | ID | Question | Sub-task |
 |---|---|---|
-| S1 | Can a dispatched agent in the unattended configuration read the copied folder and a relative reference path? | a |
+| S1 (moved to M2.6: the unattended configuration cannot be started from a worktree) | Can a dispatched agent in the unattended configuration read the copied folder and a relative reference path? | a |
 | S2 | Which write routes to the folder succeed in the scheduled configuration (write tools, shell, scripts), and is a worktree sync unaffected? | b |
 | S3 | Which version-control states of the folder stop a run, and does a snapshot stay clean here (line endings, ignored names, path length)? | b |
 | S4 | Does the existing lint ignore the library folder, and how does it treat a role-file reference to a library path? | c |
 | S5 | What does a library lint error do at run start, and how long does the pass take on a full-size snapshot? | c |
 | S6 | Which hosts does the allow-list lose when packs retire, and does an empty list disable the check? | d |
-| S7 | Does the register export cover the hosts the pilot skills' links need? | d |
+| S7 (re-run in M2 with the pilot skills and the first register; until then the union with old packs is mandatory) | Does the register export cover the hosts the pilot skills' links need? | d |
 | S8 | Does replacing the folder work with a file indexer running, and what are the snapshot's file count, size and longest path? | e |
 | S9 | Does the map keep each role's packet inside the token budget, and does `replaces` prevent double loading? | f |
 | S10 | How does sync get a snapshot at a pinned tag with no network at run time, and verify it without hashing? | e |
@@ -83,9 +91,11 @@ agent run. Stage the work so none of these can happen unseen:
 
 1. Merge K8, then the K5 and K6 tests (no behaviour change).
 2. Merge K1 to K4 and K7 with no tag pinned: all dormant, full suite green, lint output unchanged on the real folder.
-3. In a worktree: sync the pilot tag, lint, commit, confirm the integrity check is clean, validate real pages, run one real agent dispatch
+3. In a worktree (sync is started as a module from the worktree: the installed command line acts on the scheduled checkout): sync the pilot tag, lint, commit, confirm the integrity check is clean, validate real pages, run one real agent dispatch
    (M2.6). Only then ask for merge approval.
 4. Merge with the run lock held, outside the daily run window. Move forward by tag only.
+
+The integrity check, not the write guard, is the control for shell and script writes. A packet states the library root and carries library-relative paths. The library's token budget holds only as old packs retire; coexistence is the expensive period.
 
 Other modes: a lost host refuses pages (S6 diff, closed host by host); partial copy (staged swap); double loading (`replaces`); transient file
 locks (retries); a same-size edit to a snapshot file is invisible to the KB, so the library tag is the trust anchor.

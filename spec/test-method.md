@@ -89,6 +89,8 @@ gate, with re-grading.
 
 Run score = points gained / points available × 100. A disqualifier sets dimension 1 to zero and is recorded.
 
+Batching: one grading call may cover all the answers of a pass, if their order is shuffled differently in each pass and the order is recorded. A call with one answer costs about 80k tokens of fixed overhead, so batching is the default (`spec/budget.md` A-9, A-14).
+
 ## 4. Win margin
 
 Scenario score = mean of three runs. A skill **wins** when:
@@ -107,7 +109,7 @@ estimate; M2 fixes M, which then holds until M8 unless a coherence review change
 Per skill: 10 positive prompts and 10 negative ones, at least six of them near misses owned by a neighbouring skill in the
 decision catalogue. Each runs once on the consuming tier with the full catalogue visible. Pass: at least 9 positives and
 at most 1 negative load the skill (*assumption*). A fail allows one description revision; a second fail goes to the batch
-review.
+review. Layout of `tests/triggers/<skill id>.yml`: `positive:` and `negative:` lists whose items are a prompt string or `{prompt, near_miss_of: <skill id>}`.
 
 ## 6. Token measures
 

@@ -16,9 +16,9 @@
     },
     "description": {
       "description": "The catalogue line: one sentence, at most 40 words, ending with a full stop, saying when an agent should load the skill. About 60 tokens.",
-      "$comment": "The pattern allows at most 40 whitespace-separated words, no sentence break inside, and a final full stop. Abbreviations such as 'e.g.' followed by a space count as a sentence break; write 'for example'.",
+      "$comment": "The pattern allows at most 40 whitespace-separated words, no sentence break inside, and a final full stop. The abbreviations 'e.g.', 'i.e.', 'vs.' and 'cf.' (lower case) do not end the sentence.",
       "type": "string",
-      "pattern": "^(?![^\\n]*[.!?]\\s)(\\S+\\s+){0,39}\\S*\\.$"
+      "pattern": "^(?![^\\n]*(?<!\\be\\.g)(?<!\\bi\\.e)(?<!\\bvs)(?<!\\bcf)[.!?]\\s)(\\S+\\s+){0,39}\\S*\\.$"
     }
   }
 }

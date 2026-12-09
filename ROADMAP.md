@@ -103,7 +103,7 @@ Measured tokens per task are recorded.
 
 ### 2.5 The KB bridge (designed in M0, proven in M2)
 The KB pins a tagged release of the library and copies a built snapshot into a guarded KB folder (a `library sync --ref vX` command in the KB tooling; not `skills sync`, which would be confused with the KB's own playbook folder).
-The snapshot goes to `agents/library/` (not the KB's top-level `skills/`, which holds the run playbook). A KB-side map (role to skill,
+The snapshot goes to a guarded library folder in the KB, beside (not inside) the folder of old packs and not the KB's top-level skills folder, which holds the run playbook. A KB-side map (role to skill,
 load level) replaces the pack `roles`/`load` fields. the citation-host allow-list reads its hosts from the
 facts register. The KB's pack lint accepts the new format. The KB's existing agents path already covers the library folder, so the hazards are an
 ignored snapshot path, an uncommitted sync and non-LF line endings. Retirements need a dangling-name check beyond the role files, and the
@@ -182,13 +182,13 @@ Decision (owner, 2026-12-06): M0a is not first. Only M0a.1 (measuring) runs earl
 the bridge (M2.5a) and the cutover (M7), so the KB's packs change once, properly, and through a reviewed worktree. The cost of waiting:
 the daily KB runs keep their current token load until then.
 Goal: cut daily token cost with no content rewrite. Corrected against the KB code by Opus round 2.
-- M0a.1 Measure tokens per role before, and run one solution-architect dispatch as the before-sample for verifier findings.
+- M0a.1 Measure tokens per role before, and run one architect-role dispatch as the before-sample for verifier findings.
 - M0a.2 Demote to on-demand loading the two packs that the architect role loads on every dispatch and rarely needs (about 11.6k tokens
   saved). The owner decides whether to demote three more of the same kind. Two further packs are already on demand or used only by
   the verifier, so they change nothing. The two packs that the business analyst role always loads are decided with audit C in hand.
 - M0a.3 Run the KB's role-file sync so the generated skills blocks in the role files match the packs (a stale block stops every agent
   run); fix the defects in the shared rules text that the packs rely on, without changing behaviour.
-- M0a.4 Measure after; run tests, the KB pack check and page validation; repeat the solution-architect dispatch and compare verifier findings
+- M0a.4 Measure after; run tests, the KB pack check and page validation; repeat the architect-role dispatch and compare verifier findings
   (tests cannot show whether demoting those packs lowers page quality).
 - Entry (M0a.2 to M0a.4): M2.5a under way. Exit: tokens before and after reported, tests green, verifier comparison reported, gates
   D, P, I, R passed, owner approves the merge. Models: Sonnet edits and measures; Opus reviews. Worktree `claude/skill-load-wins`.
@@ -231,9 +231,9 @@ Goal: cut daily token cost with no content rewrite. Corrected against the KB cod
 Proves format, facts pipeline, tests and the KB bridge on representative skills. Pilot skills research their own price facts.
 - M2.1 to M2.5 Pipeline (4.1) for F5, F7, P5, A3 and the S3 flow.
 - M2.5a KB-side bridge code, each with KB tests and owner approval: the KB's pack check, the citation-host allow-list from the register, packet paths,
-  the dangling-name check for retired packs (beyond the role files), tests that the integrity check covers `agents/library/` (the existing
+  the dangling-name check for retired packs (beyond the role files), tests that the integrity check covers the library folder (the existing
   agents path already does), the new `library sync` command.
-- M2.6 Bridge end to end: a real solution-architect dispatch that passes the KB's citation check.
+- M2.6 Bridge end to end: a real architect-role dispatch that passes the KB's citation check.
 - M2.7 Measure: re-check cost and accuracy on 20 volatile facts (Haiku against Sonnet), linter false positives, tokens per task.
 - Exit: every pilot skill beats its baseline, residency and cost verdicts present, each task under budget, bridge proven. Full coherence
   review; the format may change.
