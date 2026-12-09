@@ -84,8 +84,8 @@ milestones:
       D: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true, note: "light gate after the taxonomy lock (T3); fixes in 0b57f3f"}
       P: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "1 blocker (verified status needs raw-text excerpt check and a support check on every fact), 10 major; plan v2 applies them"}
       I: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "1 blocker (F-PP-166 announcement recorded as in-country), 3 major (F-AZ-293 Qatar exception; configuration lost in baseline cells; two pilot seeds too easy), tracker and minors; fixed or carried in docs/m1/open-questions.md. Facts: all 11 in-country residency pages re-fetched, 4 of 16 facet values failed, now corrected; excerpts present for 695 of 700 verified facts (5 TDRA pages returned 503)"}
-      R: {status: not-started, verdict: null, date: null}
-      coherence: {status: not-started, verdict: null, date: null}
+      R: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true, note: "3 major (stale owner documents, missing token report, README commands) and minors, fixed in d3972de"}
+      coherence: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "blocker: stop rule fired without re-plan (F-017, awaits the owner's acknowledgement); majors fixed (owner questions aligned with the lock, tracker stages, F7 question) or carried as F-018 to F-021 to M2"}
     token_budget: {haiku: 150000, sonnet: 3200000, opus: 950000}
     token_actual: {haiku: 0, sonnet: 4500000, opus: 1290000, basis: "lower bounds: sums of the totals each sub-agent reported at completion (Sonnet: inventory, residency batches, support checks, availability citations, 31 specs; Opus: T0 calibration 197k and gates P, D, I, R and coherence), main thread excluded. Both tiers are past the 25% stop line (Sonnet 4,000k, Opus 1,188k); see F-017"}
     open_findings: [F-017]
