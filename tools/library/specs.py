@@ -323,6 +323,21 @@ class Checker:
             for m in FACT_ID_RE.finditer(line):
                 self.add(s.rel, number, ERROR, "SP07", f"fact ID {m.group(0)} outside the Residency relevance table; research assigns fact IDs, and values are written once")
 
+    def residency_problem(self, fact_id: str, country: str, facet: str) -> str | None:
+        """Why a cited fact cannot fill a residency cell: it must be a verified residency record that gives this facet a value
+        for this country. None when it can."""
+        fact = self.register.get(fact_id)
+        if fact is None:
+            return "is not in the register"
+        if fact.illustrative or fact.data.get("kind") != "residency":
+            return "is not a residency record"
+        if fact.status != "verified":
+            return f"is {fact.status}, not verified"
+        block = ((fact.data.get("residency") or {}).get(country) or {}).get(facet) or {}
+        if not isinstance(block, dict) or block.get("value", "unknown") == "unknown":
+            return f"gives {facet} no value for {country}"
+        return None
+
     def check_residency(self, s: Spec, sections: dict[str, Section]) -> None:
         sec = sections.get("Residency relevance")
         if sec is None or not sec.tables():
@@ -340,8 +355,9 @@ class Checker:
                     if token == "unknown":
                         continue
                     if FACT_ID_RE.fullmatch(token):
-                        if self.register.get(token) is None:
-                            self.add(s.rel, number, ERROR, "SP08", f"{facet}: {token} is not in the register")
+                        problem = self.residency_problem(token, cells[0], facet)
+                        if problem:
+                            self.add(s.rel, number, ERROR, "SP08", f"{facet}: {token} {problem}")
                     elif token == "n/a" and not required:
                         continue
                     elif token == "points to F7" and s.skill_id.startswith("F") and s.skill_id != "F7":

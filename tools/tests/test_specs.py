@@ -121,10 +121,45 @@ UAE federal and sector rules that decide where data may be stored, processed and
 """
 
 
+RESIDENCY_FACT = """- id: F-AZ-010
+  kind: residency
+  subject: {name: Azure Service Bus, type: service}
+  claim: Where Azure Service Bus holds data.
+  value: UAE stored in country
+  source: {type: microsoft, url: "https://learn.microsoft.com/example/page", publisher: Microsoft}
+  accessed: 2026-12-09
+  excerpt: Messages are stored in the region of the namespace that you create.
+  status: STATUS
+  volatility: residency
+  recheck_by: 2027-02-07
+  residency:
+    configuration: Premium namespace in one region.
+    uae:
+      regions_available: [UAE North]
+      stored: {value: in-country, note: Held in the namespace region.}
+      processed: {value: unknown, note: "Open question: where is it processed?"}
+      logged: {value: unknown, note: "Open question: where are logs held?"}
+      backup-or-dr: {value: unknown, note: "Open question: which regions?"}
+      support-access: {value: unknown, note: "Open question: from where?"}
+      cross_border_exceptions: []
+      controlling_setting: Namespace region
+    ksa:
+      regions_available: unknown
+      stored: {value: in-country, note: Fixture value so one cell can serve both country rows.}
+      processed: {value: unknown, note: "Open question: as for stored."}
+      logged: {value: unknown, note: "Open question: as for stored."}
+      backup-or-dr: {value: unknown, note: "Open question: as for stored."}
+      support-access: {value: unknown, note: "Open question: as for stored."}
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence: {confidence: medium, note: One page.}
+"""
+
+
 class SpecCase(SkeletonCase):
     def setUp(self):
         super().setUp()
-        self.put("facts/az.yml", FACT_A)
+        self.put("facts/az.yml", FACT_A + RESIDENCY_FACT.replace("STATUS", "verified"))
 
     def findings(self, complete=False):
         found, _ = check_specs(self.src, complete=complete)
@@ -150,7 +185,7 @@ class Passing(SpecCase):
         self.assertEqual(self.findings(), [])
 
     def test_register_fact_ids_are_allowed_in_residency_cells(self):
-        self.spec(residency_cells=("F-AZ-001", "unknown", "F-AZ-001, unknown", "unknown", "unknown"))
+        self.spec(residency_cells=("F-AZ-010", "unknown", "unknown", "unknown", "unknown"))
         self.assertEqual(self.findings(), [])
 
     def test_the_command_exits_zero_and_reports_the_count(self):
@@ -361,6 +396,21 @@ class Facts(SpecCase):
 class Residency(SpecCase):
     def test_a_fact_id_that_is_not_in_the_register_is_an_error(self):
         self.spec(residency_cells=("F-AZ-077", "unknown", "unknown", "unknown", "unknown"))
+        self.assertEqual(self.rules(), [("SP08", "error")] * 2)
+
+    def test_a_fact_that_is_not_a_residency_record_cannot_fill_a_cell(self):
+        self.spec(residency_cells=("F-AZ-001", "unknown", "unknown", "unknown", "unknown"))
+        self.assertTrue(all("is not a residency record" in m for m in self.messages("SP08")))
+        self.assertEqual(self.rules(), [("SP08", "error")] * 2)
+
+    def test_an_unverified_residency_record_cannot_fill_a_cell(self):
+        self.put("facts/az.yml", FACT_A + RESIDENCY_FACT.replace("STATUS", "unverified"))
+        self.spec(residency_cells=("F-AZ-010", "unknown", "unknown", "unknown", "unknown"))
+        self.assertTrue(all("unverified, not verified" in m for m in self.messages("SP08")))
+
+    def test_a_record_must_give_the_facet_a_value_for_that_country(self):
+        self.spec(residency_cells=("unknown", "F-AZ-010", "unknown", "unknown", "unknown"))      # processed is unknown in the record
+        self.assertTrue(all("gives processed no value for" in m for m in self.messages("SP08")))
         self.assertEqual(self.rules(), [("SP08", "error")] * 2)
 
     def test_free_text_in_a_facet_cell_is_an_error(self):
