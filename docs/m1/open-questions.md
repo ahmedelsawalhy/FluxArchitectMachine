@@ -2,17 +2,19 @@
 
 What M1 leaves open, who answers, and what each blocks. Section 1 needs the owner; the rest are carried to the milestone named. Nothing here is a hidden default: where a spec or the register states an assumption, it is labelled as one.
 
-## 1. Owner decisions (they change scope or wording)
+## 1. Owner decisions (answered 2026-12-10)
 
-| # | Question | Recommendation | Blocks |
+The owner answered all seven on 2026-12-10 (tracker OD12). The Question column is unchanged; the Recommendation column is replaced by the owner's answer.
+
+| # | Question | Owner answer (2026-12-10) | Blocks |
 |---|---|---|---|
-| 1 | Accept the four owners chosen at the taxonomy lock: D-P1-07 (language and localisation, including Arabic and right-to-left), D-P2-07 (where documents live), D-P5-06 (Microsoft 365 Copilot extensibility) and D-A3-06 (notification service per channel). `docs/m1/taxonomy-lock.md` section 2 | Accept | Pilot specs (P5, A3) and the P2 spec |
-| 2 | Arabic and right-to-left support: keep it as decision D-P1-07, or make it only a requirement checked in S4 and in P1's app-type options? | Keep the decision (language support changes which app types and agent platforms qualify); dropping it changes the catalogue count of 124 | P1 spec |
-| 3 | A declarative agent for Microsoft 365 Copilot needs no Copilot Studio agent. D-P1-03 has no option for it: add a fourth option there, or let D-P5-06 (which lists it) cover the case alone? | D-P5-06 covers it; add the option to D-P1-03 at M4 if P5's trials show the platform choice is wrong | P5 spec (pilot) |
-| 4 | Are PIF and Abu Dhabi Department of Government Enablement announcements acceptable as `official-issuer` sources for the C1 and C2 packs? They are press releases from government bodies, not regulations | Accept as dated announcements only, never as a requirement | C1 and C2 facts |
-| 5 | Test runner at the M2 pilot: the Read-only grading agent type works inside one session. A second option is an API key (cost per run is lower, set-up is the owner's) | Stay in-session for the M2 pilot; revisit only if grading cost exceeds the re-baselined estimate | M2 pilot cost (F-015) |
-| 6 | Owner-versus-grader agreement is unmeasured: the owner reviewed trial sheet S1 only and chose not to review the rest | Measure on the five pilot specs' scenarios at M2 | Confidence in grading |
-| 7 | Remove the throwaway worktree and branch from the T4 knowledge-base spike? Nothing was approved | Remove after the merge | Housekeeping only |
+| 1 | Accept the four owners chosen at the taxonomy lock: D-P1-07 (language and localisation, including Arabic and right-to-left), D-P2-07 (where documents live), D-P5-06 (Microsoft 365 Copilot extensibility) and D-A3-06 (notification service per channel). `docs/m1/taxonomy-lock.md` section 2 | **Accepted.** D-P1-07 stays with P1, D-P2-07 with P2, D-P5-06 with P5 and D-A3-06 with A3 | Pilot specs (P5, A3) and the P2 spec |
+| 2 | Arabic and right-to-left support: keep it as decision D-P1-07, or make it only a requirement checked in S4 and in P1's app-type options? | **Keep the decision; the catalogue stays at 124.** Language support depends on what the customer wants per channel. The decision starts by asking whether Arabic and right-to-left matter for each channel; where the customer does not care, the option is "not in scope" and it constrains no app type or platform. Arabic is never a default requirement. Applied to the P1 spec, the catalogue statement and the lock on 2026-12-10 | P1 spec |
+| 3 | A declarative agent for Microsoft 365 Copilot needs no Copilot Studio agent. D-P1-03 has no option for it: add a fourth option there, or let D-P5-06 (which lists it) cover the case alone? | **Default.** D-P5-06 covers declarative agents. Add a D-P1-03 option at M4 only if the P5 trials show the platform choice is wrong | P5 spec (pilot) |
+| 4 | Are PIF and Abu Dhabi Department of Government Enablement announcements acceptable as `official-issuer` sources for the C1 and C2 packs? They are press releases from government bodies, not regulations | **Default.** Acceptable as official-issuer sources, as dated announcements only, never as proof of a requirement | C1 and C2 facts |
+| 5 | Test runner at the M2 pilot: the Read-only grading agent type works inside one session. A second option is an API key (cost per run is lower, set-up is the owner's) | **Default.** Stay in-session for the M2 pilot; revisit the API runner at the M2 checkpoint after F5 and P5 | M2 pilot cost (F-015) |
+| 6 | Owner-versus-grader agreement is unmeasured: the owner reviewed trial sheet S1 only and chose not to review the rest | **Default.** The owner spot-checks about 6 to 8 pilot scenario answers at M2 to measure agreement with the grader | Confidence in grading |
+| 7 | Remove the throwaway worktree and branch from the T4 knowledge-base spike? Nothing was approved | **Default.** Remove after the merge, and only after the merge | Housekeeping only |
 
 ## 2. Taxonomy and flow issues found while writing the specs
 

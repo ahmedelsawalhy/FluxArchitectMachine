@@ -15,7 +15,7 @@ description: Use when choosing the build platform, app type, agent platform, dat
 |D-P1-04|Operational data platform|per-decision|Dataverse; Azure data store; existing system of record|D1 residency per country|none known; drafted at M4|
 |D-P1-05|Dynamics 365 apps and modules|per-decision|modules to list at research|D1 residency per country (module storage, processing)|none known; drafted at M4|
 |D-P1-06|Offline and mobile strategy|per-decision|offline model-driven or canvas; custom mobile app; online only|D1 residency per country (offline copies)|none known; drafted at M4|
-|D-P1-07|Language and localisation|per-decision|native Arabic and right-to-left per app type; custom handling; translation|D1 residency per country (translation processing); D2: option that cannot meet the stated need is out|none known; drafted at M4|
+|D-P1-07|Language and localisation, asked per channel first|per-decision|not in scope for the channel; native Arabic and right-to-left per app type; custom handling; translation|D1 residency per country (translation processing); D2: option that cannot meet a need the customer stated for that channel is out; where the customer does not care, "not in scope" is chosen and constrains no app type or platform|Arabic and right-to-left is never a default requirement; the decision starts by asking per channel whether it matters; drafted at M4|
 
 ## Inputs
 |Input|From (decision ID, skill or owner)|If missing: ask, assume and label, or stop|
@@ -25,7 +25,7 @@ description: Use when choosing the build platform, app type, agent platform, dat
 |Time and budget envelope|D-F1-03|ask|
 |Residency requirement, regions|D-F7-01, D-F7-02|stop|
 |Data classes, AI risk level|D-F6-01, D-F6-03|ask|
-|Users, devices, connectivity, languages|owner, S2|ask|
+|Users, devices, connectivity; per channel, whether Arabic and right-to-left matter (not assumed)|owner, S2|ask|
 
 ## Outputs
 - Decision records (spec/appraisal-template.md section 5.1, used unchanged by S3) for each decision owned
@@ -91,6 +91,6 @@ description: Use when choosing the build platform, app type, agent platform, dat
 |Question|Owner|Blocks|
 |---|---|---|
 |Which page lists Power Platform and Dynamics 365 regions|research|D-P1-01 D1|
-|Which page covers Arabic and right-to-left per app type|research|D-P1-07|
+|Which page covers Arabic and right-to-left per app type (owner Q2: asked per channel, never a default)|research|D-P1-07|
 |Do Power Apps, Dynamics 365 apps, Foundry get residency records|research|D-P1-02 to D-P1-06 verdicts|
 |names.yml lists only generic Dynamics 365|research|D-P1-05 options|
