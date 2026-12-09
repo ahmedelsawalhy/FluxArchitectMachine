@@ -40,9 +40,15 @@ Expected decisions describe judgement, not product facts. Any product fact the g
 
 ### How many
 
-Two or three per skill, written at the spec stage (M1.4); the skill's drafter does not read them. Each set has an
-anonymised real task where one exists; for skills in `residency_check_required`, one scenario with KSA in scope and one
-where the countries need different answers; and one where the right answer is to stop, ask or escalate.
+Two or three per skill. The level-2 spec (M1.4) holds only **scenario seeds**, never expected answers: one line each with the
+situation, the decision under test (a decision ID the skill owns), the suggested consuming tier and the discriminating
+condition (`facts-trap`, `conflict`, `missing-fact`, `residency-verdict`, `trade-off`, `stop-and-ask`; the template lists what
+each means). A seed is written so that it can separate a skill from an unaided model; a situation any model answers well
+without the skill is rewritten. Full scenarios (the fields above, with `expected`, `must_state`, `disqualifiers` and
+`grader_notes`) are written later, from the seeds, by an agent that is not the skill's drafter (M2 onwards); the drafter does
+not read them. Each set has an anonymised real task where one exists; for skills in `residency_check_required`, one scenario
+with KSA in scope and one where the countries need different answers; and one where the right answer is to stop, ask or
+escalate.
 
 ## 2. Runs
 

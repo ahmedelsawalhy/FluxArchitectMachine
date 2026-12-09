@@ -1886,7 +1886,7 @@
   fact_id: F-PP-098
   match: phrase
   residency_required: true
-  note: Microsoft 365 Copilot extensibility; owner open until M1.3
+  note: Microsoft 365 Copilot extensibility; owner P5 (D-P5-06)
 - name: Microsoft 365 Copilot
   kind: product
   skill: several
@@ -1897,7 +1897,7 @@
   fact_id: F-PP-101
   match: phrase
   residency_required: true
-  note: Page says the Microsoft 365 Copilot app is now called Microsoft Copilot; the licensed Copilot is still sold under this name. Open scope until M1.3
+  note: Page says the Microsoft 365 Copilot app is now called Microsoft Copilot; the licensed Copilot is still sold under this name. Owner P5 (D-P5-06)
 - name: Microsoft 365 Copilot app
   kind: product
   skill: several
@@ -1918,7 +1918,7 @@
   fact_id: F-PP-051
   match: case-sensitive-phrase
   residency_required: true
-  note: 'Open scope: SharePoint versus Dataverse for documents (until M1.3)'
+  note: 'Documents and content: owner P2 (D-P2-07)'
 - name: Success by Design
   kind: product
   skill: several

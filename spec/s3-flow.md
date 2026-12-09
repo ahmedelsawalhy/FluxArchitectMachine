@@ -19,7 +19,7 @@ the only entry records.
 | 1d | Security baseline and platform guardrails | A8: D-A8-04, D-A8-01; P6: D-P6-05, D-P6-02, D-P6-03 | 1a to 1c records |
 | 2 | Platform choice | P1: D-P1-01 to D-P1-07; F2: D-F2-01 | Step 1 records |
 | 3 | Identity | A2: D-A2-01 to D-A2-05; P3: D-P3-01 | Step 2 records |
-| 4 | Data | P2: D-P2-01 to D-P2-07; A7: D-A7-02; A6: D-A6-01 to D-A6-04; P3: D-P3-02 | D-P1-04 |
+| 4 | Data | P2: D-P2-01 to D-P2-04, D-P2-07, D-P2-05, D-P2-06; A7: D-A7-02; A6: D-A6-01 to D-A6-04; P3: D-P3-02 | D-P1-04 |
 | 5 | Networking and connectivity | A1: D-A1-01, D-A1-02, D-A1-03 | Systems to reach listed in the requirements record |
 | 6 | Integration | A3: D-A3-01 to D-A3-06; P4: D-P4-01 to D-P4-03; A4: D-A4-01, D-A4-04 | Interfaces listed in the requirements record |
 | 7 | AI | A5: D-A5-01 to D-A5-05; P5: D-P5-01 to D-P5-06; A4: D-A4-02, D-A4-03; P4: D-P4-04 | D-P1-03 names an AI use case |
@@ -94,7 +94,8 @@ S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
 - **Budget.** The roll-up exceeds the D-F1-03 envelope: S3 re-runs the step holding the largest cost item with its
   next-best option, or F1 re-scopes (D-F1-04).
 - **Policy gap.** A step selects a connector or an AI feature that the step 1d policy does not allow (D-P6-02 deny by default; D-P6-03 AI and cross-border features off unless enabled):
-  S3 re-opens D-P6-02 or D-P6-03 with the addition, as for a late fact change, and re-runs only the steps downstream of it.
+  S3 re-opens D-P6-02 or D-P6-03 with the addition and re-runs only the records that cite the re-opened decision, from the step that selected the addition. An addition that moves data
+  across a country border is a residency exception: F7 takes D-F7-03 and the owner signs off before the setting is enabled.
 - **Late fact change.** Every record citing the fact in a cost field, or naming a service it covers, is re-opened.
 - Re-runs touch only steps downstream of the re-opened decision. After two loop-backs on the same disqualifier, S3 stops
   and escalates to the owner.

@@ -1,7 +1,7 @@
 # Shared vocabulary for the skills library.
 # Every other artefact (schemas, templates, tracker, matrix, decision catalogue, linters) takes its names from this file.
 # A name not listed here is not valid in another artefact. Change a name here first, then everywhere it is used.
-# Source: ROADMAP.md sections 1 to 4 (v3). Status: M0 draft; the skill taxonomy is provisional until the M1.3 lock.
+# Source: ROADMAP.md sections 1 to 4 (v3). Status: the skill taxonomy is locked at M1.3 (docs/m1/taxonomy-lock.md).
 
 version: 0.1.0
 
@@ -180,8 +180,7 @@ context_packs:
 
 # Sector overlays are references loaded only when the engagement's sector needs them.
 sector_overlays:
-  provisional: true
-  provisional_until: M1.3
+  provisional: false          # locked at M1.3: specified in the C1 and C2 specs, built at M3
   slugs:
     - banking-finance
     - health
@@ -300,6 +299,10 @@ tracker_status:
 # ---------------------------------------------------------------------------
 # Decisions and recommendation records (spec/decision-catalogue.md, spec/appraisal-template.md).
 # ---------------------------------------------------------------------------
+skill_id:
+  pattern: '^(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])$'
+  meaning: The ID of one skill (skills[].id below). Context packs (C1, C2) are not skills and have their own IDs.
+
 decision_id:
   pattern: '^D-(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])-[0-9]{2}$'
   meaning: The ID of one decision in the decision catalogue, D-<owning skill id>-<nn>, for example D-P5-01; never reused.

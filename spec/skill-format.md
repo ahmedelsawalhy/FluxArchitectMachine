@@ -84,7 +84,8 @@ subsection or per-decision reference (`spec/s3-flow.md`). Lint rule L17 checks t
 
 ## 6. Size budgets
 
-A word is a whitespace-separated token; frontmatter and HTML comments are excluded, and table syntax counts.
+A word is a whitespace-separated token; frontmatter and HTML comments are excluded, and table syntax counts. The body budget is measured on the rendered body, so a drafter aims at
+about 1,100 source words to leave room for the markers' expansion.
 
 | Item | Budget | Measured on |
 |---|---|---|

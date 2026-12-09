@@ -8,9 +8,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .patterns import DECISION_ID      # from spec/vocabulary.yml (decision_id.pattern)
+from .patterns import DECISION_ID, SKILL_ID     # from spec/vocabulary.yml (decision_id.pattern, skill_id.pattern)
 
-SKILL_ID = r"(?:F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])"   # the vocabulary lists skill IDs but gives no pattern; tests keep this equal to the list
 DECISION_ID_RE = re.compile(DECISION_ID)
 SKILL_ID_RE = re.compile(rf"\b{SKILL_ID}\b")
 
@@ -44,7 +43,7 @@ class Decision:
 class Catalogue:
     decisions: dict[str, Decision] = field(default_factory=dict)
     declared_total: int | None = None                       # "holds **124 decisions**" in the prose
-    declared_by_section: dict[str, int] = field(default_factory=dict)   # "Foundations 27, Power Platform 30, ..."
+    declared_by_section: dict[str, int] = field(default_factory=dict)   # "Foundations 27, Power Platform 33, ..."
 
     def by_skill(self, skill: str) -> list[Decision]:
         return [d for d in self.decisions.values() if d.skill == skill]

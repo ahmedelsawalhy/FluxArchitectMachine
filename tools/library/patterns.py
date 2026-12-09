@@ -1,8 +1,7 @@
-"""ID patterns read from `spec/vocabulary.yml`, the one source of names (`fact_ids.pattern`, `decision_id.pattern`).
+"""ID patterns read from `spec/vocabulary.yml`, the one source of names (`fact_ids.pattern`, `decision_id.pattern`, `skill_id.pattern`).
 
 The vocabulary gives anchored patterns with capturing groups. The tools embed them in longer expressions, so they are returned
-without `^` and `$` and with every group non-capturing (group numbers in the callers do not shift). The vocabulary defines no
-pattern for a skill ID, only the list of skills; `catalogue.SKILL_ID` stays a constant, and a test keeps it equal to that list."""
+without `^` and `$` and with every group non-capturing (group numbers in the callers do not shift). A test keeps `skill_id.pattern` equal to the list of skills in the vocabulary."""
 from __future__ import annotations
 
 import re
@@ -34,3 +33,4 @@ def _read(section: str) -> str:
 
 FACT_ID = _read("fact_ids")
 DECISION_ID = _read("decision_id")
+SKILL_ID = _read("skill_id")

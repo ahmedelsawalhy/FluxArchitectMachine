@@ -427,6 +427,16 @@ class CliTests(TreeCase):
         self.assertEqual(rc, 0)
         self.assertIn("a |", out)
 
+    def test_output_is_utf8_even_when_the_console_code_page_cannot_hold_the_text(self):
+        batch = self.write_batch("b.yml", [checked("a", claim="Status ✅ is shown as a tick.")])
+        raw = io.BytesIO()
+        console = io.TextIOWrapper(raw, encoding="cp1252", newline="")
+        with contextlib.redirect_stdout(console):
+            rc = cli.main(["support-sheet", str(batch), "--root", str(self.src)])
+        console.flush()
+        self.assertEqual(rc, 0)
+        self.assertIn("✅".encode("utf-8"), raw.getvalue())
+
     def test_merge_facts_reports_the_ids_and_writes_the_register(self):
         batch = self.write_batch("b.yml", [checked("a")])
         support = self.tmp / "s.yml"

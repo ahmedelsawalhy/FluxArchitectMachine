@@ -1,8 +1,9 @@
-"""Command line: render, lint, check, and the research commands fetch, verify-excerpts, support-sheet, merge-facts.
+"""Command line: render, lint, check, specs, and the research commands fetch, verify-excerpts, support-sheet, merge-facts.
 
     python -m tools.library.cli render [--tag vX.Y.Z] [--release] [--allow-dirty] [--root PATH] [--now ISO]
     python -m tools.library.cli lint   [--release] [--today YYYY-MM-DD] [--root PATH] [--rule L01 ...] [paths ...]
     python -m tools.library.cli check  [same options]   render, then lint
+    python -m tools.library.cli specs  [--complete] [--root PATH] [paths ...]   check spec/skills/*.md against the level-2 template
 
     python -m tools.library.cli fetch URL [--refresh] [--text | --find REGEX [--context N] | --links]   raw page text, cached per day (docs/evidence-local/cache)
     python -m tools.library.cli verify-excerpts BATCH.yml                    prove each excerpt is on its page; writes `check` into the batch
@@ -229,6 +230,17 @@ def cmd_support_sheet(args) -> int:
     return 0
 
 
+def cmd_specs(args) -> int:
+    from .specs import check_specs
+    root = _root(args.root)
+    prefixes = _scope(root, args.paths)
+    findings, checked = check_specs(root, complete=args.complete)
+    findings = [f for f in findings if _in_scope(f.file, prefixes)]
+    _print_findings(findings)
+    print(f"checked {checked} specs")
+    return exit_code(findings)
+
+
 def cmd_merge_facts(args) -> int:
     from .loaders import load_yaml_text, read_text
     from .research import merge_records
@@ -262,6 +274,11 @@ def main(argv: list[str] | None = None, opener=None) -> int:
             sp.add_argument("--rule", action="append")
             sp.add_argument("paths", nargs="*")
         sp.set_defaults(fn=fn)
+    sp = sub.add_parser("specs")
+    sp.add_argument("--root")
+    sp.add_argument("--complete", action="store_true", help="also require a spec for every skill and context pack")
+    sp.add_argument("paths", nargs="*")
+    sp.set_defaults(fn=cmd_specs)
     for name, fn, extra in (("fetch", cmd_fetch, "url"), ("verify-excerpts", cmd_verify_excerpts, "batch"),
                             ("support-sheet", cmd_support_sheet, "batch"), ("merge-facts", cmd_merge_facts, "batch")):
         sp = sub.add_parser(name)
@@ -281,6 +298,9 @@ def main(argv: list[str] | None = None, opener=None) -> int:
         sp.set_defaults(fn=fn)
     args = p.parse_args(argv)
     args.opener = opener
+    for stream in (sys.stdout, sys.stderr):          # page text is UTF-8; a console code page must not stop a command
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace" if stream is sys.stderr else "strict")
     try:
         return args.fn(args)
     except UsageError as exc:

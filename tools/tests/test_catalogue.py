@@ -3,6 +3,9 @@ import re
 import unittest
 from collections import Counter
 
+import yaml
+
+from tools.library import patterns
 from tools.library.catalogue import ParseError, load_catalogue, parse_catalogue
 from tools.tests.helpers import REPO
 
@@ -78,6 +81,16 @@ class RealCatalogue(unittest.TestCase):
         for d in self.cat.decisions.values():
             for f in d.feeds:
                 self.assertRegex(f, SKILL_ID)
+
+
+class SkillIdPattern(unittest.TestCase):
+    def test_the_vocabulary_pattern_matches_exactly_the_listed_skills(self):
+        vocab = yaml.safe_load((REPO / "spec" / "vocabulary.yml").read_text(encoding="utf-8"))
+        listed = {s["id"] for s in vocab["skills"]}
+        candidates = listed | {p["id"] for p in vocab["context_packs"]} | {"F0", "F8", "P7", "A0", "X2", "S7", "C1", "C2"}
+        matched = {c for c in candidates if re.fullmatch(patterns.SKILL_ID, c)}
+        self.assertEqual(matched, listed)
+        self.assertEqual(len(listed), 29)
 
 
 class MiniCatalogue(unittest.TestCase):

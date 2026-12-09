@@ -71,9 +71,9 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-P2-02 | Choose the Dataverse security model: business units, roles, teams, row and column security | Organisation structure, D-F6-01, D-A2-04 | P3, P5, A8 | - |
 | D-P2-03 | Choose the table type per data set: standard, elastic or virtual | Volume, access pattern, audit needs | A3, A7, F2 | Where each table type's data is held; for virtual tables, where the source holds it |
 | D-P2-04 | Choose the extensibility mechanism: Power Fx, low-code or code plug-ins, custom APIs | Logic complexity, D-F3-02 | X1, A3 | Where any service called from the logic runs |
-| D-P2-05 | Choose the search, retention and storage-capacity design (Dataverse search, long-term retention, file storage) | Volumes, D-F6-02 | F2, A9 | Where search indexes and retained data are held, per feature |
+| D-P2-05 | Choose the search, retention and storage-capacity design (Dataverse search, long-term retention, file storage) | Volumes, D-F6-02, D-P2-07 | F2, A9 | Where search indexes and retained data are held, per feature |
 | D-P2-06 | Choose the throughput approach under Dataverse service protection limits (batching, concurrency, retry) | Peak load, D-F4-01 | A3, P4, S5 | - |
-| D-P2-07 | Choose where documents and content live: SharePoint or Microsoft 365, Dataverse file and image columns, or Azure Storage, and how records link to them | Document volumes and types, D-P1-04, D-F6-02, D-P2-05 | A7, P5, F2 | Where each store holds files and their search index, per country |
+| D-P2-07 | Choose where documents and content live: SharePoint or Microsoft 365, Dataverse file and image columns, or Azure Storage, and how records link to them | Document volumes and types, D-P1-04, D-F6-02 | A7, P5, F2 | Where each store holds files and their search index, per country |
 | D-P3-01 | Choose the Power Pages authentication set-up per external audience, using the identity provider from D-A2-01 | D-A2-01, D-A2-05, audiences | A8 | - |
 | D-P3-02 | Choose the Power Pages permission model (table permissions, web roles, merged security roles) | D-P2-02, audiences | A8, S4 | - |
 | D-P3-03 | Choose the anonymous access scope and abuse controls (rate limits, bot protection) | Public content, threat model D-A8-01 | A1, A8 | - |
@@ -87,7 +87,7 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-P5-03 | Choose the agent's tools (connectors, MCP, agent-to-agent, flows, computer use) and how each authenticates | Tools each agent needs, D-A2-03 | A4, A2, A8 | The region of each tool's endpoint |
 | D-P5-04 | Choose the channels and publishing targets (Teams, Microsoft 365 Copilot, web, voice) | Audience, D-F2-01 | A2, F2 | Where each channel service processes messages |
 | D-P5-05 | Choose the agent-level controls: authentication mode, sharing, maker restrictions, generative settings | D-F6-03, D-P6-02 | A8, S4 | - |
-| D-P5-06 | Choose the extension approach when Microsoft 365 Copilot is a channel: declarative agent, API plugin or MCP tool, Copilot connector, or a Copilot Studio agent published to it | D-P5-04, D-P5-03, D-F6-03 | A4, A8, F2 | Where Microsoft 365 Copilot processes prompts for each country, and where each plugin or connector endpoint runs |
+| D-P5-06 | Choose the extension approach when Microsoft 365 Copilot is a channel: declarative agent, API plugin or MCP tool, Copilot connector, or a Copilot Studio agent published to it | D-P5-04, D-P5-03, D-P1-03, D-F6-03 | A4, A8, F2 | Where Microsoft 365 Copilot processes prompts for each country, and where each plugin or connector endpoint runs |
 | D-P6-01 | Choose the environment strategy: number, types, purpose, Managed Environments, developer environments | D-F7-02, D-P6-05, D-F3-01, ALM needs | X1, S4, S5 | Rule: each environment is created in the geography D-F7-02 sets |
 | D-P6-02 | Choose the data policies: connector classification, endpoint filtering, tenant isolation | D-F6-02, connectors named in the requirements record | P4, P5, A4, A8 | Where each allowed connector's service processes data |
 | D-P6-03 | Choose the tenant and environment settings for AI and cross-geography data movement | D-F7-01, D-F7-02, AI features used | P5, P1, F7 | Which features these settings control and where each feature processes data with them on or off |
@@ -112,7 +112,7 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-A3-03 | Choose the messaging service and tier: Service Bus, Event Grid, Event Hubs | D-A3-01, volume, ordering needs | A9, F2 | Where each service and tier stores messages and replicates them, per country |
 | D-A3-04 | Choose the reliability pattern: retries, dead-lettering, idempotency, ordering | D-A3-03, D-F4-01 | A9, S4 | - |
 | D-A3-05 | Choose how Dataverse events reach Azure (service endpoint, webhook, flow) | D-P2-04, D-A3-03 | P2, A9 | - |
-| D-A3-06 | Choose the notification service per channel (email, SMS, voice): Power Automate connectors, Azure Communication Services, or a third-party platform | D-A3-01, D-A3-02, volumes | P4, F2, A9 | Where each service processes and stores content and delivery logs, per country, and whether it reaches national numbers |
+| D-A3-06 | Choose the notification service per channel (email, SMS, voice): Power Automate connectors, Azure Communication Services, or a third-party platform | D-A3-01, D-A3-02, D-P1-05, D-P1-07, volumes | P4, F2, A9 | Where each service processes and stores content and delivery logs, per country, and whether it reaches national numbers |
 | D-A4-01 | Choose whether and how APIs are fronted by API Management (tier, internal or external, workspaces) | D-A3-01, consumers, D-A1-02 | A1, A8, F2 | Where the gateway runs and where its analytics are held, per country |
 | D-A4-02 | Choose the AI gateway policies: token limits, load balancing across deployments, semantic caching, content safety calls | D-A5-02, D-F6-03 | A5, A9, F2 | Where semantic caches and prompt logs hold prompts, per country |
 | D-A4-03 | Choose the MCP server exposure and governance (expose a REST API as MCP, govern an existing server) | D-P5-03, D-A5-04 | A5, A8, X1 | - |
@@ -127,7 +127,7 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-A6-03 | Choose the reporting approach: in-app charts and dashboards, Power BI reports, embedded analytics | Audiences, D-P1-02 | P1, F2 | - |
 | D-A6-04 | Choose the catalogue and lineage approach (Purview Data Map and catalogue) | D-F6-01, data estate | F6, A8 | Where catalogue metadata is held |
 | D-A7-01 | Choose the compute host per custom component: App Service, Container Apps, Functions plan | Components from D-P1-01, D-A3-02, D-A5-04 | A1, A9, X1 | The region per country |
-| D-A7-02 | Choose the data store per data set outside Dataverse: Azure SQL, Cosmos DB, Storage | D-P1-04, access pattern | A9, A6, S5 | The primary and replica regions per country |
+| D-A7-02 | Choose the data store per data set outside Dataverse: Azure SQL, Cosmos DB, Storage | D-P1-04, D-P2-07, access pattern | A9, A6, S5 | The primary and replica regions per country |
 | D-A7-03 | Choose the tier, SKU and scaling for compute and stores | D-F4-01, D-F2-03 | F2, A9 | Whether the tier's redundancy options exist in the country's region |
 | D-A8-01 | Choose the threat model method and the mitigations for the top threats | Requirements record, D-F6-01, D-A8-04 | P3, A1, S4 | - |
 | D-A8-02 | Choose secrets, keys and certificate management (Key Vault tier, customer-managed keys, including for Dataverse) | D-F6-01, sector rules | P2, A7, X1 | Where keys and HSMs are held, per country |
@@ -189,7 +189,7 @@ documents and content stores (D-P2-07), Microsoft 365 Copilot extensibility (D-P
 | F2 | D-F2-03 cost basis | Every design skill | Costs are comparable across steps |
 | F4 | D-F4-01 targets | A9, A7, P2, S4 | RTO, RPO and performance drive tiers and DR |
 | P6 | D-P6-05 topology, D-P6-02 data policies | A1, A2, P4, P5, A4 | Tenant layout and connector policy bound later choices |
-| P1 | D-P1-01 to D-P1-06 | P2 to P5, A5, A7 | Platform choice sets which steps apply |
+| P1 | D-P1-01 to D-P1-07 | P2 to P5, A5, A7 | Platform choice sets which steps apply |
 | A2 | D-A2-01, D-A2-03, D-A2-05 | P3, P5, X1 | Pages and agents consume, not choose, identity |
 | A5 | D-A5-02 deployment type | P5, P4, A4 | Agent and flow AI processing location per country |
 | P6 | D-P6-01 environments | X1, S4, S5 | Promotion and test data follow the environment set |
@@ -213,6 +213,10 @@ documents and content stores (D-P2-07), Microsoft 365 Copilot extensibility (D-P
 | Power Automate versus Logic Apps or Functions | P4, A3 | A3 chooses the service (D-A3-02); P4 designs the flow | Integration service choice spans both platforms |
 | Desktop flow versus agent computer use | P4, P5 | P4 (D-P4-02) | It is an automation choice; P5 only adds the tool |
 | Model for a Copilot Studio agent | P5, A5 | A5 (D-A5-01, D-A5-02) | Residency of model processing is decided once |
+| Language and localisation (Arabic, right-to-left) | P1, P3, P5, A5 | P1 (D-P1-07) | The need decides which app types and platforms qualify; the others read the record |
+| Where documents and content live | P2, A7, P1 | P2 (D-P2-07) | One store decision; A7 sets the Azure Storage tier only when the store is Azure Storage |
+| Microsoft 365 Copilot extension approach | P5, A4, P1 | P5 (D-P5-06) | The extension choice follows the publishing channel P5 owns; A4 owns gateway exposure |
+| Notification services (email, SMS, voice) | A3, P4 | A3 (D-A3-06) | An integration-service choice, the same shape as D-A3-02; P4 designs the flow |
 | Copilot Studio versus Foundry | P1, P5, A5 | P1 (D-P1-03) | Platform choice belongs to P1 |
 | MCP | P5, A4 | P5 chooses tools (D-P5-03); A4 chooses exposure (D-A4-03), after P5 | Consumer side first, then provider side |
 | Functions | A3, A7 | A3 decides to use it; A7 chooses plan and host | Purpose versus hosting |

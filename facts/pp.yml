@@ -2319,3 +2319,1449 @@
   volatility: semi-stable
   recheck_by: '2027-06-07'
   note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-124
+  kind: capability
+  subject:
+    name: Microsoft 365 tenant Default Geography
+    type: feature
+  claim: Microsoft defines the Default Geography as the country or region given at tenant creation, which sets default data storage for all Microsoft 365 services and cannot be changed.
+  value: Default Geography = country or region provided at tenant creation; fixed once set.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-key-terms-definitions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This determines the default data storage location for all Microsoft 365 services. Once set, the Default Geography can't be changed.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-125
+  kind: capability
+  subject:
+    name: Microsoft 365 Primary Provisioned Geography
+    type: feature
+  claim: Microsoft defines the Primary Provisioned Geography as the Default Geography combined with service availability.
+  value: Primary Provisioned Geography = Default Geography plus where the service is deployed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-key-terms-definitions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Geography where a Microsoft 365 service provisions Customer Data, determined by combining the Tenant's Default Geography with service availability.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-126
+  kind: capability
+  subject:
+    name: Microsoft 365 tenant without a Durable Commitment on Data Location
+    type: feature
+  claim: For a tenant with no durable commitment, Microsoft says it stores data where it best delivers the service and that location can change without notice.
+  value: 'No commitment: location chosen for service delivery; may change without notice.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-compare-offerings
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft stores data in a location that enables effective service delivery, and that location is subject to change without notice.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-127
+  kind: capability
+  subject:
+    name: Microsoft 365 Data Location Card
+    type: feature
+  claim: The Data Location Card shows data location for Exchange Online, SharePoint, OneDrive, Teams, Microsoft 365 Copilot, built-in mailbox security and Viva Connections.
+  value: Card covers six service groups; Copilot is included.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-data-location-card
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Currently, data location details are available for Exchange Online, SharePoint, OneDrive, Microsoft Teams, Microsoft 365 Copilot, the built-in security features for all cloud mailboxes
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-128
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot Chat in the Data Location Card
+    type: feature
+  claim: Microsoft 365 Copilot Chat has Durable Commitments on Data Location but is not currently displayed in the Data Location Card.
+  value: Copilot Chat covered by commitments; not shown in the card.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-data-location-card
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft 365 Copilot Chat are covered by Durable Commitments on Data Location but not currently displayed in the Data Location Card.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-129
+  kind: status
+  subject:
+    name: Microsoft 365 Local Region Geography United Arab Emirates
+    type: service
+  claim: The Microsoft 365 datacenter locations page lists Abu Dhabi and Dubai as the datacenter locations for the United Arab Emirates Local Region Geography.
+  value: 'UAE geography datacenters: Abu Dhabi, Dubai.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-datacenter-locations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates Abu Dhabi, Dubai United Kingdom Cardiff, Durham, London
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-130
+  kind: capability
+  subject:
+    name: Microsoft 365 Product Terms data residency commitment period
+    type: feature
+  claim: The Product Terms data residency commitment lasts for the length of the customer agreement with Microsoft, typically one to three years.
+  value: Commitment period = agreement length (typically 1-3 years).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-product-terms
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Commitment period: Equal to the length of the customer''s agreement with Microsoft (typically 1-3 years).'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-131
+  kind: capability
+  subject:
+    name: Microsoft Entra ID tenant location
+    type: feature
+  claim: In the public cloud, Entra ID maps the location chosen at tenant creation to a geo-location and a single scale unit, and the tenant location cannot be changed.
+  value: Location fixed at tenant creation; maps to a geo-location.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/data-residency
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Entra ID maps the selection to a geo-location and a single scale unit in it. Tenant location can't be changed after it's set.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-132
+  kind: capability
+  subject:
+    name: Microsoft Intune tenant data location
+    type: service
+  claim: Intune hosts a new tenant's Customer Data in the geography that best aligns with the country/region value in its Microsoft Entra directory.
+  value: Intune geography follows the Entra directory country/region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/intune/intune-service/protect/privacy-data-store-process
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the tenant's Customer Data is hosted in the geography that best aligns with the country/region value in its Microsoft Entra directory.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-133
+  kind: status
+  subject:
+    name: Microsoft Intune local geographies
+    type: service
+  claim: The Intune data storage page lists Australia, India and Switzerland as local geographies; it names neither the UAE nor Saudi Arabia.
+  value: 'Local geographies: Australia, India, Switzerland.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/intune/intune-service/protect/privacy-data-store-process
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Intune is also available in the following local geographies: Australia India Switzerland'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-134
+  kind: capability
+  subject:
+    name: Power Platform Core Services (Product Terms location commitment)
+    type: service
+  claim: The Product Terms commit Microsoft to store Power Platform Core Service Customer Data at rest in the Geo the customer specifies, except as described in the Power Platform Trust Center.
+  value: Rest storage in the chosen Geo, with Trust Center exceptions.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft will store Customer Data at rest within that specified Geo, except as described in the Microsoft Power Platform Trust Center.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-135
+  kind: status
+  subject:
+    name: Power BI Product Terms core service listing
+    type: service
+  claim: The Product Terms list Microsoft Power BI among the Power Platform Core Services.
+  value: Power BI is a Power Platform Core Service.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Power BI, Microsoft Power Apps, Microsoft Power Automate, Microsoft Power Pages, and Microsoft Copilot Studio.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-136
+  kind: status
+  subject:
+    name: Microsoft Fabric Product Terms core service listing
+    type: service
+  claim: The Product Terms list Microsoft Fabric among the Microsoft Azure Core Services.
+  value: Fabric is an Azure Core Service for location commitments.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure DNS, Microsoft Entra ID, Azure Event Grid, Microsoft Fabric, Azure Firewall, Azure Document Intelligence, Azure Health Data Services
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-137
+  kind: residency
+  subject:
+    name: Agent 365 (user prompts and returned responses)
+    type: service
+  claim: For a tenant provisioned in the UAE, the Product Terms commit Microsoft to store Agent 365 user prompts and returned responses at rest only within the UAE Geo; Saudi Arabia is not in the list.
+  value: UAE stored in-country under Product Terms; other facets and KSA not established.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the United Arab Emirates, the United Kingdom, or the United States, Microsoft will store user prompts and returned responses at rest only within that Geo.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Tenant provisioned in the UAE; Product Terms commitment, no add-on.
+    uae:
+      regions_available: unknown
+      stored:
+        value: in-country
+        note: Product Terms text names the UAE among tenants whose prompts and responses stay at rest in that Geo.
+      processed:
+        value: unknown
+        note: 'Open question: where is Agent 365 prompt processing performed for a UAE tenant?'
+      logged:
+        value: unknown
+        note: 'Open question: where are Agent 365 logs held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backups or DR copies of Agent 365 prompts held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft personnel reach Agent 365 prompts?'
+      cross_border_exceptions: []
+      controlling_setting: Tenant provisioning country (Default Geography)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: the Product Terms list for Agent 365 does not include Saudi Arabia; where is a Saudi-provisioned tenant''s data stored?'
+      processed:
+        value: unknown
+        note: 'Open question: as for storage.'
+      logged:
+        value: unknown
+        note: 'Open question: as for storage.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for storage.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for storage.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: Stored facet for the UAE rests on the excerpt. Regions are not named on the page, so regions_available is unknown. Nothing is stated for processing, logging, backup or support.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-138
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot Product Terms data residency eligibility
+    type: feature
+  claim: The Microsoft 365 Data Location FAQ says tenants with a UAE sign-up country are covered by Product Terms data residency commitments for Microsoft 365 Copilot; Saudi Arabia is not in the list on that page.
+  value: UAE sign-up country covered; KSA not listed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-data-location-faq
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the United Kingdom, the United Arab Emirates, or the United States are covered by Product Terms Data Residency commitments for Microsoft 365 Copilot.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-139
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot ADR migration opt-in
+    type: feature
+  claim: A tenant whose data sits in a macro region geography must have its Global Admin opt in before Copilot ADR data moves to the Local Region Geography.
+  value: Global Admin must opt in to migration.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot-offerings
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the Tenant Global Admin must opt in to move the Tenant data into the Local Region Geography.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-140
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot interaction content and semantic index (ADR)
+    type: service
+  claim: Microsoft says Microsoft 365 Copilot interaction content and its semantic index are stored at rest in the relevant Local Region Geography, which the ADR page lists as including the UAE.
+  value: With ADR, UAE tenants have Copilot interaction content stored in-country; KSA is not an ADR geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot-offerings
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The content of interactions and the related semantic index with Microsoft 365 Copilot are stored at rest in the relevant Local Region Geography.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Tenant with UAE Default Geography, valid ADR subscription for all users, migration opted in.
+    uae:
+      regions_available:
+      - United Arab Emirates Local Region Geography (Abu Dhabi, Dubai datacenters)
+      stored:
+        value: in-country
+        note: Stored at rest in the Local Region Geography; UAE is on the ADR list and has Abu Dhabi and Dubai datacenters.
+        see_fact: F-PP-022
+      processed:
+        value: unknown
+        note: 'Open question: where are Copilot prompts processed (LLM inference) for a UAE tenant with ADR? ADR covers storage at rest only.'
+      logged:
+        value: unknown
+        note: 'Open question: where are Copilot audit and eDiscovery logs held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: are Copilot interaction backups kept in the UAE?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft personnel reach stored Copilot interactions?'
+      cross_border_exceptions: []
+      controlling_setting: Advanced Data Residency add-on plus migration opt-in
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: ADR is not offered to Saudi Arabia on the ADR page; where is a Saudi tenant''s Copilot interaction content stored?'
+      processed:
+        value: unknown
+        note: 'Open question: as for storage.'
+      logged:
+        value: unknown
+        note: 'Open question: as for storage.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for storage.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for storage.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: Stored facet for the UAE rests on this excerpt plus F-PP-022 (UAE on the ADR list). Processing is not covered by ADR on this page.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-141
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot interaction content (Multi-Geo, Preferred Data Location)
+    type: service
+  claim: Under Multi-Geo, Microsoft 365 Copilot uses the user Preferred Data Location to decide where interaction content is stored, and falls back to the tenant Primary Provisioned Geography when the PDL is unset or invalid.
+  value: UAE PDL (ARE) keeps interaction content in the UAE for that user; an unset PDL falls back to the primary geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-service-copilot-offerings
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Both Microsoft 365 Copilot and Microsoft 365 Copilot Chat use the Preferred Data Location (PDL) for users and groups to determine where to store data.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Multi-Geo add-on; user PDL set to ARE (UAE satellite or primary geography).
+    uae:
+      regions_available:
+      - United Arab Emirates geography (PDL ARE)
+      stored:
+        value: in-country-with-exceptions
+        note: Stored in the user's PDL geography; the page lists ARE as an offered Multi-Geo geography (F-PP-024). A user with no valid PDL is stored in the tenant's primary geography.
+        see_fact: F-PP-024
+      processed:
+        value: unknown
+        note: 'Open question: where are Copilot prompts processed for a Multi-Geo user with PDL ARE? The page covers storage only.'
+      logged:
+        value: unknown
+        note: 'Open question: where are Copilot logs held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: are backups kept in the UAE?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft personnel reach the data?'
+      cross_border_exceptions:
+      - facet: stored
+        what: Interaction content for users whose PDL is not set or is invalid
+        destination: The tenant's Primary Provisioned Geography, which may be outside the UAE
+        controlling_setting: User Preferred Data Location (PDL)
+      controlling_setting: Preferred Data Location per user
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: the Multi-Geo availability list has no Saudi Arabia entry; where would a Saudi user''s Copilot interactions be stored?'
+      processed:
+        value: unknown
+        note: 'Open question: as for storage.'
+      logged:
+        value: unknown
+        note: 'Open question: as for storage.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for storage.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for storage.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: Exception text is the page's own fallback rule. UAE availability rests on F-PP-024. Storage only; processing is not covered.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-142
+  kind: capability
+  subject:
+    name: Microsoft Copilot interaction data
+    type: feature
+  claim: Microsoft stores the user's prompt and Copilot's response, with citations, as interaction data when users work in Word, PowerPoint, Excel, OneNote, Loop or Whiteboard.
+  value: 'Stored: prompt, response and grounding citations.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The stored data includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-143
+  kind: capability
+  subject:
+    name: Microsoft Copilot LLM routing
+    type: feature
+  claim: Microsoft says Copilot calls to the LLM go to the closest regional datacenters but can use other regions when capacity is available during high utilisation.
+  value: Overflow to other regions during high utilisation.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: but also can call into other regions where capacity is available during high utilization periods.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-144
+  kind: capability
+  subject:
+    name: Microsoft Copilot worldwide LLM traffic
+    type: feature
+  claim: Microsoft says EU traffic stays inside the EU Data Boundary while worldwide traffic can be sent to the EU and other countries or regions for LLM processing.
+  value: Non-EU traffic may be processed in the EU or other countries.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: EU traffic stays within the EU Data Boundary while worldwide traffic can be sent to the EU and other countries or regions for LLM processing.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-145
+  kind: status
+  subject:
+    name: Microsoft Copilot
+    type: product
+  claim: Microsoft Learn says Microsoft 365 Copilot is now named Microsoft Copilot and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat, with no change to security, compliance and privacy; data residency pages still use the older names.
+  value: 'Renamed: Microsoft Copilot and Microsoft Copilot Chat; older names persist during transition.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-146
+  kind: capability
+  subject:
+    name: Microsoft Copilot Chat prompts and responses
+    type: feature
+  claim: Copilot Chat prompts and responses are processed within the Microsoft 365 service boundary under enterprise data protection.
+  value: Processed inside the Microsoft 365 service boundary (EDP).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Copilot Chat prompts and responses are processed within the Microsoft 365 service boundary, which offers enterprise data protection.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-147
+  kind: capability
+  subject:
+    name: Microsoft Copilot Chat logging
+    type: feature
+  claim: Copilot Chat logs the prompt and response and stores them in Exchange in the Microsoft 365 tenant for auditing and eDiscovery.
+  value: Logged in Exchange (tenant) for audit and eDiscovery.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Before sending the response back to the user, both the prompt and response are logged and stored in Exchange for auditing/eDiscovery (Microsoft 365 tenant).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-148
+  kind: capability
+  subject:
+    name: Microsoft Copilot web search
+    type: feature
+  claim: When web search is on, Copilot and Copilot Chat may fetch information from the Bing search service.
+  value: Web search uses the Bing search service.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When web search is enabled, Microsoft Copilot and Microsoft Copilot Chat may fetch information from the Bing search service
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-149
+  kind: capability
+  subject:
+    name: Microsoft Copilot web search client IP address
+    type: feature
+  claim: Copilot sends the user's client IP address to the Bing search service with a web search request.
+  value: Client IP address sent to Bing.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When Copilot sends a web search request to the Bing search service, it also sends the user's client IP address
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-150
+  kind: limit
+  subject:
+    name: Microsoft Copilot web search and the DPA
+    type: feature
+  claim: Microsoft says the Data Protection Addendum does not apply to generated web search queries or to the Bing search service.
+  value: DPA does not apply to web search queries.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Protection Addendum (DPA) doesn't apply to the use of generated web search queries in Microsoft Copilot, Microsoft Copilot Chat, or the Bing search service.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-151
+  kind: limit
+  subject:
+    name: Microsoft Copilot web search and the EU Data Boundary
+    type: feature
+  claim: Microsoft says HIPAA compliance and the EU Data Boundary do not apply to generated search queries.
+  value: EU Data Boundary and HIPAA do not apply to search queries.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Also, HIPAA compliance and the EU Data Boundary don't apply to generated search queries.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-152
+  kind: capability
+  subject:
+    name: Allow web search in Copilot policy
+    type: feature
+  claim: IT admins control web search for Copilot through the Allow web search in Copilot policy, available only in Cloud Policy service for Microsoft 365.
+  value: 'Control: Allow web search in Copilot (Cloud Policy service).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: by using the Allow web search in Copilot policy, which is available only in Cloud Policy service for Microsoft 365.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-153
+  kind: capability
+  subject:
+    name: Microsoft Copilot service boundary for prompts and responses
+    type: feature
+  claim: Microsoft says prompts and responses are stored in Microsoft 365 and never leave the service boundary for Copilot and Copilot Chat without customer direction.
+  value: Prompts and responses stay in the service boundary unless directed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: never leave the service boundary for both Microsoft Copilot and Microsoft Copilot Chat without customer direction.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-154
+  kind: capability
+  subject:
+    name: Microsoft Copilot agents
+    type: feature
+  claim: Microsoft Learn tells admins to check an agent's privacy statement and terms of use to learn how it will handle organisational data.
+  value: Agent data handling is set by the agent's own terms.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: check the privacy statement and terms of use of the agent to determine how it will handle your organization's data
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-155
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot federated connectors
+    type: feature
+  claim: Federated connectors retrieve content in real time by using Model Context Protocol without indexing data into Microsoft Graph.
+  value: 'Federated: query-time fetch, no Graph indexing.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/graph/connecting-external-content-connectors-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Federated connectors retrieve content in real time by using Model Context Protocol (MCP) without indexing data into Microsoft Graph.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-156
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot synced connectors
+    type: feature
+  claim: Synced connectors ingest external content into Microsoft Graph, where it is semantically indexed for Copilot.
+  value: 'Synced: content stored and indexed in Microsoft Graph.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/graph/connecting-external-content-connectors-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Synced connectors ingest content into Microsoft Graph where the data is semantically indexed and made available to Copilot.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-157
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot plugins
+    type: feature
+  claim: The plugin planning guide tells builders to establish for each MCP-based capability what data is sent to it and where the server runs.
+  value: Builder must document where the remote server runs.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/data-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: What data is sent to it, and where does the server run?
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-158
+  kind: limit
+  subject:
+    name: Microsoft 365 Copilot plugins external services
+    type: feature
+  claim: Externally hosted services behind plugins remain responsible for their own identity, permission, privacy and compliance requirements.
+  value: External services enforce their own controls.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/data-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Externally hosted services remain responsible for enforcing their own identity, permission, privacy, and compliance requirements.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-159
+  kind: capability
+  subject:
+    name: Researcher and Analyst in Microsoft Copilot
+    type: feature
+  claim: Microsoft says Researcher and Analyst operate entirely within the Microsoft 365 commercial data processing boundary.
+  value: Researcher and Analyst inside the commercial data processing boundary.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Researcher and Analyst are first-party Microsoft experiences built on the same foundation as Microsoft Copilot, operating entirely within the Microsoft 365 commercial data processing boundary.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-160
+  kind: limit
+  subject:
+    name: Claude models in Microsoft Copilot
+    type: model
+  claim: Microsoft says Claude models deployed in its offerings are excluded from in-country processing commitments when applicable.
+  value: Excluded from in-country processing commitments.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Claude models deployed in Microsoft offerings are excluded from in-country processing commitments when applicable.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-161
+  kind: capability
+  subject:
+    name: Claude models enabled by default in Microsoft Copilot
+    type: model
+  claim: Microsoft says it enables Claude models by default for most commercial cloud customers.
+  value: On by default for most commercial customers.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft enables Claude models on by default for most customers in commercial cloud.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-162
+  kind: limit
+  subject:
+    name: Anthropic models with Data Retention in Microsoft Copilot
+    type: model
+  claim: For Anthropic models with Data Retention, data is stored by Anthropic and is not subject to the Product Terms and DPA.
+  value: Stored by Anthropic; outside Product Terms and DPA; off by default.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This means data is stored by Anthropic and not subject to your Microsoft Customer Agreement including commitments in the Product Terms and DPA.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-163
+  kind: limit
+  subject:
+    name: OpenAI operated models in Microsoft Copilot
+    type: model
+  claim: Microsoft says OpenAI operated models delivered through OpenAI as a subprocessor are currently excluded from in-country processing commitments when applicable.
+  value: Excluded from in-country processing commitments.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: OpenAI models delivered through OpenAI as a subprocessor in Copilot experiences are currently excluded from in-country processing commitments when applicable.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-164
+  kind: date
+  subject:
+    name: Microsoft 365 Copilot local data processing in the UAE
+    type: feature
+  claim: A Microsoft press release of October 2025 says local processing for Microsoft 365 Copilot in the UAE would be available in early 2026, hosted in Dubai and Abu Dhabi; the Microsoft Copilot blog update of 3 April 2026 says end of 2026, and no page found confirms it is live.
+  value: 'Announced: early 2026 (Oct 2025 release) versus end of 2026 (Apr 2026 blog update). Not confirmed live.'
+  source:
+    type: microsoft
+    url: https://news.microsoft.com/source/emea/2025/10/microsoft-announces-in-country-data-processing-for-microsoft-365-copilot-in-the-uae-to-accelerate-ai-adoption/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft will make this capability available in early 2026, hosted within Microsoft's state-of-the-art cloud data centers in Dubai and Abu Dhabi
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-165
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot local data processing eligibility in the UAE
+    type: feature
+  claim: The press release says the UAE local processing is exclusively for qualified UAE organisations.
+  value: 'Scope: qualified UAE organisations only.'
+  source:
+    type: microsoft
+    url: https://news.microsoft.com/source/emea/2025/10/microsoft-announces-in-country-data-processing-for-microsoft-365-copilot-in-the-uae-to-accelerate-ai-adoption/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: local data processing for Microsoft 365 Copilot in the United Arab Emirates, exclusively for qualified UAE organizations
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-166
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot in-country processing in the UAE (October 2025 announcement)
+    type: feature
+  claim: The October 2025 press release says all Copilot interaction data would be stored and processed within the UAE under normal operations once the capability is available; it is an announcement, not a confirmed live service.
+  value: Announced only. UAE stored and processed in-country under normal operations; abnormal operations not described.
+  source:
+    type: microsoft
+    url: https://news.microsoft.com/source/emea/2025/10/microsoft-announces-in-country-data-processing-for-microsoft-365-copilot-in-the-uae-to-accelerate-ai-adoption/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: all Copilot interaction data is securely stored and processed within the nation's borders under normal operations
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Qualified UAE organisations, announced local processing; availability not confirmed.
+    uae:
+      regions_available:
+      - Dubai and Abu Dhabi datacenters (announced)
+      stored:
+        value: in-country-with-exceptions
+        note: 'Press release: stored in-country under normal operations; announced, not confirmed live.'
+      processed:
+        value: in-country-with-exceptions
+        note: 'Press release: processed in-country under normal operations; announced, not confirmed live.'
+      logged:
+        value: unknown
+        note: 'Open question: where are Copilot logs held under this offering?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: are backups kept in the UAE?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft personnel reach Copilot interactions?'
+      cross_border_exceptions:
+      - facet: processed
+        what: Copilot interactions outside normal operations
+        destination: Not stated on the page
+        controlling_setting: none
+      - facet: stored
+        what: Copilot interactions outside normal operations
+        destination: Not stated on the page
+        controlling_setting: none
+      controlling_setting: Eligibility as a qualified UAE organisation; no admin setting named
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: no Microsoft page found announces in-country Copilot storage or processing for Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for storage.'
+      logged:
+        value: unknown
+        note: 'Open question: as for storage.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for storage.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for storage.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: Announcement only. The press release says early 2026 while the Copilot blog update says end of 2026; see b2b-52. Exceptions are inferred from the words under normal operations.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-167
+  kind: status
+  subject:
+    name: Microsoft 365 Copilot local inferencing timeline
+    type: feature
+  claim: The Microsoft Copilot blog editor note of 3 April 2026 says Microsoft is refining the timeline and scope of local inferencing for Copilot.
+  value: Timeline and scope under revision (note dated 2026-04-03).
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To ensure local inferencing meets customer needs, we're refining our timeline and scope.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-168
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot local inferencing scope
+    type: feature
+  claim: The April 2026 update widens local inferencing to Microsoft 365 Copilot, Copilot Studio, Power Platform and Dynamics 365.
+  value: 'Scope: Microsoft 365 Copilot, Copilot Studio, Power Platform, Dynamics 365.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: We will now deliver local data inferencing for Copilot interactions across Microsoft 365 Copilot and Microsoft Copilot Studio, Power Platform, and Dynamics 365.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-169
+  kind: limit
+  subject:
+    name: Microsoft 365 Copilot in-country processing scope of models
+    type: feature
+  claim: The blog footnote limits the in-country processing offer to prompts and responses from Microsoft 365 Copilot LLMs hosted on Azure OpenAI.
+  value: Scope limited to Azure OpenAI hosted LLMs.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Prompts and responses from Microsoft 365 Copilot large language models hosted on Azure OpenAI.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-170
+  kind: status
+  subject:
+    name: Microsoft Fabric region UAE North
+    type: service
+  claim: The Fabric region availability table (updated 2026-12-07) lists UAE North with Power BI and all Fabric workloads.
+  value: 'UAE North: Power BI and all Fabric workloads.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE UAE North ✅ ✅ South Africa South Africa North
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-171
+  kind: status
+  subject:
+    name: Microsoft Fabric region UAE Central
+    type: service
+  claim: The Fabric region availability table lists UAE Central as a Power BI only region without Observability in Fabric.
+  value: 'UAE Central: Power BI only.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'UAE UAE Central ✅ ❌ Power BI only region Not available: Observability in Fabric'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-172
+  kind: capability
+  subject:
+    name: Microsoft Fabric and Power BI home region
+    type: feature
+  claim: Microsoft defines the Fabric home region as the Azure region linked to the tenant, chosen when the tenant was created.
+  value: Home region fixed at tenant creation.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/find-fabric-home-region
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A Fabric home region is the Azure datacenter region linked to your Fabric tenant, chosen when your tenant was created.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-173
+  kind: capability
+  subject:
+    name: Microsoft Fabric home region setting rule (reliability page)
+    type: feature
+  claim: The Azure reliability page says the Fabric home region is set to the billing address location of the first user that signs up.
+  value: Home region = first user billing address location.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-fabric
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The home region for your organization's tenancy and data storage is set to the billing address location of the first user that signs up.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-174
+  kind: capability
+  subject:
+    name: Power BI home region setting rule (implementation planning)
+    type: feature
+  claim: The Power BI implementation planning page says the home region is set to the location of the first user that signs up, which differs in wording from the reliability page (billing address location).
+  value: Home region = location of first user to sign up.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-tenant-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The home region for the organization's tenant is set to the location of the first user that signs up.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-175
+  kind: capability
+  subject:
+    name: Microsoft Fabric tenant home region move
+    type: feature
+  claim: Moving a Fabric tenant to another region needs a support request from the global Microsoft 365 administrator and involves downtime.
+  value: 'Tenant move: support request, not automated, some downtime.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-tenant-setup
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To move your tenant to another region, your global Microsoft 365 administrator should open a support request.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-176
+  kind: capability
+  subject:
+    name: Microsoft Fabric back-end capacity platform
+    type: feature
+  claim: Fabric compute and customer data storage run in the capacity region.
+  value: Compute and storage in the capacity region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/security/security-fundamentals
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The back-end capacity platform is responsible for compute operations and for storing customer data, and it's located in the capacity region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-177
+  kind: capability
+  subject:
+    name: Microsoft Fabric Multi-Geo storage and metadata
+    type: feature
+  claim: With Multi-Geo, Fabric compute and storage sit in the capacity region while tenant metadata stays in the home region.
+  value: Compute and storage in capacity region; metadata in home region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/security/security-fundamentals
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: compute and storage (including OneLake and experience-specific storage) is located in the multi-geo region. The tenant metadata remains in the home region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-178
+  kind: capability
+  subject:
+    name: Microsoft Fabric Multi-Geo two geographies
+    type: feature
+  claim: Fabric states that customer data is stored and processed only in the home geography and the Multi-Geo capacity geography.
+  value: Customer data in two geographies only.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/security/security-fundamentals
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customer data will only be stored and processed in these two geographies.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-179
+  kind: limit
+  subject:
+    name: Microsoft Fabric Multi-Geo home-region metadata (datasets and reports)
+    type: feature
+  claim: Under Multi-Geo, push datasets and dashboard or report metadata remain in the home region.
+  value: Push datasets and report metadata stay in home region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'yet some tenant metadata remains in the home region, including the following: Push datasets Dashboard/report metadata: tile names, tile queries, and any other data'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-180
+  kind: limit
+  subject:
+    name: Microsoft Fabric Multi-Geo home-region metadata (credentials)
+    type: feature
+  claim: Under Multi-Geo, gateway and refresh service buses, permissions and semantic model credentials remain in the home region.
+  value: Service buses, permissions and credentials stay in home region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Service buses for gateway queries or scheduled refresh jobs Permissions Semantic model credentials
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-181
+  kind: limit
+  subject:
+    name: Microsoft Fabric Multi-Geo home-region processing
+    type: feature
+  claim: Under Multi-Geo, features such as screenshots and data alerts process data in the home region.
+  value: Some features process data in the home region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Certain features such as screenshots, data alerts and others process data in the home region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-182
+  kind: capability
+  subject:
+    name: Microsoft Fabric Multi-Geo disaster recovery
+    type: feature
+  claim: Cached data in a remote Multi-Geo region is replicated to another region in the same Azure geography for disaster recovery when one exists.
+  value: DR copy stays in the same Azure geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: replicated to another region in the same Azure geography for disaster recovery if the Azure geography contains more than one region.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-183
+  kind: limit
+  subject:
+    name: Power BI Premium Per-User and Multi-Geo
+    type: feature
+  claim: Power BI Premium Per-User is not supported for Multi-Geo.
+  value: 'PPU: no Multi-Geo.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power BI Premium Per-User (PPU) isn't supported for Multi-Geo.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-184
+  kind: capability
+  subject:
+    name: Microsoft Fabric region availability by tenant region
+    type: feature
+  claim: To use Fabric features that a region lacks, Microsoft says to create a capacity in a region where Fabric is available.
+  value: 'Workaround: capacity in another Fabric region (data then sits in that region).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: access all Fabric features in regions where they're not yet available, you can create a capacity in a region where Fabric is available
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-185
+  kind: limit
+  subject:
+    name: Microsoft Fabric disaster recovery replication
+    type: feature
+  claim: Fabric data replication is not available in regions that lack an Azure pair region or whose pair region does not support Fabric.
+  value: No DR replication without a Fabric-capable pair region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/reliability-fabric
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: some regions don't have an Azure pair region, or the pair region doesn't support Fabric. For these regions, data replication isn't available.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-186
+  kind: residency
+  subject:
+    name: Microsoft Fabric and Power BI (tenant home region and capacity region)
+    type: service
+  claim: Fabric stores customer data only in the tenant home geography and the geography of the chosen capacity region; the region table lists UAE North for all workloads and UAE Central for Power BI only, and lists no Saudi Arabia region.
+  value: 'UAE: in-country storage and processing if home region and capacity are UAE regions; KSA region availability not established.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/security/security-fundamentals
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customer data will only be stored and processed in these two geographies.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Tenant home region in a UAE region and capacities in UAE North; Multi-Geo not used. Fabric Copilot excluded (see b2b-86).
+    uae:
+      regions_available:
+      - UAE North (Power BI and all Fabric workloads)
+      - UAE Central (Power BI only)
+      stored:
+        value: in-country
+        note: Home and capacity geographies hold data at rest; UAE North and UAE Central are listed.
+        see_fact: F-PP-170
+      processed:
+        value: in-country
+        note: 'Page: customer data is stored and processed only in the home and capacity geographies.'
+        see_fact: F-PP-170
+      logged:
+        value: unknown
+        note: 'Open question: where are Fabric service and audit logs held for a UAE tenant?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: UAE North pairs with UAE Central per the Azure region list, but UAE Central is Power BI only; is Fabric DR replication available in the UAE? See b2b-80.'
+        see_fact: F-PP-185
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft personnel reach Fabric data?'
+      cross_border_exceptions: []
+      controlling_setting: Tenant home region (fixed) and capacity region
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: the Fabric region table lists no Saudi Arabia region; is Fabric or Power BI offered in Saudi Arabia East?'
+      processed:
+        value: unknown
+        note: 'Open question: as for storage.'
+      logged:
+        value: unknown
+        note: 'Open question: as for storage.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for storage.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for storage.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: Storage and processing rest on one excerpt about the two geographies plus the region table. Logging and support are not covered. A Saudi tenant using a UAE capacity would leave the country.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-187
+  kind: capability
+  subject:
+    name: Copilot in Fabric default processing region
+    type: feature
+  claim: Copilot in Fabric stays within the capacity geographic region unless the admin explicitly allows processing outside it.
+  value: 'Default: processed in capacity geography; cross-geo is opt-in.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data processed by Copilot in Fabric stays within your capacity's geographic region, unless you explicitly allow data to be processed outside your region
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-188
+  kind: limit
+  subject:
+    name: Copilot in Fabric availability outside the US and EU
+    type: feature
+  claim: If the tenant or capacity is outside the US or EU, Copilot in Fabric is disabled by default.
+  value: Disabled by default outside US and EU.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If your tenant or capacity is outside the US or EU, Copilot is disabled by default.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-189
+  kind: capability
+  subject:
+    name: Copilot in Fabric hosting regions
+    type: feature
+  claim: The Azure OpenAI service behind Copilot in Fabric is deployed in US datacenters and in the EU data boundary.
+  value: 'Hosting: US (four regions) and EU data boundary.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: US datacenters (East US, East US2, South Central US, and West US) and in the EU data boundary
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-190
+  kind: residency
+  subject:
+    name: Copilot in Fabric (Azure OpenAI default)
+    type: feature
+  claim: The Fabric Copilot table maps a United Arab Emirates capacity to Azure OpenAI hosted in the US, with data processed outside the capacity geography and cross-geo processing needing to be enabled.
+  value: 'UAE capacity: prompts and results processed in the US once cross-geo is enabled; KSA not in the table.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Australia Brazil Canada India Asia Japan Korea South Africa Southeast Asia United Arab Emirates US Yes Turn on Copilot. Enable cross-geo data processing.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Copilot in Fabric on a UAE-region capacity, default Azure OpenAI, cross-geo setting on.
+    uae:
+      regions_available:
+      - UAE North (capacity; Copilot hosting is not in the UAE)
+      stored:
+        value: unknown
+        note: 'Open question: where are Copilot prompts stored on the UAE path? Conversation history for notebooks and data agents sits where requests are processed (see b2b-88), and a separate setting allows storage outside the geography.'
+      processed:
+        value: leaves-the-country
+        note: 'Table row: UAE capacity maps to Azure OpenAI hosted in the US; data processed outside the capacity geography.'
+      logged:
+        value: unknown
+        note: 'Open question: where are Copilot logs held? Page says no prompt data is stored for abuse monitoring.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: backups for Copilot data are not described.'
+      support-access:
+        value: unknown
+        note: 'Open question: support access to Copilot data is not described.'
+      cross_border_exceptions: []
+      controlling_setting: 'Tenant setting: Data sent to Azure OpenAI can be processed outside your capacity''s geographic region, compliance boundary, or national cloud instance'
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: the Fabric Copilot table has no Saudi Arabia row.'
+      processed:
+        value: unknown
+        note: 'Open question: as for storage.'
+      logged:
+        value: unknown
+        note: 'Open question: as for storage.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for storage.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for storage.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: Processing facet rests directly on the table row. Page last updated 2026-09-04. Storage is not stated for the UAE path.
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-191
+  kind: capability
+  subject:
+    name: Copilot in Fabric conversation history
+    type: feature
+  claim: Copilot in notebooks and Fabric data agents keeps conversation history in the same region and Azure OpenAI resources that process other Fabric AI requests.
+  value: History stored where requests are processed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This history is stored inside the Azure security boundary, in the same region and Azure OpenAI resources that process your other Fabric AI requests.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-192
+  kind: capability
+  subject:
+    name: Copilot in Fabric storage outside the capacity geography
+    type: feature
+  claim: A separate Fabric tenant setting, default Disabled, allows data sent to Azure OpenAI to be stored outside the capacity geographic region.
+  value: Separate setting for storage outside capacity geography; default Disabled.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data sent to Azure OpenAI can be stored outside your capacity's geographic region, compliance boundary, or national cloud instance
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-193
+  kind: capability
+  subject:
+    name: Copilot in Fabric abuse monitoring
+    type: feature
+  claim: Copilot in Fabric does not store prompt data for abuse monitoring.
+  value: No abuse-monitoring retention.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Copilot doesn't store your data for abuse monitoring.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-194
+  kind: limit
+  subject:
+    name: Fabric data agents
+    type: feature
+  claim: Responses from Fabric data agents used through Foundry, Copilot Studio or Microsoft 365 Copilot may be sent outside Fabric's compliance boundary or geographic region.
+  value: Data agent responses can leave the Fabric boundary.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When users connect to these non-Fabric services, responses returned by Fabric data agents may be sent outside of Fabric's compliance boundary or geographic region
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'

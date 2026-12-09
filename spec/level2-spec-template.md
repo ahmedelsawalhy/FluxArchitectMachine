@@ -1,6 +1,6 @@
 # Level-2 skill spec template
 
-Status: M0 draft. M1.4 fills one spec per skill after the taxonomy lock (M1.3); the spec is the entry to the skill's
+Status: M1 (seeds revised at the taxonomy lock). M1.4 fills one spec per skill after the taxonomy lock (M1.3); the spec is the entry to the skill's
 pipeline (stage `M<n>.<skill>.spec`). Names come from `spec/vocabulary.yml`; decision IDs from `spec/decision-catalogue.md`.
 
 ## How to fill it
@@ -21,15 +21,47 @@ pipeline (stage `M<n>.<skill>.spec`). Names come from `spec/vocabulary.yml`; dec
   Give each a volatility class. Residency behaviour is always class `residency`. Do not assign fact IDs here; research does.
 - **Residency relevance** is stated per country and per facet. Write `unknown` where M1.2 has no verified answer and list it
   as an open question. Name which facets D-F7-01 is expected to put in scope for the data the skill handles. F skills other than F7 write "points to F7".
-- **Scenario task seeds** are one line each, two or three per skill, in the scenario format of `spec/test-method.md`. At least
-  one seed must need a per-country residency verdict for skills in `residency_check_required`, and one must test a
-  benefit-against-cost trade-off. Real tasks are anonymised before they are written here.
+- **Scenario seeds** are one line each, two or three per skill, in the form
+  `<situation> | decision: <decision ID> | tier: <consuming model tier> | condition: <kind>`. They hold no expected answer: a later
+  agent that is not the drafter writes the full scenarios (`spec/test-method.md` section 1). The condition names what makes the
+  seed discriminate between a model with the skill and one without it: `facts-trap` (the facts extract holds a value that
+  looks right and is not), `conflict` (two inputs or two sources disagree), `missing-fact` (a fact the answer needs is absent
+  and invention is tempting), `residency-verdict` (the answer needs a separate verdict for the UAE and the KSA), `trade-off` (the
+  right answer weighs a benefit against a cost) or `stop-and-ask` (the right answer is to stop, ask or escalate). Every skill has at
+  least one `trade-off` seed; skills in `residency_check_required` also have at least one `residency-verdict` seed. Real tasks are anonymised
+  before they are written here (`spec/test-method.md`).
 - **References and cards** name each file the body will load, with its load tier. A body loads at most three.
 - **Build cost** is the token estimate for the skill from `spec/budget.md`, labelled as an assumption. The vocabulary
   `effort_scale` sizes solution options, not skill builds.
 - **Owner model tier** follows ROADMAP 4.1: Sonnet drafts; Opus drafts the decision rules of P1, P5, A5, F7 and S3.
 
 A spec is ready for approval when every field is filled or holds an open question with an owner.
+
+## Context-pack specs (C1, C2)
+
+A context pack owns no decisions. Its spec has the header lines of the template and these sections, in this order: `Scope`
+(the country, what the pack covers and what it leaves to other packs or skills), `Issuers and sources` (columns Issuer or
+source, URL, Source type, Used for), `Items to cover` (columns Item, Country, Issuer, Volatility class, Residency record
+needed (yes or no): one row for each rule, standard or scheme the pack will state), `Estimate and ownership` and `Open
+questions`. Regulator and government rules are `official-issuer` sources; Microsoft pages are not used for them.
+
+## What `cli specs` checks
+
+`python -m tools.library.cli specs [--root PATH] [--complete] [paths ...]` reads `spec/skills/<ID>-<slug>.md` (exit 0 clean
+or warnings, 1 errors, 2 could not run; `--complete` also requires a spec for every skill and pack):
+
+| Rule | Check |
+|---|---|
+| SP01 | File name, first line, `slug`, `layer` and `milestone` (M2 to M6) agree with the vocabulary; `--complete`: no spec missing |
+| SP02 | Description begins "Use when" and has at most 40 words |
+| SP03 | Every section is present, in order, with the template's table columns; no empty cell or placeholder |
+| SP04 | Every decision ID is in the catalogue and owned by this skill; every decision the catalogue gives this skill is listed once; placement is `body` or `per-decision`, at most three `body`; a pack lists none |
+| SP05 | No decision appears in two specs |
+| SP06 | Two or three seeds in the stated form, a decision this skill owns, a tier and a condition from the lists, one `trade-off`, and for `residency_check_required` skills one `residency-verdict`; wording that states an expected answer warns |
+| SP07 | Volatility class is in the vocabulary; class `residency` exactly when a residency record is needed; fact IDs appear only in the Residency relevance table |
+| SP08 | The table has one row each for `uae` and `ksa`; each facet cell is `unknown`, a register fact ID, `n/a` (not for skills that need a residency check) or, for F skills other than F7, `points to F7` |
+| SP09 | Build cost and, for a skill, the drafting tier (Sonnet or Opus) are stated |
+| SP10 | At most 900 words (warns up to 10% over, errors beyond) |
 
 ## Template
 
@@ -68,8 +100,8 @@ description: <catalogue line, one sentence, at most 40 words>
 | uae | | | | | | |
 | ksa | | | | | | |
 
-## Scenario task seeds
-1. <one line; what a good answer must decide and state>
+## Scenario seeds
+1. <situation> | decision: <decision ID> | tier: <Haiku|Sonnet|Opus> | condition: <facts-trap|conflict|missing-fact|residency-verdict|trade-off|stop-and-ask>
 2.
 3.
 

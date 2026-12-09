@@ -2217,3 +2217,36 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
+- id: F-AZ-141
+  kind: limit
+  subject:
+    name: Azure Core Services (Product Terms location commitment)
+    type: service
+  claim: The Product Terms say certain Azure services may not let the customer choose a Geo or may store backups in other locations.
+  value: Some services have no Geo choice; backups may be elsewhere.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Certain services may not enable Customer to configure deployment in a particular Geo or outside the United States and may store backups in other locations.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-142
+  kind: status
+  subject:
+    name: Microsoft services in Saudi Arabia East
+    type: service
+  claim: The 31 August 2026 release says the Saudi Arabia East region lets customers access supported Microsoft cloud and AI services and host eligible workloads and data locally; it does not name Microsoft 365, Copilot, Fabric or Power BI in that sentence.
+  value: Supported cloud and AI services only; no service list in the sentence.
+  source:
+    type: microsoft
+    url: https://news.microsoft.com/source/emea/2026/08/microsoft-announces-saudi-arabia-east-datacenter-region-will-be-available-in-november-2026/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: enabling government and private sector organizations to access supported Microsoft cloud and AI services and host eligible workloads and data locally in the Kingdom
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'

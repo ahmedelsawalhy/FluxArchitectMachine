@@ -189,7 +189,7 @@ a roll-up table and count at the cap.
 | **Sum** | **106** | **127** | **66,120** | **38,100** | **104,220** |
 
 Ceiling = orchestrator 4,000 + 104,220 = **108,220** tokens per full run (16 x 1,350 = 21,600; 106 x 420 = 44,520; 127 x 300 = 38,100). Every step's load
-is within the 8,000 step cap (largest: step 7, 7,230), leaving room for a reference or card. Recompute when the step table changes. Records handed out
+is within the 8,000 step cap (largest: step 7, 7,230). Step 7 leaves 770 tokens and step 4 leaves 1,190: room for a card, not for a 2,250-token reference, so a reference at those steps is loaded in place of a decision section, not in addition. Recompute when the step table changes. Records handed out
 and dispatch (A-10) are outside the ceiling and costed in section 2a.
 
 By consuming tier: Haiku (mechanical checks), Sonnet (research, drafting, most roles) and Opus (solution architect, review) all use the same 8k target. The roadmap sets no
