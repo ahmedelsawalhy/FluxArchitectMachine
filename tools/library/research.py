@@ -17,10 +17,10 @@ import json
 import re
 import unicodedata
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 
 import yaml
 
@@ -77,6 +77,36 @@ class _Text(html.parser.HTMLParser):
             self.parts.append(data)
 
 
+class _Links(html.parser.HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.hrefs: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.hrefs.append(href)
+
+
+MAX_LINKS = 500
+
+
+def extract_links(markup: str, base_url: str) -> list[str]:
+    """Absolute https links of a page, without fragments, each once, in page order, not the page itself (at most MAX_LINKS)."""
+    parser = _Links()
+    parser.feed(markup)
+    parser.close()
+    out: list[str] = []
+    for href in parser.hrefs:
+        url = urldefrag(urljoin(base_url, href.strip()))[0]
+        if urlparse(url).scheme == "https" and url not in out and url != urldefrag(base_url)[0]:
+            out.append(url)
+        if len(out) >= MAX_LINKS:
+            break
+    return out
+
+
 def html_to_text(markup: str) -> str:
     parser = _Text()
     parser.feed(markup)
@@ -123,6 +153,7 @@ class Page:
     fetched: str
     text: str
     warning: str
+    links: list[str] = field(default_factory=list)
 
 
 def _urlopen(url: str, timeout: int):
@@ -163,7 +194,7 @@ def fetch_page(url: str, cache_dir: Path | None, today: str, opener=None, refres
     else:
         markup = body.decode("utf-8", "replace")
         text = html_to_text(markup)
-        page = Page(url, status, content_type, today, text, page_warning(markup, text, content_type))
+        page = Page(url, status, content_type, today, text, page_warning(markup, text, content_type), extract_links(markup, final))
     if cached:
         cached.parent.mkdir(parents=True, exist_ok=True)
         cached.write_text(json.dumps(page.__dict__, ensure_ascii=False), encoding="utf-8", newline="\n")

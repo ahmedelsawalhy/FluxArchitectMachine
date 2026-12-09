@@ -4,7 +4,7 @@
     python -m tools.library.cli lint   [--release] [--today YYYY-MM-DD] [--root PATH] [--rule L01 ...] [paths ...]
     python -m tools.library.cli check  [same options]   render, then lint
 
-    python -m tools.library.cli fetch URL [--refresh]                        raw page text, cached per day (docs/evidence-local/cache)
+    python -m tools.library.cli fetch URL [--refresh] [--text | --find REGEX [--context N] | --links]   raw page text, cached per day (docs/evidence-local/cache)
     python -m tools.library.cli verify-excerpts BATCH.yml                    prove each excerpt is on its page; writes `check` into the batch
     python -m tools.library.cli support-sheet BATCH.yml                      claim and excerpt lines for the support checker
     python -m tools.library.cli merge-facts BATCH.yml [--support FILE.yml]   assign IDs and append to the register (all or nothing)
@@ -193,6 +193,20 @@ def cmd_fetch(args) -> int:
     print(f"status {page.status}, {len(page.text)} characters, fetched {page.fetched}")
     if page.warning:
         print(f"warning: {page.warning}")
+    if args.find:
+        try:
+            pattern = re.compile(args.find, re.I)
+        except re.error as exc:
+            raise UsageError(f"--find is not a valid pattern ({exc})") from None
+        hits = list(pattern.finditer(page.text))
+        for m in hits[:args.max_matches]:
+            lo, hi = max(0, m.start() - args.context), min(len(page.text), m.end() + args.context)
+            print(f"[{m.start()}] ...{page.text[lo:hi]}...")
+        print(f"{len(hits)} matches" + (f", first {args.max_matches} shown" if len(hits) > args.max_matches else "") if hits else "no match")
+    if args.text:
+        print(page.text)
+    if args.links:
+        print("\n".join(page.links))
     return 0
 
 
@@ -257,6 +271,11 @@ def main(argv: list[str] | None = None, opener=None) -> int:
         sp.add_argument("--cache")
         if name == "fetch":
             sp.add_argument("--refresh", action="store_true")
+            sp.add_argument("--text", action="store_true", help="print the page text")
+            sp.add_argument("--find", help="print each match of this pattern (case-insensitive) with its surroundings")
+            sp.add_argument("--context", type=int, default=200)
+            sp.add_argument("--max-matches", type=int, default=20)
+            sp.add_argument("--links", action="store_true", help="print the page's https links")
         if name == "merge-facts":
             sp.add_argument("--support")
         sp.set_defaults(fn=fn)

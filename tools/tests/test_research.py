@@ -20,6 +20,12 @@ PAGE_HTML = (f"<html><head><title>t</title><style>.x{{color:red}}</style><script
              "<p>It’s “available” – generally.</p></main></body></html>")
 
 
+LINK_HTML = ('<html><body><a href="/en-us/azure/other/page#top">Other</a> <a href="https://learn.microsoft.com/en-us/x/y?view=z">Y</a> '
+             '<a href="mailto:a@example.org">m</a> <a href="javascript:void(0)">j</a> <a href="#frag">f</a> '
+             '<a href="http://insecure.example.org/p">h</a> <a href="/en-us/azure/other/page">dup</a>'
+             + "<p>" + "filler text " * 80 + "</p></body></html>")
+
+
 class FakeNet:
     """An opener: maps a URL to (status, content type, body, final URL); counts calls."""
 
@@ -76,6 +82,12 @@ class TextTests(unittest.TestCase):
         self.assertEqual(research.page_warning(PAGE_HTML, research.html_to_text(PAGE_HTML), "text/html"), "")
 
 
+class LinkTests(unittest.TestCase):
+    def test_links_are_absolute_https_without_fragments_and_unique(self):
+        links = research.extract_links(LINK_HTML, "https://learn.microsoft.com/en-us/azure/start")
+        self.assertEqual(links, ["https://learn.microsoft.com/en-us/azure/other/page", "https://learn.microsoft.com/en-us/x/y?view=z"])
+
+
 class FetchTests(TreeCase):
     def setUp(self):
         super().setUp()
@@ -96,6 +108,13 @@ class FetchTests(TreeCase):
         research.fetch_page(URL, self.cache, TODAY, opener=net)
         research.fetch_page(URL, self.cache, TODAY, opener=net, refresh=True)
         self.assertEqual(len(net.calls), 2)
+
+    def test_page_keeps_its_links(self):
+        net = FakeNet({URL: (200, "text/html", LINK_HTML)})
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertIn("https://learn.microsoft.com/en-us/x/y?view=z", page.links)
+        again = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertEqual(again.links, page.links)
 
     def test_cache_is_per_day(self):
         net = good_net()
@@ -352,6 +371,33 @@ class CliTests(TreeCase):
         self.assertEqual(rc, 0)
         self.assertIn("200", out)
         self.assertIn("characters", out)
+
+    def test_fetch_text_prints_the_page_text(self):
+        rc, out, _ = self.run_cli("fetch", URL, "--text", "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 0)
+        self.assertIn("stores customer data at rest", out)
+
+    def test_fetch_find_prints_matches_with_context(self):
+        rc, out, _ = self.run_cli("fetch", URL, "--find", "UAE.North", "--context", "20", "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 0)
+        self.assertIn("UAE North", out)
+        self.assertLess(len(out), 600, "matches show their surroundings, not the whole page")
+
+    def test_fetch_find_with_no_match_says_so_and_exits_zero(self):
+        rc, out, _ = self.run_cli("fetch", URL, "--find", "no-such-phrase-xyz", "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 0)
+        self.assertIn("no match", out)
+
+    def test_fetch_find_rejects_a_bad_pattern(self):
+        rc, _, err = self.run_cli("fetch", URL, "--find", "(unclosed", "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 2)
+        self.assertIn("--find", err)
+
+    def test_fetch_links_prints_one_url_per_line(self):
+        net = FakeNet({URL: (200, "text/html", LINK_HTML)})
+        rc, out, _ = self.run_cli("fetch", URL, "--links", "--root", str(self.src), "--today", TODAY, net=net)
+        self.assertEqual(rc, 0)
+        self.assertIn("https://learn.microsoft.com/en-us/x/y?view=z", out.splitlines())
 
     def test_fetch_failure_is_one_line_and_exit_two(self):
         rc, _, err = self.run_cli("fetch", URL, "--root", str(self.src), "--today", TODAY, net=FakeNet(error=OSError("timed out")))
