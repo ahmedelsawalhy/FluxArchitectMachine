@@ -56,8 +56,12 @@ items:
     uae: [F-PP-030]
 - id: B-10
   group: Power Platform and Dynamics 365
-  title: Dynamics 365 applications
+  title: Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations, Human Resources)
   subjects: [Dynamics 365, Dynamics 365 Customer Engagement (on-premises)]
+  prefixes: [Dynamics 365 Sales, Dynamics 365 Customer, Dynamics 365 Field, Dynamics 365 Contact Center, Dynamics 365 Project Operations, Dynamics 365 Human, Dynamics 365 Sustainability, Copilot-Summarize, Advanced data residency, Dynamics 365 preview, Dynamics 365 external service, 'Dynamics 365, Power Platform and Copilot Studio product availability', Saudi Arabia (KSA) on the product]
+  availability:
+    uae: [F-PP-274, F-PP-276, F-PP-277, F-PP-278, F-PP-283, F-PP-298, F-PP-281]
+    ksa: [F-PP-299]
 - id: B-11
   group: Power Platform and Dynamics 365
   title: Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric)
@@ -89,6 +93,13 @@ items:
   subjects: [Self-service disaster recovery in the United Arab Emirates, Self-service disaster recovery regional pairs, Power Platform Customer Lockbox, Power Platform data resiliency replication]
   availability:
     uae: [F-PP-238]
+- id: B-16
+  group: Power Platform and Dynamics 365
+  title: Dynamics 365 Finance, Supply Chain Management, Commerce and Business Central (regions, Lifecycle Services, e-invoicing)
+  prefixes: [Dynamics 365 Finance, Dynamics 365 Supply Chain, Dynamics 365 Commerce, Dynamics 365 Business Central, Dynamics 365 finance and operations, Electronic Invoicing Service, Lifecycle Services, Microsoft Dynamics Lifecycle, Saudi Arabia electronic invoicing, Self-service disaster recovery for finance, Unified environments for finance]
+  availability:
+    uae: [F-PP-271, F-PP-272, F-PP-279, F-PP-285, F-PP-316, F-PP-321, F-PP-326, F-PP-273]
+    ksa: [F-PP-327, F-PP-331, F-PP-336]
 - id: B-20
   group: Azure platform
   title: Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East)

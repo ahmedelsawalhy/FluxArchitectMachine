@@ -6,21 +6,22 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 
 | Item | Group | Title | Facts (verified / unverified) | UAE availability facts | KSA availability facts | UAE stored | UAE processed | UAE logged | UAE backup-or-dr | UAE support-access | KSA stored | KSA processed | KSA logged | KSA backup-or-dr | KSA support-access |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 35 / 1 | F-PP-011<br>F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | open | open | open | open | open | open | open | open | open |
+| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 61 / 1 | F-PP-011<br>F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | open | open | open | open | open | open | open | open | open |
 | B-02 | Power Platform and Dynamics 365 | Governance, environments strategy, ALM and licensing | 27 / 1 | open | open | open | open | open | open | open | open | open | open | open | open |
-| B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 19 / 0 | F-PP-029 | F-PP-029 | open | open | open | open | open | open | open | open | open | open |
-| B-04 | Power Platform and Dynamics 365 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) | 11 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
+| B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 23 / 0 | F-PP-029 | F-PP-029 | open | open | open | open | open | open | open | open | open | open |
+| B-04 | Power Platform and Dynamics 365 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) | 12 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-05 | Power Platform and Dynamics 365 | Power Pages | 6 / 1 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-06 | Power Platform and Dynamics 365 | Power Automate (cloud, desktop and agent flows) | 8 / 0 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-07 | Power Platform and Dynamics 365 | AI Builder | 7 / 0 | F-PP-227<br>F-PP-228 | F-PP-227<br>F-PP-228 | open | open | open | open | open | open | open | open | open | open |
-| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 32 / 3 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions) | open | open | open | open | open | open | open | open | open |
-| B-09 | Power Platform and Dynamics 365 | Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing) | 10 / 0 | F-PP-030 | open | open | F-PP-030 (leaves-the-country) | open | open | open | open | open | open | open | open |
-| B-10 | Power Platform and Dynamics 365 | Dynamics 365 applications | 1 / 1 | open | open | open | open | open | open | open | open | open | open | open | open |
+| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 34 / 3 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions) | open | open | open | open | open | open | open | open | open |
+| B-09 | Power Platform and Dynamics 365 | Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing) | 10 / 0 | F-PP-030 | open | open | F-PP-030 (leaves-the-country)<br>F-PP-301 (leaves-the-country) | open | open | open | open | open | open | open | open |
+| B-10 | Power Platform and Dynamics 365 | Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations, Human Resources) | 30 / 3 | F-PP-274<br>F-PP-276<br>F-PP-277<br>F-PP-278<br>F-PP-283<br>F-PP-298<br>F-PP-281 | F-PP-299 | open | open | open | open | open | open | open | open | open | open |
 | B-11 | Power Platform and Dynamics 365 | Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric) | 35 / 2 | F-PP-171<br>F-PP-190 | open | open | F-PP-190 (leaves-the-country) | open | open | open | open | open | open | open | open |
 | B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 19 / 1 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129<br>F-PP-133 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-133 | F-PP-032 (in-country) | open | open | open | open | open | open | open | open | open |
 | B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 18 / 4 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-137 (in-country)<br>F-PP-141 (in-country-with-exceptions)<br>F-PP-166 (in-country-with-exceptions) | F-PP-166 (in-country-with-exceptions) | open | open | open | open | open | open | open | open |
 | B-14 | Microsoft 365 | Microsoft Copilot (Chat, web search, model routing, third-party models) | 19 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
-| B-15 | Power Platform and Dynamics 365 | Backup, disaster recovery, support access and Customer Lockbox for Power Platform | 6 / 0 | F-PP-238 | open | open | open | open | open | open | open | open | open | open | open |
+| B-15 | Power Platform and Dynamics 365 | Backup, disaster recovery, support access and Customer Lockbox for Power Platform | 8 / 1 | F-PP-238 | open | open | open | open | open | open | open | open | open | open | open |
+| B-16 | Power Platform and Dynamics 365 | Dynamics 365 Finance, Supply Chain Management, Commerce and Business Central (regions, Lifecycle Services, e-invoicing) | 38 / 3 | F-PP-271<br>F-PP-272<br>F-PP-279<br>F-PP-285<br>F-PP-316<br>F-PP-321<br>F-PP-326<br>F-PP-273 | F-PP-327<br>F-PP-331<br>F-PP-336 | open | open | open | open | open | open | open | open | open | open |
 | B-20 | Azure platform | Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East) | 21 / 4 | F-AZ-095<br>F-AZ-096<br>F-AZ-101<br>F-AZ-170<br>F-AZ-171 | F-AZ-097<br>F-AZ-098<br>F-AZ-102<br>F-AZ-142<br>F-AZ-169 | open | open | open | open | open | open | open | open | open | open |
 | B-21 | Azure integration | Service Bus, Event Grid, Event Hubs, Logic Apps | 16 / 0 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-22 | Azure integration | API Management | 5 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
@@ -39,8 +40,8 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 
 ## Totals
 
-- Items: 30.
-- Verified residency records used: 15.
-- UAE: 14 of 150 facet cells have a verified value; 136 are open.
-- KSA: 0 of 150 facet cells have a verified value; 150 are open.
-- Re-check load: residency facts expire after 60 days; the 15 verified records here need 13 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
+- Items: 31.
+- Verified residency records used: 16.
+- UAE: 14 of 155 facet cells have a verified value; 141 are open.
+- KSA: 0 of 155 facet cells have a verified value; 155 are open.
+- Re-check load: residency facts expire after 60 days; the 16 verified records here need 13 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.

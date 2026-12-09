@@ -4926,3 +4926,1910 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
+- id: F-PP-267
+  kind: status
+  subject:
+    name: Dynamics 365, Power Platform and Copilot Studio product availability page
+    type: feature
+  claim: The page states that availability does not establish that every feature is offered or where customer data is stored or processed.
+  value: Availability listing is not a data-residency statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Availability does not establish that every feature, add-on, or language is offered, or where customer data is stored or processed.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-268
+  kind: status
+  subject:
+    name: Dynamics 365, Power Platform and Copilot Studio product availability page
+    type: feature
+  claim: The page says it is maintained to reflect current availability and does not create data residency, compliance or other commitments.
+  value: No residency or compliance commitment is created by this page.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This page is maintained to reflect current availability information and does not create data residency, compliance, or other commitments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-269
+  kind: status
+  subject:
+    name: Dynamics 365, Power Platform and Copilot Studio product availability page
+    type: feature
+  claim: The page says a listed deployment geography does not by itself identify every datacenter where data may be stored or processed.
+  value: Geography listing does not identify all datacenters for storage or processing.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A deployment geography is not the same as where a customer operates, and does not, by itself, identify every datacenter
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-270
+  kind: status
+  subject:
+    name: Saudi Arabia (KSA) on the product availability page
+    type: feature
+  claim: The page says an unlisted geography is not confirmed as available; Saudi Arabia does not appear anywhere in the page text.
+  value: Saudi Arabia is not listed for any Dynamics 365, Power Platform or Copilot Studio product on this page; not confirmed as available.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: An unlisted geography or cloud is not confirmed as available by this page.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-271
+  kind: status
+  subject:
+    name: Dynamics 365 Business Central
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Business Central.
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: South Korea, Sweden, Switzerland, United Arab Emirates (UAE), United Kingdom, United States.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-272
+  kind: status
+  subject:
+    name: Dynamics 365 Commerce (Commerce, Headless, Scale Unit - Cloud)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Commerce (Commerce, Headless, Scale Unit - Cloud).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dynamics 365 Commerce (Commerce, Headless, Scale Unit - Cloud) Asia, Australia, Canada, Europe, India, Japan, United Arab Emirates (UAE), United Kingdom, United States.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-273
+  kind: status
+  subject:
+    name: Dynamics 365 Commerce (e-Commerce)
+    type: service
+  claim: The Microsoft product availability page does not list the UAE among the geographies reported for Dynamics 365 Commerce (e-Commerce).
+  value: UAE not listed on this page (an unlisted geography is not confirmed as available); Saudi Arabia not listed either.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dynamics 365 Commerce (e-Commerce) Europe, United States.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-274
+  kind: status
+  subject:
+    name: Dynamics 365 Contact Center (Contact Center, Voice)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Contact Center (Contact Center, Voice).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Switzerland, United Arab Emirates (UAE), United Kingdom, United States, US Government - GCC. Dynamics 365 Contact Center (Digital)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-275
+  kind: status
+  subject:
+    name: Dynamics 365 Contact Center (Digital)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Contact Center (Digital).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: South America, Switzerland, United Arab Emirates (UAE), United Kingdom, United States, US Government - GCC. Dynamics 365 Customer Insights
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-276
+  kind: status
+  subject:
+    name: Dynamics 365 Customer Insights
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Customer Insights.
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dynamics 365 Customer Insights Asia, Australia, Canada, Europe, France, India, Japan, Singapore, South America, Switzerland, United Arab Emirates (UAE), United Kingdom, United States.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-277
+  kind: status
+  subject:
+    name: Dynamics 365 Customer Service (Enterprise, Premium, Professional)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Customer Service (Enterprise, Premium, Professional).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Dynamics 365 Field Service
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-278
+  kind: status
+  subject:
+    name: Dynamics 365 Field Service (Contractor, Field Service)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Field Service (Contractor, Field Service).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Switzerland, United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Dynamics 365 Finance
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-279
+  kind: status
+  subject:
+    name: Dynamics 365 Finance (Finance, Premium)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Finance (Finance, Premium).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Dynamics 365 Human Resources
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-280
+  kind: status
+  subject:
+    name: Dynamics 365 Human Resources (Human Resources, Self Service)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Human Resources (Human Resources, Self Service).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Sweden, Switzerland, United Arab Emirates (UAE), United Kingdom, United States. Dynamics 365 Project Operations (Project Operations) Asia
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-281
+  kind: status
+  subject:
+    name: Dynamics 365 Project Operations (Project Operations)
+    type: service
+  claim: The Microsoft product availability page does not list the UAE among the geographies reported for Dynamics 365 Project Operations (Project Operations).
+  value: UAE not listed on this page (an unlisted geography is not confirmed as available); Saudi Arabia not listed either.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dynamics 365 Project Operations (Project Operations) Asia, Australia, Canada, China (21Vianet-operated), Europe, South America, Sweden, United Kingdom, United States, US Government - GCC.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-282
+  kind: status
+  subject:
+    name: Dynamics 365 Project Operations (Project Operations - Dataverse)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Project Operations (Project Operations - Dataverse).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Sweden, Switzerland, United Arab Emirates (UAE), United Kingdom, United States, US Government - GCC, US Government - GCC High. Dynamics 365 Sales
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-283
+  kind: status
+  subject:
+    name: Dynamics 365 Sales (Enterprise, Professional)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Sales (Enterprise, Professional).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Dynamics 365 Sales (Premium)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-284
+  kind: status
+  subject:
+    name: Dynamics 365 Sales (Premium)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Sales (Premium).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Dynamics 365 Sales (Microsoft
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-285
+  kind: status
+  subject:
+    name: Dynamics 365 Supply Chain Management (Premium, Supply Chain Management)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Supply Chain Management (Premium, Supply Chain Management).
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Switzerland, United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Dynamics 365 Sustainability
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-286
+  kind: status
+  subject:
+    name: Dynamics 365 Sustainability
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Dynamics 365 Sustainability.
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dynamics 365 Sustainability Asia, Australia, Europe, India, Japan, United Arab Emirates (UAE), United Kingdom, United States.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-287
+  kind: status
+  subject:
+    name: Copilot Studio
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Copilot Studio.
+  value: UAE listed as an available geography; Saudi Arabia not listed. Availability only, not a data-location statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: South Korea, Sweden, Switzerland, United Arab Emirates (UAE), United Kingdom, United States, US Government - GCC, US Government - GCC High.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-288
+  kind: capability
+  subject:
+    name: Power Platform and Dynamics 365 macro region geography
+    type: feature
+  claim: The macro region page lists the United Arab Emirates (UAE) as an individual region in the Europe, UK, Middle East, Africa macro region, and says that region's data should not be considered EUDB.
+  value: UAE sits in macro region 5 (Europe, UK, Middle East, Africa); no Saudi Arabia region is listed in any macro region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: South Africa, United Arab Emirates (UAE) Your data resides within Europe, UK, Middle East, or Africa and it shouldn't be considered EUDB.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-289
+  kind: capability
+  subject:
+    name: Power Platform and Dynamics 365 macro region geography
+    type: feature
+  claim: The page says data always resides within the selected macro region geography boundary.
+  value: Boundary is the macro region, not necessarily a single country.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data always resides within the selected macro region geography boundary.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-290
+  kind: capability
+  subject:
+    name: Power Platform and Dynamics 365 macro region geography
+    type: feature
+  claim: When an admin selects a macro region, the platform assigns the datacenter region within it by capacity, product availability and performance.
+  value: Region inside macro region is platform-assigned unless ADR allows choosing.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The platform then automatically assigns the optimal datacenter region within the selected macro region geography based on capacity, product availability, and performance considerations.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-291
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform datacenter region selection
+    type: feature
+  claim: Selecting a specific datacenter region at new environment creation requires Advanced data residency enabled for all Microsoft 365 seats in the tenant.
+  value: ADR on all Microsoft 365 seats is the eligibility criterion for choosing a datacenter region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To qualify for Dynamics 365 and Power Platform datacenter region access during new environment creation, enable it for all Microsoft 365 seats in the tenant.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-292
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform environment data at rest
+    type: service
+  claim: For customers meeting the ADR criteria, Dynamics 365 and Power Platform data is stored at rest within the selected datacenter region.
+  value: Data at rest stays in the selected datacenter region for ADR tenants.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If you're a customer who meets ADR criteria, your Dynamics 365 and Power Platform data is stored at rest within your selected datacenter region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-293
+  kind: residency
+  subject:
+    name: Dynamics 365 and Power Platform environment
+    type: service
+  claim: For ADR tenants, Dynamics 365 and Power Platform environment data is stored at rest within the selected datacenter region, and the UAE is a listed region; no Saudi Arabia region is named.
+  value: 'UAE: stored at rest in the selected region with ADR, within macro region otherwise; other facets and KSA unknown.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If you're a customer who meets ADR criteria, your Dynamics 365 and Power Platform data is stored at rest within your selected datacenter region.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Dynamics 365 and Power Platform environment in a tenant with Advanced data residency (ADR) on all Microsoft 365 seats, choosing the datacenter region at creation; without ADR the platform picks the region inside the chosen macro region.
+    uae:
+      regions_available:
+      - United Arab Emirates (UAE)
+      stored:
+        value: in-country-with-exceptions
+        note: With ADR the page says data is stored at rest within the selected datacenter region (UAE is a listed region); without ADR the region is assigned anywhere in the Europe, UK, Middle East, Africa macro region.
+      processed:
+        value: unknown
+        note: 'Open question: where do environments process Dynamics 365 and Power Platform data; this page covers data at rest only?'
+      logged:
+        value: unknown
+        note: 'Open question: where are service and diagnostic logs for the environment held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are environment backups and disaster-recovery copies held for a UAE environment?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support access a UAE environment?'
+      cross_border_exceptions:
+      - facet: stored
+        what: Environment data at rest when ADR is not enabled
+        destination: Any datacenter region in the Europe, UK, Middle East, Africa macro region
+        controlling_setting: Advanced data residency on all Microsoft 365 seats and datacenter region selection at environment creation
+      controlling_setting: ADR plus datacenter region selection at environment creation
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is there a Saudi Arabia datacenter region for Dynamics 365 and Power Platform? None is named on this page.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: unknown
+    evidence:
+      confidence: medium
+      note: The page states data at rest only, for ADR tenants, in the selected datacenter region; the UAE region is named in the macro-region table. Region-to-country mapping is the page's own naming; other facets are not addressed.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-294
+  kind: limit
+  subject:
+    name: Advanced data residency and Dynamics 365
+    type: feature
+  claim: The page says ADR itself makes no data-at-rest commitment for Dynamics 365; that commitment comes from the Dynamics 365 and Power Platform product terms.
+  value: ADR is not the source of the Dynamics 365 data-at-rest promise.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Please note, ADR is not making any data-at-rest commitments for Dynamics 365.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-295
+  kind: limit
+  subject:
+    name: Power Platform and Dynamics 365 macro region geography
+    type: feature
+  claim: The page says macro regions must not be read as legal, regulatory, tax or compliance-defined areas.
+  value: Macro regions are not legal or compliance jurisdictions.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Don't interpret macro-regions as legal, regulatory, tax, or compliance-defined areas, and don't view them as determinative of customer's obligations.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-296
+  kind: limit
+  subject:
+    name: Power Platform and Dynamics 365 macro region geography
+    type: feature
+  claim: The page says the platform does not expand residency guarantees beyond contractual commitments.
+  value: Residency guarantees are contractual only.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The platform doesn't expand residency guarantees beyond contractual commitments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-297
+  kind: capability
+  subject:
+    name: Advanced data residency eligibility for Dynamics 365
+    type: feature
+  claim: The FAQ says customers in any of the 17 datacenter regions can enable ADR for any of the 28 Go-Local regions.
+  value: 17 Dynamics 365 datacenter regions; 28 Go-Local regions (page figures at accessed date).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: customers located in any of the 17 datacenter regions are eligible to enable ADR for any of the 28 Go-Local regions.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-298
+  kind: status
+  subject:
+    name: Dynamics 365 datacenter region UAE
+    type: feature
+  claim: The datacenter regions page lists a UAE region with the URL crm15.dynamics.com for Dynamics 365 Sales, Customer Service, Field Service and Marketing.
+  value: UAE region URL crm15.dynamics.com.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/new-datacenter-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: ZAF crm14.dynamics.com UAE crm15.dynamics.com GER crm16.dynamics.com
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-299
+  kind: status
+  subject:
+    name: Dynamics 365 datacenter region Saudi Arabia
+    type: feature
+  claim: The regional URL list for Dynamics 365 Sales, Customer Service, Field Service and Marketing names no Saudi Arabia region.
+  value: No KSA entry in the region list; page does not say whether one is planned.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/new-datacenter-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: shows regions and their URLs for Dynamics 365 (Dynamics 365 Sales, Dynamics 365 Customer Service, Dynamics 365 Field Service, and Dynamics 365 Marketing).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-300
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: When data movement across regions is allowed, prompts and outputs might move outside the environment's region to where the generative AI feature is hosted.
+  value: Prompts and outputs can leave the region when the setting is allowed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: your inputs (prompts) and outputs (results) might move outside of your region to the location where the generative AI feature is hosted.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-301
+  kind: residency
+  subject:
+    name: Copilots and generative AI features in Dynamics 365 and Power Platform
+    type: feature
+  claim: For environments hosted in the United Arab Emirates, the Azure OpenAI Service and Bing search used by Copilots and generative AI features are hosted in the United States when data movement is allowed.
+  value: 'UAE environment: Azure OpenAI Service and Bing search in the United States (processing leaves the UAE if the checkbox is selected); KSA not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Brazil Canada Japan Korea South Africa United Arab Emirates United States United States Asia Singapore
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Power Platform or Dynamics 365 environment hosted in the United Arab Emirates, with the Move data across regions checkbox selected in the Generative AI features card.
+    uae:
+      regions_available:
+      - United Arab Emirates
+      stored:
+        value: unknown
+        note: 'Open question: where are prompts and outputs stored? The page says Microsoft does not log, store or retain input or output during the movement, and that Product Terms commitments for data at rest are unaffected for Core Online Services.'
+      processed:
+        value: leaves-the-country
+        note: For a UAE-hosted environment the table maps Azure OpenAI Service and Bing search to the United States when data movement is allowed.
+      logged:
+        value: unknown
+        note: 'Open question: the page says Microsoft does not log input or output during cross-region movement; where other service logs for the feature are held is not stated.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions:
+      - facet: processed
+        what: Prompts (inputs) and outputs (results) sent to Azure OpenAI Service and Bing search
+        destination: United States
+        controlling_setting: Move data across regions checkbox in the Generative AI features card of the environment
+      controlling_setting: Move data across regions checkbox (per environment; Generative AI settings environment rule at scale)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is a Saudi Arabia-hosted environment offered? Saudi Arabia does not appear on this page.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: unknown
+    evidence:
+      confidence: medium
+      note: 'The table row is flattened in the page text: the UAE sits in a list of hosting regions followed by United States for Azure OpenAI Service and for Bing search. Processing only; storage not stated per country.'
+- id: F-PP-302
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: When the Move data across regions checkbox is not selected, no data is sent outside the region, and some dependent features may not work.
+  value: Opt-out stops cross-region data sending; some Copilot features may not work.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When you don't select the Move data across regions checkbox, no data is sent outside of the region.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-303
+  kind: limit
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The page says clearing the checkbox does not turn off all Copilots and generative AI features.
+  value: Clearing the checkbox is not a general off-switch for Copilot features.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Move data across regions checkbox isn't designed to turn off Copilots and generative AI features.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-304
+  kind: limit
+  subject:
+    name: Copilot Studio generative AI features
+    type: feature
+  claim: The page says some Copilot Studio models might process data outside the environment's region even when cross-geo data movement is restricted.
+  value: Some Copilot Studio models ignore the cross-geo restriction.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Some models might process data outside your environment's geographic region, even when cross-geo data movement is restricted.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-305
+  kind: status
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The page says generally available Copilots and generative AI features are turned on by default.
+  value: GA Copilot features are on by default; the checkbox widens where they can run.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Copilots and generative AI features that are generally available are turned on by default.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-306
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: Granting consent for cross-region data movement requires a Power Platform administrator or Dynamics 365 administrator.
+  value: Power Platform admin or Dynamics 365 admin role needed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To grant consent, you must be a Power Platform administrator or Dynamics 365 administrator.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-307
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The page says cross-region movement only happens when the model is not deployed locally or capacity is exceeded, among other conditions.
+  value: Movement is conditional on missing local model, overflow or reliability issues.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Moving data across regions only happens if the required model isn't deployed locally, if capacity is maxed out as overflow,
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-308
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The page says Microsoft does not log, store or retain input or output data during cross-region movement.
+  value: No logging, storage or retention of input or output during the movement, per the page.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft doesn't log, store, or retain any input or output data during this process.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-309
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The page says allowing data movement with this toggle does not change Product Terms commitments for storage of Customer Data at rest for Core Online Services.
+  value: At-rest storage commitments for Core Online Services unaffected by the toggle.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: allowing data movement across regions with this toggle doesn't impact the commitments made in the Product Terms regarding storage of Customer Data at rest.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-310
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The page says some generative AI features are powered by Microsoft 365 services and store data under Microsoft 365 terms and data residency commitments.
+  value: Microsoft 365-powered Copilot features follow Microsoft 365 residency terms.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Certain generative AI features are powered by Microsoft 365 services and store data according to Microsoft 365 terms and data residency commitments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-311
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The Generative AI settings environment rule can control the Move data across regions checkbox across many environments.
+  value: Environment rule available to set the checkbox at scale.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Yes, you can use the Generative AI settings environment rule to control this at scale.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-312
+  kind: capability
+  subject:
+    name: Move data across regions setting for Copilots and generative AI features
+    type: feature
+  claim: The page says the checkbox does not appear for environments in a region with full in-region capacity.
+  value: Checkbox absent where in-region capacity is full.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If your environment is in a region that has full in-region capacity, the Move data across regions checkbox doesn't appear.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-313
+  kind: capability
+  subject:
+    name: Dynamics 365 Customer Service Copilot
+    type: feature
+  claim: The page lists Dynamics 365 Customer Service Copilot among features that depend on the Move data across regions checkbox.
+  value: Depends on Move data across regions; not available in GCC.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Product Feature Available in GCC? Documentation Dynamics 365 Customer Service Copilot No Manage Copilot features in Customer Service
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-314
+  kind: capability
+  subject:
+    name: Dynamics 365 Sales Copilot
+    type: feature
+  claim: The page lists Dynamics 365 Sales Copilot among features that depend on the Move data across regions checkbox.
+  value: Depends on Move data across regions; not available in GCC.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dynamics 365 Sales Copilot No Copilot in Dynamics 365 Sales overview
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-315
+  kind: capability
+  subject:
+    name: Dynamics 365 Customer Insights Copilot
+    type: feature
+  claim: The page lists Dynamics 365 Customer Insights Copilot among features that depend on the Move data across regions checkbox.
+  value: Depends on Move data across regions; not available in GCC.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Dynamics 365 Customer Insights Copilot No Customer Insights - Journeys: Give consent to use Copilot in Customer Insights - Journeys'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-316
+  kind: status
+  subject:
+    name: Lifecycle Services geography United Arab Emirates
+    type: feature
+  claim: The finance and operations geographies page lists a United Arab Emirates Lifecycle Services geography with its own portal, API endpoint and environment URL domain.
+  value: uae.lcs.dynamics.com portal; environments at NAME.operations.uae.dynamics.com.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/deployment-options-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates https://uae.lcs.dynamics.com/ https://lcsapi.uae.lcs.dynamics.com https://NAME.operations.uae.dynamics.com/
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-317
+  kind: status
+  subject:
+    name: Lifecycle Services geography Saudi Arabia
+    type: feature
+  claim: The Lifecycle Services geographies and endpoints table does not list Saudi Arabia; the nine listed geographies are United States, Europe, France, Norway, South Africa, Switzerland, UAE and two US Government clouds.
+  value: No KSA Lifecycle Services geography listed; page does not say one is planned.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/deployment-options-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The following table lists the Lifecycle Services geographies and endpoints.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-318
+  kind: capability
+  subject:
+    name: Dynamics 365 finance and operations apps data residency
+    type: service
+  claim: The page says data residency for finance and operations environments and for Lifecycle Services is not necessarily the same.
+  value: Environment region and Lifecycle Services geography can differ.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/deployment-options-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data residency for finance and operations apps environments and Microsoft Dynamics Lifecycle Services isn't necessarily the same.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-319
+  kind: capability
+  subject:
+    name: Dynamics 365 finance and operations apps data residency
+    type: service
+  claim: Only deployment regions marked Data resident region store the data in the same geography as Lifecycle Services.
+  value: The Data resident region marker is shown when deploying environments; the page does not list which regions carry it.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/deployment-options-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Only regions that are marked Data resident region store the data in the same geography as Lifecycle Services.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-320
+  kind: capability
+  subject:
+    name: Dynamics 365 finance and operations apps data residency
+    type: service
+  claim: Customers who need neither Lifecycle Services data nor environment data to leave the geography must use the right Lifecycle Services endpoint and deployment region.
+  value: Choose the geography-specific LCS endpoint and a data resident region at project creation.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/deployment-options-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: must ensure that they use the correct Lifecycle Services endpoint and the correct region for environment deployment when they create the Lifecycle Services Implementation project.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-321
+  kind: status
+  subject:
+    name: Unified environments for finance and operations apps in the UAE
+    type: feature
+  claim: The unified environment table shows the UAE location (Azure region uaenorth) supporting unified production, sandbox and developer environments and trials for finance and operations apps.
+  value: 'UAE North (uaenorth): UPE, USE, UDE and Trial all supported.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/unified-environment-types-and-templates
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates (UAE) unitedarabemirates uaenorth Yes Yes Yes Yes
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-322
+  kind: status
+  subject:
+    name: Unified environments for finance and operations apps in Saudi Arabia
+    type: feature
+  claim: The table of production cloud regions for unified finance and operations environments does not list Saudi Arabia.
+  value: No KSA location in the table; page does not say one is planned.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/unified-environment-types-and-templates
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The following table shows the production cloud (public) regions and which unified environment types are supported in each region.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-323
+  kind: limit
+  subject:
+    name: Unified environments for finance and operations apps
+    type: feature
+  claim: The page says not all Azure regions that Dataverse supports are supported by finance and operations apps.
+  value: Finance and operations regions are a subset of Dataverse regions.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/unified-environment-types-and-templates
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Not all Azure regions that Dataverse supports are supported by finance and operations apps.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-324
+  kind: capability
+  subject:
+    name: Unified environments for finance and operations apps
+    type: feature
+  claim: Finance and operations apps can be managed in the Power Platform admin center with no Lifecycle Services footprint.
+  value: Unified admin experience removes Lifecycle Services from environment management.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/unified-environment-types-and-templates
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You manage finance and operations apps in the Power Platform admin center with zero Microsoft Dynamics Lifecycle Services footprint.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-325
+  kind: capability
+  subject:
+    name: Dynamics 365 Business Central environment localization
+    type: feature
+  claim: The Business Central availability page says the environment localization determines the Azure geography to which the environment database is deployed.
+  value: Localization (country/region) sets the Azure geography of the environment database.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The environment localization determines the Azure geography to which the environment database is deployed.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-326
+  kind: status
+  subject:
+    name: Dynamics 365 Business Central in the United Arab Emirates
+    type: service
+  claim: The Business Central country/region table lists the United Arab Emirates as Available, localized by a partner on the W1 base app, with Azure geography UAE.
+  value: 'UAE (AE): partner localization on W1, Available, Azure geography UAE; no Microsoft-delivered UAE localization.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates Partner W1 Available AE UAE
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-327
+  kind: status
+  subject:
+    name: Dynamics 365 Business Central in Saudi Arabia
+    type: service
+  claim: The Business Central country/region table lists Saudi Arabia as Available, localized by a partner on the W1 base app, with Azure geography UAE.
+  value: 'Saudi Arabia (SA): partner localization on W1, Available, deployed to Azure geography UAE; no Microsoft-delivered KSA localization.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Saudi Arabia Partner W1 Available SA UAE
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-328
+  kind: residency
+  subject:
+    name: Dynamics 365 Business Central online
+    type: service
+  claim: Business Central environments with UAE localization are deployed to the UAE Azure geography, and those with Saudi Arabia localization are also deployed to the UAE Azure geography.
+  value: 'UAE localization: database in Azure geography UAE. Saudi Arabia localization: database also in Azure geography UAE (outside KSA). Other facets unknown.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Saudi Arabia Partner W1 Available SA UAE
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Dynamics 365 Business Central online environment created with the UAE (AE) or Saudi Arabia (SA) environment country/region localization.
+    uae:
+      regions_available: unknown
+      stored:
+        value: in-country
+        note: The page says the environment localization determines the Azure geography of the environment database; the UAE row names the geography UAE. Individual Azure regions are not listed.
+      processed:
+        value: unknown
+        note: 'Open question: where is the environment processed (application server tier) for a UAE-localization environment?'
+      logged:
+        value: unknown
+        note: 'Open question: where are telemetry and service logs held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backups and the paired DR region for the UAE geography?'
+      support-access:
+        value: unknown
+        note: 'Open question: from where can Microsoft support access the environment?'
+      cross_border_exceptions: []
+      controlling_setting: Environment country/region (localization) chosen at creation
+    ksa:
+      regions_available: unknown
+      stored:
+        value: leaves-the-country
+        note: The Saudi Arabia row (localized by a partner, W1 base app) names the Azure geography UAE for the environment database, so the database is deployed outside Saudi Arabia.
+      processed:
+        value: unknown
+        note: 'Open question: not stated; the page covers the database deployment geography only.'
+      logged:
+        value: unknown
+        note: 'Open question: not stated.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not stated.'
+      support-access:
+        value: unknown
+        note: 'Open question: not stated.'
+      cross_border_exceptions: []
+      controlling_setting: Environment country/region (localization) chosen at creation
+    evidence:
+      confidence: medium
+      note: The table gives only the Azure geography name per country row; it does not name regions or other facets. Page is an availability and localization list, not a data-residency commitment.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-329
+  kind: limit
+  subject:
+    name: Dynamics 365 Business Central partner localizations
+    type: feature
+  claim: The page says availability in the list concerns Business Central online and does not apply to partner localizations, whose availability must be checked on Marketplace.
+  value: Partner-localized countries (including UAE and Saudi Arabia) need their own Marketplace app check.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Availability in the list concerns Dynamics 365 Business Central online. It doesn't apply to partner localizations.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-330
+  kind: capability
+  subject:
+    name: Dynamics 365 Business Central localization by partners
+    type: feature
+  claim: Where Microsoft does not deliver a localization, partners can build localizations on the international W1 version using translation and localization apps from Marketplace.
+  value: Partner localization apps run on W1.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: In countries/regions where Microsoft doesn't deliver a localization, partners can build localizations using translation and localization apps that are published on Marketplace.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-331
+  kind: status
+  subject:
+    name: Dynamics 365 Finance electronic invoicing for Saudi Arabia
+    type: feature
+  claim: The Finance e-invoicing coverage table lists Saudi Arabia as Available, with generation and direct submission to ZATCA.
+  value: Saudi Arabia e-invoicing listed as Available in Dynamics 365 Finance.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-coverage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Learn more: Electronic invoicing in Saudi Arabia Available'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-332
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance electronic invoicing for Saudi Arabia
+    type: feature
+  claim: Finance generates and directly submits to ZATCA electronic invoices for customer prepayments, sales and project invoices, credit notes and debit notes.
+  value: Direct submission to ZATCA for prepayment, sales, project invoices, credit notes and debit notes.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-coverage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Generation and direct submission to ZATCA of electronic invoices for customer prepayments, sales and project invoices, credit notes, and debit notes in the country/region-specific format.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-333
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance electronic invoicing for the United Arab Emirates
+    type: feature
+  claim: Finance e-invoicing for the UAE submits to the PEPPOL Delivery Network and the Federal Tax Authority portal through EDICOM as the last-mile connector.
+  value: UAE e-invoicing uses PEPPOL PINT UAE extension with EDICOM last-mile submission.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-coverage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: submission to the PEPPOL Delivery Network and Federal Tax Authority portal via EDICOM as the "last mile" connector.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-334
+  kind: status
+  subject:
+    name: Dynamics 365 Finance customer electronic invoices for the United Arab Emirates
+    type: feature
+  claim: The coverage table lists customer electronic invoices for the UAE (sales and project invoices and credit notes in the UAE extension of PEPPOL PINT) followed by Available.
+  value: UAE customer e-invoices listed as Available; the table shows one Available value for the UAE row's two descriptions.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-coverage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Learn more: Customer electronic invoices for United Arab Emirates Available'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-335
+  kind: limit
+  subject:
+    name: Dynamics 365 Finance electronic invoicing coverage table
+    type: feature
+  claim: The page warns that delivery timelines for planned implementations may change and projected functionality might not be released.
+  value: Planned e-invoicing items are not commitments.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-coverage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Delivery timelines for planned implementations that are mentioned in the following table might change.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-336
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance electronic invoicing Saudi Arabia phase two
+    type: feature
+  claim: Microsoft documents phase two of Saudi Arabia electronic invoicing for Dynamics 365 Finance and Supply Chain Management.
+  value: Phase two (integration phase) e-invoicing documented for Finance and Supply Chain Management.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/mea/gs-e-invoicing-sa-get-started
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This article explains how to get started with phase two of electronic invoicing for Saudi Arabia in Microsoft Dynamics 365 Finance.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-337
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance electronic invoicing Saudi Arabia phase two
+    type: feature
+  claim: Setup requires importing the ZATCA submission (SA) version 14 or later and ZATCA compliance check (SA) version 20 or later features from the repository.
+  value: 'Minimum feature versions: submission v14, compliance check v20.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/mea/gs-e-invoicing-sa-get-started
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Saudi Arabian Zatca submission (SA) version 14 or later and Saudi Arabian ZATCA compliance check (SA) version 20 or later electronic invoicing features
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-338
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance electronic invoicing Saudi Arabia phase two
+    type: feature
+  claim: Cleared tax invoices produce a ZATCA QR code with a digital signature that must be imported back into Finance with the other clearance information.
+  value: Clearance QR code and data must be imported back into Finance.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/mea/gs-e-invoicing-sa-get-started
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This QR code must be imported back into Finance, together with other clearance information that the tax authority returns
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-339
+  kind: capability
+  subject:
+    name: Saudi Arabia electronic invoicing onboarding with ZATCA
+    type: feature
+  claim: The Finance onboarding page says onboarding is mandatory for all taxpayers subject to electronic invoicing in Saudi Arabia, yielding CSIDs.
+  value: Onboarding with ZATCA is mandatory; produces Compliance and Production CSIDs.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/mea/gs-e-invoicing-sa-onboarding
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Onboarding is mandatory for all taxpayers who are subject to electronic invoicing in Saudi Arabia.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-340
+  kind: capability
+  subject:
+    name: Saudi Arabia electronic invoicing onboarding with ZATCA
+    type: feature
+  claim: 'Onboarding has two steps: a Compliance CSID for compliance checks and a Production CSID for compliant solutions.'
+  value: CCSID then PCSID.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/mea/gs-e-invoicing-sa-onboarding
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Get a Compliance CSID (CCSID), which ZATCA assigns to perform compliance checks on electronic invoice generation solutions (EGSs).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-341
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce simplified e-invoices for Saudi Arabia
+    type: feature
+  claim: Commerce supports Phase 2 requirements of Saudi Arabian e-invoicing for simplified e-invoices.
+  value: Commerce Phase 2 simplified e-invoices for the Kingdom of Saudi Arabia.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/localizations/mea/emea-sau-simplified-e-invoices
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The functionality described in this article supports the Phase 2 requirements of the E-invoicing implementation in the Kingdom of Saudi Arabia.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-342
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce simplified e-invoices for Saudi Arabia
+    type: feature
+  claim: Commerce submits the simplified e-invoice from headquarters to ZATCA for reporting.
+  value: Headquarters reports simplified e-invoices to ZATCA.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/localizations/mea/emea-sau-simplified-e-invoices
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Submit the simplified e-invoice from Commerce headquarters to Saudi Arabian tax authorities (Zakat, Tax and Customs Authority [ZATCA]) for reporting purposes.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-343
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance electronic invoicing for the United Arab Emirates
+    type: feature
+  claim: UAE e-invoicing in Finance uses an invoicing service that applies only to cloud deployments of Dynamics 365 Finance.
+  value: Cloud deployments only; on-premises uses a separate customer electronic invoices approach.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/mea/uae-e-invoicing
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: an invoicing service that's applicable only to cloud deployments of Microsoft Dynamics 365 Finance.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-344
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance electronic invoicing for the United Arab Emirates
+    type: feature
+  claim: The UAE setup assumes Edicom is the Accredited Service Provider and requires a signed agreement with the provider.
+  value: Third-party Accredited Service Provider (Edicom assumed) is a prerequisite.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/mea/uae-e-invoicing
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Note This implementation assumes Edicom is the Accredited Service Provider.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-345
+  kind: status
+  subject:
+    name: Dynamics 365 Contact Center in the United Arab Emirates
+    type: service
+  claim: The Contact Center international availability table lists the UAE with digital and voice channels both available.
+  value: 'UAE: Digital Yes, Voice Yes; Saudi Arabia is not listed as a region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/contact-center/implement/international-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Switzerland Yes Yes United Arab Emirates (UAE) Yes Yes United Kingdom Yes Yes
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-346
+  kind: limit
+  subject:
+    name: Dynamics 365 Contact Center geographic availability
+    type: service
+  claim: The page says the geographic locations refer to the Microsoft 365 tenant only, not to the data center of the Power Platform environment.
+  value: Listed geographies are tenant colocation locations, not environment data centre locations.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/contact-center/implement/international-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: refer to your Microsoft 365 tenant only, and not to the data center where your Microsoft Power Platform environment
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-347
+  kind: capability
+  subject:
+    name: Dynamics 365 Contact Center languages
+    type: feature
+  claim: The Contact Center language table lists Arabic - Saudi Arabia (ar-SA) as supported for digital and voice.
+  value: ar-SA supported for digital and voice.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/contact-center/implement/international-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Language Language code Digital Voice Arabic - Saudi Arabia ar-SA Yes Yes
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-348
+  kind: status
+  subject:
+    name: Dynamics 365 Customer Service voice channel local deployment in the United Arab Emirates
+    type: feature
+  claim: The voice channel local deployment table lists the UAE (crm15.dynamics.com) as Available for general availability and To be announced for Customer Service trial.
+  value: 'UAE local voice: GA Available; trial To be announced.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/voice-channel-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates 3 crm15.dynamics.com Available To be announced
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-349
+  kind: limit
+  subject:
+    name: Dynamics 365 Customer Service voice channel local deployment in the United Arab Emirates
+    type: feature
+  claim: The page footnote attached to the UAE row says BCDR failover is available for a few services only.
+  value: 'UAE voice: business continuity and disaster recovery failover limited to a few services.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/voice-channel-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 3 BCDR failover is available for a few services only.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-350
+  kind: capability
+  subject:
+    name: Dynamics 365 Customer Service voice channel local deployment
+    type: feature
+  claim: The page says that customers who need data to stay within a region should use the local region table for the voice channel.
+  value: Local-region voice deployments exist for listed regions only; Saudi Arabia is not listed in the global or local tables.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/voice-channel-region-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If you need your data to stay within a region, the following table lists the local region, URL, and general and trial availabilities
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-351
+  kind: capability
+  subject:
+    name: Power Platform Customer Lockbox
+    type: feature
+  claim: Customer Lockbox is stated as available in public clouds and the US Government clouds; the page does not name the UAE or Saudi Arabia.
+  value: Available in public clouds and US Government regions; no UAE or KSA statement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customer Lockbox is available in public clouds and US Government Community Cloud (GCC), GCC High, and Department of Defense (DoD) regions.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-352
+  kind: limit
+  subject:
+    name: Power Platform Customer Lockbox
+    type: feature
+  claim: Customer Lockbox enforces the policy only for environments activated for managed environments.
+  value: Managed environment required for lockbox enforcement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Enabling Customer Lockbox enforces the policy only for environments that are activated for managed environments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-353
+  kind: limit
+  subject:
+    name: Power Platform Customer Lockbox
+    type: feature
+  claim: Features powered by Azure OpenAI Service are excluded from lockbox policy enforcement unless the feature documentation states lockbox applies.
+  value: Azure OpenAI-powered Copilot features are outside lockbox by default.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Features powered by Azure OpenAI Service are excluded from lockbox policy enforcement unless product documentation for a given feature states that lockbox applies.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-354
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform customer data at rest
+    type: service
+  claim: Microsoft states it stores customer data at rest in the selected Azure geographic location within the customer-selected macro region geography.
+  value: At-rest storage is within the selected macro region geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft stores customer data at rest in the selected Azure geographic location within the customer-selected macro region geography for Dynamics 365 and Power Platform products.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-355
+  kind: limit
+  subject:
+    name: Dynamics 365 and Power Platform customer data at rest
+    type: service
+  claim: Microsoft may replicate customer data to other datacenter regions within a macro region geography for performance, scale and durability unless otherwise specified.
+  value: Replication across datacenter regions inside the macro region is allowed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft might replicate your customer data to other datacenter regions within a macro region geography for data performance, scale, and durability, except where otherwise specified.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-356
+  kind: limit
+  subject:
+    name: Dynamics 365 and Power Platform customer data at rest
+    type: service
+  claim: A default datacenter region might change to another region within the macro region geography's residency boundary for performance, scale or capacity.
+  value: Default datacenter region can move within the macro region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A default datacenter region might change to another region within the macro region geography's residency boundary to address performance, scale, capacity, and other factors.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-357
+  kind: limit
+  subject:
+    name: Dynamics 365 and Power Platform customer data at rest
+    type: service
+  claim: The page lists customer support, troubleshooting and legal compliance as circumstances that could change a customer's datacenter region.
+  value: Support and legal needs can change the datacenter region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When Microsoft needs to provide customer support, troubleshoot the service, or comply with legal requirements.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-358
+  kind: limit
+  subject:
+    name: Dynamics 365 and Power Platform customer data at rest
+    type: service
+  claim: Microsoft states it does not control or restrict the locations from which customers or end users may access customer data.
+  value: Access locations are not restricted by Microsoft.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft does not control or restrict the locations from which customers, or their end users, may access customer data.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-359
+  kind: limit
+  subject:
+    name: Microsoft Dynamics Lifecycle Services data location
+    type: feature
+  claim: The page says the Lifecycle Services administration portal stores certain customer data on servers in the United States, which differs from the finance and operations geographies page listing a UAE Lifecycle Services geography.
+  value: LCS portal data stored in the United States per this page; disagrees with the geography-specific LCS endpoints page (uae.lcs.dynamics.com).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'The administration portal stores certain customer data on servers located in the United States such as:'
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-360
+  kind: limit
+  subject:
+    name: Dynamics 365 preview and pre-release services
+    type: feature
+  claim: The page says preview, beta or pre-release services typically store customer data in the United States but may store it globally.
+  value: Pre-release services may leave the selected geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Preview, beta, or other pre-release services, which typically store customer data in the United States but may store it globally.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-361
+  kind: limit
+  subject:
+    name: Dataverse table and column names
+    type: feature
+  claim: Dataverse table and column names are replicated globally for support and troubleshooting while table content stays in the geography.
+  value: Schema names global; content in geo.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dataverse table and column names (formerly called entity and field names) are replicated globally for support and troubleshooting purposes, but the content
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-362
+  kind: limit
+  subject:
+    name: Dynamics 365 external service configurations
+    type: feature
+  claim: The page says customer-configured external services and data integration may transfer customer data outside the selected geography.
+  value: Customer integrations can move data out of the geo.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: These configurations may cause customer data to be transferred outside of the selected geo.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-363
+  kind: limit
+  subject:
+    name: Power Apps and Power Automate connected to Dynamics 365
+    type: feature
+  claim: The page says that when connected to Dynamics 365 products, customer data may be sent outside the designated region to where Power Apps and Power Automate are deployed.
+  value: Connected Power Apps and Power Automate may send data to their own deployment region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When connected to Dynamics 365 products, customer data may be sent outside of the designated region to where these services are deployed.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-364
+  kind: capability
+  subject:
+    name: Dynamics 365 Business Central environment region
+    type: service
+  claim: The data residency page says the Business Central environment localization determines the Azure Geo and administrators cannot choose a specific Azure Geo or Region.
+  value: 'Business Central: geo follows localization; no admin region choice.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Administrators can't choose a specific Azure Geo or Region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-365
+  kind: limit
+  subject:
+    name: Dynamics 365 Business Central environment region
+    type: service
+  claim: The page says Business Central automatically moves environments cross-geo when a new Azure geo closer to the localization country becomes available.
+  value: Environments may be moved cross-geo automatically by Microsoft.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Business Central automatically moves environments cross-geo to host them in a Geo closer to the country or region the environment is localized for.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-366
+  kind: status
+  subject:
+    name: Dataverse self-service disaster recovery in the United Arab Emirates
+    type: feature
+  claim: The page states the UAE has self-service disaster recovery but is capacity-constrained, which impacts its general availability.
+  value: UAE SSDR exists but capacity-constrained; paired region not named on the page.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates has self-service disaster recovery, but continues to be capacity-constrained, which impacts its general availability.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-367
+  kind: capability
+  subject:
+    name: Dataverse backups and self-service disaster recovery
+    type: feature
+  claim: Database backups are not replicated to secondary regions unless self-service disaster recovery is explicitly allowed.
+  value: Without SSDR, backups stay in the primary region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Database backups are not replicated to secondary regions for scenarios supported by self-service disaster recovery, unless you explicitly allow self-service disaster recovery.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-368
+  kind: capability
+  subject:
+    name: Dataverse self-service disaster recovery
+    type: feature
+  claim: Failover under self-service disaster recovery goes only to the designated secondary region, based on Azure region pairs.
+  value: No arbitrary-region failover; the secondary is the Azure pair.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Self-service disaster recovery depends on Azure region pairs.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-369
+  kind: status
+  subject:
+    name: Self-service disaster recovery for finance and operations apps
+    type: feature
+  claim: The page notes SSDR became available for finance and operations apps as of June 22, 2026.
+  value: SSDR for F&O available from 2026-06-22 (page note).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: As of June 22, 2026, Self-Service Disaster Recovery (SSDR) is also available for Finance & Operations (F&O) applications.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-PP-370
+  kind: status
+  subject:
+    name: Electronic Invoicing Service globalization feature for Saudi Arabia
+    type: feature
+  claim: The generally available features table of the Electronic Invoicing Service lists Saudi Arabian Zatca submission (SA) for sales invoices and project invoices.
+  value: 'Saudi Arabian Zatca submission (SA): generally available, sales and project invoices.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-country-specific-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Saudi Arabia Saudi Arabian Zatca submission (SA) Sales invoices and project invoices
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-371
+  kind: status
+  subject:
+    name: Electronic Invoicing Service globalization feature for Saudi Arabia compliance check
+    type: feature
+  claim: The generally available features table lists Saudi Arabian Zatca compliance check (SA) for the onboarding process.
+  value: 'Saudi Arabian Zatca compliance check (SA): generally available, onboarding process.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-country-specific-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Saudi Arabia Saudi Arabian Zatca compliance check (SA) Onboarding process
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-372
+  kind: status
+  subject:
+    name: Electronic Invoicing Service globalization feature for the United Arab Emirates
+    type: feature
+  claim: The generally available features table lists UAE electronic invoice (AE) for sales invoices, project invoices and vendor invoices.
+  value: 'UAE electronic invoice (AE): generally available, sales, project and vendor invoices.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-country-specific-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates UAE electronic invoice (AE) Sales invoices and project invoices, and vendor invoices
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-373
+  kind: limit
+  subject:
+    name: Electronic Invoicing Service globalization features
+    type: feature
+  claim: The page says it covers only Electronic Invoicing Service globalization features and not other e-invoicing approaches built on X++ and the Electronic Messaging framework.
+  value: Page scope excludes X++/Electronic Messaging-based e-invoicing.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-country-specific-availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: other approaches for supported e-Invoicing capabilities for some countries or regions that are designed based on built-in X++ code and the Electronic Messaging framework.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-374
+  kind: capability
+  subject:
+    name: Dynamics 365 Customer Service Copilot features by region
+    type: feature
+  claim: The page says some regions require allowing data movement across regions before Copilot features can be used in Customer Service.
+  value: Regional Copilot availability can depend on the Move data across regions setting.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/cs-region-availability-service-limits
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Some regions require you to allow data movement across regions before you can use Copilot features.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-375
+  kind: status
+  subject:
+    name: Copilot-Summarize cases in Dynamics 365 Customer Service
+    type: feature
+  claim: In the Copilot region table (UAE is the 12th of 20 region columns), Copilot-Summarize cases is marked Yes for the United Arab Emirates.
+  value: 'UAE: available (Yes). Reading depends on column order of the flattened table; Saudi Arabia is not a column.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/cs-region-availability-service-limits
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Copilot-Summarize cases Yes Yes Yes Yes Yes Yes No Yes Yes Yes Yes Yes Yes Yes Yes Yes Yes Yes Yes No
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-376
+  kind: status
+  subject:
+    name: Copilot-Summarize conversations in Dynamics 365 Customer Service
+    type: feature
+  claim: In the Copilot region table (UAE is the 12th of 20 region columns), Copilot-Summarize conversations is marked No for the United Arab Emirates.
+  value: 'UAE: not available (No). Reading depends on column order of the flattened table; Saudi Arabia is not a column.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/cs-region-availability-service-limits
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Copilot-Summarize conversations Yes Yes Yes Yes Yes Yes No Yes Yes Yes No No No No No No No No No No
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
