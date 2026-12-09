@@ -186,6 +186,25 @@ class HygieneHooks(unittest.TestCase):
         self.assertEqual(self.commit("b.md", "clean now\n").returncode, 0)
         self.assertEqual(self.run_check("--added", "HEAD~2..HEAD").returncode, 1)
 
+    def test_cygwin_and_json_escaped_unc_paths_are_refused(self):
+        self.assertTrue(self.refused("see " + "/cyg" + "drive" + "/e" + "/work\n"))
+        self.assertTrue(self.refused("see " + "\\\\\\\\" + "server" + "\\\\\\\\" + "share\n", name="b.md"))
+
+    def test_added_mode_reads_utf16_text_that_git_treats_as_binary(self):
+        git(self.tmp, "config", "core.hooksPath", "none")
+        self.assertEqual(self.commit("a.md", "ok\n").returncode, 0)
+        (self.tmp / "u.md").write_bytes(("﻿leak " + TERM + "\n").encode("utf-16-le"))
+        git(self.tmp, "add", "u.md")
+        self.assertEqual(git(self.tmp, "commit", "-q", "-m", "x", check=False).returncode, 0)
+        self.assertEqual(self.run_check("--added", "HEAD~1..HEAD").returncode, 1)
+
+    def test_deleting_a_file_whose_name_has_a_term_is_not_flagged_as_an_addition(self):
+        git(self.tmp, "config", "core.hooksPath", "none")
+        self.assertEqual(self.commit("note-" + TERM + ".md", "ok\n").returncode, 0)
+        git(self.tmp, "rm", "-q", "note-" + TERM + ".md")
+        git(self.tmp, "commit", "-q", "-m", "remove it")
+        self.assertEqual(self.run_check("--added", "HEAD~1..HEAD").returncode, 0)
+
     def test_a_tracked_file_under_the_local_evidence_folder_is_refused(self):
         self.assertEqual(self.commit("a.md", "ok\n").returncode, 0)
         (self.tmp / "docs" / "evidence-local" / "note.md").write_text("harmless\n", encoding="utf-8")

@@ -1,6 +1,6 @@
 # M0b Tooling: work plan (v2, after the plan-gate review)
 
-Status: gate P done (approve with changes, applied here); T0 and the render core committed; hardening, linters, spike and trial pending.
+Status: gates I and R run; code and hygiene findings fixed; the milestone-end review is applied here. Merge needs the owner's approval.
 
 Spec: `ROADMAP.md` v3, section 4 (M0b); `spec/lint-rules.md` (L01 to L17), `spec/kb-bridge.md`, `spec/test-method.md`,
 `tests/scenarios/m0b4-trial.md`. Branch `claude/m0b-tooling`. Gates: **P** (done), **I** (finished tools and findings), **R** (tag

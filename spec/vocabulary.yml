@@ -264,7 +264,9 @@ gates:
 gate_verdicts:
   - approve
   - approve-with-changes
+  - changes-requested
   - reject
+# changes-requested: the findings must be fixed and re-checked before the gate passes (less than reject, more than approve-with-changes).
 
 # ---------------------------------------------------------------------------
 # Per-skill pipeline (ROADMAP 4.1). Stage ID: <milestone>.<skill>.<stage>, skill by ID, e.g. M2.P5.draft.
@@ -280,7 +282,7 @@ pipeline:
     - release
   stage_id_format: "<milestone>.<skill>.<stage>"
   stage_id_example: M2.P5.draft
-  stage_id_pattern: '^(M0a|M0b|M[0-9])\.(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])\.(spec|research|draft|fact_check|scenario_test|opus_review|release)$'
+  stage_id_pattern: '^(M0a|M0b|M[0-9])\.(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6]|C[12])\.(spec|research|draft|fact_check|scenario_test|opus_review|release)$'
 
 # Status values for tracker.yml items (skill stages, milestones, findings).
 tracker_status:
@@ -291,6 +293,7 @@ tracker_status:
   - changes-requested
   - done
   - deferred
+  - not-applicable
 # Note: `deferred` is also the status of a skill's scenario_test stage when the scenario test showed the skill is not
 # worth keeping (spec/test-method.md section 7); the tracker item then carries the evidence.
 
@@ -383,8 +386,8 @@ source_types:
   - type: standard
     meaning: A published standard from a standards body.
 
-# Re-check periods in days. These are the roadmap's planning values; ROADMAP 2.3 gives volatile as 60 to 90 days,
-# and 90 is used here, with residency facts on their own 60-day class.
+# Re-check periods in days. These are the roadmap's planning values; ROADMAP 2.3 gives volatile as 90 days
+# and residency facts their own 60-day class.
 volatility_classes:
   status: planning-values
   classes:

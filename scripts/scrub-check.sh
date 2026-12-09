@@ -40,7 +40,7 @@ grep -v '^=' "$work/clean" | norm | sed -e '/^[[:space:]]*$/d' | sort -u > "$ter
 [ -s "$terms" ] || [ -s "$exact" ] || { echo "scrub-check: term list has no terms: refusing to pass" >&2; exit 2; }
 
 # A single letter and colon only counts when it is not the end of a longer word (so https:// is not matched).
-path_re='(^|[^A-Za-z0-9])[A-Za-z]:[\\/][^[:space:]]|(^|[^A-Za-z0-9_.-])/[a-zA-Z]/[A-Za-z0-9_$.-]|/mnt/[a-zA-Z]/|/Users/[A-Za-z0-9_.-]|/home/[A-Za-z0-9_.-]|(^|[^\\])\\\\[A-Za-z0-9_.$?-]+\\[A-Za-z0-9_.$-]'
+path_re='(^|[^A-Za-z0-9])[A-Za-z]:[\\/][^[:space:]]|(^|[^A-Za-z0-9_.-])/[a-zA-Z]/[A-Za-z0-9_$.-]|/mnt/[a-zA-Z]/|/cygdrive/[a-zA-Z]/|/Users/[A-Za-z0-9_.-]|/home/[A-Za-z0-9_.-]|(^|[^\\])\\\\[A-Za-z0-9_.$?-]+\\[A-Za-z0-9_.$-]|\\\\\\\\[A-Za-z0-9_.$?-]+\\\\\\\\[A-Za-z0-9_.$-]'
 binary_ext='png|jpe?g|gif|ico|pdf|zip|woff2?|ttf|eot'
 evidence='docs/evidence-local/'
 
@@ -113,9 +113,9 @@ case "$mode" in
         git -C "$root" log -1 --format=%B "$c" > "$work/body"
       else
         # Every parent's diff for a merge (-m), the root commit included; only the two file-header lines are dropped.
-        { git -C "$root" diff-tree -r -p -m --root --no-renames --no-color -U0 --format= "$c" | grep '^+' | grep -v -E '^\+\+\+ (b/|/dev/null)'
-          git -C "$root" diff-tree -r -m --root --no-renames --name-only --no-commit-id "$c"; } > "$work/body"
-        if git -C "$root" diff-tree -r -m --root --no-renames --name-only --no-commit-id "$c" | grep -q "^$evidence"; then
+        { git -C "$root" diff-tree -a -r -p -m --root --no-renames --no-color -U0 --format= "$c" | grep -a '^+' | grep -a -v -E '^\+\+\+ (b/|/dev/null)'
+          git -C "$root" diff-tree -r -m --root --no-renames --diff-filter=ACMRT --name-only --no-commit-id "$c"; } > "$work/body"
+        if git -C "$root" diff-tree -r -m --root --no-renames --diff-filter=ACMRT --name-only --no-commit-id "$c" | grep -q "^$evidence"; then
           echo "commit: $c (adds a file under docs/evidence-local)"; status=1
         fi
       fi
