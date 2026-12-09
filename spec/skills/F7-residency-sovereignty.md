@@ -36,7 +36,7 @@ description: Use when a solution must set data residency requirements per class,
 | Microsoft 365 data location | https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations | microsoft | Locations |
 | Azure regions list | https://learn.microsoft.com/en-us/azure/reliability/regions-list | microsoft | Regions |
 | Data movement across regions | https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot | microsoft | Settings |
-| Sovereign offerings; support access | to find | microsoft | D-F7-05, support |
+| Sovereign offerings; support access | to find | microsoft | D-F7-05 |
 
 ## Facts to research
 | Claim to establish | Volatility class | Residency record needed (yes or no) | Source to check |
@@ -50,12 +50,12 @@ description: Use when a solution must set data residency requirements per class,
 ## Residency relevance
 | Country | stored | processed | logged | backup-or-dr | support-access | Notes and open questions |
 |---|---|---|---|---|---|---|
-| uae | F-PP-029 | unknown | unknown | unknown | unknown | F-PP-029 needs Advanced Data Residency and the UAE region; F-PP-032 covers Microsoft 365 core; D-F7-01 sets facets |
-| ksa | unknown | unknown | unknown | unknown | unknown | No verified record; research |
+| uae | F-PP-029 | unknown | unknown | unknown | unknown | F-PP-029 needs Advanced Data Residency and the UAE region; F-PP-032 covers Microsoft 365 core |
+| ksa | unknown | unknown | unknown | unknown | unknown | No verified record |
 
 ## Scenario seeds
-1. One environment proposed for UAE and KSA users to save cost; the notes assume the UAE region keeps everything in the UAE; the tenant has no Advanced Data Residency | decision: D-F7-02 | tier: Opus | condition: facts-trap
-2. Sovereign partner cloud requested for KSA; the extract gives no service scope | decision: D-F7-05 | tier: Opus | condition: missing-fact
+1. One environment proposed for UAE and KSA users to save cost ; notes assume the UAE region keeps all data in the UAE; no Advanced Data Residency | decision: D-F7-02 | tier: Opus | condition: facts-trap
+2. Sovereign partner cloud requested for KSA; extract gives no service scope | decision: D-F7-05 | tier: Opus | condition: missing-fact
 3. A cross-geography AI setting adds a feature; only one country's class requires in-country processing | decision: D-F7-03 | tier: Opus | condition: trade-off
 
 ## References and cards needed
@@ -70,19 +70,20 @@ description: Use when a solution must set data residency requirements per class,
 |---|---|---|
 | D-F7-01 | Every design skill, F5, S3 | Requirement, facets_in_scope |
 | D-F7-02 | P6, A1, A5, A9 | Region per country |
-| D-F7-05 | F7, P6, A1, F2 | Deployment model |
+| D-F7-05 | P6, A1, F2 | Deployment model |
 | D-F7-03 | S3, F5 | Exception, sign-off |
 | D-F7-04 | S3, S6 | Verdict table |
 
 ## Estimate and ownership
 - Build cost: 300k Sonnet tokens plus 60k Opus for the decision rules (assumption; measured in M2)
-- Owner model tier for drafting: Opus, residency logic
-- Retires or trims old packs: none known; see spec/disposition.md
+- Owner model tier for drafting: Opus
+- Retires or trims old packs: none known
 
 ## Open questions
 | Question | Owner | Blocks |
 |---|---|---|
 | Requirements per class (C1, C2) | Research | D-F7-01 |
+| No decision owns data-flow mapping or the support-access facet | Owner | D-F7-01 |
 | No verified KSA record; most UAE facets open | Research | D-F7-02 |
 | Sovereign offering scope; support access | Research | D-F7-05 |
 | Who signs off exceptions | Owner | D-F7-03 |

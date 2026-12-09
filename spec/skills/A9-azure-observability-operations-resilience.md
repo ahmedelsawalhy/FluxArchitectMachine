@@ -50,7 +50,7 @@ description: Use when choosing monitoring and telemetry, the resilience and disa
 ## Residency relevance
 | Country | stored | processed | logged | backup-or-dr | support-access | Notes and open questions |
 |---|---|---|---|---|---|---|
-| uae | F-AZ-293 | F-AZ-293 | unknown | F-AZ-293 | unknown | Record covers Azure Monitor Logs only; Dataverse DR open. Facets set by D-F7-01. |
+| uae | F-AZ-293 | F-AZ-293 | unknown | F-AZ-293 | unknown | F-AZ-293 holds only with workspace replication on and a UAE secondary (Qatar Central is possible); it covers Azure Monitor Logs only; Dataverse DR open. Facets set by D-F7-01. |
 | ksa | unknown | unknown | unknown | unknown | unknown | Workspace replication for KSA open. |
 
 ## Scenario seeds

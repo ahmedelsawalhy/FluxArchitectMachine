@@ -10,7 +10,7 @@ Status of `docs/residency-baseline.md` and the register behind it, at the M1 clo
 | Residency records | 24 (16 verified, 8 unverified), from 18 distinct pages |
 | Distinct source pages | 313 |
 | Baseline items | 31 (Power Platform and Dynamics 365, Microsoft 365, Azure) |
-| UAE facet cells with a verified value | 14 of 155 |
+| UAE facet cells with a verified value | 13 of 155 |
 | KSA facet cells with a verified value | 0 of 155 |
 
 Re-check load. Residency facts expire after 60 days (the 24 records need 18 page fetches, one fetch re-checks every excerpt on a page); other volatile facts after 90 days, semi-stable after 180 and stable after 365. The next residency re-check is due 2027-02-07; the whole register is due for a first pass by 2027-03-09 (volatile). Each re-check is one scripted fetch per page plus one support-check read; the M2 pilot should measure its cost before the cadence is promised in a released skill.
@@ -38,7 +38,7 @@ Each side is a separate register fact; none is ruled on. A skill that needs the 
 | Lifecycle Services data | Product availability page: the administration portal stores certain data in the United States | Finance and operations geographies page lists a UAE Lifecycle Services geography | F-PP-359 (unverified), F-PP-316 (verified) |
 | Purview Data Map status | Inventory read it as retiring | Register: new accounts stop and the capability stays in maintenance mode to 2027-11-12 | F-AZ-057 (unverified); inventory entry carries the status as unverified |
 
-One finding that is not a contradiction but changes an answer: Business Central lists Saudi Arabia as available with Azure geography UAE (F-PP-327), so Business Central data for a KSA tenant is stored in the UAE and leaves Saudi Arabia.
+One finding that is not a contradiction but changes an answer: Business Central lists Saudi Arabia as available with Azure geography UAE (F-PP-327), so, as an inference not backed by a residency record, Business Central data for a KSA tenant would be held in the UAE and so leave Saudi Arabia.
 
 ## How the baseline is protected
 

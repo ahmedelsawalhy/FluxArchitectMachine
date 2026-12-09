@@ -36,7 +36,7 @@ item must validate against the schema. `facts/examples/` holds teaching records;
 | volatile | 90 days | Limits, list prices, preview features |
 | residency | 60 days | Every residency fact |
 
-ROADMAP 2.3 gives volatile as 60 to 90 days; the vocabulary fixes 90. A fact past `recheck_by` is **expired**. Day to day
+ROADMAP 2.3 gives volatile as 60 to 90 days; the vocabulary fixes 90 (residency records: 60). A fact past `recheck_by` is **expired**. Day to day
 the linter warns and the render adds `re-check due`. At release an expired fact fails the build. Residency facts are also
 re-checked whenever a skill run relies on them (the capability switch). Re-checks group by URL: one fetch checks every
 excerpt on that page.

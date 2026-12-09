@@ -59,7 +59,7 @@ description: Use when designing a Copilot Studio agent for a UAE or KSA solution
 ## Residency relevance
 |Country|stored|processed|logged|backup-or-dr|support-access|Notes and open questions|
 |---|---|---|---|---|---|---|
-|uae|F-PP-031; F-PP-137; F-PP-141|unknown|unknown|unknown|unknown|F-PP-031 Copilot Studio; F-PP-137 and F-PP-141 Microsoft 365 Copilot; F-PP-166 is an October 2025 announcement of in-country Copilot processing, not a confirmed live service, so processing is unknown. Copilot Studio processing open. D-F7-01 expected to scope stored, processed, logged|
+|uae|F-PP-031; F-PP-137; F-PP-141|unknown|unknown|unknown|unknown|F-PP-031 Copilot Studio (UAE Dataverse region, standard or Copilot harness); F-PP-137 (tenant in the UAE) and F-PP-141 (Multi-Geo with PDL set to the UAE) Microsoft 365 Copilot; F-PP-166 is an October 2025 announcement of in-country Copilot processing, not a confirmed live service, so processing is unknown. Copilot Studio processing open. D-F7-01 expected to scope stored, processed, logged|
 |ksa|unknown|unknown|unknown|unknown|unknown|F-PP-213 lists Saudi Arabia as a region column for Copilot Studio standard harness models and gives no residency value; no record gives a Saudi Arabia value for agents or Copilot; open|
 
 ## Scenario seeds

@@ -132,7 +132,7 @@ class Totals(BaselineCase):
     def test_totals_count_cells_records_and_page_fetches(self):
         text = baseline.build(self.src)
         self.assertIn("- Items: 2.", text)
-        self.assertIn("- Verified residency records used: 1.", text)
+        self.assertIn("- Verified residency records matched to an item: 1 (", text)
         self.assertIn("- UAE: 2 of 10 facet cells have a verified value; 8 are open.", text)
         self.assertIn("- KSA: 0 of 10 facet cells have a verified value; 10 are open.", text)
         self.assertIn("need 1 page fetches", text)

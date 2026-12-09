@@ -69,7 +69,7 @@ milestones:
       coherence: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "register rule L18, per-decision reference rule, budget re-baseline (F-015), vocabulary and tracker fixes"}
     token_budget: {haiku: 150000, sonnet: 1300000, opus: 600000}
     token_actual: {haiku: null, sonnet: 1000000, opus: 1488000, basis: "partial and approximate (agent-reported totals): Opus is gate I 225k, gate R 269k and the trial 994k (approved separately); the P gate Opus spend was not recorded. Sonnet counts the fix, trial and orchestration agents only, not the T1, T4 or lint-batch agents or the main thread, so the 25% stop rule cannot be checked for Sonnet; reviews alone stayed inside the 600k Opus budget until the trial."}
-    open_findings: []   # F-008 to F-016 are assigned to later milestones
+    open_findings: []   # F-008 to F-021 are assigned to later milestones
     note: "Trial scope decided by the owner 2026-12-09: two scenarios (TR-01, TR-03) on Opus, about 520k Opus tokens on top of the 600k review budget; TR-02 dropped. Tooling release tag: tools-vX.Y.Z; library snapshot tags: vX.Y.Z. Merged to main, pushed and tagged tools-v0.1.0 on 2026-12-09 with the owner's approval; the repository then moved to the owner's GitHub account."
   - id: M1
     title: "Inventory, residency baseline, taxonomy lock and specs"
@@ -87,8 +87,8 @@ milestones:
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
     token_budget: {haiku: 150000, sonnet: 3200000, opus: 950000}
-    token_actual: {haiku: null, sonnet: null, opus: 703000, basis: "Opus is the sum of reviewer agent totals at gates P, D and I (gate I 298k) as reported; sub-agent Sonnet totals (research, support checks, 31 specs) were not summed and the main thread is excluded, so the Sonnet 25% stop rule is not checked here: the M1 total is well over the 3,200k plan and is reported to the owner at closeout"}
-    open_findings: []
+    token_actual: {haiku: 0, sonnet: 4500000, opus: 1290000, basis: "lower bounds: sums of the totals each sub-agent reported at completion (Sonnet: inventory, residency batches, support checks, availability citations, 31 specs; Opus: T0 calibration 197k and gates P, D, I, R and coherence), main thread excluded. Both tiers are past the 25% stop line (Sonnet 4,000k, Opus 1,188k); see F-017"}
+    open_findings: [F-017]
     note: "Produces the spec stage of every skill (M1.4). Plan: docs/plans/m1-inventory-baseline-specs.md (v2, gate P applied)."
   - id: M2
     title: "Pilot: F5, F7, P5, A3, the S3 flow, and the bridge"
@@ -260,8 +260,13 @@ open_findings:
   - {id: F-012, milestone: M2, gate: I, source: "M0b spike", summary: "Spike questions S1 and the rest of S2 need a real unattended dispatch (M2.6); S7 needs the pilot skills and the first register (M2).", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
   - {id: F-013, milestone: M0b, gate: I, source: "M0b hygiene hardening", summary: "Early branch commits contain text the stricter scrub now flags (a renamed manifest field). Rebuild the branch history before the merge so that scripts/scrub-check.sh --added main..HEAD is clean; the branch is local and unpushed.", severity: major, status: done, owner: "main thread", evidence: "", resolution: "History rebuilt into four task commits on 2026-12-09; scrub-check --added and --history over main..HEAD and the tree are clean."}
   - {id: F-014, milestone: M2, gate: I, source: "M0b gate I", summary: "The public main still holds KB folder, role and tool names at its tip and an absolute local path in earlier commits. The M0b merge removes them from the tip; history stays as the owner decided on 2026-12-09. Revisit only if the owner changes that decision.", severity: minor, status: not-started, owner: "library owner", evidence: ""}
-  - {id: F-015, milestone: M1, gate: P, source: "M0b trial and gate R", summary: "Test runs and grading cost more than budgeted with a general-purpose agent per run (about 80k fixed overhead). M1 T0 (2026-12-09): the Read-only agent type grades within one point of the trial (20k alone, 11k batched) and is accepted for grading; as a runner it is unreliable (1 of 6 summarised the task) and answers must be copied into files by the main thread, so the runner is decided at the M2 pilot. Section 2a grading rises about 70%; spec/budget.md 2b has the figures. Owner option: an API key for a direct script.", severity: major, status: in-progress, owner: "library owner", evidence: "spec/budget.md section 2b; tests/results/m0b/summary.md"}
-  - {id: F-016, milestone: M1, gate: D, source: "M0b trial and gate R", summary: "The trial scenarios scored at the ceiling (21 of 24 grades at 11 or 12 of 12) with and without the pack, so they cannot show a gain. Write the M1.4 scenarios with discriminating conditions (a trap in the facts, a conflict, a missing fact that tempts invention) and list the unsourced claims for the grader.", severity: major, status: open, owner: "library maintainer", evidence: "tests/results/m0b/summary.md. M1 delivered 87 seeds across 31 specs with named conditions; gate I found 52 of 87 name only the shape of the answer and two pilot seeds too easy (fixed). Closes at M2 when the pilot seeds are run with and without the skill."}
+  - {id: F-015, milestone: M2, gate: P, source: "M0b trial and gate R", summary: "Test runs and grading cost more than budgeted with a general-purpose agent per run (about 80k fixed overhead). M1 T0 (2026-12-09): the Read-only agent type grades within one point of the trial (20k alone, 11k batched) and is accepted for grading; as a runner it is unreliable (1 of 6 summarised the task) and answers must be copied into files by the main thread, so the runner is decided at the M2 pilot. Section 2a grading rises about 70%; spec/budget.md 2b has the figures. Owner option: an API key for a direct script.", severity: major, status: in-progress, owner: "library owner", evidence: "spec/budget.md section 2b; tests/results/m0b/summary.md"}
+  - {id: F-016, milestone: M2, gate: D, source: "M0b trial and gate R", summary: "The trial scenarios scored at the ceiling (21 of 24 grades at 11 or 12 of 12) with and without the pack, so they cannot show a gain. Write the M1.4 scenarios with discriminating conditions (a trap in the facts, a conflict, a missing fact that tempts invention) and list the unsourced claims for the grader.", severity: major, status: in-progress, owner: "library maintainer", evidence: "tests/results/m0b/summary.md. M1 delivered 87 seeds across 31 specs with named conditions; gate I found 51 of 87 name only the shape of the answer and two pilot seeds too easy (fixed). Closes at M2 when the pilot seeds are run with and without the skill."}
+  - {id: F-017, milestone: M1, gate: R, source: "M1 coherence review", summary: "M1 passed the 25% stop line in both tiers (Sonnet about 4.5M against 3,200k, Opus about 1,290k against 950k, lower bounds) and continued without a re-plan or the owner's acknowledgement. Owner to acknowledge and decide whether to re-baseline M2 to M6 on the measured M1 cost.", severity: major, status: not-started, owner: "owner", evidence: "docs/m1/open-questions.md section 3b"}
+  - {id: F-018, milestone: M2, gate: P, source: "M1 coherence review", summary: "M2 pilots need upstream records from skills built later (P5 needs D-P1-03, D-P6-02, D-P6-03; F7 needs D-F6-01). Decide at the M2 plan gate: supply them as scenario input fixtures and state which S3 steps the M2 run covers.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-019, milestone: M2, gate: P, source: "M1 coherence review", summary: "Service card lists disagree: A3's spec loads seven cards (limit three per decision, rule L12), A5 and A7 also exceed it, card names differ between specs and inventory/matrix, and several services have no card. Keep one card list, cite it from the specs, add a per-decision loading rule, and decide whether A3's cards are built at M2.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
+  - {id: F-020, milestone: M2, gate: D, source: "M1 coherence review and docs/m1/open-questions.md section 2", summary: "Decision feeds that point to earlier skills, inputs read before they are decided, and gaps (data-flow mapping, support-access facet). Define Feeds as informs plus loop-back, fix the real order breaches, and give each gap an owner at the entry of the milestone that drafts the skill.", severity: major, status: not-started, owner: "library maintainer", evidence: "docs/m1/open-questions.md section 2"}
+  - {id: F-021, milestone: M2, gate: I, source: "M1 gate I and gate R minors", summary: "Tooling and baseline minors: confirm_facts leaves no second-check trace and skips the excerpt length rule; merge trusts the batch check block; missing rollback tests; support sheet shows first excerpt occurrence only; support verdicts carry no reviewer field; baseline writes `open` where the vocabulary says `unknown`; specs.py hard-codes the facet list; SP07 forbids a fact ID on a seed so seed traps are not traceable.", severity: minor, status: not-started, owner: "library maintainer", evidence: "docs/m1/open-questions.md section 5"}
 
 # Risks carried by the plan (ROADMAP 4.3). Item shape: {id, summary, measured_in, trigger, response, status}.
 
@@ -283,11 +288,11 @@ owner_decisions:
   - {id: OD8, decision: "Public history stays as it is; the hygiene check must stop absolute local paths and KB identifiers reaching it again.", date: "2026-12-09", status: received, note: "Implemented in M0b T0 and hardened at gate I."}
   - {id: OD9, decision: "M0b trial: two scenarios (TR-01, TR-03) on Opus, then widened by the owner to one TR-03 run per condition with batched grading after the first six runs cost 530k tokens (about 80k fixed overhead per spawned agent). Total about 994k Opus. Gate R then found the per-spawn overhead breaks the M2 budget (F-015).", date: "2026-12-09", status: received, note: "Result in tests/results/m0b/summary.md."}
 
-# Context packs C1 and C2 follow the same pipeline, but the stage ID pattern in the vocabulary covers skills only (F, P, A, X, S).
-# Their stage IDs are not defined until the vocabulary adds them; status is tracked here at pack level.
+# Context packs C1 and C2 follow the same pipeline; the vocabulary stage ID pattern now covers them (F-003 closed).
+# Status is tracked here at pack level until their stages are built (M3).
 context_packs:
-  - {id: C1, slug: uae-context, built_in: M3, status: not-started, evidence: ""}
-  - {id: C2, slug: ksa-context, built_in: M3, status: not-started, evidence: ""}
+  - {id: C1, slug: uae-context, built_in: M3, status: not-started, evidence: "spec in review: spec/skills/C1-uae-regulatory-residency-context.md"}
+  - {id: C2, slug: ksa-context, built_in: M3, status: not-started, evidence: "spec in review: spec/skills/C2-ksa-regulatory-residency-context.md"}
 
 # Per-skill pipeline (ROADMAP 4.1). Stage ID: <milestone>.<skill>.<stage>, the milestone being the one that builds the skill.
 # owner_model: sonnet | opus | haiku+sonnet (haiku for excerpt-presence and link checks, sonnet for whether a source supports a claim)
@@ -300,7 +305,7 @@ skills:
     built_in: M3
     residency_check_required: false
     stages:
-      - {id: M3.F1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F1.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M3.F1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -312,7 +317,7 @@ skills:
     built_in: M3
     residency_check_required: false
     stages:
-      - {id: M3.F2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F2.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M3.F2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -324,7 +329,7 @@ skills:
     built_in: M3
     residency_check_required: false
     stages:
-      - {id: M3.F3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F3.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M3.F3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F3.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -336,7 +341,7 @@ skills:
     built_in: M3
     residency_check_required: false
     stages:
-      - {id: M3.F4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F4.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M3.F4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -348,7 +353,7 @@ skills:
     built_in: M2
     residency_check_required: false
     stages:
-      - {id: M2.F5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.F5.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M2.F5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M2.F5.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M2.F5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -360,7 +365,7 @@ skills:
     built_in: M3
     residency_check_required: false
     stages:
-      - {id: M3.F6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M3.F6.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M3.F6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M3.F6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -372,7 +377,7 @@ skills:
     built_in: M2
     residency_check_required: false
     stages:
-      - {id: M2.F7.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.F7.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M2.F7.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M2.F7.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
       - {id: M2.F7.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -384,7 +389,7 @@ skills:
     built_in: M4
     residency_check_required: true
     stages:
-      - {id: M4.P1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P1.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M4.P1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P1.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
       - {id: M4.P1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -396,7 +401,7 @@ skills:
     built_in: M4
     residency_check_required: true
     stages:
-      - {id: M4.P2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P2.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M4.P2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -408,7 +413,7 @@ skills:
     built_in: M4
     residency_check_required: true
     stages:
-      - {id: M4.P3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P3.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M4.P3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P3.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -420,7 +425,7 @@ skills:
     built_in: M4
     residency_check_required: true
     stages:
-      - {id: M4.P4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P4.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M4.P4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -432,7 +437,7 @@ skills:
     built_in: M2
     residency_check_required: true
     stages:
-      - {id: M2.P5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.P5.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M2.P5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M2.P5.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
       - {id: M2.P5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -444,7 +449,7 @@ skills:
     built_in: M4
     residency_check_required: true
     stages:
-      - {id: M4.P6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M4.P6.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M4.P6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M4.P6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -456,7 +461,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A1.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -468,7 +473,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A2.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -480,7 +485,7 @@ skills:
     built_in: M2
     residency_check_required: true
     stages:
-      - {id: M2.A3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.A3.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M2.A3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M2.A3.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M2.A3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -492,7 +497,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A4.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -504,7 +509,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A5.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A5.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
       - {id: M5.A5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -516,7 +521,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A6.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -528,7 +533,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A7.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A7.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A7.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A7.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A7.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -540,7 +545,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A8.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A8.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A8.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A8.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A8.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -552,7 +557,7 @@ skills:
     built_in: M5
     residency_check_required: true
     stages:
-      - {id: M5.A9.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M5.A9.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M5.A9.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A9.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M5.A9.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -564,7 +569,7 @@ skills:
     built_in: M6
     residency_check_required: true
     stages:
-      - {id: M6.X1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.X1.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M6.X1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.X1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.X1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -576,7 +581,7 @@ skills:
     built_in: M6
     residency_check_required: false
     stages:
-      - {id: M6.S1.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S1.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M6.S1.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S1.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S1.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -588,7 +593,7 @@ skills:
     built_in: M6
     residency_check_required: false
     stages:
-      - {id: M6.S2.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S2.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M6.S2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -601,7 +606,7 @@ skills:
     finalised_in: M6
     residency_check_required: true
     stages:
-      - {id: M2.S3.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2.S3.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M2.S3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M2.S3.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
       - {id: M2.S3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -619,7 +624,7 @@ skills:
     built_in: M6
     residency_check_required: false
     stages:
-      - {id: M6.S4.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S4.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M6.S4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -631,7 +636,7 @@ skills:
     built_in: M6
     residency_check_required: true
     stages:
-      - {id: M6.S5.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S5.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M6.S5.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S5.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S5.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
@@ -643,7 +648,7 @@ skills:
     built_in: M6
     residency_check_required: false
     stages:
-      - {id: M6.S6.spec, stage: spec, status: not-started, evidence: "", owner_model: sonnet, produced_in: M1.4}
+      - {id: M6.S6.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
       - {id: M6.S6.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S6.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
       - {id: M6.S6.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}

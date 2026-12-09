@@ -4,7 +4,7 @@ A library of decision skills and specialist agents for architects of Power Platf
 built for work in the UAE and KSA where data residency is strict. Skills help an agent decide how to build a solution,
 weighing benefit against effort, time and cost.
 
-Status: tooling built (milestone M0b); the library itself is not written yet. The plan is in [ROADMAP.md](ROADMAP.md) and the
+Status: tooling built (M0b); inventory, residency baseline, taxonomy lock and the 31 level-2 specs written (M1); the skills themselves are not written yet. The plan is in [ROADMAP.md](ROADMAP.md) and the
 tracker is `tracker.yml`. Research notes are in `docs/research/` (agent-reported from vendor documentation and not independently
 verified unless a file says so).
 
@@ -15,7 +15,9 @@ verified unless a file says so).
 | `spec/` | Specifications: skill format, facts register, decision catalogue, S3 flow, test method, lint rules, budget, KB bridge design |
 | `spec/skeleton/` | A specimen skill that shows the format |
 | `common/`, `skills/`, `references/`, `facts/` | Library source (shared rules, skills, service cards, the facts register) |
-| `tools/library/` | The render build (`render.py`), the linter (`lint/`, one module per rule L01 to L18) and the research commands (`research.py`) |
+| `tools/library/` | The render build (`render.py`), the linter (`lint/`, one module per rule L01 to L18), the research commands (`research.py`), the residency baseline generator (`baseline.py`) and the spec checker (`specs.py`) |
+| `inventory/` | Names inventory (`names.yml`) and the baseline items (`baseline-items.yml`) |
+| `docs/m1/` | M1 outputs: taxonomy lock, baseline findings, open questions for the owner, spec digest |
 | `tools/tests/` | Unit and integration tests |
 | `plugin/plugin.json` | Plugin manifest template, copied into `dist/` by the render |
 | `scripts/` | Hygiene check (`scrub-check.sh`), git hooks, installers, a tool runner |
@@ -50,6 +52,10 @@ python -m tools.library.cli fetch URL                   # raw page text, cached 
 python -m tools.library.cli verify-excerpts BATCH.yml   # prove each excerpt is on its page (writes `check` into the batch)
 python -m tools.library.cli support-sheet BATCH.yml     # claim and excerpt lines for the separate support check
 python -m tools.library.cli merge-facts BATCH.yml --support SUPPORT.yml   # assign IDs, set status, append to facts/<area>.yml
+python -m tools.library.cli support-sheet BATCH.yml --context 700   # add the page text around each excerpt, for the support check
+python -m tools.library.cli confirm-facts SUPPORT.yml   # upgrade unverified register facts after a later support check
+python -m tools.library.cli baseline [--check]   # write docs/residency-baseline.md from the register; --check fails if it differs
+python -m tools.library.cli specs [--complete]   # check the level-2 specs in spec/skills (SP01 to SP10); --complete also requires every skill
 ```
 
 A fact is `verified` only when the excerpt was found in the raw page text and a separate reviewer said the excerpt supports the claim; anything else is

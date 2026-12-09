@@ -166,7 +166,7 @@ def build(root: Path) -> str:
         "## Totals",
         "",
         f"- Items: {len(items)}.",
-        f"- Verified residency records used: {len(unique)}.",
+        f"- Verified residency records matched to an item: {len(unique)} (a record that gives no facet a value still appears in the list of records below).",
         *[f"- {c.upper()}: {total_cells[c] - open_cells[c]} of {total_cells[c]} facet cells have a verified value; {open_cells[c]} are open." for c in COUNTRIES],
         f"- Re-check load: residency facts expire after 60 days; the {len(unique)} verified records here need {len(pages)} page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: {earliest}.",
     ]

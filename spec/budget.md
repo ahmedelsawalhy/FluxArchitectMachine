@@ -53,6 +53,8 @@ decision-rule drafting (A-4). "Stop at" is 125% of the budget: at 25% over in an
 | M9 | ongoing | set per release | | set per release | | per patch release | 0 | per release | |
 | **Derived total (M2 to M6)** | 29 skills | **9,600k** | | **960k** | | 3,750k | 360k | **4,110k** | |
 
+M1 actual (lower bound, sub-agent totals at completion, main thread excluded): Sonnet about 4,500k against 3,200k (stop line 4,000k); Opus about 1,290k against 950k (stop line 1,188k); Haiku none. Both stop lines were passed without a re-plan (finding F-017). Treat the M2 to M6 rows as unvalidated until the owner decides whether to re-baseline them on this measured cost; the largest Sonnet items were the residency batches (about 1.6M), the inventory (about 1.0M) and the 31 specs (about 1.2M, including stalled and re-run agents).
+
 Comparison with ROADMAP 4.2 ("order of 9M Sonnet and 7.5M Opus"): Sonnet is 8.7M for the 29 skills (29 x 300k); A-5 brings it to 9.0M and A-6 to 9.6M. Opus reviews are
 50 x 150k = 7.5M, the same figure as ROADMAP 4.2; with M0's own drafting (600k) and A-4 (360k) the Opus total is about 8.5M. Haiku adds about 1.1M including M0.
 

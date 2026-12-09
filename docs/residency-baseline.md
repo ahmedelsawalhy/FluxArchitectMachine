@@ -41,7 +41,7 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 ## Totals
 
 - Items: 31.
-- Verified residency records used: 16.
+- Verified residency records matched to an item: 16 (a record that gives no facet a value still appears in the list of records below).
 - UAE: 13 of 155 facet cells have a verified value; 142 are open.
 - KSA: 0 of 155 facet cells have a verified value; 155 are open.
 - Re-check load: residency facts expire after 60 days; the 16 verified records here need 13 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.

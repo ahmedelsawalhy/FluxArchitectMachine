@@ -1,7 +1,7 @@
 # PP + Azure architecture skills library: vision and roadmap (v3, draft for owner approval)
 
 Status: reviewed twice by Opus (design and plan gate, rounds 1 and 2; round 2: approve with changes, applied here). Approved by the
-owner on 2026-12-08; M0 Design is under way. This repository is public: no client or engagement names, local paths or internal tool
+owner on 2026-12-08; M0 and M0b are closed and M1 (inventory, baseline, specs) is in review. This repository is public: no client or engagement names, local paths or internal tool
 details are tracked here.
 Standing instructions are in section 1 and are checked at every gate. Evidence is in `audit/` and `research/`
 (scratchpad copies; they move into the repository at M0).
@@ -296,3 +296,5 @@ Owner decisions (all received 2026-12-06):
 4. Order: M0a is not first; build it right (see M0a). M0 Design starts first.
 5. Scenario tasks: anonymised real tasks may be used (client names and identifying details removed before use).
 6. Repository: FluxArchitectMachine, public, on the owner's GitHub (owner decision 2026-12-08). Concrete KB details stay local and untracked.
+
+Later owner decisions (OD7 grading cost, OD8 scrub rule, OD9 reduced trial) are recorded with their dates in `tracker.yml` (`owner_decisions`).
