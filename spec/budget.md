@@ -42,7 +42,7 @@ decision-rule drafting (A-4). "Stop at" is 125% of the budget: at 25% over in an
 | M0a | 0 | set at its P gate | | set at its P gate | | 600k | 0 | 600k | 750k |
 | M0 | 0 | see section 4 | | see section 4 | | 750k | 600k | 1,350k | 1,688k |
 | M0b | 0 | 1,300k | 1,625k | 150k | 188k | 600k | 0 | 600k (the trial, reduced by the owner, used 994k Opus on top: 8 runs and 2 batched grading passes) | 750k |
-| M1 | 0 (29 specs) | set at its P gate | | set at its P gate | | 600k | 0 | 600k | 750k |
+| M1 | 0 (31 specs) | 3,200k | 4,000k | 150k | 188k | 950k (plan `docs/plans/m1-inventory-baseline-specs.md`; includes 160k of calibration runs) | 0 | 950k | 1,188k |
 | M2 | 5 (F5, F7, P5, A3, S3) | 1,500k | 1,875k | 150k | 188k | 750k | 180k | 930k | 1,163k |
 | M3 | 5 (F1 to F4, F6) + C1, C2 | 2,100k | 2,625k | 210k | 263k | 750k | 0 | 750k | 938k |
 | M4 | 5 (P1 to P4, P6) | 1,500k | 1,875k | 150k | 188k | 750k | 60k | 810k | 1,013k |
@@ -93,23 +93,22 @@ allowance, and any full Opus re-grade triggered by the calibration rule, are not
 
 ### 2b. Spawn overhead and the test runner (measured at M0b.4 and M1)
 
-The trial measured a general-purpose agent at about 80k Opus tokens before it reads the task. At M1 the same trivial task ("reply OK",
-no tools) was measured on other agent types: a general-purpose agent on Sonnet about 54k; the documentation-guide type about 151k
-(it loads reference material); the minimal fetch-only type about 4.0k on Sonnet and about 4.2k on Opus. The overhead depends on the
-agent type's system prompt and tool list, not on the model. So scenario runs and grading use the minimal type with "use no tools"
-in the prompt, unless a run needs files or web access. One measurement each, not a series.
+The trial measured a general-purpose agent on Opus at about 80k tokens before it reads the task. At M1 the same trivial task ("reply OK", no tools) was
+measured on other agent types: general-purpose on Sonnet about 54k; the documentation-guide type about 151k (it loads reference material); the minimal fetch-only type about 4.0k on Sonnet and
+4.2k on Opus. The overhead depends mainly on the agent type's system prompt and tool list; for the general-purpose type it also differs by model (54k Sonnet, about 80k Opus). One measurement per
+type, not a series. So scenario runs and grading use the minimal type with "use no tools" in the prompt, unless a run needs files or web access.
 
 | Item | Section 2 or 2a figure | Estimate with the minimal runner |
 |---|---|---|
-| One grade (scenario, answer and rubric in, a short score out) | 6.5k | about 8.5k (the trial's 144.5k for 8 answers, less 80k general overhead, plus 4k, divided by 8) |
-| One scenario run (prompt, facts extract, pack or skill, answer) | inside the 300k build budget (A-8) | about 9k |
+| One grade (scenario, answer and rubric in, a short score out) | 6.5k | about 8.5k (the trial's 144.5k for 8 answers, less 80k, plus 4k, divided by 8) |
+| One scenario run (prompt, facts extract, skill or pack, answer) | inside the 300k build budget (A-8) | 9k to 19k (4k start-up, 5k to 8k of input, 2k to 4k of answer, the larger with a loaded skill) |
 | Grading per skill (15 answers) | 98k, with re-test 122k | about 130k, with re-test 160k |
 
-Grading in section 2a rises by about 30% (Sonnet 3.9M to about 5.1M, Opus 1.3M to about 1.7M); runs stay inside A-8. These are estimates
-until the M1 calibration (plan task T0) shows the minimal runner answers a scenario without fetching or changing the answer, and the
-M2 pilot measures real runs. If the calibration fails, the earlier warning stands: a general-purpose spawn per run would cost about
-1.35M per skill and the test method would have to change. The owner's 2026-12-09 acceptance of the grading cost was given on the
-older figures; the new ones are higher by about a third, not by a multiple.
+Grading in section 2a rises by about 30% (Sonnet 3.9M to about 5.1M, Opus 1.3M to about 1.7M); runs, at 15 per skill and up to 19k, are up to about 285k per skill and may not fit inside A-8's 300k
+with the rest of the build, which M2 measures. These are estimates until M1 task T0 calibrates the minimal runner (no tool calls, grades within a point of the trial's grades, scores in the trial's range)
+and the M2 pilot measures real runs. If the calibration fails, the options are: (a) a script that calls the model API directly for runs and grades (needs an API key, the owner's decision); (b) a headless
+command-line run with a minimal prompt and no tools (measure its overhead first); (c) several runs in one spawn, which loses independence between runs. With a general-purpose spawn per run the cost would be about
+1.35M per skill. The owner's 2026-12-09 acceptance of the grading cost was given on the older figures; the new ones are higher by about a third, not by a multiple.
 
 ## 3. Load tokens
 

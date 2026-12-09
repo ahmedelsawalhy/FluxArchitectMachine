@@ -1,110 +1,124 @@
-# M1 Inventory, residency baseline, taxonomy lock and specs: work plan (v1, for the plan-gate review)
+# M1 Inventory, residency baseline, taxonomy lock and specs: work plan (v2, after the plan-gate review)
 
-Status: draft for gate P. Branch `claude/m1-plan` (rename to `claude/m1-specs` when work starts). Entry: M0b closed (merged 2026-12-09, tag
-`tools-v0.1.0`). The main thread (Sonnet 5.5) is the only agent that commits; sub-agents hand back files or text; a fresh Opus reviews each gate.
+Status: v2 applies gate P (changes requested: one blocker, ten major findings). Branch `claude/m1-plan` (renamed `claude/m1-specs` when work starts).
+Entry: M0b closed (merged 2026-12-09, tag `tools-v0.1.0`). The main thread (Sonnet 5.5) is the only agent that commits; sub-agents hand back
+files or text; a fresh Opus reviews each gate. The main thread records progress in `tracker.yml` after every task, so a lost context can resume.
 
-Spec: `ROADMAP.md` v3 section 4 (M1) and section 3 (catalogue); `spec/level2-spec-template.md`, `spec/decision-catalogue.md`,
-`spec/facts-schema.md`, `spec/vocabulary.yml`, `spec/budget.md` section 2b, `spec/test-method.md`, `tracker.yml` findings F-001, F-005, F-006,
-F-007, F-011, F-015, F-016.
+Spec: `ROADMAP.md` v3 sections 3 and 4 (M1); `spec/level2-spec-template.md`, `spec/decision-catalogue.md`, `spec/facts-schema.md`,
+`spec/vocabulary.yml`, `spec/budget.md` (section 2b), `spec/test-method.md`; tracker findings F-001, F-005, F-006, F-007, F-008, F-011, F-015, F-016.
 
 Global constraints:
-- **Public repository.** Only public Microsoft and official-issuer facts, with URL and date. No client or engagement names, local paths,
-  KB internals or customer data in tracked files, commit messages or PR text (`scripts/scrub-check.sh`, hooks on). Scenario seeds are anonymised.
-- **True, not plausible.** Every fact is a register record with a verbatim excerpt (25 words at most), URL, access date and source type.
-  Unknown stays `unknown` or `open`; nothing is filled from memory. A country with no region or service is recorded as what the source says.
-- **Cheap to load.** A level-2 spec is at most 900 words. Specs are working files; they are not loaded by the skills at run time.
-- Names come from `spec/vocabulary.yml`; a decision has exactly one owning skill (`spec/decision-catalogue.md`).
-- Test runs and grading use the minimal agent type measured at M1 (`spec/budget.md` A-16), after calibration (T0).
-- Token budget by tier (assumptions; stop and re-plan at 25% over): Sonnet 2,500k, Haiku 300k, Opus 800k (see the table below).
+- **Public repository.** Only public Microsoft and official-issuer facts, with URL and date. No client or engagement names, local paths, KB
+  internals or customer data in tracked files, messages or PR text (`scripts/scrub-check.sh`, hooks on). Scenario seeds are anonymised or synthetic.
+- **True, not plausible.** A fact is `verified` only when (1) its excerpt (25 words at most) is found, after whitespace and quote normalisation, in the **raw text** of the
+  page fetched by script on the access date, and (2) a separate reviewer confirms that the excerpt supports the claim. Anything else stays `unverified` and shows as `open`.
+  Unknown stays `unknown`; an empty region list is recorded only where the source says there are none. A page that is dynamic, login-gated, a PDF without text, or truncated
+  is `open` with the reason, never filled from memory. Announced, preview or restricted availability is recorded as that, never as available.
+  Two Microsoft sources that disagree: both are recorded, the more recently updated page is marked current, and the item is `open` until a reviewer settles it.
+- **Cheap to load.** A level-2 spec is at most about 900 words (an assumption taken from the template's size, re-measured at M2). Specs are working files, not loaded at run time.
+- Names come from `spec/vocabulary.yml`; a decision has exactly one owning skill. Test runs and grading use the minimal agent type (A-16) once T0 passes.
+- Raw page fetches run through the PowerShell tool (the Bash tool's sandbox blocks the network; checked 2026-12-09). Pages are cached in `docs/evidence-local/cache/` (gitignored).
+- Token budget by tier (assumptions; stop and re-plan at 25% over): Sonnet 3,200k, Haiku 150k, Opus 950k (table below).
+
+## Dependencies
+T0 → T1 → T2 → T4 (B0 first, then B1 to B6). T3 runs alongside T1 to T4 and ends with the light gate D. T5 needs T3's template and runs before T6.
+T6 needs gate D, T4 (residency cells) and T5. T7 follows T6. Nothing writes specs before gate D, nothing is `verified` before T1's verifier exists.
 
 ## Review Focus
-1. A baseline fact that the source does not say: every fact needs an excerpt; Haiku checks presence at the URL, Sonnet checks that it supports the claim on a 25% sample, Opus samples again (T2).
-2. A decision owned by two skills, by none, or moved without the catalogue changing first (T3, T4, spec checker).
-3. Scenario seeds that cannot separate a skill from an unaided model (trial finding, F-016): each seed names its discriminating condition (T4).
-4. A spec that is correct but unusable: inputs without a missing-input rule, sources without type, facts without volatility class (T4, spec checker).
-5. The minimal runner changing answers (bias from its fetch-oriented prompt) or fetching pages despite the instruction (T0).
-6. Residency facts that look complete but are only for one country, one facet, or an old product name (T2, coverage matrix shows gaps as `open`).
-7. Scope creep after the lock: a skill gaining decisions in M1.4 without a catalogue change (T3 lock, T5 checker).
+1. A baseline fact the source does not say: raw-text excerpt check on every fact, support check on every fact, Opus reads every `in-country` facet claim (T4).
+2. Page text that is shortened, truncated or summarised and then taken as verbatim or as "not listed" (T1, T4).
+3. A decision owned by two skills, by none, or moved without the catalogue changing first (T3, T5, T6).
+4. Scenario seeds that cannot separate a skill from an unaided model (F-016) or that the drafter wrote for itself (T3, T6).
+5. The minimal runner changing answers or fetching pages despite the instruction (T0).
+6. Residency facts complete for one country or facet only, or on an old product name; facts that expire before the M2 release (T4: re-check at M2 entry).
+7. Scope creep after the lock; short inventory names matching ordinary words in lint (T2, T3).
+8. A lost context in the middle of six parallel batches (progress recorded per task in the tracker).
 
 ## Tasks
 
 ### T0 Runner calibration (F-015)
-Run TR-01 once per condition on the minimal agent type (Opus, no tools) with the frozen prompts; grade each once with the same rubric and
-runner. Pass: zero tool calls, the required answer line present, scores inside the trial's range (with 95.8, without 88.9, spread 4 to 16).
-Record tokens. On a pass, A-16 and `spec/test-method.md` stand. On a fail, stop and take the options in `spec/budget.md` 2b to the owner.
-Cost: about 45k Opus.
+(a) Re-grade the six existing trial answers with the minimal agent type (Opus, no tools) and the frozen grader prompt: pass when five of six land within one rubric point of
+the trial's mean grade and no disqualifier decision differs. (b) Run TR-01 three times per condition on the minimal type with the frozen prompts and grade each once on the minimal
+type: pass when no tool call is made, the required answer line is present, and the means sit inside the trial's range. Changing runner and grader together is avoided by (a).
+Cost about 160k Opus. On a pass, A-16 stands. On a fail, take the options in `spec/budget.md` 2b to the owner before anything else runs.
 
-### T1 Names and status inventory (M1.1)
-Create `inventory/names.yml` (the path L08 reads): a list of `{name, kind, skill, status, source, accessed}` for every product, service,
-feature or model the catalogue names: the catalogue lines, `matrix.yml`, the planned service cards under `references/azure-services/`.
-`status` is `ga`, `preview`, `retired`, `renamed` or `unverified`; names only, no claims about behaviour. Back every verified status and every
-alias in `facts/aliases.yml` with a fact record in `facts/pp.yml` or `facts/az.yml` (status kind). Sonnet with web access; Haiku checks that each
-URL resolves and the name appears. Add `spec/inventory.schema.json` and make L08 fail a malformed inventory (today it only reports unreadable YAML).
-Output count and the list of names with no first-party source (open).
+### T1 Research tooling (tools-v0.2.0, part 1)
+`cli fetch <url>`: raw GET (generic user agent, 30 s timeout), HTML to text, normalised, cached by URL and date; reports status, length, and whether the text looks truncated
+or script-rendered (very short, `noscript` notices). `cli verify-excerpts <batch.yml>`: finds each excerpt in the cached raw text; a fact that fails is set to `unverified` with the
+reason. `cli merge-facts <batch.yml>`: validates against the schema, assigns IDs per area (continuing the register's numbers), rewrites `see_fact` links inside the batch, appends to
+`facts/<area>.yml`, refuses a duplicate subject-claim pair. Batches live in `docs/evidence-local/incoming/` (gitignored, never read by lint or render). Tests with fixtures
+built at run time, a mocked network, one failing and one passing case per behaviour.
 
-### T2 UAE and KSA residency baseline (M1.2), six batches in parallel
-Sonnet agents with web access write register records (`kind: residency`, volatility `residency`, per-facet `residency` blocks: stored, processed,
-logged, backup-or-dr, support-access, and the country) into `facts/pp.yml`, `facts/az.yml` and `facts/fnd.yml`, one batch per file region so agents never
-touch the same file (batch output files `facts/_incoming/<batch>.yml`, merged by the main thread with fresh IDs in one pass):
-- B1 Power Platform and Dataverse: environment geography per country, Managed Environments and tenant settings that move data, Copilot Studio data movement, Pages.
-- B2 Dynamics 365 modules and Microsoft 365: data location per module, Microsoft 365 Copilot and other AI features' processing location, tenant-level data location, Fabric and Power BI.
-- B3 Foundry and Azure OpenAI: deployment types and models by region for the UAE and KSA, what "regional", "data zone" and "global" mean for each.
-- B4 Azure services (every planned service card, about 45): region availability and zone support in the UAE and KSA regions; group by Microsoft's per-product pages.
-- B5 Sovereign or partner-operated offerings per country, national digital identity schemes, government cloud policy (issuer pages only; every item `official-issuer` or `microsoft`).
-- B6 Cross-check and gaps (runs after B1 to B5): re-reads the 20 most decision-critical facts, lists contradictions between batches and open items.
-Haiku fact check (excerpt present at the URL, link works); Sonnet checks support on a 25% sample (different agent from the researcher); Opus samples 10 facts at gate I.
-`tools/library/baseline.py` generates `docs/residency-baseline.md` from the register (rows items, columns country and facet, cells fact ID or `open`, totals,
-the number of 60-day re-checks), so values are written once (F-005). The file is generated, never edited by hand; a test fails if it drifts.
+### T2 Names and status inventory (M1.1)
+`inventory/names.yml`, a list of `{name, kind, skill, status, source, accessed, fact_id, match, residency_required}` for every product, service, feature or model in the catalogue
+lines, `matrix.yml` and the planned service cards (the card list comes from the matrix and the catalogue; the count is reported, not assumed). `status` is `ga`, `preview`,
+`retired`, `renamed` or `unverified`; names only. Every verified status and every alias in `facts/aliases.yml` has a status fact in the register (via T1). `match` is `phrase` or
+`case-sensitive-phrase` (required for names under nine letters or that are ordinary words, such as "Pages" or "Storage"). Change L08 (with tests): inventory names feed the
+canonical-name check only; the residency-fact requirement applies to entries with `residency_required: true`; add `spec/inventory.schema.json` and fail a malformed inventory.
+Sonnet researches with the fetch tool; Haiku checks name presence at the URL.
 
-### T3 Taxonomy lock (M1.3), then a light design gate
-Main thread drafts, with a recommendation each, in `docs/m1/taxonomy-lock.md`: the owner of Arabic and right-to-left support and localisation; of
-SharePoint or Microsoft 365 versus Dataverse for documents; of Microsoft 365 Copilot extensibility (declarative agents); of notification services
-(email, SMS, voice); the ROADMAP section 3 wording that conflicts with the decision catalogue (region per country to F7, edge and WAF to A1, design review split between
-F4 and S3); F-001 (placement of D-P6-02 and D-P6-03); F-006 (two-country pack size: a core cap or a residency-core extract); F-011 (inventory path, `depends_on` use);
-residency fact areas for the baseline. Apply the agreed edits to `ROADMAP.md` section 3, `spec/decision-catalogue.md` (one-owner check re-run),
-`spec/vocabulary.yml` and `matrix.yml` in one commit. Questions that need the owner (not a judgement of method) go to a list; the rest are decided and recorded.
-Gate D (light, Opus) reads the lock document and the catalogue diff before any spec is written.
+### T3 Taxonomy lock (M1.3) and light gate D, alongside T1 to T4
+The main thread drafts `docs/m1/taxonomy-lock.md` with a recommendation for each: owner of Arabic and right-to-left support and localisation; of SharePoint or Microsoft 365 versus
+Dataverse for documents; of Microsoft 365 Copilot extensibility (declarative agents); of notification services (email, SMS, voice); the ROADMAP section 3 wording that conflicts with
+the decision catalogue (region per country to F7, edge and WAF to A1, design review split between F4 and S3); F-001 (placement of D-P6-02 and D-P6-03); F-006 (two-country pack size);
+F-008 (whether the 1,200-word budget counts source or rendered words); the S3 flow and its 106,540-token ceiling if any decision moves; where sector overlays are specified; and the
+skill-ID list (add it to the vocabulary and read it in `catalogue.py` instead of the hard-coded pattern). It also changes the template and `spec/test-method.md` section 1 so that
+the spec holds **scenario seeds** only (one line: situation, decision under test, suggested tier, the kind of discriminating condition: a trap in the facts extract, a conflict,
+a missing fact that tempts invention), never expected answers; full scenarios (expected, must_state, grader notes, unsourced-claims list) are written later by an agent that is not the
+drafter (M2 onwards). Fact areas stay as the vocabulary has them (`pp` for Power Platform, Dynamics 365 and Microsoft 365, `az` for Azure and AI services, `ctx` for national schemes). Edits to `ROADMAP.md` section 3,
+the decision catalogue (one-owner check re-run), the vocabulary and `matrix.yml` go in one commit. Gate D (light, Opus) reads the lock document and the diff. Questions that need the owner go to
+`docs/m1/open-questions.md` with a recommendation each.
 
-### T4 Level-2 specs (M1.4), after the lock
-First extend `spec/level2-spec-template.md`: each scenario seed has a `discriminating condition` (a trap in the facts extract, a conflict, a missing fact that tempts invention)
-and a short `unsourced claims` list for the grader (trial findings 2 and 3). Then four Sonnet batches write `spec/skills/<ID>-<slug>.md`, in parallel,
-one agent per skill, all in the template: Foundations F1 to F7 and X1 (8), Power Platform P1 to P6 (6), Azure A1 to A9 (9), Delivery S1 to S6 (6), and the two
-context packs C1 and C2 (2) as specs of packs. Residency relevance cells come only from the register (T2); a cell with no verified fact says `unknown` and names the open question.
-Opus drafts the decision rules of P1, P5, A5, F7 and S3 later (M2 to M6), so their M1 specs list options and known rules only.
+### T4 UAE and KSA residency baseline (M1.2)
+Researchers (Sonnet, general-purpose, with the PowerShell tool) read pages through `cli fetch`, never through summarising tools, copy excerpts from the cached raw text, and write batch
+files (`kind: residency`, volatility `residency`, per-facet blocks: stored, processed, logged, backup-or-dr, support-access, per country). Records that the source gives per product are one record
+per product, country and facet-group; a record that cannot be stated from the page is not written. First **B0** (shared: Microsoft's geography and data-residency overview pages,
+the definitions of regional, data-zone and global processing, per-product residency pages), then in parallel: B1 Power Platform and Dataverse (environment geography per country,
+Managed Environments and tenant settings that move data, Copilot Studio data movement, Pages); B2a Dynamics 365 modules; B2b Microsoft 365 Copilot and other AI features' processing location,
+tenant-level data location, Fabric and Power BI; B3 Foundry and Azure OpenAI (deployment types and models by region for the UAE and KSA); B4 Azure services (the T2 service list: region
+availability and zone support in both countries, from Microsoft's per-product pages); B5 sovereign or partner-operated offerings per country and national digital identity schemes (issuer
+pages only; government cloud policy and regulator rules belong to C1 and C2 in M3). B6 cross-checks the answers to the seven items in ROADMAP M1.2 across batches and lists contradictions.
+Pipeline per batch: `verify-excerpts` (script), then a support check on **every** fact by minimal-type agents (claim and excerpt only, 25 per call, a different agent from the researcher),
+then `merge-facts`; Opus reads every `in-country` facet claim and a 10-fact sample of the rest at gate I. `tools/library/baseline.py` generates `docs/residency-baseline.md` from
+the register and the T2 list (rows: items; columns: country and facet; cells: fact ID or `open`; totals; the number of 60-day re-checks), so values are written once (F-005). A test
+fails if the file drifts from the register. Because residency facts expire after 60 days, the M2 entry re-checks them (recorded in the tracker).
 
-### T5 Spec checker (tooling, tag `tools-v0.2.0`)
-`python -m tools.library.cli specs`: sections present; every decision ID exists in the catalogue and has exactly one owner across all specs (and equals the catalogue's owner);
-at most three body placements; two or three scenario seeds, each with a discriminating condition, one needing a per-country residency verdict for skills in
-`residency_check_required`, one a benefit-against-cost trade-off; every fact to research has a volatility class from the vocabulary; no fact IDs assigned; at most 900 words;
-description at most 40 words and beginning "Use when". Exit codes as `lint`. Includes `baseline.py` (T2) and the L08 inventory check (T1).
-Tests build fixtures at run time, a failing and a passing case per rule. Its output goes to the gate reviewers.
+### T5 Spec checker (tools-v0.2.0, part 2): `cli specs`, separate from `lint`, built before T6
+Profiles `skill` and `pack` (C1 and C2: scope, issuers, item list, no decisions owned). Rules: sections present; every decision ID exists in the catalogue and has exactly one owner across
+all specs and equals the catalogue's owner; at most three body placements; two or three scenario seeds with the fields above, at least one needing a per-country residency verdict for skills in
+`residency_check_required` and one a benefit-against-cost trade-off; each fact to research has a volatility class from the vocabulary; fact IDs appear only in residency cells (and must exist
+in the register); description at most 40 words and beginning "Use when"; at most 900 words (a warning band as in L01). Exit codes as `lint`. Tests build fixtures at run time.
 
-### T6 Closeout
-Tracker (M1 status, evidence, actuals by tier, new findings), `spec/budget.md` M1 row, open-questions list for the owner (`docs/m1/open-questions.md`: items where the register says `open`, taxonomy
-choices needing the owner, anything the research could not reach), gates I, R and the coherence review, owner approval of the merge, tag `tools-v0.2.0` after R.
+### T6 Level-2 specs (M1.4), after gate D, T4 and T5
+Six Sonnet agents, each writing several specs in the template to `spec/skills/<ID>-<slug>.md`, so the 54k start-up cost of an agent is paid six times, not 31: Foundations and X1 (8), Power
+Platform (6), Azure A1 to A5 (5), Azure A6 to A9 (4), Delivery (6), context packs C1 and C2 (2). Residency cells are copied from the register or say `unknown` with the open question. The decision rules
+of P1, P5, A5, F7 and S3 are drafted by Opus later; their M1 specs list options and known rules. `cli specs` runs on every file before hand-back.
 
-## Gates and owner approvals
-P (this plan, now), D light (after T3), I (after T4 and T5: checker output, baseline sample, spec sample), R, coherence. The owner approves: this plan, the open-questions answers
-that change scope, the specs (by reading the open-questions list and the checker report; the 31 spec files are available, not required reading), and the merge.
+### T7 Closeout
+Tracker (statuses, evidence, actuals by tier, findings), `spec/budget.md` M1 row, `docs/m1/open-questions.md` and a one-page digest of all 31 specs (skill, decisions, open questions). Gates I, R, coherence.
+The owner approves: this plan, the open questions that change scope, the **five pilot specs** (F5, F7, P5, A3, S3; they gate M2) read in full, the digest for the rest (each remaining spec is re-confirmed
+at its milestone's entry, as the standard entry already requires), and the merge. Tag `tools-v0.2.0` after R.
 
 ## Budget (assumptions)
 | Task | Sonnet | Haiku | Opus |
 |---|---|---|---|
-| T0 calibration | 20k | | 45k |
-| T1 inventory | 150k | 50k | |
-| T2 baseline (6 batches at about 150k, merge 60k) | 960k | 200k | |
+| T0 calibration | 20k | | 160k |
+| T1 research tooling | 100k | | |
+| T2 inventory and L08 | 150k | 50k | |
 | T3 lock | 120k | | |
-| T4 specs (31 at about 33k) | 1,020k | | |
-| T5 checker and baseline generator | 130k | | |
-| Fix rounds | 100k | 50k | |
-| Gates P, D (light), I, R, coherence | | | 700k (P 150k, D 100k, I 150k, R 150k, coherence 150k) |
-| **Total** | **2,500k** | **300k** | **745k** (rounded 800k) |
+| T4 baseline: B0 to B6 (7 batches at about 150k), support checks, merge | 1,150k | 100k | 60k (in-country claims and sample) |
+| T5 spec checker | 80k | | |
+| T6 specs: 6 agents at 54k start plus 31 at about 30k | 1,250k | | |
+| Main thread (coordination, merges, fixes) | 330k | | |
+| Gates P, D (light), I, R plus coherence | | | 730k (P 205k, D 100k, I 225k, R and coherence 200k) |
+| **Total** | **3,200k** | **150k** | **950k** |
 
-Counts: T2 reports the number of residency facts in the register (the volume that sets the 60-day re-check load) and compares it with the roadmap's order of magnitude.
+T4 reports the number of residency facts in the register (this sets the 60-day re-check load) against the roadmap's order of magnitude.
 
 ## Exit checklist
-- [ ] Inventory complete; every catalogue name has an entry; no name without a first-party source unless listed as open.
-- [ ] Baseline coverage matrix generated; every cell a fact or `open`; fact count and re-check load reported; contradictions listed.
-- [ ] Taxonomy locked; catalogue one-owner check clean; ROADMAP section 3 and the vocabulary agree.
-- [ ] 31 specs pass the checker; open questions listed for the owner.
+- [ ] T0 passed or the owner has chosen another runner.
+- [ ] Inventory complete; every catalogue name has an entry; names without a first-party source listed as open.
+- [ ] Baseline matrix generated; every cell a verified fact or `open`; contradictions listed; fact count and re-check load reported.
+- [ ] Taxonomy locked; one-owner check clean; ROADMAP section 3, the vocabulary and the catalogue agree.
+- [ ] 31 specs pass `cli specs`; five pilot specs and the digest ready for the owner; open questions listed.
 - [ ] Gates P, D, I, R and the coherence review recorded; tokens within budget; F-015 and F-016 closed or carried with a reason.

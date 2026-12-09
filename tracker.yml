@@ -86,10 +86,10 @@ milestones:
       I: {status: not-started, verdict: null, date: null}
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
-    token_budget: {haiku: 300000, sonnet: 2500000, opus: 800000}
+    token_budget: {haiku: 150000, sonnet: 3200000, opus: 950000}
     token_actual: {haiku: null, sonnet: null, opus: null}
     open_findings: []
-    note: "Produces the spec stage of every skill (M1.4). Plan: docs/plans/m1-inventory-baseline-specs.md (v1, gate P pending)."
+    note: "Produces the spec stage of every skill (M1.4). Plan: docs/plans/m1-inventory-baseline-specs.md (v2, gate P applied)."
   - id: M2
     title: "Pilot: F5, F7, P5, A3, the S3 flow, and the bridge"
     size: L
