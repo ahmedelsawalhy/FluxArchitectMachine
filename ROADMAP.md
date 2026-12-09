@@ -297,4 +297,4 @@ Owner decisions (all received 2026-12-06):
 5. Scenario tasks: anonymised real tasks may be used (client names and identifying details removed before use).
 6. Repository: FluxArchitectMachine, public, on the owner's GitHub (owner decision 2026-12-08). Concrete KB details stay local and untracked.
 
-Later owner decisions (OD7 grading cost, OD8 scrub rule, OD9 reduced trial) are recorded with their dates in `tracker.yml` (`owner_decisions`).
+Later owner decisions (OD7 grading cost, OD8 scrub rule, OD9 reduced trial, OD10 re-baseline of M2 to M6) are recorded with their dates in `tracker.yml` (`owner_decisions`).

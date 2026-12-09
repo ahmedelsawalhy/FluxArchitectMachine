@@ -1,7 +1,7 @@
 # Token budget
 
-Status: **planning assumptions**, derived from ROADMAP 4.2. Every figure here is an estimate to be replaced by measurement at M2 (M2.7 and the
-pilot's actual spend). Nothing in this file is a measured result. Figures are tokens in thousands (k) or millions (M).
+Status: **planning assumptions**, derived from ROADMAP 4.2 and re-baselined on 2026-12-10 with the costs measured in M0b and M1 (section 2c). The M2 to M6
+figures are still estimates: the cost of drafting a skill has not been measured (no skill exists yet), and M2 measures it. Figures are tokens in thousands (k) or millions (M).
 
 Two different costs are tracked and never added together:
 
@@ -43,22 +43,24 @@ decision-rule drafting (A-4). "Stop at" is 125% of the budget: at 25% over in an
 | M0 | 0 | see section 4 | | see section 4 | | 750k | 600k | 1,350k | 1,688k |
 | M0b | 0 | 1,300k | 1,625k | 150k | 188k | 600k | 0 | 600k (the trial, reduced by the owner, used 994k Opus on top: 8 runs and 2 batched grading passes) | 750k |
 | M1 | 0 (31 specs) | 3,200k | 4,000k | 150k | 188k | 950k (plan `docs/plans/m1-inventory-baseline-specs.md`; includes 160k of calibration runs) | 0 | 950k | 1,188k |
-| M2 | 5 (F5, F7, P5, A3, S3) | 1,500k | 1,875k | 150k | 188k | 750k | 180k | 930k | 1,163k |
-| M3 | 5 (F1 to F4, F6) + C1, C2 | 2,100k | 2,625k | 210k | 263k | 750k | 0 | 750k | 938k |
-| M4 | 5 (P1 to P4, P6) | 1,500k | 1,875k | 150k | 188k | 750k | 60k | 810k | 1,013k |
-| M5 | 8 (A1, A2, A4 to A9) | 2,400k | 3,000k | 240k | 300k | 750k | 60k | 810k | 1,013k |
-| M6 | 6 (X1, S1, S2, S4 to S6) + S3 final | 2,100k | 2,625k | 210k | 263k | 750k | 60k | 810k | 1,013k |
+| M2 | 5 (F5, F7, P5, A3, S3) | 5,932k | 7,415k | 150k | 188k | 1,100k | 1,159k (drafting 180k, grading sample 280k, typical tasks 699k) | 2,259k | 2,824k |
+| M3 | 5 (F1 to F4, F6) + C1, C2 | 5,150k | 6,438k | 210k | 263k | 1,100k | 280k (grading sample) | 1,380k | 1,725k |
+| M4 | 5 (P1 to P4, P6) | 4,550k | 5,688k | 150k | 188k | 1,100k | 340k (drafting 60k, grading sample 280k) | 1,440k | 1,800k |
+| M5 | 8 (A1, A2, A4 to A9) | 7,280k | 9,100k | 240k | 300k | 1,100k | 508k (drafting 60k, grading sample 448k) | 1,608k | 2,010k |
+| M6 | 6 (X1, S1, S2, S4 to S6) + S3 final | 7,891k | 9,864k | 210k | 263k | 1,100k | 1,095k (drafting 60k, grading sample 336k, typical tasks 699k) | 2,195k | 2,744k |
 | M7 | 0 | set at its P gate | | set at its P gate | | 600k | 0 | 600k | 750k |
 | M8 | 0 | set at its P gate | | set at its P gate | | 600k | 0 | 600k | 750k |
 | M9 | ongoing | set per release | | set per release | | per patch release | 0 | per release | |
-| **Derived total (M2 to M6)** | 29 skills | **9,600k** | | **960k** | | 3,750k | 360k | **4,110k** | |
+| **Derived total (M2 to M6)** | 29 skills | **30,803k** | | **960k** | | 5,500k | 3,382k | **8,882k** | |
 
-M1 actual (lower bound, sub-agent totals at completion, main thread excluded): Sonnet about 4,500k against 3,200k (stop line 4,000k); Opus about 1,290k against 950k (stop line 1,188k); Haiku none. Both stop lines were passed without a re-plan (finding F-017). Treat the M2 to M6 rows as unvalidated until the owner decides whether to re-baseline them on this measured cost; the largest Sonnet items were the residency batches (about 1.6M), the inventory (about 1.0M) and the 31 specs (about 1.2M, including stalled and re-run agents).
+The M2 to M6 rows above were **re-baselined on 2026-12-10** (section 2c explains each figure). The earlier planning rows were Sonnet 1,500k, 2,100k, 1,500k, 2,400k and 2,100k (9,600k in total) and Opus 930k, 750k, 810k, 810k and 810k (4,110k in total); they counted 300k Sonnet per skill and 150k per review, and left runs, most grading and the typical-task runs out of the milestone figure.
+
+M1 actual (lower bound, sub-agent totals at completion, main thread excluded): Sonnet about 4,500k against 3,200k (stop line 4,000k); Opus about 1,290k against 950k (stop line 1,188k); Haiku none. Both stop lines were passed without a re-plan (finding F-017). The largest Sonnet items were the residency batches (about 1.6M), the inventory (about 1.0M) and the 31 specs (about 1.2M, including stalled and re-run agents).
 
 Comparison with ROADMAP 4.2 ("order of 9M Sonnet and 7.5M Opus"): Sonnet is 8.7M for the 29 skills (29 x 300k); A-5 brings it to 9.0M and A-6 to 9.6M. Opus reviews are
 50 x 150k = 7.5M, the same figure as ROADMAP 4.2; with M0's own drafting (600k) and A-4 (360k) the Opus total is about 8.5M. Haiku adds about 1.1M including M0.
 
-**Projected totals, all build work counted here** (planning assumptions, replaced by measurement at M2):
+**Projected totals of the earlier plan (superseded by section 2c; kept to show what changed).** The current M2 to M6 totals are 30.8M Sonnet and 8.9M Opus (section 2c).
 
 | Tier | Build (section 2) | Grading (section 2a) | S3 test runs (section 2a) | Total |
 |---|---|---|---|---|
@@ -123,6 +125,35 @@ together with drafting, which M2 re-baselines against real runs. The owner's 202
 the model API directly for runs and grades, reading and writing files itself (needs an API key, the owner's decision; it removes the start-up and copying cost); (b) a headless command-line run with
 a minimal prompt and no tools (the command is not installed here); (c) fewer answers per skill, which the owner decides. With a general-purpose spawn per run the cost would be about 1.35M per skill.
 M1 proceeds on the Read-only type for grading; M2 decides the runner after its pilot measures real runs.
+
+### 2c. Re-baseline of M2 to M6 (2026-12-10, finding F-017)
+
+**What was measured, and what was not.** M1 built no skills, so the cost of drafting a skill is still unmeasured. Three costs were measured and are used below: the cost of a review (M1), the cost of a grade and of a run (M1 T0, section 2b) and the M1 overrun pattern.
+
+| Input | Earlier figure | Re-baselined figure | Basis |
+|---|---|---|---|
+| Review, Opus | 150k (A-2) | **220k** | M1: Opus 1,290k less the 197k calibration runs, over five reviews (gates P, D, I, R and coherence) is about 219k. Gate I alone was 225k and gate R 269k. |
+| Draft, research and fact checks per skill, Sonnet | 300k (A-1) | **300k, unchanged** | Not measured. The M1 overrun came from fact batches that were re-checked and from spec agents that stalled and were re-run, not from drafting. M2 measures it (checkpoint below). |
+| Scenario runs per skill, Sonnet | inside the 300k (A-8) | **400k** | Section 2b: 350k to 450k for 15 runs with main-thread copying and about 17% repeats. They do not fit inside the 300k. |
+| Grading per skill | 122k Sonnet, 33k Opus (A-9) | **210k Sonnet, 56k Opus** | Section 2b: 11.2k a grade batched, 15 answers, plus the 25% re-test; Opus grades a 25% sample. |
+| Typical tasks, each scoring round (M2 and M6) | grades only: 234k Sonnet, 176k Opus | **1,195k Sonnet, 699k Opus** | 54 answers at 11.2k a grade (36 Sonnet-tier, 9 of them also sampled by Opus, 18 Opus-tier), plus the 54 runs at about 22k each (assumption: half with a pack, half without, 5k copying). The earlier plan did not price the runs. |
+| S3 runs, M2 and M6 | 187k and 936k | unchanged | Run ceiling (section 3), assumption. |
+
+Per skill the Sonnet cost is therefore 300k + 400k + 210k = **910k** and the Opus grading sample is **56k**; Haiku stays at 10% of the draft figure (A-3). Each milestone is: skills x 910k, plus C1 and C2 (600k, M3), S3 final (300k, M6), S3 runs (M2, M6) and the typical-task round (M2, M6) for Sonnet; and five reviews x 220k, plus drafting (A-4), the grading sample and the typical-task round for Opus. Section 2 holds the results and the stop lines (125%).
+
+| Tier | M2 to M6 plan (earlier) | M2 to M6 plan (re-baselined) | Change |
+|---|---|---|---|
+| Sonnet | 9,600k build + 3,948k grading + 1,123k S3 runs = 14,671k | **30,803k** | about 2.1 times |
+| Opus | 4,110k build + 1,308k grading = 5,418k | **8,882k** | about 1.6 times |
+| Haiku | 960k | **960k** | unchanged; M1 used none |
+
+Spent so far, lower bounds from `tracker.yml`: M0 Sonnet 804k and Opus 1,260k; M0b Sonnet 1,000k and Opus 1,488k (994k of it the trial); M1 Sonnet about 4,500k and Opus about 1,290k. M7 and M8 are priced at their own P gates; their eight reviews at 220k each add about 1.8M Opus.
+
+**What drives the figure.** Runs and grading are 610k of the 910k per skill. Three options would cut it; each is the owner's decision and none is assumed above. They are not additive.
+(a) An API script that runs and grades by itself, reading and writing files, removes the start-up and copying cost. It needs an API key and a different set-up (F-015, owner question 5); the saving is not measured. (b) Fewer answers per skill: 9 instead of 15 (for example 3 runs in each of 2 conditions for 1.5 scenarios on average, instead of 2.5) would cut about 40% of runs and grading, about 244k a skill and about 7.1M Sonnet in all. (c) Accept the cost.
+Option (b) weakens the power to separate a skill from an unaided model (F-016) and needs the owner's say.
+
+**Checkpoint rule (added because the M1 stop line was missed).** (1) The main thread adds every sub-agent's reported total to `token_actual` in `tracker.yml` at the end of each batch, before starting the next, and compares each tier with its stop line. (2) At 100% of a tier's budget the main thread tells the owner in the next message; at 125% it stops and re-plans before any further agent runs. (3) M2 has a measuring stop: after the first two skills (F5 and P5) have been drafted, run and graded, the main thread reports the measured 300k, 400k and 210k and re-baselines M3 to M6 before continuing, whatever the variance. Any tier more than 25% from the estimate at that point changes the M2 to M6 plan, not only the M2 row.
 
 ## 3. Load tokens
 
