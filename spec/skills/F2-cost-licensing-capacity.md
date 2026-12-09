@@ -82,6 +82,5 @@ description: Use when choosing licence models, capacity entitlements, the cost b
 ## Open questions
 | Question | Owner | Blocks |
 |---|---|---|
-| D-F2-02, D-F2-04 read P2, P5, A6, A1 yet feed them | owner | Catalogue Feeds column |
 | Do billing or entitlements differ by region for UAE or KSA | research | D-F2-01 rules |
 | Azure pricing and Fabric capacity pages not in inventory | research | Sources |
