@@ -34,7 +34,8 @@ class CouldNotRun(Exception):
 def describe_error(exc: BaseException) -> str:
     """One line for a failure: the message alone for a LoadError or CouldNotRun (they already say what is wrong), else type and first line."""
     from .loaders import LoadError
+    from .research import FetchError, MergeError
     text = (str(exc).strip().splitlines() or [""])[0]
-    if isinstance(exc, (LoadError, CouldNotRun)):
+    if isinstance(exc, (LoadError, CouldNotRun, FetchError, MergeError)):
         return text
     return f"{type(exc).__name__}: {text}" if text else type(exc).__name__

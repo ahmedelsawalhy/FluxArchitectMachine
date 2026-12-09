@@ -15,7 +15,7 @@ verified unless a file says so).
 | `spec/` | Specifications: skill format, facts register, decision catalogue, S3 flow, test method, lint rules, budget, KB bridge design |
 | `spec/skeleton/` | A specimen skill that shows the format |
 | `common/`, `skills/`, `references/`, `facts/` | Library source (shared rules, skills, service cards, the facts register) |
-| `tools/library/` | The render build (`render.py`) and the linter (`lint/`, one module per rule L01 to L18) |
+| `tools/library/` | The render build (`render.py`), the linter (`lint/`, one module per rule L01 to L18) and the research commands (`research.py`) |
 | `tools/tests/` | Unit and integration tests |
 | `plugin/plugin.json` | Plugin manifest template, copied into `dist/` by the render |
 | `scripts/` | Hygiene check (`scrub-check.sh`), git hooks, installers, a tool runner |
@@ -42,6 +42,18 @@ bash scripts/run-tools.sh lint --rule L04      # one rule
 bash scripts/run-tools.sh render               # build dist/ from source (refuses uncommitted source unless --allow-dirty)
 python -m unittest discover -s tools/tests -t .   # tests (about 4 minutes); some need the local term list
 ```
+
+Research commands (adding facts to the register; they need network access, so run them where the shell allows it):
+
+```
+python -m tools.library.cli fetch URL                   # raw page text, cached per day under docs/evidence-local/cache
+python -m tools.library.cli verify-excerpts BATCH.yml   # prove each excerpt is on its page (writes `check` into the batch)
+python -m tools.library.cli support-sheet BATCH.yml     # claim and excerpt lines for the separate support check
+python -m tools.library.cli merge-facts BATCH.yml --support SUPPORT.yml   # assign IDs, set status, append to facts/<area>.yml
+```
+
+A fact is `verified` only when the excerpt was found in the raw page text and a separate reviewer said the excerpt supports the claim; anything else is
+merged as `unverified` with the reason in its note. Batches and the page cache are local files that Git ignores.
 
 Exit codes: 0 clean or warnings only, 1 at least one error, 2 the check could not run (a one-line reason on stderr).
 

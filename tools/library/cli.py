@@ -1,8 +1,14 @@
-"""Command line: render, lint, check.
+"""Command line: render, lint, check, and the research commands fetch, verify-excerpts, support-sheet, merge-facts.
 
     python -m tools.library.cli render [--tag vX.Y.Z] [--release] [--allow-dirty] [--root PATH] [--now ISO]
     python -m tools.library.cli lint   [--release] [--today YYYY-MM-DD] [--root PATH] [--rule L01 ...] [paths ...]
     python -m tools.library.cli check  [same options]   render, then lint
+
+    python -m tools.library.cli fetch URL [--refresh]                        raw page text, cached per day (docs/evidence-local/cache)
+    python -m tools.library.cli verify-excerpts BATCH.yml                    prove each excerpt is on its page; writes `check` into the batch
+    python -m tools.library.cli support-sheet BATCH.yml                      claim and excerpt lines for the support checker
+    python -m tools.library.cli merge-facts BATCH.yml [--support FILE.yml]   assign IDs and append to the register (all or nothing)
+    (research commands also take --root, --today YYYY-MM-DD and --cache DIR)
 
 `paths` (lint and check) limits the report to findings in those files or folders, given relative to the root; the rules still
 read the whole library, because most of them compare files with each other.
@@ -157,7 +163,76 @@ def cmd_check(args) -> int:
     return max(rc, rc_lint)
 
 
-def main(argv: list[str] | None = None) -> int:
+def _research_args(args) -> tuple[Path, str, Path]:
+    root = _root(args.root)
+    today = _parse_today(args.today) or date.today()
+    cache = Path(args.cache).resolve() if args.cache else root / "docs" / "evidence-local" / "cache"
+    return root, today.isoformat(), cache
+
+
+def _read_batch(path: str) -> list[dict]:
+    from .loaders import load_yaml_text, read_text
+    batch = Path(path)
+    if not batch.is_file():
+        raise UsageError(f"batch file {batch.name!r} does not exist")
+    data = load_yaml_text(read_text(batch))
+    if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
+        raise UsageError(f"{batch.name} must be a YAML list of fact records")
+    return data
+
+
+def _write_yaml(path: str, data) -> None:
+    import yaml
+    Path(path).write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=10000, default_flow_style=False), encoding="utf-8", newline="\n")
+
+
+def cmd_fetch(args) -> int:
+    from .research import fetch_page
+    _, today, cache = _research_args(args)
+    page = fetch_page(args.url, cache, today, opener=args.opener, refresh=args.refresh)
+    print(f"status {page.status}, {len(page.text)} characters, fetched {page.fetched}")
+    if page.warning:
+        print(f"warning: {page.warning}")
+    return 0
+
+
+def cmd_verify_excerpts(args) -> int:
+    from .research import verify_records
+    _, today, cache = _research_args(args)
+    records = _read_batch(args.batch)
+    checked = verify_records(records, cache, today, opener=args.opener)
+    _write_yaml(args.batch, checked)
+    failed = [r for r in checked if not r["check"]["excerpt_found"]]
+    for rec in failed:
+        print(f"not found: {rec.get('local_id', '?')}: {rec['check']['reason']}")
+    print(f"{len(failed)} of {len(checked)} excerpts not found")
+    return 1 if failed else 0
+
+
+def cmd_support_sheet(args) -> int:
+    from .research import support_sheet
+    sys.stdout.write(support_sheet(_read_batch(args.batch)))
+    return 0
+
+
+def cmd_merge_facts(args) -> int:
+    from .loaders import load_yaml_text, read_text
+    from .research import merge_records
+    root, today, _ = _research_args(args)
+    records = _read_batch(args.batch)
+    support = {}
+    if args.support:
+        support = load_yaml_text(read_text(Path(args.support)))
+        if not isinstance(support, dict):
+            raise UsageError("--support must be a YAML mapping of local ID to supports, does-not-support or unclear")
+    result = merge_records(root, records, {str(k): v for k, v in support.items()}, today)
+    for local, fact_id in result.ids.items():
+        print(f"{local} -> {fact_id}")
+    print(f"merged {len(result.ids)} facts into {', '.join(result.files)}: {result.verified} verified, {result.unverified} unverified")
+    return 0
+
+
+def main(argv: list[str] | None = None, opener=None) -> int:
     p = argparse.ArgumentParser(prog="library")
     sub = p.add_subparsers(dest="cmd", required=True)
     for name, fn in (("render", cmd_render), ("lint", cmd_lint), ("check", cmd_check)):
@@ -173,7 +248,20 @@ def main(argv: list[str] | None = None) -> int:
             sp.add_argument("--rule", action="append")
             sp.add_argument("paths", nargs="*")
         sp.set_defaults(fn=fn)
+    for name, fn, extra in (("fetch", cmd_fetch, "url"), ("verify-excerpts", cmd_verify_excerpts, "batch"),
+                            ("support-sheet", cmd_support_sheet, "batch"), ("merge-facts", cmd_merge_facts, "batch")):
+        sp = sub.add_parser(name)
+        sp.add_argument(extra)
+        sp.add_argument("--root")
+        sp.add_argument("--today")
+        sp.add_argument("--cache")
+        if name == "fetch":
+            sp.add_argument("--refresh", action="store_true")
+        if name == "merge-facts":
+            sp.add_argument("--support")
+        sp.set_defaults(fn=fn)
     args = p.parse_args(argv)
+    args.opener = opener
     try:
         return args.fn(args)
     except UsageError as exc:

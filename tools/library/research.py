@@ -1,0 +1,351 @@
+"""Research tooling for the facts register (M1): fetch a page as raw text, prove that an excerpt is on it, merge a batch of new facts.
+
+A fact is `verified` only when (1) its excerpt is found in the raw text of the page, fetched by script on the access date, and
+(2) a separate reviewer confirmed that the excerpt supports the claim (`spec/facts-schema.md`). A summarising fetch tool cannot give (1).
+
+Batch file: a YAML list of fact records written by a researcher. Each record is a register record without `id`, plus `local_id`
+(unique in the batch) and `area` (a vocabulary fact area). `verify_records` adds `check` (`excerpt_found`, `fetched`, `reason`);
+`merge_records` assigns IDs, decides the status and appends the records to `facts/<area>.yml`. A `see_fact` of the form `local:<id>`
+is rewritten to the assigned ID. Batches and the page cache live under `docs/evidence-local/`, which Git ignores and neither the
+linter nor the render build reads."""
+from __future__ import annotations
+
+import copy
+import hashlib
+import html.parser
+import json
+import re
+import unicodedata
+import urllib.request
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import urlparse
+
+import yaml
+
+from .factcheck import register_findings
+from .loaders import load_vocabulary, read_fact_files
+
+TIMEOUT = 30
+MAX_BYTES = 8 * 1024 * 1024
+MIN_EXCERPT_WORDS = 5
+USER_AGENT = "Mozilla/5.0 (compatible; library-research-fetch)"
+SUPPORT_VERDICTS = ("supports", "does-not-support", "unclear")
+SHORT_PAGE = 400
+SCRIPT_PAGE = 2000
+
+
+class FetchError(Exception):
+    """A page could not be fetched (network, scheme, size). One line, naming the host and the reason."""
+
+
+class MergeError(Exception):
+    """A batch cannot be merged. Nothing was written."""
+
+
+# ---------------------------------------------------------------- text
+
+_BLOCK = {"p", "div", "li", "tr", "br", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article", "table", "ul", "ol", "main", "header", "footer"}
+_CELL = {"td", "th"}
+_SKIP = {"script", "style", "noscript", "template"}
+_QUOTES = str.maketrans({"‘": "'", "’": "'", "‚": "'", "“": '"', "”": '"', "„": '"',
+                         "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-"})
+_INVISIBLE = dict.fromkeys(map(ord, "​‌‍⁠﻿­"))
+
+
+class _Text(html.parser.HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _SKIP:
+            self.skip += 1
+        elif tag in _BLOCK or tag in _CELL:
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in _SKIP:
+            self.skip = max(0, self.skip - 1)
+        elif tag in _BLOCK or tag in _CELL:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def html_to_text(markup: str) -> str:
+    parser = _Text()
+    parser.feed(markup)
+    parser.close()
+    return normalise("".join(parser.parts))
+
+
+def normalise(text: str) -> str:
+    """Compare text, not typography: Unicode NFKC, curly quotes and dashes to plain ones, zero-width characters removed, spaces collapsed.
+    Case is kept: an excerpt must match as written."""
+    text = unicodedata.normalize("NFKC", text).translate(_INVISIBLE).translate(_QUOTES)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def excerpt_problem(excerpt: str) -> str | None:
+    words = len(excerpt.split())
+    if words < MIN_EXCERPT_WORDS:
+        return f"the excerpt has {words} words; at least {MIN_EXCERPT_WORDS} are needed to prove anything"
+    return None
+
+
+def find_excerpt(page_text: str, excerpt: str) -> bool:
+    needle = normalise(excerpt)
+    return bool(needle) and needle in page_text
+
+
+def page_warning(markup: str, text: str, content_type: str) -> str:
+    if "pdf" in content_type.lower():
+        return "PDF: no text was extracted, so an excerpt cannot be checked"
+    if len(text) < SCRIPT_PAGE and re.search(r"enable javascript|requires javascript", markup, re.I):
+        return "script-rendered page: the text needs JavaScript and was not read"
+    if len(text) < SHORT_PAGE:
+        return f"very short page text ({len(text)} characters): possibly truncated or script-rendered"
+    return ""
+
+
+# ---------------------------------------------------------------- fetch
+
+@dataclass
+class Page:
+    url: str
+    status: int
+    content_type: str
+    fetched: str
+    text: str
+    warning: str
+
+
+def _urlopen(url: str, timeout: int):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        body = resp.read(MAX_BYTES + 1)
+        return resp.status, resp.headers.get("Content-Type", ""), body, resp.geturl()
+
+
+def _cache_file(cache_dir: Path, today: str, url: str) -> Path:
+    return cache_dir / today / (hashlib.sha256(url.encode("utf-8")).hexdigest()[:20] + ".json")
+
+
+def fetch_page(url: str, cache_dir: Path | None, today: str, opener=None, refresh: bool = False) -> Page:
+    """Fetch `url` as raw text. Reads and writes a per-day cache (a page is fetched once a day); `opener(url, timeout)` returns
+    (status, content type, body bytes, final URL) and exists so that tests never touch the network. Raises FetchError."""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise FetchError(f"{url!r} is not an https URL")
+    cached = _cache_file(cache_dir, today, url) if cache_dir else None
+    if cached and cached.is_file() and not refresh:
+        try:
+            return Page(**json.loads(cached.read_text(encoding="utf-8")))
+        except (OSError, ValueError, TypeError):
+            pass                    # a damaged cache file is fetched again
+    try:
+        status, content_type, body, final = (opener or _urlopen)(url, TIMEOUT)
+    except OSError as exc:
+        raise FetchError(f"{parsed.hostname}: could not be fetched ({exc})") from exc
+    if urlparse(final).scheme != "https":
+        raise FetchError(f"{parsed.hostname}: redirected to a page that is not https")
+    if len(body) > MAX_BYTES:
+        raise FetchError(f"{parsed.hostname}: the response is over {MAX_BYTES // (1024 * 1024)} MB")
+    if not 200 <= status < 300:
+        page = Page(url, status, content_type, today, "", f"HTTP {status}")
+    elif "pdf" in content_type.lower():
+        page = Page(url, status, content_type, today, "", page_warning("", "", content_type))
+    else:
+        markup = body.decode("utf-8", "replace")
+        text = html_to_text(markup)
+        page = Page(url, status, content_type, today, text, page_warning(markup, text, content_type))
+    if cached:
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        cached.write_text(json.dumps(page.__dict__, ensure_ascii=False), encoding="utf-8", newline="\n")
+    return page
+
+
+# ---------------------------------------------------------------- verify
+
+def verify_records(records: list[dict], cache_dir: Path | None, today: str, opener=None) -> list[dict]:
+    """Copies of `records` with `check` set: `excerpt_found`, `fetched` and, when not found, `reason`. One fetch serves every excerpt
+    on the same page. An unreachable page is recorded as a reason, not raised."""
+    pages: dict[str, Page | str] = {}
+    out = []
+    for rec in records:
+        new = copy.deepcopy(rec)
+        new.pop("check", None)
+        url = (rec.get("source") or {}).get("url", "")
+        excerpt = rec.get("excerpt", "")
+        reason = excerpt_problem(excerpt) if isinstance(excerpt, str) else "the excerpt is missing"
+        if reason is None:
+            if url not in pages:
+                try:
+                    pages[url] = fetch_page(url, cache_dir, today, opener=opener)
+                except FetchError as exc:
+                    pages[url] = str(exc)
+            page = pages[url]
+            if isinstance(page, str):
+                reason = page
+            elif not page.text:
+                reason = page.warning or "the page has no text"
+            elif not find_excerpt(page.text, excerpt):
+                reason = "excerpt not found in the page text" + (f" ({page.warning})" if page.warning else "")
+        new["check"] = {"excerpt_found": reason is None, "fetched": today}
+        if reason is not None:
+            new["check"]["reason"] = reason
+        out.append(new)
+    return out
+
+
+def support_sheet(records: list[dict]) -> str:
+    """What the support checker reads: local ID, claim and excerpt only, for records whose excerpt was found. One line each."""
+    lines = []
+    for rec in records:
+        if (rec.get("check") or {}).get("excerpt_found"):
+            lines.append(f"{rec['local_id']} | {' '.join(str(rec['claim']).split())} | {' '.join(str(rec['excerpt']).split())}")
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
+# ---------------------------------------------------------------- merge
+
+@dataclass
+class MergeResult:
+    ids: dict[str, str]
+    files: list[str]
+    verified: int
+    unverified: int
+
+
+def _key(rec: dict) -> tuple[str, str]:
+    subject = rec.get("subject") or {}
+    return (" ".join(str(subject.get("name", "")).split()).lower(), " ".join(str(rec.get("claim", "")).split()).lower())
+
+
+def _rewrite_links(node, ids: dict[str, str], where: str) -> None:
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key == "see_fact" and isinstance(value, str) and value.startswith("local:"):
+                target = value[len("local:"):]
+                if target not in ids:
+                    raise MergeError(f"{where}: see_fact points to local:{target}, which is not in the batch")
+                node[key] = ids[target]
+            else:
+                _rewrite_links(value, ids, where)
+    elif isinstance(node, list):
+        for item in node:
+            _rewrite_links(item, ids, where)
+
+
+def _next_numbers(root: Path, areas: set[str]) -> dict[str, int]:
+    highest = {a: 0 for a in areas}
+    pattern = re.compile(r"^F-([A-Z]+)-(\d+)$")
+    for fact_file in read_fact_files(root):
+        for item in fact_file.records or []:
+            m = pattern.match(str(item.get("id", ""))) if isinstance(item, dict) else None
+            if m and m.group(1) in highest:
+                highest[m.group(1)] = max(highest[m.group(1)], int(m.group(2)))
+    return {a: n + 1 for a, n in highest.items()}
+
+
+def merge_records(root: Path, records: list[dict], support: dict[str, str], today: str) -> MergeResult:
+    """Validate, assign IDs, decide the status and append to the register; all or nothing. Raises MergeError."""
+    vocab = load_vocabulary(root)
+    areas = list(vocab["fact_ids"]["areas"])
+    periods = {c["class"]: c["recheck_days"] for c in vocab["volatility_classes"]["classes"]}
+    bad = sorted({v for v in support.values() if v not in SUPPORT_VERDICTS})
+    if bad:
+        raise MergeError(f"support verdict {bad[0]!r} is not one of {', '.join(SUPPORT_VERDICTS)}")
+    local_ids: list[str] = []
+    for n, rec in enumerate(records, 1):
+        label = f"record {n}"
+        if not isinstance(rec, dict):
+            raise MergeError(f"{label} is not a mapping")
+        local = rec.get("local_id")
+        if not isinstance(local, str) or not local:
+            raise MergeError(f"{label} has no local_id")
+        label = f"record {local}"
+        if local in local_ids:
+            raise MergeError(f"local_id {local} appears twice in the batch")
+        local_ids.append(local)
+        if rec.get("area") not in areas:
+            raise MergeError(f"{label}: area {rec.get('area')!r} is not one of {', '.join(areas)}")
+        if rec.get("illustrative"):
+            raise MergeError(f"{label}: illustrative records belong in facts/examples/, not in a batch")
+    existing = {_key(item) for f in read_fact_files(root) for item in (f.records or []) if isinstance(item, dict)}
+    seen: set[tuple[str, str]] = set()
+    for rec in records:
+        key = _key(rec)
+        if key in existing or key in seen:
+            raise MergeError(f"record {rec['local_id']}: a fact with the same subject and claim already exists")
+        seen.add(key)
+
+    numbers = _next_numbers(root, {r["area"] for r in records})
+    ids: dict[str, str] = {}
+    for rec in records:
+        area = rec["area"]
+        ids[rec["local_id"]] = f"F-{area}-{numbers[area]:03d}"
+        numbers[area] += 1
+
+    new_by_area: dict[str, list[dict]] = {}
+    verified = 0
+    for rec in records:
+        local = rec["local_id"]
+        body = copy.deepcopy(rec)
+        check = body.pop("check", None) or {}
+        body.pop("local_id")
+        area = body.pop("area")
+        _rewrite_links(body, ids, f"record {local}")
+        found = bool(check.get("excerpt_found"))
+        if body.get("status") == "assumption":
+            if not body.get("note"):
+                raise MergeError(f"record {local}: an assumption needs a note saying what is assumed and why")
+        elif found and support.get(local) == "supports":
+            body["status"] = "verified"
+            body["accessed"] = check.get("fetched", today)
+            verified += 1
+        else:
+            body["status"] = "unverified"
+            if not found:
+                why = check.get("reason") or "the excerpt was not checked against the page"
+            else:
+                why = f"the support check says {support.get(local, 'nothing: it was not run')}"
+            body["note"] = (body["note"] + " " if body.get("note") else "") + f"Not verified: {why}."
+        if not body.get("accessed"):
+            raise MergeError(f"record {local}: no accessed date")
+        if body.get("volatility") not in periods:
+            raise MergeError(f"record {local}: volatility {body.get('volatility')!r} is not one of {', '.join(periods)}")
+        try:
+            body["recheck_by"] = (date.fromisoformat(body["accessed"]) + timedelta(days=periods[body["volatility"]])).isoformat()
+        except (ValueError, TypeError):
+            raise MergeError(f"record {local}: accessed {body.get('accessed')!r} is not a date (YYYY-MM-DD)") from None
+        new_by_area.setdefault(area, []).append({"id": ids[local], **body})
+
+    originals: dict[Path, str | None] = {}
+    written: list[str] = []
+    try:
+        for area, items in new_by_area.items():
+            path = root / "facts" / f"{area.lower()}.yml"
+            old = path.read_text(encoding="utf-8") if path.is_file() else None
+            originals[path] = old
+            text = "" if old is None or old.strip() in ("", "[]") else old.rstrip("\n") + "\n"
+            text += yaml.safe_dump(items, sort_keys=False, allow_unicode=True, width=10000, default_flow_style=False)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8", newline="\n")
+            written.append(path.relative_to(root).as_posix())
+        findings, _ = register_findings(root, "L18")
+        if findings:
+            raise MergeError(f"the merged register fails the schema or the register rules: {findings[0].text()}")
+    except BaseException:
+        for path, old in originals.items():
+            if old is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_text(old, encoding="utf-8", newline="\n")
+        raise
+    return MergeResult(ids, written, verified, len(records) - verified)

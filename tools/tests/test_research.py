@@ -1,0 +1,404 @@
+"""Research tooling: raw page fetch with a cache, excerpt verification, support sheet and fact merge. No test touches the network."""
+import contextlib
+import io
+import json
+import unittest
+from pathlib import Path
+
+import yaml
+
+from tools.library import cli, research
+from tools.tests.helpers import TreeCase
+
+TODAY = "2026-12-09"
+URL = "https://learn.microsoft.com/en-us/example/page"
+LONG_TEXT = ("Azure Example Service stores customer data at rest in the region that you select when you create the resource. "
+             "It is available in UAE North. ") * 6
+PAGE_HTML = (f"<html><head><title>t</title><style>.x{{color:red}}</style><script>var hidden = 'do not read';</script></head>"
+             f"<body><nav>menu</nav><main><h1>Example</h1><p>{LONG_TEXT}</p>"
+             "<table><tr><td>Region</td><td>UAE North</td></tr></table>"
+             "<p>It’s “available” – generally.</p></main></body></html>")
+
+
+class FakeNet:
+    """An opener: maps a URL to (status, content type, body, final URL); counts calls."""
+
+    def __init__(self, pages=None, error=None):
+        self.pages = pages or {}
+        self.error = error
+        self.calls = []
+
+    def __call__(self, url, timeout):
+        self.calls.append(url)
+        if self.error:
+            raise self.error
+        status, ctype, body, final = self.pages[url] if len(self.pages[url]) == 4 else (*self.pages[url], url)
+        return status, ctype, body if isinstance(body, bytes) else body.encode("utf-8"), final
+
+
+def good_net():
+    return FakeNet({URL: (200, "text/html; charset=utf-8", PAGE_HTML)})
+
+
+class TextTests(unittest.TestCase):
+    def test_html_to_text_drops_scripts_styles_and_keeps_tables(self):
+        text = research.html_to_text(PAGE_HTML)
+        self.assertNotIn("do not read", text)
+        self.assertNotIn("color:red", text)
+        self.assertIn("Region UAE", text)
+        self.assertIn("Azure Example Service stores customer data", text)
+
+    def test_normalise_collapses_space_quotes_and_dashes(self):
+        self.assertEqual(research.normalise("It’s  “fine” –\n ok now"), 'It\'s "fine" - ok now')
+
+    def test_normalise_removes_zero_width_characters(self):
+        self.assertEqual(research.normalise("UAE​ North"), "UAE North")
+
+    def test_find_excerpt_matches_after_normalisation(self):
+        page = research.normalise(research.html_to_text(PAGE_HTML))
+        self.assertTrue(research.find_excerpt(page, "It's \"available\" - generally."))
+        self.assertTrue(research.find_excerpt(page, "Region   UAE North"))
+
+    def test_find_excerpt_is_case_sensitive_and_exact(self):
+        page = research.normalise("Data is stored in UAE North only.")
+        self.assertFalse(research.find_excerpt(page, "data is stored in uae north only."))
+        self.assertFalse(research.find_excerpt(page, "Data is stored in UAE North and elsewhere."))
+
+    def test_excerpt_shorter_than_five_words_proves_nothing(self):
+        self.assertEqual(research.excerpt_problem("Preview"), "the excerpt has 1 words; at least 5 are needed to prove anything")
+        self.assertIsNone(research.excerpt_problem("one two three four five"))
+
+    def test_page_warning(self):
+        self.assertIn("very short", research.page_warning("<html>hi</html>", "hi", "text/html"))
+        js = "<html><noscript>Please enable JavaScript to view this page</noscript></html>"
+        self.assertIn("script-rendered", research.page_warning(js, "Please enable JavaScript to view this page " * 3, "text/html"))
+        self.assertIn("PDF", research.page_warning("", "", "application/pdf"))
+        self.assertEqual(research.page_warning(PAGE_HTML, research.html_to_text(PAGE_HTML), "text/html"), "")
+
+
+class FetchTests(TreeCase):
+    def setUp(self):
+        super().setUp()
+        self.cache = self.tmp / "cache"
+
+    def test_fetch_returns_page_text_and_caches_it(self):
+        net = good_net()
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertEqual(page.status, 200)
+        self.assertEqual(page.fetched, TODAY)
+        self.assertIn("stores customer data", page.text)
+        again = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertEqual(again.text, page.text)
+        self.assertEqual(len(net.calls), 1, "the second read of the same URL on the same day comes from the cache")
+
+    def test_refresh_bypasses_the_cache(self):
+        net = good_net()
+        research.fetch_page(URL, self.cache, TODAY, opener=net)
+        research.fetch_page(URL, self.cache, TODAY, opener=net, refresh=True)
+        self.assertEqual(len(net.calls), 2)
+
+    def test_cache_is_per_day(self):
+        net = good_net()
+        research.fetch_page(URL, self.cache, TODAY, opener=net)
+        research.fetch_page(URL, self.cache, "2026-12-10", opener=net)
+        self.assertEqual(len(net.calls), 2)
+
+    def test_http_error_gives_empty_text_and_a_warning(self):
+        net = FakeNet({URL: (404, "text/html", "<html>gone</html>")})
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertEqual((page.status, page.text), (404, ""))
+        self.assertIn("HTTP 404", page.warning)
+
+    def test_network_failure_is_a_fetch_error_naming_the_host_only(self):
+        net = FakeNet(error=OSError("getaddrinfo failed"))
+        with self.assertRaises(research.FetchError) as cm:
+            research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertIn("learn.microsoft.com", str(cm.exception))
+        self.assertIn("getaddrinfo failed", str(cm.exception))
+
+    def test_only_https_urls_are_fetched(self):
+        net = good_net()
+        with self.assertRaises(research.FetchError):
+            research.fetch_page("http://learn.microsoft.com/x", self.cache, TODAY, opener=net)
+        self.assertEqual(net.calls, [])
+
+    def test_a_redirect_to_http_is_refused(self):
+        net = FakeNet({URL: (200, "text/html", PAGE_HTML, "http://elsewhere.example/page")})
+        with self.assertRaises(research.FetchError):
+            research.fetch_page(URL, self.cache, TODAY, opener=net)
+
+    def test_pdf_is_recorded_without_text(self):
+        net = FakeNet({URL: (200, "application/pdf", b"%PDF-1.7 binary")})
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertEqual(page.text, "")
+        self.assertIn("PDF", page.warning)
+
+    def test_oversized_response_is_refused(self):
+        net = FakeNet({URL: (200, "text/html", b"x" * (research.MAX_BYTES + 1))})
+        with self.assertRaises(research.FetchError):
+            research.fetch_page(URL, self.cache, TODAY, opener=net)
+
+
+def record(local_id="r1", **over):
+    rec = {
+        "local_id": local_id, "area": "AZ", "kind": "capability",
+        "subject": {"name": "Azure Example Service", "type": "service"},
+        "claim": "Azure Example Service stores customer data at rest in the selected region.",
+        "value": "Stored in the selected region",
+        "source": {"type": "microsoft", "url": URL, "publisher": "Microsoft"},
+        "accessed": TODAY,
+        "excerpt": "Azure Example Service stores customer data at rest in the region that you select",
+        "status": "unverified", "volatility": "semi-stable", "recheck_by": "2027-06-07",
+    }
+    rec.update(over)
+    return rec
+
+
+class VerifyTests(TreeCase):
+    def setUp(self):
+        super().setUp()
+        self.cache = self.tmp / "cache"
+
+    def test_a_found_excerpt_is_recorded_with_the_fetch_date(self):
+        out = research.verify_records([record()], self.cache, TODAY, opener=good_net())
+        self.assertEqual(out[0]["check"], {"excerpt_found": True, "fetched": TODAY})
+
+    def test_a_missing_excerpt_is_recorded_with_a_reason(self):
+        out = research.verify_records([record(excerpt="This sentence is not on the page at all, honestly")], self.cache, TODAY, opener=good_net())
+        self.assertFalse(out[0]["check"]["excerpt_found"])
+        self.assertIn("not found", out[0]["check"]["reason"])
+
+    def test_http_error_page_cannot_verify(self):
+        net = FakeNet({URL: (404, "text/html", "<html>gone</html>")})
+        out = research.verify_records([record()], self.cache, TODAY, opener=net)
+        self.assertFalse(out[0]["check"]["excerpt_found"])
+        self.assertIn("HTTP 404", out[0]["check"]["reason"])
+
+    def test_unreachable_page_is_recorded_not_raised(self):
+        out = research.verify_records([record()], self.cache, TODAY, opener=FakeNet(error=OSError("timed out")))
+        self.assertFalse(out[0]["check"]["excerpt_found"])
+        self.assertIn("timed out", out[0]["check"]["reason"])
+
+    def test_one_fetch_serves_every_excerpt_on_a_page(self):
+        net = good_net()
+        research.verify_records([record("a"), record("b", excerpt="It is available in UAE North.")], self.cache, TODAY, opener=net)
+        self.assertEqual(len(net.calls), 1)
+
+    def test_a_short_excerpt_is_not_accepted_even_if_present(self):
+        out = research.verify_records([record(excerpt="UAE North")], self.cache, TODAY, opener=good_net())
+        self.assertFalse(out[0]["check"]["excerpt_found"])
+        self.assertIn("at least 5", out[0]["check"]["reason"])
+
+    def test_input_records_are_not_modified(self):
+        rec = record()
+        research.verify_records([rec], self.cache, TODAY, opener=good_net())
+        self.assertNotIn("check", rec)
+
+
+def country(**facets):
+    """A full country block: every facet unknown unless given."""
+    block = {"regions_available": "unknown", "cross_border_exceptions": [], "controlling_setting": "none"}
+    for name in ("stored", "processed", "logged", "backup-or-dr", "support-access"):
+        block[name] = facets.get(name, {"value": "unknown", "note": "Open question: not established."})
+    return block
+
+
+def checked(local_id="r1", found=True, **over):
+    rec = record(local_id, **over)
+    rec["check"] = {"excerpt_found": found, "fetched": TODAY} if found else {"excerpt_found": False, "fetched": TODAY, "reason": "excerpt not found in the page text"}
+    return rec
+
+
+class SupportSheetTests(unittest.TestCase):
+    def test_sheet_lists_only_claim_and_excerpt_for_found_excerpts(self):
+        sheet = research.support_sheet([checked("a"), checked("b", found=False)])
+        self.assertIn("a |", sheet)
+        self.assertNotIn("b |", sheet)
+        self.assertIn("stores customer data at rest in the selected region", sheet)
+        self.assertNotIn("learn.microsoft.com", sheet, "the checker judges the excerpt, not the source")
+
+
+class MergeTests(TreeCase):
+    def merge(self, records, support=None, today=TODAY):
+        return research.merge_records(self.src, records, support or {}, today)
+
+    def az(self):
+        return yaml.safe_load((self.src / "facts" / "az.yml").read_text(encoding="utf-8"))
+
+    def test_verified_needs_the_excerpt_found_and_a_supports_verdict(self):
+        res = self.merge([checked("a")], {"a": "supports"})
+        fact = self.az()[-1]
+        self.assertEqual(fact["id"], res.ids["a"])
+        self.assertEqual(fact["status"], "verified")
+        self.assertEqual(fact["accessed"], TODAY)
+
+    def test_no_support_verdict_leaves_the_fact_unverified_with_a_note(self):
+        self.merge([checked("a")])
+        fact = self.az()[-1]
+        self.assertEqual(fact["status"], "unverified")
+        self.assertIn("support check", fact["note"])
+
+    def test_a_does_not_support_verdict_leaves_it_unverified(self):
+        self.merge([checked("a")], {"a": "does-not-support"})
+        self.assertEqual(self.az()[-1]["status"], "unverified")
+
+    def test_an_excerpt_not_found_leaves_it_unverified_with_the_reason(self):
+        self.merge([checked("a", found=False)], {"a": "supports"})
+        fact = self.az()[-1]
+        self.assertEqual(fact["status"], "unverified")
+        self.assertIn("excerpt not found", fact["note"])
+
+    def test_a_record_without_a_check_is_unverified(self):
+        self.merge([record("a")], {"a": "supports"})
+        self.assertEqual(self.az()[-1]["status"], "unverified")
+
+    def test_assumption_is_kept_and_needs_a_note(self):
+        self.merge([record("a", status="assumption", note="Assumed from the pricing page layout.")])
+        self.assertEqual(self.az()[-1]["status"], "assumption")
+        with self.assertRaises(research.MergeError):
+            self.merge([record("b", status="assumption")])
+
+    def test_ids_continue_after_the_highest_in_every_fact_file(self):
+        self.put("facts/examples/F-AZ-009-x.yml", "\n".join([
+            "id: F-AZ-009", "kind: capability", "illustrative: true", "subject: {name: Teaching example, type: service}",
+            "claim: Teaching example claim.", "value: v", "source: {type: microsoft, url: 'https://learn.microsoft.com/x', publisher: Microsoft}",
+            "accessed: 2026-12-08", "excerpt: Teaching example excerpt with enough words in it.", "status: unverified",
+            "volatility: stable", "recheck_by: 2027-12-08", ""]))
+        res = self.merge([checked("a"), checked("b", claim="A second claim about the same service.")], {"a": "supports", "b": "supports"})
+        self.assertEqual(res.ids, {"a": "F-AZ-010", "b": "F-AZ-011"})
+
+    def test_a_new_area_file_is_created(self):
+        res = self.merge([checked("a", area="PP")], {"a": "supports"})
+        self.assertEqual(res.ids["a"], "F-PP-001")
+        self.assertTrue((self.src / "facts" / "pp.yml").is_file())
+
+    def test_recheck_by_is_the_accessed_date_plus_the_volatility_period(self):
+        self.merge([checked("a", volatility="residency", recheck_by="2030-01-01")], {"a": "supports"})
+        self.assertEqual(self.az()[-1]["recheck_by"], "2027-02-07")
+
+    def test_batch_local_see_fact_links_are_rewritten(self):
+        res_rec = checked("a", kind="residency", volatility="residency")
+        res_rec["residency"] = {"configuration": "one region", "uae": country(logged={"value": "in-country", "see_fact": "local:b", "note": "x"}),
+                                "ksa": country(), "evidence": {"confidence": "low", "note": "n"}}
+        other = checked("b", claim="Logs are kept in the workspace region.")
+        res = self.merge([res_rec, other], {"a": "supports", "b": "supports"})
+        links = [f for f in self.az() if f["id"] == res.ids["a"]][0]["residency"]["uae"]["logged"]["see_fact"]
+        self.assertEqual(links, res.ids["b"])
+
+    def test_a_link_to_an_unknown_local_id_is_refused_and_nothing_is_written(self):
+        before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
+        bad = checked("a", kind="residency", volatility="residency")
+        bad["residency"] = {"configuration": "c", "uae": country(logged={"value": "unknown", "see_fact": "local:zzz", "note": "q"}),
+                            "ksa": country(), "evidence": {"confidence": "low", "note": "n"}}
+        with self.assertRaises(research.MergeError) as cm:
+            self.merge([bad])
+        self.assertIn("zzz", str(cm.exception))
+        self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
+
+    def test_duplicate_subject_and_claim_is_refused(self):
+        self.merge([checked("a")], {"a": "supports"})
+        with self.assertRaises(research.MergeError) as cm:
+            self.merge([checked("b")], {"b": "supports"})
+        self.assertIn("already", str(cm.exception))
+
+    def test_duplicate_inside_the_batch_is_refused(self):
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("a"), checked("b")], {"a": "supports", "b": "supports"})
+
+    def test_duplicate_local_ids_are_refused(self):
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("a"), checked("a", claim="Another claim.")])
+
+    def test_unknown_area_is_refused(self):
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("a", area="XX")])
+
+    def test_illustrative_records_are_refused(self):
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("a", illustrative=True)])
+
+    def test_unknown_support_verdict_is_refused(self):
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("a")], {"a": "maybe"})
+
+    def test_a_record_that_fails_the_schema_rolls_everything_back(self):
+        before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
+        with self.assertRaises(research.MergeError) as cm:
+            self.merge([checked("a"), checked("b", claim="Second claim.", kind="not-a-kind")], {"a": "supports", "b": "supports"})
+        self.assertIn("schema", str(cm.exception))
+        self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
+
+    def test_the_register_still_passes_the_linter_check_after_a_merge(self):
+        from tools.library.factcheck import register_findings
+        self.merge([checked("a")], {"a": "supports"})
+        findings, _ = register_findings(self.src, "L18")
+        self.assertEqual(findings, [])
+
+
+class CliTests(TreeCase):
+    def run_cli(self, *argv, net=None):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = cli.main([*argv], opener=net or good_net())
+        return rc, out.getvalue(), err.getvalue()
+
+    def write_batch(self, name, records):
+        path = self.tmp / name
+        path.write_text(yaml.safe_dump(records, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        return path
+
+    def test_fetch_prints_status_length_and_warning(self):
+        rc, out, _ = self.run_cli("fetch", URL, "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 0)
+        self.assertIn("200", out)
+        self.assertIn("characters", out)
+
+    def test_fetch_failure_is_one_line_and_exit_two(self):
+        rc, _, err = self.run_cli("fetch", URL, "--root", str(self.src), "--today", TODAY, net=FakeNet(error=OSError("timed out")))
+        self.assertEqual(rc, 2)
+        self.assertEqual(len(err.strip().splitlines()), 1)
+
+    def test_verify_excerpts_writes_checks_into_the_batch_and_exits_one_on_a_failure(self):
+        batch = self.write_batch("b.yml", [record("a"), record("b", claim="Other.", excerpt="This sentence is not on the page at all, honestly")])
+        rc, out, _ = self.run_cli("verify-excerpts", str(batch), "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 1)
+        data = yaml.safe_load(batch.read_text(encoding="utf-8"))
+        self.assertTrue(data[0]["check"]["excerpt_found"])
+        self.assertFalse(data[1]["check"]["excerpt_found"])
+        self.assertIn("1 of 2", out)
+
+    def test_support_sheet_prints_local_id_claim_and_excerpt(self):
+        batch = self.write_batch("b.yml", [checked("a")])
+        rc, out, _ = self.run_cli("support-sheet", str(batch), "--root", str(self.src))
+        self.assertEqual(rc, 0)
+        self.assertIn("a |", out)
+
+    def test_merge_facts_reports_the_ids_and_writes_the_register(self):
+        batch = self.write_batch("b.yml", [checked("a")])
+        support = self.tmp / "s.yml"
+        support.write_text("a: supports\n", encoding="utf-8")
+        rc, out, _ = self.run_cli("merge-facts", str(batch), "--support", str(support), "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 0)
+        self.assertIn("a -> F-AZ-", out)
+        self.assertIn("verified", (self.src / "facts" / "az.yml").read_text(encoding="utf-8"))
+
+    def test_merge_facts_refusal_is_one_line_and_exit_two(self):
+        batch = self.write_batch("b.yml", [checked("a", area="XX")])
+        rc, _, err = self.run_cli("merge-facts", str(batch), "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 2)
+        self.assertEqual(len(err.strip().splitlines()), 1)
+
+    def test_a_batch_that_is_not_a_list_of_mappings_is_refused(self):
+        path = self.tmp / "bad.yml"
+        path.write_text("just: a mapping\n", encoding="utf-8")
+        rc, _, err = self.run_cli("verify-excerpts", str(path), "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 2)
+        self.assertIn("list", err)
+
+    def test_the_cache_folder_is_under_the_evidence_folder_by_default(self):
+        self.run_cli("fetch", URL, "--root", str(self.src), "--today", TODAY)
+        self.assertTrue(any((self.src / "docs" / "evidence-local" / "cache").rglob("*.json")))
+
+
+if __name__ == "__main__":
+    unittest.main()
