@@ -21,7 +21,7 @@ Two different costs are tracked and never added together:
 | A-7 | One word is about 1.5 tokens (markdown tables included), so 1,200 words is about 1.8k tokens. | Assumption; the load measurement at M0b.4 replaces it |
 | A-8 | Scenario test runs are included in the 300k per skill and run on the consuming tier. Extra Opus spend when Opus is the consuming tier is not budgeted here; it is measured at M2 and added to the plan then. Grading is not in the 300k: see A-9. | ROADMAP 4.2 says "plus scenario tests on the consuming tier"; runs read here as included, which needs confirming at M2 |
 | A-9 | Grading of Sonnet-tier scenarios: Sonnet grades every answer and Opus grades a random 25% sample (`spec/test-method.md` section 3). A skill has 2.5 scenarios on average, 3 runs per condition and 2 conditions, so 15 answers. One grade costs 5k to 8k tokens (reviewer's estimate; midpoint 6.5k). One revision and re-test across the library adds 25%. Per-skill scenarios are assumed Sonnet-tier until the M1.4 specs set their tiers; each skill whose scenarios turn out Opus-tier moves about 120k from Sonnet to about 120k Opus. | Measured at M0b.4: 18k a grade when a general-purpose agent grades 8 answers in one call (80k fixed overhead); about 8.5k with the minimal agent type (A-16, section 2b). Use the minimal type; batching is then optional |
-| A-16 | The fixed cost of a spawned agent depends on its type: about 80k (general-purpose, Opus, trial), 54k (general-purpose, Sonnet), 151k (documentation-guide), about 4k (minimal fetch-only type, either model). Scenario runs and grading use the minimal type, so a run costs about 9k and a grade about 8.5k. | Measured at M0b.4 and M1 (one trivial task per type); calibrated in M1 T0 |
+| A-16 | The fixed cost of a spawned agent depends on its type: about 80k (general-purpose, Opus, trial), 54k (general-purpose, Sonnet), 151k (documentation-guide), about 4k (minimal fetch-only type, either model). Grading uses the Read-only type (20k alone, 11k batched); a run costs 11k to 24k (section 2b). | Measured at M0b.4 and M1 (one trivial task per type); M1 T0 measured the Read-only type for grading and running (section 2b) |
 | A-13 | Opus-tier scenarios are graded in full by Opus, with no Sonnet grade. Among the typical tasks these are TT-03, TT-05 and TT-08 (18 of the 54 answers per scoring round). | Owner decision, round 2 of gate D |
 | A-10 | S3 runs one sub-agent per step (16 steps). Records handed in (300 each, at most 10 per step) count in the run ceiling (section 3). Outside it: 300 per record handed out (102 records) and about 1,000 per step for the dispatch prompt and task (assumed). | `spec/test-method.md` section 6; dispatch figure assumed |
 | A-11 | C1 and C2 core packs are at most about 1,500 words (2,250 tokens) each; sector overlays are references. | `spec/test-method.md` section 6 |
@@ -95,20 +95,32 @@ allowance, and any full Opus re-grade triggered by the calibration rule, are not
 
 The trial measured a general-purpose agent on Opus at about 80k tokens before it reads the task. At M1 the same trivial task ("reply OK", no tools) was
 measured on other agent types: general-purpose on Sonnet about 54k; the documentation-guide type about 151k (it loads reference material); the minimal fetch-only type about 4.0k on Sonnet and
-4.2k on Opus. The overhead depends mainly on the agent type's system prompt and tool list; for the general-purpose type it also differs by model (54k Sonnet, about 80k Opus). One measurement per
-type, not a series. So scenario runs and grading use the minimal type with "use no tools" in the prompt, unless a run needs files or web access.
+4.2k on Opus. The overhead depends mainly on the agent type's system prompt and tool list; for the general-purpose type it also differs by model. One measurement per type, not a series.
 
-| Item | Section 2 or 2a figure | Estimate with the minimal runner |
+The minimal fetch-only type cannot read files, so every prompt and answer would have to pass through the main thread. M1 task T0 therefore tried the file-reading agent type that carries only a Read tool
+(Opus, 2026-12-09). Results:
+
+- **Grading works.** It re-graded all six trial answers; every grade was within one point of the trial's two passes on every dimension, and no disqualifier decision differed.
+  One answer graded alone cost 20.2k tokens; five answers in one call cost 56.2k (11.2k each, the rubric being read once).
+- **Running is not reliable.** Six runs of TR-01 (three with the pack, three without) cost 23.1k to 23.9k with the pack and 11.1k to 15.3k without. Five answered the task; one summarised the task file instead
+  of answering it (a 17% failure rate, so about one run in six has to be repeated). The failure is easy to see (the answer has no decision record) but a harness must check for it. The score range of the five answers was not graded,
+  to save about 100k tokens: the runner is not accepted until the M2 pilot grades it. Agent types with a narrower purpose refuse the task (the credential-redaction type did, 2 of 2).
+- **Saving answers costs the main thread.** The output files of background agents are empty on disk, so an answer reaches the main thread as a message and has to be copied into a file
+  (about 5k output tokens each) before a blind grader can read it.
+
+| Item | Section 2 or 2a figure | Measured or estimated |
 |---|---|---|
-| One grade (scenario, answer and rubric in, a short score out) | 6.5k | about 8.5k (the trial's 144.5k for 8 answers, less 80k, plus 4k, divided by 8) |
-| One scenario run (prompt, facts extract, skill or pack, answer) | inside the 300k build budget (A-8) | 9k to 19k (4k start-up, 5k to 8k of input, 2k to 4k of answer, the larger with a loaded skill) |
-| Grading per skill (15 answers) | 98k, with re-test 122k | about 130k, with re-test 160k |
+| One grade, alone | 6.5k | 20.2k (measured) |
+| One grade, five answers per call | 6.5k | 11.2k each (measured) |
+| One scenario run (prompt, facts extract, skill or pack, answer) | inside the 300k build budget (A-8) | 11k to 15k without a pack, 23k to 24k with a 4.7k-word pack (measured), plus about 5k of main-thread copying; about 17% repeats |
+| Grading per skill (15 answers, batched) | 98k, with re-test 122k | about 168k, with re-test about 210k |
+| Runs per skill (15, with copying and repeats) | | about 350k to 450k |
 
-Grading in section 2a rises by about 30% (Sonnet 3.9M to about 5.1M, Opus 1.3M to about 1.7M); runs, at 15 per skill and up to 19k, are up to about 285k per skill and may not fit inside A-8's 300k
-with the rest of the build, which M2 measures. These are estimates until M1 task T0 calibrates the minimal runner (no tool calls, grades within a point of the trial's grades, scores in the trial's range)
-and the M2 pilot measures real runs. If the calibration fails, the options are: (a) a script that calls the model API directly for runs and grades (needs an API key, the owner's decision); (b) a headless
-command-line run with a minimal prompt and no tools (measure its overhead first); (c) several runs in one spawn, which loses independence between runs. With a general-purpose spawn per run the cost would be about
-1.35M per skill. The owner's 2026-12-09 acceptance of the grading cost was given on the older figures; the new ones are higher by about a third, not by a multiple.
+Grading in section 2a therefore rises by about 70% (Sonnet 3.9M to about 6.7M, Opus 1.3M to about 2.2M), and runs per skill (about 350k to 450k) do not fit inside A-8's 300k build budget
+together with drafting, which M2 re-baselines against real runs. The owner's 2026-12-09 acceptance of the grading cost was given on the older figures. Options to cut the cost: (a) a script that calls
+the model API directly for runs and grades, reading and writing files itself (needs an API key, the owner's decision; it removes the start-up and copying cost); (b) a headless command-line run with
+a minimal prompt and no tools (the command is not installed here); (c) fewer answers per skill, which the owner decides. With a general-purpose spawn per run the cost would be about 1.35M per skill.
+M1 proceeds on the Read-only type for grading; M2 decides the runner after its pilot measures real runs.
 
 ## 3. Load tokens
 

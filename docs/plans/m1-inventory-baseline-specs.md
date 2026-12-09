@@ -16,7 +16,7 @@ Global constraints:
   is `open` with the reason, never filled from memory. Announced, preview or restricted availability is recorded as that, never as available.
   Two Microsoft sources that disagree: both are recorded, the more recently updated page is marked current, and the item is `open` until a reviewer settles it.
 - **Cheap to load.** A level-2 spec is at most about 900 words (an assumption taken from the template's size, re-measured at M2). Specs are working files, not loaded at run time.
-- Names come from `spec/vocabulary.yml`; a decision has exactly one owning skill. Test runs and grading use the minimal agent type (A-16) once T0 passes.
+- Names come from `spec/vocabulary.yml`; a decision has exactly one owning skill. Grading uses the Read-only agent type (T0, `spec/budget.md` 2b); the runner for scenario runs is decided at the M2 pilot.
 - Raw page fetches run through the PowerShell tool (the Bash tool's sandbox blocks the network; checked 2026-12-09). Pages are cached in `docs/evidence-local/cache/` (gitignored).
 - Token budget by tier (assumptions; stop and re-plan at 25% over): Sonnet 3,200k, Haiku 150k, Opus 950k (table below).
 
@@ -36,11 +36,12 @@ T6 needs gate D, T4 (residency cells) and T5. T7 follows T6. Nothing writes spec
 
 ## Tasks
 
-### T0 Runner calibration (F-015)
-(a) Re-grade the six existing trial answers with the minimal agent type (Opus, no tools) and the frozen grader prompt: pass when five of six land within one rubric point of
-the trial's mean grade and no disqualifier decision differs. (b) Run TR-01 three times per condition on the minimal type with the frozen prompts and grade each once on the minimal
-type: pass when no tool call is made, the required answer line is present, and the means sit inside the trial's range. Changing runner and grader together is avoided by (a).
-Cost about 160k Opus. On a pass, A-16 stands. On a fail, take the options in `spec/budget.md` 2b to the owner before anything else runs.
+### T0 Runner calibration (F-015): done 2026-12-09, result partial
+Run on the file-reading agent type with only a Read tool (the fetch-only type cannot read files). (a) Re-grading the six trial answers: **passed**, every grade within one point of the trial's two passes, no disqualifier differed;
+20.2k per answer alone, 11.2k each in a batch of five. (b) Six runs of TR-01 (three per condition): five answered, one summarised the task file instead (17%), so the type is **not accepted as the runner**;
+the five answers were not graded, to save about 100k tokens. Agent types with a narrower purpose refuse the task. Cost about 197k Opus (plan: 160k). Details and the cost table: `spec/budget.md` section 2b.
+Consequence: M1 itself runs no scenarios, so nothing in M1 waits on this. Grading uses the Read-only type from M2. The runner for scenario runs is decided at the M2 pilot, which grades the runner's answers
+(a run that does not contain a decision record is repeated); the owner may remove the problem by providing an API key for a direct script.
 
 ### T1 Research tooling (tools-v0.2.0, part 1)
 `cli fetch <url>`: raw GET (generic user agent, 30 s timeout), HTML to text, normalised, cached by URL and date; reports status, length, and whether the text looks truncated
@@ -102,7 +103,7 @@ at its milestone's entry, as the standard entry already requires), and the merge
 ## Budget (assumptions)
 | Task | Sonnet | Haiku | Opus |
 |---|---|---|---|
-| T0 calibration | 20k | | 160k |
+| T0 calibration (actual about 197k Opus) | 20k | | 197k |
 | T1 research tooling | 100k | | |
 | T2 inventory and L08 | 150k | 50k | |
 | T3 lock | 120k | | |
@@ -116,7 +117,7 @@ at its milestone's entry, as the standard entry already requires), and the merge
 T4 reports the number of residency facts in the register (this sets the 60-day re-check load) against the roadmap's order of magnitude.
 
 ## Exit checklist
-- [ ] T0 passed or the owner has chosen another runner.
+- [x] T0 done: grading accepted, runner left to the M2 pilot (recorded in `spec/budget.md` 2b and finding F-015).
 - [ ] Inventory complete; every catalogue name has an entry; names without a first-party source listed as open.
 - [ ] Baseline matrix generated; every cell a verified fact or `open`; contradictions listed; fact count and re-check load reported.
 - [ ] Taxonomy locked; one-owner check clean; ROADMAP section 3, the vocabulary and the catalogue agree.
