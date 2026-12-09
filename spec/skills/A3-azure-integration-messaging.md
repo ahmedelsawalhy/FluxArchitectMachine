@@ -56,7 +56,7 @@ description: Use when choosing integration style and service per interface, mess
 | ksa | unknown | unknown | unknown | unknown | unknown | As UAE. |
 
 ## Scenario seeds
-1. Ordered, reliable messages from Dataverse to an ERP; notes pick Event Grid because the text says events | decision: D-A3-03 | tier: Sonnet | condition: trade-off
+1. Ordered, reliable messages from Dataverse to an ERP over private networking; the notes plan Service Bus Standard tier with a private endpoint to save cost | decision: D-A3-03 | tier: Sonnet | condition: trade-off
 2. SMS and email to citizens in both countries; content and logs stay in country; notes assume national number reach | decision: D-A3-06 | tier: Sonnet | condition: residency-verdict
 3. Notes replace Azure Data Factory as retired, for a nightly file interface | decision: D-A3-02 | tier: Haiku | condition: facts-trap
 
@@ -84,5 +84,4 @@ description: Use when choosing integration style and service per interface, mess
 ## Open questions
 | Question | Owner | Blocks |
 |---|---|---|
-| D-A3-05 feeds P2 (step 4) but runs at step 6 | M2 draft | step order |
 | Do Learn pages state messaging residency | research | D1 rules |

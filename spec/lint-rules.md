@@ -38,4 +38,4 @@ sources cannot be detected; batch reviews cover that gap.
 both modes: unreadable YAML, not a list, a record that fails the schema (one finding per record, at its line), a name listed
 twice ignoring case, a `fact_id` that is not in the register, or a status other than `unverified` whose fact is not
 `verified`. A missing inventory is normal before M1.1. Entries with `residency_required: false` record a name and its status
-for authors and for the spec checker; L08 does not look for them.
+for authors; neither L08 nor the spec checker reads them.

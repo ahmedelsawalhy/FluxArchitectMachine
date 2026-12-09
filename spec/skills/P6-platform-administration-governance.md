@@ -55,7 +55,7 @@ description: Use when setting Power Platform tenant and environment topology, da
 ## Residency relevance
 |Country|stored|processed|logged|backup-or-dr|support-access|Notes and open questions|
 |---|---|---|---|---|---|---|
-|uae|F-PP-029|F-PP-030|unknown|unknown|unknown|F-PP-029 geography and region; F-PP-030 cross-geography Copilot features and their setting. Tenant services (B-02), backup and support access open. D-F7-01 expected to scope stored, processed|
+|uae|F-PP-029|F-PP-030|unknown|unknown|unknown|F-PP-029 geography and region (holds only with Advanced Data Residency); F-PP-030 cross-geography Copilot features and their setting. Tenant services (B-02), backup and support access open. D-F7-01 expected to scope stored, processed|
 |ksa|unknown|unknown|unknown|unknown|unknown|No record names Saudi Arabia for geography or the AI setting; open|
 
 ## Scenario seeds

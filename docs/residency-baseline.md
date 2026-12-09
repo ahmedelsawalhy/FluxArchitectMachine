@@ -6,7 +6,7 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 
 | Item | Group | Title | Facts (verified / unverified) | UAE availability facts | KSA availability facts | UAE stored | UAE processed | UAE logged | UAE backup-or-dr | UAE support-access | KSA stored | KSA processed | KSA logged | KSA backup-or-dr | KSA support-access |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 61 / 1 | F-PP-011<br>F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | open | open | open | open | open | open | open | open | open |
+| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 61 / 1 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | open | open | open | open | open | open | open | open | open |
 | B-02 | Power Platform and Dynamics 365 | Governance, environments strategy, ALM and licensing | 27 / 1 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 23 / 0 | F-PP-029 | F-PP-029 | open | open | open | open | open | open | open | open | open | open |
 | B-04 | Power Platform and Dynamics 365 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) | 12 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
@@ -17,9 +17,9 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 | B-09 | Power Platform and Dynamics 365 | Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing) | 10 / 0 | F-PP-030 | open | open | F-PP-030 (leaves-the-country)<br>F-PP-301 (leaves-the-country) | open | open | open | open | open | open | open | open |
 | B-10 | Power Platform and Dynamics 365 | Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations, Human Resources) | 30 / 3 | F-PP-274<br>F-PP-276<br>F-PP-277<br>F-PP-278<br>F-PP-283<br>F-PP-298<br>F-PP-281 | F-PP-299 | open | open | open | open | open | open | open | open | open | open |
 | B-11 | Power Platform and Dynamics 365 | Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric) | 35 / 2 | F-PP-171<br>F-PP-190 | open | open | F-PP-190 (leaves-the-country) | open | open | open | open | open | open | open | open |
-| B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 19 / 1 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129<br>F-PP-133 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-133 | F-PP-032 (in-country) | open | open | open | open | open | open | open | open | open |
-| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 18 / 4 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-137 (in-country)<br>F-PP-141 (in-country-with-exceptions)<br>F-PP-166 (in-country-with-exceptions) | F-PP-166 (in-country-with-exceptions) | open | open | open | open | open | open | open | open |
-| B-14 | Microsoft 365 | Microsoft Copilot (Chat, web search, model routing, third-party models) | 19 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
+| B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 19 / 1 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129 | F-PP-022<br>F-PP-024<br>F-PP-032 | F-PP-032 (in-country) | open | open | open | open | open | open | open | open | open |
+| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 17 / 4 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-137 (in-country)<br>F-PP-141 (in-country-with-exceptions) | open | open | open | open | open | open | open | open | open |
+| B-14 | Microsoft 365 | Microsoft Copilot (Chat, web search, model routing, third-party models) | 20 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-15 | Power Platform and Dynamics 365 | Backup, disaster recovery, support access and Customer Lockbox for Power Platform | 8 / 1 | F-PP-238 | open | open | open | open | open | open | open | open | open | open | open |
 | B-16 | Power Platform and Dynamics 365 | Dynamics 365 Finance, Supply Chain Management, Commerce and Business Central (regions, Lifecycle Services, e-invoicing) | 38 / 3 | F-PP-271<br>F-PP-272<br>F-PP-279<br>F-PP-285<br>F-PP-316<br>F-PP-321<br>F-PP-326<br>F-PP-273 | F-PP-327<br>F-PP-331<br>F-PP-336 | open | open | open | open | open | open | open | open | open | open |
 | B-20 | Azure platform | Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East) | 21 / 4 | F-AZ-095<br>F-AZ-096<br>F-AZ-101<br>F-AZ-170<br>F-AZ-171 | F-AZ-097<br>F-AZ-098<br>F-AZ-102<br>F-AZ-142<br>F-AZ-169 | open | open | open | open | open | open | open | open | open | open |
@@ -29,19 +29,42 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 | B-24 | Azure data | Azure Data Factory, Synapse Analytics and Microsoft Purview | 10 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-25 | Azure data | Storage, Cosmos DB and Azure SQL | 13 / 2 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-26 | Azure AI | Microsoft Foundry and Azure OpenAI (models, deployment types, data zones, agents, fine-tuning, abuse monitoring) | 100 / 9 | F-AZ-271<br>F-AZ-186<br>F-AZ-199<br>F-AZ-200<br>F-AZ-204<br>F-AZ-205<br>F-AZ-277<br>F-AZ-248 | F-AZ-271<br>F-AZ-277<br>F-AZ-230<br>F-AZ-205 | open | open | open | open | open | open | open | open | open | open |
-| B-27 | Azure AI | Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator) | 22 / 3 | F-AZ-263<br>F-AZ-252<br>F-AZ-268<br>F-AZ-269<br>F-AZ-270 | F-AZ-263<br>F-AZ-268<br>F-AZ-269<br>F-AZ-270 | F-AZ-268 (in-country)<br>F-AZ-270 (in-country) | F-AZ-268 (in-country-with-exceptions)<br>F-AZ-269 (in-country-with-exceptions)<br>F-AZ-270 (in-country) | open | open | open | open | open | open | open | open |
+| B-27 | Azure AI | Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator) | 22 / 3 | F-AZ-263<br>F-AZ-252<br>F-AZ-268<br>F-AZ-269 | F-AZ-263<br>F-AZ-268<br>F-AZ-269 | F-AZ-268 (in-country)<br>F-AZ-270 (in-country) | F-AZ-268 (in-country-with-exceptions)<br>F-AZ-269 (in-country-with-exceptions)<br>F-AZ-270 (in-country) | open | open | open | open | open | open | open | open |
 | B-28 | Azure AI | Foundry IQ and Azure AI Search (agentic retrieval) | 9 / 2 | F-AZ-239<br>F-AZ-240<br>F-AZ-241<br>F-AZ-288 | F-AZ-239<br>F-AZ-241<br>F-AZ-288 | open | open | open | open | open | open | open | open | open | open |
 | B-29 | Azure security and identity | Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity) | 11 / 0 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-30 | Azure security and identity | Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark | 14 / 3 | open | open | F-AZ-290 (in-country) | F-AZ-291 (leaves-the-country) | open | open | open | open | open | open | open | open |
-| B-31 | Azure operations | Monitoring (Azure Monitor, Application Insights, Log Analytics) | 11 / 1 | F-AZ-292<br>F-AZ-293 | F-AZ-292 | F-AZ-293 (in-country) | F-AZ-293 (in-country) | open | F-AZ-293 (in-country-with-exceptions) | open | open | open | open | open | open |
+| B-31 | Azure operations | Monitoring (Azure Monitor, Application Insights, Log Analytics) | 11 / 1 | F-AZ-292<br>F-AZ-293 | F-AZ-292 | F-AZ-293 (in-country-with-exceptions) | F-AZ-293 (in-country-with-exceptions) | open | F-AZ-293 (in-country-with-exceptions) | open | open | open | open | open | open |
 | B-32 | Azure networking | Networking (Front Door, Application Gateway, WAF, Virtual Network, Private Link, ExpressRoute) | 19 / 0 | F-AZ-329<br>F-AZ-336<br>F-AZ-337<br>F-AZ-338<br>F-AZ-341 | F-AZ-329<br>F-AZ-339<br>F-AZ-340 | open | open | open | open | open | open | open | open | open | open |
-| B-33 | Azure platform | Support access, Customer Lockbox, sovereign cloud and Azure Local | 36 / 6 | F-AZ-176 | open | open | open | open | open | open | open | open | open | open | open |
+| B-33 | Azure platform | Support access, Customer Lockbox, sovereign cloud and Azure Local | 36 / 6 | open | open | open | open | open | open | open | open | open | open | open | open |
 | B-34 | Azure integration | Notifications (Azure Communication Services, Notification Hubs, Power Automate and Power Apps notifications) | 11 / 0 | open | open | open | open | open | open | open | open | open | open | open | open |
 
 ## Totals
 
 - Items: 31.
 - Verified residency records used: 16.
-- UAE: 14 of 155 facet cells have a verified value; 141 are open.
+- UAE: 13 of 155 facet cells have a verified value; 142 are open.
 - KSA: 0 of 155 facet cells have a verified value; 155 are open.
 - Re-check load: residency facts expire after 60 days; the 16 verified records here need 13 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
+
+## Residency records used
+
+A facet value holds only under the configuration its record states; the table shows the value, not the condition.
+
+| Record | Subject | Configuration the values assume |
+|---|---|---|
+| F-AZ-268 | Azure Speech | Standard Azure Speech resource created in UAE North; Voice Live not used. |
+| F-AZ-269 | Azure AI Content Safety | Azure AI Content Safety resource created in UAE North and used directly. |
+| F-AZ-270 | Azure Language | Azure Language resource deployed in UAE North. |
+| F-AZ-290 | Microsoft Sentinel | Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal (Defender portal onboarding changes where processed and configuration data go). |
+| F-AZ-291 | Microsoft Sentinel | Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal. |
+| F-AZ-293 | Azure Monitor Logs | Log Analytics workspace in UAE North or UAE Central with workspace replication to a secondary region in the Middle East region group. |
+| F-PP-029 | Dynamics 365 and Power Platform (Dataverse) | Environment in a tenant with Advanced Data Residency on all Microsoft 365 seats and the UAE datacenter region selected. Without ADR the platform assigns a region within the macro region, which can be outside the UAE. |
+| F-PP-030 | Copilots and generative AI features in Power Platform and Dynamics 365 | Environment hosted in the UAE with the 'Move data across regions' checkbox selected (and, for Bing, the Bing search checkbox selected). Generally available Copilot and generative AI features are on by default. |
+| F-PP-031 | Copilot Studio | Agent built on the Microsoft Copilot harness or the standard harness in Copilot Studio, with the environment in the UAE Dataverse region. The Customer Conversation harness has different supported geographies. |
+| F-PP-032 | Microsoft 365 core services content (Exchange Online, SharePoint, OneDrive, Teams chat, Copilot interactions) | Tenant provisioned in the United Arab Emirates under the Product Terms commitment (no ADR needed); ADR and Multi-Geo add commitments. Scope is the listed content, not every kind of Customer Data. |
+| F-PP-137 | Agent 365 (user prompts and returned responses) | Tenant provisioned in the UAE; Product Terms commitment, no add-on. |
+| F-PP-141 | Microsoft 365 Copilot interaction content (Multi-Geo, Preferred Data Location) | Multi-Geo add-on; user PDL set to ARE (UAE satellite or primary geography). |
+| F-PP-166 | Microsoft 365 Copilot in-country processing in the UAE (October 2025 announcement) | Qualified UAE organisations, announced local processing; availability not confirmed. |
+| F-PP-190 | Copilot in Fabric (Azure OpenAI default) | Copilot in Fabric on a UAE-region capacity, default Azure OpenAI, cross-geo setting on. |
+| F-PP-254 | Dataverse environment backups and self-service disaster recovery | Production Dataverse environment with self-service disaster recovery (SSDR) turned off, the default. SSDR is for production environments only and needs a managed environment. |
+| F-PP-301 | Copilots and generative AI features in Dynamics 365 and Power Platform | Power Platform or Dynamics 365 environment hosted in the United Arab Emirates, with the Move data across regions checkbox selected in the Generative AI features card. |

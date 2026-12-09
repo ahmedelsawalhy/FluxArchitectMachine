@@ -1,6 +1,6 @@
 # Taxonomy lock (M1.3)
 
-Status: draft for gate D (light). Entry for the 29 level-2 specs (M1.4). Decisions below take effect when gate D has no open blocker and the owner has not
+Status: locked 2026-12-09 after gate D (light, approve-with-changes, changes applied). Entry for the 29 level-2 specs (M1.4). Decisions below take effect when gate D has no open blocker and the owner has not
 overridden them; each has a recommendation and a reason so that the owner can change one cheaply. The owner's questions are at the end.
 
 ## 1. The four open needs

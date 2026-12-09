@@ -9,7 +9,7 @@ items:
   roadmap: M1.2 Dynamics 365 and Power Platform region availability and data location
   prefixes: [Dynamics 365 and Power Platform, Power Platform and Dynamics 365, Dynamics 365 datacenter, Dynamics Lifecycle, Power Platform geography, Power Platform home geo, Power Platform multi-geo, Power Platform Core Services, Product availability page, Content delivery network, Power Platform environments, Power Platform data, Power Platform requests, Data integration with external services, Application Insights export, Power Apps and Power Automate connected, data movement across regions, Move data across regions]
   availability:
-    uae: [F-PP-011, F-PP-012, F-PP-013, F-PP-029]
+    uae: [F-PP-012, F-PP-013, F-PP-029]
     ksa: [F-PP-012, F-PP-013, F-PP-029]
 - id: B-02
   group: Power Platform and Dynamics 365
@@ -51,7 +51,7 @@ items:
 - id: B-09
   group: Power Platform and Dynamics 365
   title: Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing)
-  prefixes: [Copilots and generative AI features, Power Platform and Dynamics 365 generative AI, Data sharing for Dynamics 365 Copilot, Bing search checkbox, Generative AI settings, Copilot chat in model-driven apps, Microsoft 365 Copilot in model-driven apps, business skills feature]
+  prefixes: [Copilots and generative AI features, Power Platform and Dynamics 365 generative AI, Data sharing for Dynamics 365 Copilot, Bing search checkbox, Generative AI settings, Copilot chat in model-driven apps, Microsoft 365 Copilot in model-driven apps, business skills feature, Microsoft Copilot in model-driven apps]
   availability:
     uae: [F-PP-030]
 - id: B-10
@@ -74,8 +74,8 @@ items:
   prefixes: [Microsoft 365 Data Location, Microsoft 365 Advanced Data Residency, Microsoft 365 Multi-Geo, Microsoft 365 tenant, Microsoft 365 data location, Microsoft 365 core services, Microsoft 365 Primary, Microsoft 365 Local Region, Microsoft 365 Product Terms, Microsoft Entra ID tenant location, Microsoft Intune, SharePoint, OneDrive, Microsoft Teams]
   subjects: [Microsoft 365]
   availability:
-    uae: [F-PP-022, F-PP-024, F-PP-032, F-PP-129, F-PP-133]
-    ksa: [F-PP-022, F-PP-024, F-PP-032, F-PP-133]
+    uae: [F-PP-022, F-PP-024, F-PP-032, F-PP-129]
+    ksa: [F-PP-022, F-PP-024, F-PP-032]
 - id: B-13
   group: Microsoft 365
   title: Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors)
@@ -143,8 +143,8 @@ items:
   title: Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator)
   prefixes: [Azure Speech, Azure Language, Azure AI Content Safety, Azure Document, Azure Translator, Foundry Tools]
   availability:
-    uae: [F-AZ-263, F-AZ-252, F-AZ-268, F-AZ-269, F-AZ-270]
-    ksa: [F-AZ-263, F-AZ-268, F-AZ-269, F-AZ-270]
+    uae: [F-AZ-263, F-AZ-252, F-AZ-268, F-AZ-269]
+    ksa: [F-AZ-263, F-AZ-268, F-AZ-269]
 - id: B-28
   group: Azure AI
   title: Foundry IQ and Azure AI Search (agentic retrieval)
@@ -178,8 +178,6 @@ items:
   group: Azure platform
   title: Support access, Customer Lockbox, sovereign cloud and Azure Local
   prefixes: [Customer Lockbox, Microsoft support engineers, Microsoft operations and support, Azure remote operation, Azure customer data location in access, Microsoft Online Services subprocessors, Microsoft Sovereign, Sovereign, National Partner Clouds, Data Guardian, Microsoft 365 Local, Disconnected operations, Azure Local, Microsoft data-protection sovereignty, Project Digital Shield, Core42]
-  availability:
-    uae: [F-AZ-176]
 - id: B-34
   group: Azure integration
   title: Notifications (Azure Communication Services, Notification Hubs, Power Automate and Power Apps notifications)

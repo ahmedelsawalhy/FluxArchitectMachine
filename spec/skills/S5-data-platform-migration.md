@@ -52,7 +52,7 @@ description: Use when planning a data or platform migration into Dataverse or Dy
 ## Residency relevance
 | Country | stored | processed | logged | backup-or-dr | support-access | Notes and open questions |
 |---|---|---|---|---|---|---|
-| uae | F-PP-029 | unknown | unknown | unknown | unknown | Target geography only; staging and archive stores have no verified record; D-F7-01 sets scope |
+| uae | F-PP-029 | unknown | unknown | unknown | unknown | F-PP-029 holds only with Advanced Data Residency; target geography only; staging and archive stores have no verified record; D-F7-01 sets scope |
 | ksa | unknown | unknown | unknown | unknown | unknown | No verified Dataverse record; open for research |
 
 ## Scenario seeds
@@ -83,7 +83,6 @@ description: Use when planning a data or platform migration into Dataverse or Dy
 ## Open questions
 | Question | Owner | Blocks |
 |---|---|---|
-| D-S5-03 reads D-S4-02 and feeds S4: which runs first? | owner | D-S5-03 inputs |
 | D-S5-01 tooling overlaps D-A3-02 (Data Factory, Fabric pipelines): where is the line? | owner | D-S5-01 options |
 | Residency records: staging stores; Dataverse processing, logs, backup | research | D1 rules, table |
 | Rules; request limit page | M2 draft, research | rule_triggers |

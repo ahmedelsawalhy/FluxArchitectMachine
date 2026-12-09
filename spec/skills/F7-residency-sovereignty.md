@@ -50,11 +50,11 @@ description: Use when a solution must set data residency requirements per class,
 ## Residency relevance
 | Country | stored | processed | logged | backup-or-dr | support-access | Notes and open questions |
 |---|---|---|---|---|---|---|
-| uae | F-PP-029 | unknown | unknown | unknown | unknown | F-PP-032 covers Microsoft 365 core; D-F7-01 sets facets in scope |
+| uae | F-PP-029 | unknown | unknown | unknown | unknown | F-PP-029 needs Advanced Data Residency and the UAE region; F-PP-032 covers Microsoft 365 core; D-F7-01 sets facets |
 | ksa | unknown | unknown | unknown | unknown | unknown | No verified record; research |
 
 ## Scenario seeds
-1. One environment proposed for UAE and KSA users to save cost | decision: D-F7-02 | tier: Sonnet | condition: residency-verdict
+1. One environment proposed for UAE and KSA users to save cost; the notes assume the UAE region keeps everything in the UAE; the tenant has no Advanced Data Residency | decision: D-F7-02 | tier: Opus | condition: facts-trap
 2. Sovereign partner cloud requested for KSA; the extract gives no service scope | decision: D-F7-05 | tier: Opus | condition: missing-fact
 3. A cross-geography AI setting adds a feature; only one country's class requires in-country processing | decision: D-F7-03 | tier: Opus | condition: trade-off
 
@@ -85,5 +85,4 @@ description: Use when a solution must set data residency requirements per class,
 | Requirements per class (C1, C2) | Research | D-F7-01 |
 | No verified KSA record; most UAE facets open | Research | D-F7-02 |
 | Sovereign offering scope; support access | Research | D-F7-05 |
-| No decision owns data flow mapping | Owner | D-F7-01 |
 | Who signs off exceptions | Owner | D-F7-03 |

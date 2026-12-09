@@ -57,7 +57,7 @@ description: Use when choosing the build platform, app type, agent platform, dat
 ## Residency relevance
 |Country|stored|processed|logged|backup-or-dr|support-access|Notes and open questions|
 |---|---|---|---|---|---|---|
-|uae|F-PP-029|F-PP-030|unknown|unknown|unknown|Records are environment level and Copilot features; Power Apps, Dynamics 365 apps and Foundry have none. D-F7-01 expected to scope stored and processed|
+|uae|F-PP-029|F-PP-030|unknown|unknown|unknown|F-PP-029 holds only with Advanced Data Residency and the UAE region selected. Records are environment level and Copilot features; Power Apps, Dynamics 365 apps and Foundry have none. D-F7-01 expected to scope stored and processed|
 |ksa|unknown|unknown|unknown|unknown|unknown|No record names Saudi Arabia here; region availability open|
 
 ## Scenario seeds

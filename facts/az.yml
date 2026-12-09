@@ -4533,7 +4533,7 @@
     name: Azure Language
     type: service
   claim: Azure Language does not store or process customer data outside the region where the instance is deployed, so a UAE North instance keeps both in UAE North.
-  value: 'UAE North instance: stored and processed in region. KSA: not listed.'
+  value: 'UAE North instance: stored and processed in region.'
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/language-service/data-privacy
@@ -5066,11 +5066,11 @@
       - UAE North
       - UAE Central
       stored:
-        value: in-country
-        note: Stored in the chosen primary region; in-country if the primary is a UAE region (region-to-country mapping rests on the regions list).
+        value: in-country-with-exceptions
+        note: Stored in the chosen primary and secondary regions; in-country only if both are UAE regions (region-to-country mapping rests on the regions list). The Middle East group also lists Qatar Central.
       processed:
-        value: in-country
-        note: Processed in the chosen primary and secondary regions; in-country if both are UAE regions.
+        value: in-country-with-exceptions
+        note: Processed in the chosen primary and secondary regions; in-country only if both are UAE regions.
       logged:
         value: unknown
         note: 'Open question: where are platform logs about the workspace itself held?'
@@ -5082,6 +5082,14 @@
         value: unknown
         note: 'Open question: from which countries can Microsoft support staff reach workspace data?'
       cross_border_exceptions:
+      - facet: stored
+        what: Replicated logs in the secondary workspace
+        destination: Qatar Central, if chosen as secondary
+        controlling_setting: Secondary region chosen when replication is enabled
+      - facet: processed
+        what: Log processing in the secondary region
+        destination: Qatar Central, if chosen as secondary
+        controlling_setting: Secondary region chosen when replication is enabled
       - facet: backup-or-dr
         what: Replicated logs in the secondary workspace
         destination: Qatar Central, if chosen as secondary
@@ -5108,7 +5116,7 @@
       controlling_setting: Workspace region
     evidence:
       confidence: medium
-      note: Stored and processed rest on the excerpt plus the assumption that UAE regions are in the UAE; backup-or-dr rests on the region group table in b4-monitor-01. Applies when replication is enabled.
+      note: Stored and processed rest on the excerpt plus the assumption that UAE regions are in the UAE; the Qatar Central secondary is the exception. backup-or-dr rests on the region group table in the replication page. Applies when replication is enabled.
 - id: F-AZ-294
   kind: capability
   subject:

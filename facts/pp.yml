@@ -820,7 +820,7 @@
 - id: F-PP-036
   kind: status
   subject:
-    name: Microsoft 365 Copilot in model-driven apps
+    name: Microsoft Copilot in model-driven apps
     type: feature
   claim: Learn recommends switching from Copilot chat in Power Apps to Microsoft Copilot in model-driven apps; the page names the successor Microsoft Copilot, not Microsoft 365 Copilot in model-driven apps.
   value: Copilot chat deprecated for some model-driven apps; successor named Microsoft Copilot
@@ -3116,7 +3116,7 @@
     name: Microsoft 365 Copilot in-country processing in the UAE (October 2025 announcement)
     type: feature
   claim: The October 2025 press release says all Copilot interaction data would be stored and processed within the UAE under normal operations once the capability is available; it is an announcement, not a confirmed live service.
-  value: Announced only. UAE stored and processed in-country under normal operations; abnormal operations not described.
+  value: Announced only. The release says UAE interaction data would be stored and processed in the UAE under normal operations once available; not confirmed live, so no facet value is recorded.
   source:
     type: microsoft
     url: https://news.microsoft.com/source/emea/2025/10/microsoft-announces-in-country-data-processing-for-microsoft-365-copilot-in-the-uae-to-accelerate-ai-adoption/
@@ -3132,11 +3132,11 @@
       regions_available:
       - Dubai and Abu Dhabi datacenters (announced)
       stored:
-        value: in-country-with-exceptions
-        note: 'Press release: stored in-country under normal operations; announced, not confirmed live.'
+        value: unknown
+        note: 'Open question: is the announced in-country stored live? The press release says it would be available to qualified UAE organisations and does not confirm that it is.'
       processed:
-        value: in-country-with-exceptions
-        note: 'Press release: processed in-country under normal operations; announced, not confirmed live.'
+        value: unknown
+        note: 'Open question: is the announced in-country processed live? The press release says it would be available to qualified UAE organisations and does not confirm that it is.'
       logged:
         value: unknown
         note: 'Open question: where are Copilot logs held under this offering?'
@@ -3146,15 +3146,7 @@
       support-access:
         value: unknown
         note: 'Open question: from which countries can Microsoft personnel reach Copilot interactions?'
-      cross_border_exceptions:
-      - facet: processed
-        what: Copilot interactions outside normal operations
-        destination: Not stated on the page
-        controlling_setting: none
-      - facet: stored
-        what: Copilot interactions outside normal operations
-        destination: Not stated on the page
-        controlling_setting: none
+      cross_border_exceptions: []
       controlling_setting: Eligibility as a qualified UAE organisation; no admin setting named
     ksa:
       regions_available: unknown
@@ -3177,7 +3169,7 @@
       controlling_setting: none
     evidence:
       confidence: low
-      note: Announcement only. The press release says early 2026 while the Copilot blog update says end of 2026; see b2b-52. Exceptions are inferred from the words under normal operations.
+      note: Press release, an announcement. It states what is planned under normal operations; it is not evidence that the service is live.
 - id: F-PP-167
   kind: status
   subject:

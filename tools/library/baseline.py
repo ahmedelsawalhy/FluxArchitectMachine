@@ -170,6 +170,14 @@ def build(root: Path) -> str:
         *[f"- {c.upper()}: {total_cells[c] - open_cells[c]} of {total_cells[c]} facet cells have a verified value; {open_cells[c]} are open." for c in COUNTRIES],
         f"- Re-check load: residency facts expire after 60 days; the {len(unique)} verified records here need {len(pages)} page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: {earliest}.",
     ]
+    if unique:
+        out += ["", "## Residency records used", "",
+                "A facet value holds only under the configuration its record states; the table shows the value, not the condition.", "",
+                "| Record | Subject | Configuration the values assume |", "|---|---|---|"]
+        for fact in sorted(unique, key=lambda f: f.id):
+            config = " ".join(str((fact.data.get("residency") or {}).get("configuration", "")).split()).replace("|", "/")
+            subject = " ".join(str(fact.data["subject"]["name"]).split()).replace("|", "/")
+            out.append(f"| {fact.id} | {subject} | {config} |")
     if unmatched:
         out += ["", "## Item subjects with no fact in the register", "", *[f"- {u}" for u in sorted(set(unmatched))]]
     if uncovered:

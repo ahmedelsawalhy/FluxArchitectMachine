@@ -59,8 +59,8 @@ description: Use when designing a Copilot Studio agent for a UAE or KSA solution
 ## Residency relevance
 |Country|stored|processed|logged|backup-or-dr|support-access|Notes and open questions|
 |---|---|---|---|---|---|---|
-|uae|F-PP-031; F-PP-137; F-PP-141|F-PP-166|unknown|unknown|unknown|F-PP-031 Copilot Studio; F-PP-137 and F-PP-141 Microsoft 365 Copilot; F-PP-166 is an announcement, low confidence. Copilot Studio processing open. D-F7-01 expected to scope stored, processed, logged|
-|ksa|unknown|unknown|unknown|unknown|unknown|No record names Saudi Arabia for agents or Copilot; open|
+|uae|F-PP-031; F-PP-137; F-PP-141|unknown|unknown|unknown|unknown|F-PP-031 Copilot Studio; F-PP-137 and F-PP-141 Microsoft 365 Copilot; F-PP-166 is an October 2025 announcement of in-country Copilot processing, not a confirmed live service, so processing is unknown. Copilot Studio processing open. D-F7-01 expected to scope stored, processed, logged|
+|ksa|unknown|unknown|unknown|unknown|unknown|F-PP-213 lists Saudi Arabia as a region column for Copilot Studio standard harness models and gives no residency value; no record gives a Saudi Arabia value for agents or Copilot; open|
 
 ## Scenario seeds
 1. Agent for staff in both countries grounds on SharePoint libraries and is published to Microsoft 365 Copilot and Teams; the client wants a processing verdict for each country | decision: D-P5-06 | tier: Opus | condition: residency-verdict

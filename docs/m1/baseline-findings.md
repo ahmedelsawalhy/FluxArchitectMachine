@@ -19,11 +19,11 @@ Residency records are 3% of the register (24 of 766). Most first-party pages giv
 
 ## What the baseline cannot answer (open, not guessed)
 
-- Saudi Arabia: no first-party page found names a Saudi Arabia region for Dynamics 365, Power Platform or Dataverse. Azure Saudi Arabia East exists (announced 2026-08-31 as available from November 2026), has no region pair, and appears in no model, service or feature table read so far. Every KSA facet cell is `open`.
+- Saudi Arabia: no first-party page found names a Saudi Arabia region for Dynamics 365, Power Platform or Dataverse. Azure Saudi Arabia East exists (announced 2026-08-31 as available from November 2026), has no region pair, and appears in the ExpressRoute locations table (F-AZ-339, F-AZ-340) and as a column in the Copilot Studio standard harness table (F-PP-213), but in no other service or feature table read so far. Every KSA facet cell is `open`.
 - UAE: the verified values the baseline shows are mostly for the stored facet (Power Platform environment data, Copilot Studio, Microsoft 365 content and interactions) with a few for processed. Logging, backup or disaster recovery and support access are `open` for almost every item.
 - Not found for any item: where Microsoft support engineers can reach customer data (the Customer Lockbox pages name neither country); the secondary region of self-service disaster recovery for the UAE (Microsoft says it does not disclose it).
 - Not readable by script: the Azure "Products available by region" page is script-rendered, so service availability for UAE North, UAE Central and Saudi Arabia East is open for Service Bus, Event Grid, Event Hubs, Logic Apps, API Management, Data Factory, Storage, Cosmos DB, Key Vault, Application Gateway and others. Several flattened checkmark tables cannot be mapped to columns.
-- Announcements: Microsoft 365 Copilot in-country processing for the UAE is recorded as announced, not live (F-PP-166 is a low-confidence record).
+- Announcements: Microsoft 365 Copilot in-country processing for the UAE is recorded as announced, not live: F-PP-166 gives every facet `unknown` and carries the announcement only in its text fields (gate I corrected an earlier in-country value).
 - Nafath (Saudi national sign-in) was unreachable by script; the C2 pack has no verified source for it.
 
 ## Contradictions between first-party pages

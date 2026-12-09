@@ -30,7 +30,7 @@ The 31 spec writers read the catalogue against the S3 order and reported the sam
 |---|---|---|
 | Unverified facts | 66 of 766. The reasons are in each fact's `note` (page does not show the whole table, the claim adds a date or a country the excerpt lacks, script-rendered page). They show as open in every consumer | Re-checked at the entry of the milestone that cites them |
 | Residency facts | 24 (16 verified). Next re-check 2027-02-07 (60 days). At M2 entry the pilot skills' residency records are re-checked first | M2 entry |
-| Saudi Arabia | No verified residency value for any item. Azure Saudi Arabia East has no region pair and appears in no service table read | M3 (C2 pack) and each Azure skill |
+| Saudi Arabia | No verified residency value for any item. Azure Saudi Arabia East has no region pair and appears only in the ExpressRoute locations table and one Copilot Studio table (neither gives a residency value) | M3 (C2 pack) and each Azure skill |
 | Azure region availability | The "Products available by region" page is script-rendered; availability of about twenty services in UAE North, UAE Central and Saudi Arabia East is open. Options: a browser-rendered fetch step in the research tooling, or a manual check per service at the owning skill's entry | M5 entry |
 | Pages with no inventory URL | 96 `to find` cells across the 31 specs (Power Platform region lists, Power Pages authentication limits, flow limits, test tools, GitHub and Terraform, Purview labels, regulator and government pages in C1 and C2). Each owning skill's research step resolves its own | Each skill's milestone |
 | Nafath | Unreachable by script; no verified source for the C2 pack | M3 |
@@ -42,6 +42,16 @@ The 31 spec writers read the catalogue against the S3 order and reported the sam
 
 - F-010 (plugin relative-path loading after installation) is tested at M2 with a session-only plugin directory.
 - F-015 (grading cost): re-baselined at M1 T0; the M2 pilot measures the real figure per run.
-- F-016 (scenarios that cannot separate a skill from an unaided model): the 31 specs carry 2 to 3 seeds each with a named discriminating condition; M2 tests whether the five pilots' seeds separate.
+- F-016 (scenarios that cannot separate a skill from an unaided model): status stays open. The 31 specs carry 2 to 3 seeds each, but 52 of 87 name only the shape of the answer (residency-verdict, trade-off, stop-and-ask), which an unaided model may also meet. Gate I found two pilot seeds (F7 and A3) too easy and gave each a verified trap (F-PP-029, F-AZ-352). M2 measures whether the five pilots' seeds separate; the other 26 are re-checked at their milestone.
 - Research and merge tooling now covers fetch, excerpt check, support-sheet with page context, merge and confirm. Support checks are made by a separate reviewer that reads the claim, the excerpt and the page text around it, and nothing else.
 - Decision rules for P1, P5, A5, F7 and S3 are drafted by Opus at M2 to M5 (60k Opus each, assumption).
+
+## 5. Gate I items carried forward (minor)
+
+Gate I (2026-12-09) found one blocker and three major issues, all fixed in M1 (F-PP-166 and F-AZ-293 facet values, the configuration list under the baseline table, two pilot seeds). Carried to M2 tooling work, none affecting a verified value today:
+
+- `confirm_facts` leaves no trace that a fact was verified on a second check, and does not re-apply the 5 to 25 word excerpt rule; `merge_records` trusts the batch's `check` block rather than re-fetching. Gate I re-fetched all 700 verified facts: 695 excerpts present, 5 TDRA pages returned 503.
+- Missing tests: `confirm_facts` rollback after a failed post-write register check; merge rollback across two area files or a newly created file.
+- The support sheet shows the first occurrence of an excerpt only; 16 verified excerpts occur two or three times on their page.
+- Who made each support verdict is not recorded in the verdict files; add a reviewer field at M2.
+- Five availability citations that said nothing about availability were removed from the baseline (F-PP-011, F-AZ-176, F-AZ-270, F-PP-133); the F-AZ-270 "KSA: not listed" value now reads only what the page supports.

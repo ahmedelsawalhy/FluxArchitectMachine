@@ -117,6 +117,17 @@ class Coverage(BaselineCase):
             baseline.build(self.src)
 
 
+class RecordsUsed(BaselineCase):
+    def test_each_record_used_is_listed_with_the_configuration_its_values_assume(self):
+        text = baseline.build(self.src)
+        self.assertIn("## Residency records used", text)
+        self.assertIn("| F-AZ-010 | Azure Service Bus | Premium namespace in one region. |", text)
+
+    def test_no_record_no_section(self):
+        self.put("facts/az.yml", RESIDENCY.replace("STATUS", "unverified"))
+        self.assertNotIn("## Residency records used", baseline.build(self.src))
+
+
 class Totals(BaselineCase):
     def test_totals_count_cells_records_and_page_fetches(self):
         text = baseline.build(self.src)
