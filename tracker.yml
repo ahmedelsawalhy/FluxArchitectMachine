@@ -64,12 +64,12 @@ milestones:
     gates:
       D: {status: not-started, verdict: null, date: null}
       P: {status: done, verdict: approve-with-changes, date: "2026-12-09", changes_applied: true}
-      I: {status: not-started, verdict: null, date: null}
+      I: {status: done, verdict: changes-requested, date: "2026-12-09", changes_applied: true, note: "1 blocker (public history; owner decision stands), 6 major, minors; all code and hygiene findings fixed and re-tested"}
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
     token_budget: {haiku: 150000, sonnet: 1300000, opus: 600000}
-    token_actual: {haiku: null, sonnet: null, opus: null}
-    open_findings: [F-008, F-009, F-010, F-011, F-012, F-013]
+    token_actual: {haiku: null, sonnet: 1000000, opus: 1220000, basis: "partial and approximate: Opus is gate I (225k) plus the trial (994k); Sonnet is the fix, trial and orchestration agents only, not the T1, T4 or lint-batch agents or the main thread; the P gate Opus spend is not included"}
+    open_findings: [F-008, F-009, F-010, F-011, F-012, F-014]
     note: "Trial scope decided by the owner 2026-12-09: two scenarios (TR-01, TR-03) on Opus, about 520k Opus tokens on top of the 600k review budget; TR-02 dropped. Tooling release tag: tools-vX.Y.Z; library snapshot tags: vX.Y.Z."
   - id: M1
     title: "Inventory, residency baseline, taxonomy lock and specs"
@@ -258,9 +258,11 @@ open_findings:
   - {id: F-010, milestone: M2, gate: I, source: "M0b T1 (docs/research/plugin-format.md)", summary: "Whether a skill body can reach common/ and shared references by relative path after plugin installation is unverified. Test with a session-only plugin directory before the M2 pilot release; if it fails, render plugin-root paths into the skill text.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
   - {id: F-011, milestone: M1, gate: D, source: "M0b lint batches", summary: "Decide in M1.1 the path of the names-only inventory that L08 reads (placeholder inventory/names.yml); in M1.4 whether sidecars carry depends_on (L16 reads it; optional in the schema); the trigger test file layout is defined in spec/test-method.md section 5.", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
   - {id: F-012, milestone: M2, gate: I, source: "M0b spike", summary: "Spike questions S1 and the rest of S2 need a real unattended dispatch (M2.6); S7 needs the pilot skills and the first register (M2).", severity: minor, status: not-started, owner: "library maintainer", evidence: ""}
-  - {id: F-013, milestone: M0b, gate: I, source: "M0b hygiene hardening", summary: "Early branch commits contain text the stricter scrub now flags (a renamed manifest field). Rebuild the branch history before the merge so that scripts/scrub-check.sh --added main..HEAD is clean; the branch is local and unpushed.", severity: major, status: open, owner: "main thread", evidence: ""}
+  - {id: F-013, milestone: M0b, gate: I, source: "M0b hygiene hardening", summary: "Early branch commits contain text the stricter scrub now flags (a renamed manifest field). Rebuild the branch history before the merge so that scripts/scrub-check.sh --added main..HEAD is clean; the branch is local and unpushed.", severity: major, status: closed, owner: "main thread", evidence: "", resolution: "History rebuilt into four task commits on 2026-12-09; scrub-check --added and --history over main..HEAD and the tree are clean."}
+  - {id: F-014, milestone: M2, gate: I, source: "M0b gate I", summary: "The public main still holds KB folder, role and tool names at its tip and an absolute local path in earlier commits. The M0b merge removes them from the tip; history stays as the owner decided on 2026-12-09. Revisit only if the owner changes that decision.", severity: minor, status: open, owner: "library owner", evidence: ""}
 
 # Risks carried by the plan (ROADMAP 4.3). Item shape: {id, summary, measured_in, trigger, response, status}.
+
 risks:
   - {id: RK-01, summary: "Two-country tasks exceed their stated load budget (median at most 11,500 tokens; single-country tasks stay at 8,000).", measured_in: M2, trigger: "Median above 12,650 on TT-03 or TT-05.", response: "Load a residency-core extract per context pack in place of the full pack.", status: open}
   - {id: RK-02, summary: "A full S3 run exceeds its 106,540-token ceiling (one sub-agent per step; 420 tokens per decision section assumed).", measured_in: M2, trigger: "Measured run above the ceiling, or a step above 8,000 load tokens.", response: "Shorten decision sections or move options into per-decision references; recompute the ceiling.", status: open}
@@ -274,6 +276,9 @@ owner_decisions:
   - {id: OD4, decision: "Order: M0a is not first; build it right. M0 Design starts first.", date: "2026-12-06", status: received, note: ""}
   - {id: OD5, decision: "Scenario tasks: anonymised real tasks may be used, with client names and identifying details removed before use.", date: "2026-12-06", status: received, note: ""}
   - {id: OD6, decision: "Repository: FluxArchitectMachine, public, on the owner's GitHub. Concrete KB details stay local and untracked.", date: "2026-12-08", status: received, note: "Listed in ROADMAP section 6 under decisions received 2026-12-06; the decision itself is dated 2026-12-08."}
+  - {id: OD7, decision: "Projected grading cost (about 14.7M Sonnet and 9.8M Opus) accepted; the M0 Sonnet overspend (about 34%) accepted.", date: "2026-12-09", status: received, note: ""}
+  - {id: OD8, decision: "Public history stays as it is; the hygiene check must stop absolute local paths and KB identifiers reaching it again.", date: "2026-12-09", status: received, note: "Implemented in M0b T0 and hardened at gate I."}
+  - {id: OD9, decision: "M0b trial: two scenarios (TR-01, TR-03) on Opus, then widened by the owner to one TR-03 run per condition with batched grading after the first six runs cost 530k tokens (about 80k fixed overhead per spawned agent). Total about 994k Opus.", date: "2026-12-09", status: received, note: "Result in tests/results/m0b/summary.md."}
 
 # Context packs C1 and C2 follow the same pipeline, but the stage ID pattern in the vocabulary covers skills only (F, P, A, X, S).
 # Their stage IDs are not defined until the vocabulary adds them; status is tracked here at pack level.
