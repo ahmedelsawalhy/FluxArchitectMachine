@@ -226,21 +226,85 @@ class Inventory(L08Case):
         self.assertFalse((self.src / "inventory" / "names.yml").exists())
         self.assertEqual(self.same_both(), [])
 
-    def test_inventory_names_join_the_subject_list(self):
-        self.put("inventory/names.yml", "- Fabric Pipelines\n- {name: Data Factory}\n- 5\n")
+    def inventory(self, *records):
+        self.put("inventory/names.yml", "".join(records))
+
+    @staticmethod
+    def record(name, required=True, match="phrase", status="unverified", extra=""):
+        return (f"- name: {name}\n  kind: service\n  skill: A3\n  status: {status}\n  source: https://learn.microsoft.com/example\n"
+                f"  accessed: 2026-12-09\n  match: {match}\n  residency_required: {str(required).lower()}\n{extra}")
+
+    def test_inventory_names_that_need_a_residency_fact_join_the_subject_list(self):
+        self.inventory(self.record("Fabric Pipelines"), self.record("Data Factory"))
         path = self.body("Use Fabric pipelines or Data Factory.\n")
         self.assertEqual(self.triples(False), [(path, 7, "warn")] * 2)
+        self.assertEqual(self.triples(True), [(path, 7, "error")] * 2)
 
-    def test_inventory_as_a_mapping_with_a_names_list(self):
-        self.put("inventory/names.yml", "names: [Fabric Pipelines]\n")
+    def test_a_names_only_entry_is_not_detected(self):
+        self.inventory(self.record("Fabric Pipelines", required=False))
         self.body("Use Fabric pipelines.\n")
-        self.assertEqual(len(self.triples()), 1)
+        self.assertEqual(self.same_both(), [])
 
-    def test_an_unreadable_inventory_is_reported_at_the_missing_fact_severity(self):
+    def test_a_case_sensitive_entry_matches_only_in_the_case_given(self):
+        self.inventory(self.record("Pages", match="case-sensitive-phrase"))
+        path = self.body("Use Pages for the portal, not the pages of a book.\n")
+        self.assertEqual(self.triples(False), [(path, 7, "warn")])
+
+    def test_a_case_sensitive_entry_does_not_match_other_case(self):
+        self.inventory(self.record("Pages", match="case-sensitive-phrase"))
+        self.body("Read the pages of the book.\n")
+        self.assertEqual(self.same_both(), [])
+
+    def test_a_valid_status_entry_with_a_verified_fact(self):
+        self.inventory(self.record("Azure Service Bus", status="current", extra="  fact_id: F-AZ-001\n"))
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [])
+
+    def test_an_unreadable_inventory_is_an_error_in_both_modes(self):
         self.put("inventory/names.yml", "names: [unclosed\n")
         self.body("Nothing.\n")
-        self.assertEqual(self.triples(False), [("inventory/names.yml", 0, "warn")])
-        self.assertEqual(self.triples(True), [("inventory/names.yml", 0, "error")])
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 0, "error")])
+
+    def test_an_inventory_that_is_not_a_list_is_an_error(self):
+        self.put("inventory/names.yml", "names: [Fabric Pipelines]\n")
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 0, "error")])
+
+    def test_a_record_that_fails_the_schema_is_an_error_at_its_line_and_is_not_trusted(self):
+        self.inventory(self.record("Data Factory"), "- name: Fabric Pipelines\n  kind: service\n")
+        self.body("Use Fabric Pipelines.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 9, "error")])
+
+    def test_a_status_without_a_fact_fails_the_schema(self):
+        self.inventory(self.record("Data Factory", status="current"))
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 1, "error")])
+
+    def test_a_renamed_entry_needs_the_current_name(self):
+        self.inventory(self.record("Azure AD", status="renamed", extra="  fact_id: F-AZ-001\n"))
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 1, "error")])
+
+    def test_a_duplicate_name_is_an_error_ignoring_case(self):
+        self.inventory(self.record("Data Factory"), self.record("data factory"))
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 9, "error")])
+
+    def test_a_fact_id_missing_from_the_register_is_an_error(self):
+        self.inventory(self.record("Data Factory", status="current", extra="  fact_id: F-AZ-099\n"))
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 1, "error")])
+
+    def test_a_verified_status_needs_a_verified_fact(self):
+        self.inventory(self.record("Example limit", status="current", extra="  fact_id: F-AZ-004\n"))      # F-AZ-004 is unverified
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 1, "error")])
+
+    def test_a_missing_schema_file_is_an_error_when_an_inventory_exists(self):
+        self.inventory(self.record("Data Factory"))
+        (self.src / "spec" / "inventory.schema.json").unlink()
+        self.body("Nothing.\n")
+        self.assertEqual(self.same_both(), [("inventory/names.yml", 0, "error")])
 
 
 class ThroughTheFramework(L08Case):

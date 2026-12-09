@@ -116,23 +116,27 @@ def prose_view(text: str) -> str:
     return _AUTOLINK.sub(lambda m: " " * len(m.group(0)), text)
 
 
-def phrase_pattern(phrase: str) -> re.Pattern:
+def phrase_pattern(phrase: str, ignore_case: bool = True) -> re.Pattern:
     words = phrase.split()
     gap = r"(?:[ \t]+|[ \t]*\n[ \t]*)"          # spaces, or one line break: a phrase never runs across a blank line
-    return re.compile(r"(?<!\w)" + gap.join(re.escape(w) for w in words) + r"(?!\w)", re.I)
+    return re.compile(r"(?<!\w)" + gap.join(re.escape(w) for w in words) + r"(?!\w)", re.I if ignore_case else 0)
 
 
-def find_phrases(text: str, phrases: Iterable[str]) -> list[tuple[int, int, str]]:
-    """(start, end, phrase) for every whole-phrase, case-insensitive match, longest phrases first: a match that overlaps a
-    longer one already found is dropped. Result is in text order. Duplicate phrases (ignoring case) are tried once."""
+def find_phrases(text: str, phrases: Iterable[str], exact: Iterable[str] = ()) -> list[tuple[int, int, str]]:
+    """(start, end, phrase) for every whole-phrase match, longest phrases first: a match that overlaps a longer one already
+    found is dropped. Result is in text order. Matching ignores case, except for the phrases in `exact`, which must match
+    in the case given. Duplicate phrases (ignoring case) are tried once; an exact phrase that is also in `phrases` is
+    matched exactly."""
+    exact_keys = {" ".join(p.split()).casefold() for p in exact}
     unique: dict[str, str] = {}
     for p in phrases:
         key = " ".join(p.split()).casefold()
         if key:
             unique.setdefault(key, " ".join(p.split()))
+    tried = [(v, k in exact_keys) for k, v in unique.items()]
     claimed: list[tuple[int, int, str]] = []
-    for phrase in sorted(unique.values(), key=lambda p: (-len(p), p.casefold())):
-        for m in phrase_pattern(phrase).finditer(text):
+    for phrase, is_exact in sorted(tried, key=lambda t: (-len(t[0]), t[0].casefold())):
+        for m in phrase_pattern(phrase, ignore_case=not is_exact).finditer(text):
             if not any(m.start() < e and s < m.end() for s, e, _ in claimed):
                 claimed.append((m.start(), m.end(), phrase))
     return sorted(claimed)

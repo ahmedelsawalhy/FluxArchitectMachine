@@ -30,6 +30,7 @@ from .loaders import load_vocabulary, read_fact_files
 TIMEOUT = 30
 MAX_BYTES = 8 * 1024 * 1024
 MIN_EXCERPT_WORDS = 5
+MAX_EXCERPT_WORDS = 25
 USER_AGENT = "Mozilla/5.0 (compatible; library-research-fetch)"
 SUPPORT_VERDICTS = ("supports", "does-not-support", "unclear")
 SHORT_PAGE = 400
@@ -125,6 +126,8 @@ def excerpt_problem(excerpt: str) -> str | None:
     words = len(excerpt.split())
     if words < MIN_EXCERPT_WORDS:
         return f"the excerpt has {words} words; at least {MIN_EXCERPT_WORDS} are needed to prove anything"
+    if words > MAX_EXCERPT_WORDS:
+        return f"the excerpt has {words} words; the register allows at most {MAX_EXCERPT_WORDS}"
     return None
 
 

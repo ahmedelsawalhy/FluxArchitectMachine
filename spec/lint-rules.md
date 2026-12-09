@@ -14,7 +14,7 @@ Status: M0 design; M0b.2 implements every rule. Names come from `spec/vocabulary
 | L05 | Marker format | A marker is exactly `{{F:<id>}}` with an ID matching the vocabulary pattern, no spaces, no unclosed braces. | `error` | `spec/vocabulary.yml` (`fact_ids`), `spec/skill-format.md` (facts in a skill) |
 | L06 | Alias map | A `previous` alias name is rejected in a skill, reference or card; a `replaced-by` name may appear beside the current name. Entries that are `unverified` or of relation `unknown` only warn. | `error` for verified entries; `warn` otherwise | `facts/aliases.yml`, `spec/facts-schema.md` |
 | L07 | Expiry | A cited fact past `recheck_by`. The build also writes the earliest `recheck_by` of the cited facts into the release manifest. | `warn, error at release` | `spec/facts-schema.md` |
-| L08 | Residency check present | A skill in `residency_check_required` has the residency section, covering UAE and KSA separately. Every service, feature or model named in a skill or card has a residency fact (names found as below). | `error` for the section; `warn, error at release` for a missing fact | `spec/skill-format.md` (body order), `spec/vocabulary.yml` |
+| L08 | Residency check present | A skill in `residency_check_required` has the residency section, covering UAE and KSA separately. Every service, feature or model named in a skill or card has a residency fact (names found as below). | `error` for the section and for a malformed inventory; `warn, error at release` for a missing fact | `spec/skill-format.md` (body order), `spec/vocabulary.yml`, `spec/inventory.schema.json` |
 | L09 | Inputs come from earlier steps | In the S3 step order, every decision input that is another decision ID is produced in an earlier step, or earlier in the same step, or is an entry input from S2. | `error` | `spec/decision-catalogue.md`, `spec/s3-flow.md` |
 | L10 | Rendered files | A file under `dist/` equals a fresh render of the current source, made with the recorded `rendered_at` as its clock (so the re-check-due notes agree); `rendered_at` itself is ignored. `from_commit` is provenance and must be an ancestor of HEAD. The rendered sidecar in `render-meta/` equals the source sidecar plus `rendered`, whose `from_commit` and `rendered_at` equal the manifest's. A source file carries no `rendered` key. | `error` | `spec/skill-format.md` (source and rendered layout) |
 | L11 | Links | Relative links and reference paths in tracked markdown resolve. `spec/skeleton/` and `facts/examples/` are excluded. | `error` | `spec/skill-format.md` (source and rendered layout) |
@@ -29,6 +29,13 @@ Status: M0 design; M0b.2 implements every rule. Names come from `spec/vocabulary
 ## How L08 finds names
 
 The **subject list** is the union of: every fact subject of type product, service, feature or model; every `current` name in
-the alias map; and the M1.1 names-only inventory. Matching is case-insensitive on whole phrases, longest first, in skill,
-reference and card text, ignoring code fences and link targets. A name found needs a `residency` fact with that subject. A
-name in none of the sources cannot be detected; batch reviews cover that gap.
+the alias map; and the entries of `inventory/names.yml` (M1.1) with `residency_required: true`. Matching is case-insensitive
+on whole phrases, longest first, except for inventory entries marked `case-sensitive-phrase`, in skill, reference and card
+text, ignoring code fences and link targets. A name found needs a `residency` fact with that subject. A name in none of the
+sources cannot be detected; batch reviews cover that gap.
+
+**The inventory** is a YAML list that validates against `spec/inventory.schema.json`. A malformed inventory is an `error` in
+both modes: unreadable YAML, not a list, a record that fails the schema (one finding per record, at its line), a name listed
+twice ignoring case, a `fact_id` that is not in the register, or a status other than `unverified` whose fact is not
+`verified`. A missing inventory is normal before M1.1. Entries with `residency_required: false` record a name and its status
+for authors and for the spec checker; L08 does not look for them.

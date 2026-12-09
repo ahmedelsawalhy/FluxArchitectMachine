@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spec/inventory.schema.json",
+  "title": "Names inventory",
+  "description": "inventory/names.yml (M1.1): a YAML list with one record per product, service, feature or model that the decision catalogue, the matrix or a planned card names. Names only: no capability, price or residency content. L08 reads it (spec/lint-rules.md, 'How L08 finds names').",
+  "$comment": "Checked by the linter, not by this schema: names are unique ignoring case; fact_id exists in the register and its subject status is verified when status is not unverified. A status other than unverified needs a verified fact_id.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/name" },
+  "$defs": {
+    "name": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "skill", "status", "source", "accessed", "match", "residency_required"],
+      "properties": {
+        "name": {
+          "description": "The name as Microsoft writes it today (or as it was, for a renamed or retired entry).",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^\\S(?:[^\\n]*\\S)?$"
+        },
+        "kind": { "type": "string", "enum": ["product", "service", "feature", "model"] },
+        "skill": {
+          "description": "The skill that owns the name's decisions, or 'several' when more than one owns it.",
+          "type": "string",
+          "pattern": "^(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6]|several)$"
+        },
+        "status": {
+          "description": "What the verified status fact says. Only 'unverified' may stand without a verified fact.",
+          "type": "string",
+          "enum": ["current", "preview", "retired", "renamed", "unverified"]
+        },
+        "observed_status": {
+          "description": "For an unverified entry: the status the researcher saw but the register cannot prove.",
+          "type": "string",
+          "enum": ["current", "preview", "retired", "renamed"]
+        },
+        "renamed_to": { "description": "The current name, for a renamed entry.", "type": "string", "minLength": 2 },
+        "source": { "description": "The first-party page the status was read from.", "type": "string", "pattern": "^https://" },
+        "accessed": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "fact_id": { "type": "string", "pattern": "^F-(FND|PP|AZ|ALM|DLV|CTX)-[0-9]{3,}$" },
+        "match": {
+          "description": "phrase: whole phrase, ignoring case. case-sensitive-phrase: whole phrase, exact case; required for names that are ordinary words or shorter than nine letters.",
+          "type": "string",
+          "enum": ["phrase", "case-sensitive-phrase"]
+        },
+        "residency_required": {
+          "description": "true: a skill, reference or card that names it needs a residency fact (L08). false: a name for spelling and status only.",
+          "type": "boolean"
+        },
+        "note": { "type": "string", "maxLength": 400 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "unverified" } } },
+          "then": {},
+          "else": { "required": ["fact_id"] }
+        },
+        {
+          "if": { "properties": { "status": { "const": "renamed" } }, "required": ["status"] },
+          "then": { "required": ["renamed_to"] }
+        }
+      ]
+    }
+  }
+}

@@ -47,7 +47,7 @@ class TreeCase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.src = self.tmp / "src"
         for rel in ("spec/vocabulary.yml", "spec/skill-frontmatter.schema.json", "spec/skill-meta.schema.json",
-                    "facts/fact.schema.json", "facts/aliases.yml"):
+                    "spec/inventory.schema.json", "facts/fact.schema.json", "facts/aliases.yml"):
             self.put(rel, (REPO / rel).read_text(encoding="utf-8"))
         self.put("facts/az.yml", FACT_A)
         self.put("common/library-common.md", COMMON)

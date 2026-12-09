@@ -1,0 +1,1931 @@
+# Names and status inventory (M1.1). One row per product, service, feature or model the catalogue, the matrix and the planned cards name.
+# Names only: no capability or residency content. Rules: spec/inventory.schema.json and spec/lint-rules.md (L08).
+# status is verified only when fact_id points to a verified status fact; otherwise it is unverified and observed_status keeps what the researcher saw.
+# Generated once at M1 from researched batches; refresh it with the status facts (volatile), never by hand.
+- name: Application Gateway V1
+  kind: service
+  skill: A1
+  status: retired
+  source: https://learn.microsoft.com/en-us/azure/application-gateway/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-082
+  match: phrase
+  residency_required: true
+- name: application landing zone
+  kind: feature
+  skill: A1
+  status: unverified
+  observed_status: renamed
+  renamed_to: workload landing zone
+  source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/whats-new
+  accessed: '2026-12-09'
+  fact_id: F-AZ-078
+  match: phrase
+  residency_required: false
+  note: 'renamed to: workload landing zone'
+- name: Azure Application Gateway
+  kind: service
+  skill: A1
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/application-gateway/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-081
+  match: phrase
+  residency_required: true
+  note: Only v2 SKUs.
+- name: Azure Front Door
+  kind: service
+  skill: A1
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-079
+  match: phrase
+  residency_required: true
+- name: Azure landing zones
+  kind: product
+  skill: A1
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone
+  accessed: '2026-12-09'
+  fact_id: F-AZ-077
+  match: phrase
+  residency_required: false
+- name: Azure Virtual Network
+  kind: service
+  skill: A1
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-083
+  match: phrase
+  residency_required: false
+- name: Azure Web Application Firewall
+  kind: service
+  skill: A1
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/web-application-firewall/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-080
+  match: phrase
+  residency_required: true
+  note: WAF on Azure CDN is preview.
+- name: Front Door
+  kind: service
+  skill: A1
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-079
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: private endpoint
+  kind: feature
+  skill: A1
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-084
+  match: phrase
+  residency_required: false
+- name: WAF
+  kind: service
+  skill: A1
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/web-application-firewall/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-080
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Abbreviation.
+- name: workload landing zone
+  kind: feature
+  skill: A1
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone
+  accessed: '2026-12-09'
+  fact_id: F-AZ-078
+  match: phrase
+  residency_required: false
+  note: Replaces application landing zone (October 2026).
+- name: Azure Active Directory
+  kind: product
+  skill: A2
+  status: renamed
+  renamed_to: Microsoft Entra ID
+  source: https://learn.microsoft.com/en-us/entra/fundamentals/new-name
+  accessed: '2026-12-09'
+  fact_id: F-AZ-086
+  match: phrase
+  residency_required: true
+  note: 'renamed to: Microsoft Entra ID'
+- name: Azure AD
+  kind: product
+  skill: A2
+  status: renamed
+  renamed_to: Microsoft Entra ID
+  source: https://learn.microsoft.com/en-us/entra/fundamentals/new-name
+  accessed: '2026-12-09'
+  fact_id: F-AZ-086
+  match: case-sensitive-phrase
+  residency_required: true
+  note: 'renamed to: Microsoft Entra ID'
+- name: Azure AD B2C
+  kind: product
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-088
+  match: phrase
+  residency_required: true
+  note: 'Judgement call: closed to new customers since 2025-05-01 but not described as retired; existing tenants supported. Successor: Microsoft Entra External ID.'
+- name: Azure RBAC
+  kind: feature
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-092
+  match: phrase
+  residency_required: false
+- name: Entra
+  kind: product
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+  accessed: '2026-12-09'
+  fact_id: F-AZ-085
+  match: case-sensitive-phrase
+  residency_required: false
+  note: Short form.
+- name: External ID
+  kind: product
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-087
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: managed identities
+  kind: feature
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-090
+  match: phrase
+  residency_required: false
+- name: Microsoft Entra
+  kind: product
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+  accessed: '2026-12-09'
+  fact_id: F-AZ-085
+  match: case-sensitive-phrase
+  residency_required: false
+  note: Product family umbrella.
+- name: Microsoft Entra Agent ID
+  kind: feature
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id
+  accessed: '2026-12-09'
+  fact_id: F-AZ-091
+  match: phrase
+  residency_required: true
+  note: Agent ID. Page shows no preview notice.
+- name: Microsoft Entra Conditional Access
+  kind: feature
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-089
+  match: phrase
+  residency_required: true
+  note: Targeting agents is preview.
+- name: Microsoft Entra External ID
+  kind: product
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-087
+  match: phrase
+  residency_required: true
+- name: Microsoft Entra ID
+  kind: product
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/fundamentals/new-name
+  accessed: '2026-12-09'
+  fact_id: F-AZ-086
+  match: phrase
+  residency_required: true
+- name: Privileged Identity Management
+  kind: service
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+  accessed: '2026-12-09'
+  fact_id: F-AZ-093
+  match: phrase
+  residency_required: true
+  note: Some PIM capabilities are preview.
+- name: workload identity federation
+  kind: feature
+  skill: A2
+  status: current
+  source: https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation
+  accessed: '2026-12-09'
+  fact_id: F-AZ-094
+  match: phrase
+  residency_required: false
+- name: Azure Data Factory
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/data-factory/introduction
+  accessed: '2026-12-09'
+  fact_id: F-AZ-015
+  match: phrase
+  residency_required: true
+  note: Page names Data Factory in Microsoft Fabric as the next generation and offers an upgrade. It does not say ADF is retired or renamed.
+- name: Azure Event Grid
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/event-grid/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-006
+  match: phrase
+  residency_required: true
+  note: Only MQTT bridging with Azure IoT Operations is marked preview.
+- name: Azure Event Hubs
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about
+  accessed: '2026-12-09'
+  fact_id: F-AZ-007
+  match: phrase
+  residency_required: true
+  note: Large message support is marked preview.
+- name: Azure Functions
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-010
+  match: phrase
+  residency_required: true
+- name: Azure Logic Apps
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-008
+  match: phrase
+  residency_required: true
+- name: Azure Service Bus
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-004
+  match: phrase
+  residency_required: true
+- name: Data Factory in Microsoft Fabric
+  kind: service
+  skill: A3
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-017
+  match: phrase
+  residency_required: true
+  note: Fabric workload (Fabric Data Factory).
+- name: Event Grid
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/event-grid/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-006
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Event Hubs
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about
+  accessed: '2026-12-09'
+  fact_id: F-AZ-007
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Fabric pipelines
+  kind: feature
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-018
+  match: phrase
+  residency_required: true
+- name: Functions
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-010
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form; ordinary word, match case-sensitively.
+- name: Logic Apps
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-008
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Logic Apps Consumption
+  kind: feature
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/logic-apps/single-tenant-overview-compare
+  accessed: '2026-12-09'
+  fact_id: F-AZ-009
+  match: phrase
+  residency_required: true
+  note: Hosting option; multitenant.
+- name: Logic Apps Standard
+  kind: feature
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/logic-apps/single-tenant-overview-compare
+  accessed: '2026-12-09'
+  fact_id: F-AZ-009
+  match: phrase
+  residency_required: true
+  note: Hosting option.
+- name: Service Bus
+  kind: service
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-004
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form used in the matrix and catalogue.
+- name: Service Bus dead-letter queue
+  kind: feature
+  skill: A3
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
+  accessed: '2026-12-09'
+  fact_id: F-AZ-005
+  match: phrase
+  residency_required: true
+- name: AI gateway in Azure API Management
+  kind: feature
+  skill: A4
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+  accessed: '2026-12-09'
+  fact_id: F-AZ-020
+  match: phrase
+  residency_required: true
+  note: Unified model API inside it is preview.
+- name: API Management workspaces
+  kind: feature
+  skill: A4
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/api-management/workspaces-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-022
+  match: phrase
+  residency_required: true
+- name: APIM
+  kind: service
+  skill: A4
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+  accessed: '2026-12-09'
+  fact_id: F-AZ-019
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Abbreviation used in the matrix.
+- name: Azure API Management
+  kind: service
+  skill: A4
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+  accessed: '2026-12-09'
+  fact_id: F-AZ-019
+  match: phrase
+  residency_required: true
+- name: MCP server in API Management
+  kind: feature
+  skill: A4
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/api-management/export-rest-mcp-server
+  accessed: '2026-12-09'
+  fact_id: F-AZ-021
+  match: phrase
+  residency_required: true
+- name: agentic retrieval
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+  accessed: '2026-12-09'
+  fact_id: F-AZ-032
+  match: phrase
+  residency_required: true
+  note: Generally available, some capabilities in preview.
+- name: AI Red Teaming Agent
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/ai-red-teaming-agent
+  accessed: '2026-12-09'
+  fact_id: F-AZ-039
+  match: phrase
+  residency_required: true
+- name: Azure AI Content Safety
+  kind: service
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-034
+  match: phrase
+  residency_required: true
+  note: Several public preview capabilities retire 2027-04-30 (cs-02).
+- name: Azure AI Foundry
+  kind: product
+  skill: A5
+  status: renamed
+  renamed_to: Microsoft Foundry
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+  accessed: '2026-12-09'
+  fact_id: F-AZ-025
+  match: phrase
+  residency_required: true
+  note: 'renamed to: Microsoft Foundry'
+- name: Azure AI Search
+  kind: service
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+  accessed: '2026-12-09'
+  fact_id: F-AZ-031
+  match: phrase
+  residency_required: true
+  note: Appears only as the parenthetical in Foundry IQ (Azure AI Search); the page treats both as one service and does not say renamed.
+- name: Azure AI Services
+  kind: product
+  skill: A5
+  status: renamed
+  renamed_to: Foundry Tools
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+  accessed: '2026-12-09'
+  fact_id: F-AZ-026
+  match: phrase
+  residency_required: true
+  note: 'renamed to: Foundry Tools'
+- name: Azure AI Studio
+  kind: product
+  skill: A5
+  status: renamed
+  renamed_to: Microsoft Foundry
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+  accessed: '2026-12-09'
+  fact_id: F-AZ-025
+  match: phrase
+  residency_required: true
+  note: 'renamed to: Microsoft Foundry'
+- name: Azure OpenAI
+  kind: service
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-029
+  match: phrase
+  residency_required: true
+  note: 'Pages disagree on the long name: Foundry Models page uses Azure OpenAI in Microsoft Foundry models; deployment types page still says Azure OpenAI Service (aoai-02).'
+- name: Azure OpenAI Service
+  kind: service
+  skill: A5
+  status: unverified
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-030
+  match: phrase
+  residency_required: true
+  note: No page says renamed. Folded-into relation not established; one page still uses this name, another uses Azure OpenAI in Microsoft Foundry models.
+- name: classic search
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+  accessed: '2026-12-09'
+  fact_id: F-AZ-033
+  match: case-sensitive-phrase
+  residency_required: true
+- name: Content Safety
+  kind: service
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-034
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Data Zone Batch
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-046
+  match: phrase
+  residency_required: true
+- name: Data Zone Provisioned
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-045
+  match: phrase
+  residency_required: true
+- name: Data Zone Standard
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-044
+  match: phrase
+  residency_required: true
+- name: Developer deployment type
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-049
+  match: phrase
+  residency_required: true
+  note: 'Developer tier: no SLA or data-residency guarantee (page).'
+- name: Foundry Agent Service
+  kind: service
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-036
+  match: phrase
+  residency_required: true
+  note: Some features preview.
+- name: Foundry content filters
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+  accessed: '2026-12-09'
+  fact_id: F-AZ-040
+  match: phrase
+  residency_required: true
+- name: Foundry IQ
+  kind: service
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+  accessed: '2026-12-09'
+  fact_id: F-AZ-031
+  match: case-sensitive-phrase
+  residency_required: true
+  note: 'Page title: Foundry IQ (Azure AI Search). Some capabilities in preview.'
+- name: Foundry Models
+  kind: product
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-028
+  match: phrase
+  residency_required: true
+- name: Foundry prompt agent and hosted agent
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-037
+  match: phrase
+  residency_required: true
+- name: Foundry Tools
+  kind: product
+  skill: A5
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services
+  accessed: '2026-12-09'
+  fact_id: F-AZ-027
+  match: phrase
+  residency_required: true
+  note: Some listed tools are retired or scheduled for retirement (Anomaly Detector, Content Moderator, Language understanding).
+- name: Global Batch
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-043
+  match: phrase
+  residency_required: true
+- name: Global Provisioned
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-042
+  match: phrase
+  residency_required: true
+- name: Global Standard
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-041
+  match: phrase
+  residency_required: true
+- name: Microsoft Agent Framework
+  kind: product
+  skill: A5
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/agent-framework/overview/
+  accessed: '2026-12-09'
+  fact_id: F-AZ-038
+  match: phrase
+  residency_required: true
+  note: Agent Framework for Go is public preview.
+- name: Microsoft Foundry
+  kind: product
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+  accessed: '2026-12-09'
+  fact_id: F-AZ-023
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Some capabilities in preview (fnd-02).
+- name: Regional Provisioned
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-048
+  match: phrase
+  residency_required: true
+- name: Standard deployment type
+  kind: feature
+  skill: A5
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+  accessed: '2026-12-09'
+  fact_id: F-AZ-047
+  match: phrase
+  residency_required: true
+- name: Azure Synapse Analytics
+  kind: service
+  skill: A6
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
+  accessed: '2026-12-09'
+  fact_id: F-AZ-055
+  match: phrase
+  residency_required: true
+- name: Azure Synapse Link for Dataverse
+  kind: feature
+  skill: A6
+  status: renamed
+  renamed_to: Link to Data lake
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-synapse
+  accessed: '2026-12-09'
+  fact_id: F-PP-109
+  match: phrase
+  residency_required: true
+  note: D-A6-02 names Synapse Link; page says the branding will be retired soon and existing links keep running
+- name: Fabric
+  kind: product
+  skill: A6
+  status: current
+  source: https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-050
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form; ordinary word.
+- name: Link to Microsoft Fabric
+  kind: feature
+  skill: A6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-view-in-fabric
+  accessed: '2026-12-09'
+  fact_id: F-PP-110
+  match: phrase
+  residency_required: true
+  note: ROADMAP names it Link (Dataverse data export)
+- name: Microsoft Fabric
+  kind: service
+  skill: A6
+  status: current
+  source: https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-111
+  match: phrase
+  residency_required: true
+  note: Named in D-F2-02 (Fabric capacity) and D-A6-01; Azure agent may also list it; some Fabric workloads are preview
+- name: Microsoft Purview Data Map
+  kind: feature
+  skill: A6
+  status: unverified
+  observed_status: retired
+  source: https://learn.microsoft.com/en-us/purview/data-map
+  accessed: '2026-12-09'
+  fact_id: F-AZ-057
+  match: phrase
+  residency_required: true
+  note: 'Announced retirement, not yet closed: no new accounts, maintenance mode through 2027-11-12.'
+- name: Microsoft Purview Unified Catalog
+  kind: feature
+  skill: A6
+  status: retired
+  source: https://learn.microsoft.com/en-us/purview/unified-catalog
+  accessed: '2026-12-09'
+  fact_id: F-AZ-058
+  match: phrase
+  residency_required: true
+  note: Announced retirement, not yet closed (see Data Map entry). Page says it is being retired.
+- name: Power BI
+  kind: product
+  skill: A6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-048
+  match: phrase
+  residency_required: true
+- name: Power BI embedded analytics
+  kind: feature
+  skill: A6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedding
+  accessed: '2026-12-09'
+  fact_id: F-PP-112
+  match: phrase
+  residency_required: true
+- name: Purview
+  kind: product
+  skill: A6
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/purview/purview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-056
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: App Service
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/app-service/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-059
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Azure App Service
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/app-service/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-059
+  match: phrase
+  residency_required: true
+  note: App Service Builder is public preview.
+- name: Azure Container Apps
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/container-apps/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-060
+  match: phrase
+  residency_required: true
+- name: Azure Cosmos DB
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/cosmos-db/introduction
+  accessed: '2026-12-09'
+  fact_id: F-AZ-062
+  match: phrase
+  residency_required: true
+- name: Azure SQL
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-061
+  match: phrase
+  residency_required: true
+  note: 'Family: Azure SQL Database, Managed Instance, SQL Server on Azure VM.'
+- name: Azure Storage
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
+  accessed: '2026-12-09'
+  fact_id: F-AZ-063
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form Storage is an ordinary word.
+- name: Container Apps
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/container-apps/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-060
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Cosmos DB
+  kind: service
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/cosmos-db/introduction
+  accessed: '2026-12-09'
+  fact_id: F-AZ-062
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Functions Consumption plan
+  kind: feature
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+  accessed: '2026-12-09'
+  fact_id: F-AZ-014
+  match: phrase
+  residency_required: true
+  note: 'Legacy plan: Windows GA, Linux retired. Page says use another plan for new serverless functions. Judgement call: status kept current because Windows is still GA.'
+- name: Functions Dedicated plan
+  kind: feature
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+  accessed: '2026-12-09'
+  fact_id: F-AZ-013
+  match: case-sensitive-phrase
+  residency_required: true
+- name: Functions Flex Consumption plan
+  kind: feature
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+  accessed: '2026-12-09'
+  fact_id: F-AZ-011
+  match: phrase
+  residency_required: true
+  note: Linux container support (worker-only) is preview.
+- name: Functions Premium plan
+  kind: feature
+  skill: A7
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+  accessed: '2026-12-09'
+  fact_id: F-AZ-012
+  match: case-sensitive-phrase
+  residency_required: true
+- name: Azure Key Vault
+  kind: service
+  skill: A8
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-064
+  match: phrase
+  residency_required: true
+- name: Azure Key Vault Managed HSM
+  kind: service
+  skill: A8
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-066
+  match: phrase
+  residency_required: true
+- name: Azure Policy
+  kind: service
+  skill: A8
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-072
+  match: phrase
+  residency_required: false
+- name: Defender for Cloud
+  kind: service
+  skill: A8
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+  accessed: '2026-12-09'
+  fact_id: F-AZ-067
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Key Vault
+  kind: service
+  skill: A8
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-064
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form. Standard and Premium tiers (kv-02).
+- name: Microsoft cloud security benchmark
+  kind: product
+  skill: A8
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/security/benchmark/azure/introduction
+  accessed: '2026-12-09'
+  fact_id: F-AZ-070
+  match: phrase
+  residency_required: false
+  note: Standard, not a service. v2 is preview.
+- name: Microsoft cloud security benchmark v2
+  kind: product
+  skill: A8
+  status: preview
+  source: https://learn.microsoft.com/en-us/security/benchmark/azure/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-071
+  match: phrase
+  residency_required: false
+- name: Microsoft Defender for Cloud
+  kind: service
+  skill: A8
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+  accessed: '2026-12-09'
+  fact_id: F-AZ-067
+  match: phrase
+  residency_required: true
+- name: Microsoft Sentinel
+  kind: service
+  skill: A8
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/sentinel/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-068
+  match: phrase
+  residency_required: true
+  note: Azure portal support ends 2027-03-31; Defender portal only after that (sen-02).
+- name: Sentinel
+  kind: service
+  skill: A8
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/sentinel/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-068
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form.
+- name: Application Insights
+  kind: feature
+  skill: A9
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-074
+  match: phrase
+  residency_required: true
+  note: Automatic AKS instrumentation is public preview.
+- name: Availability zones
+  kind: feature
+  skill: A9
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-076
+  match: phrase
+  residency_required: false
+  note: Region-level resilience; zone support differs by region and service.
+- name: Azure Monitor
+  kind: service
+  skill: A9
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-073
+  match: phrase
+  residency_required: true
+- name: Log Analytics workspace
+  kind: feature
+  skill: A9
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-075
+  match: phrase
+  residency_required: true
+- name: Monitor
+  kind: service
+  skill: A9
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview
+  accessed: '2026-12-09'
+  fact_id: F-AZ-073
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Short form; ordinary word.
+- name: Copilot Credits
+  kind: product
+  skill: F2
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+  accessed: '2026-12-09'
+  fact_id: F-PP-057
+  match: phrase
+  residency_required: false
+  note: Billing unit; alias map entry
+- name: Copilot Studio messages
+  kind: product
+  skill: F2
+  status: renamed
+  renamed_to: Copilot Credits
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+  accessed: '2026-12-09'
+  fact_id: F-PP-034
+  match: phrase
+  residency_required: false
+  note: Alias map previous name
+- name: Dataverse capacity storage
+  kind: feature
+  skill: F2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage
+  accessed: '2026-12-09'
+  fact_id: F-PP-076
+  match: phrase
+  residency_required: false
+  note: Licence capacity model; storage policy recommendations are preview
+- name: Microsoft 365
+  kind: product
+  skill: F2
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-097
+  match: phrase
+  residency_required: false
+  note: Existing Microsoft 365 entitlements (D-F2-01) are a licensing input
+- name: Pay-as-you-go plan
+  kind: product
+  skill: F2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-077
+  match: phrase
+  residency_required: false
+  note: The licensing FAQ still labels the plan Preview; see second fact
+- name: Power Apps per app plan
+  kind: product
+  skill: F2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+  accessed: '2026-12-09'
+  fact_id: F-PP-081
+  match: phrase
+  residency_required: false
+  note: Licence tier
+- name: Power Apps per user plan
+  kind: product
+  skill: F2
+  status: renamed
+  renamed_to: Power Apps Premium
+  source: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+  accessed: '2026-12-09'
+  fact_id: F-PP-080
+  match: phrase
+  residency_required: false
+  note: Licence tier
+- name: Power Apps Premium
+  kind: product
+  skill: F2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+  accessed: '2026-12-09'
+  fact_id: F-PP-079
+  match: phrase
+  residency_required: false
+  note: Licence tier
+- name: Power Platform requests
+  kind: feature
+  skill: F2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+  accessed: '2026-12-09'
+  fact_id: F-PP-119
+  match: phrase
+  residency_required: false
+  note: Request limits and allocations (D-F2-02 request add-ons)
+- name: agents maturity model
+  kind: product
+  skill: F3
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/maturity-model-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-107
+  match: phrase
+  residency_required: false
+  note: 'Page title: agentic AI maturity model'
+- name: CoE Starter Kit
+  kind: product
+  skill: F3
+  status: retired
+  source: https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit
+  accessed: '2026-12-09'
+  fact_id: F-PP-090
+  match: phrase
+  residency_required: false
+  note: Page says no longer actively maintained and no longer receiving feature investment; not a shutdown notice. Governance kit named in D-P6-04
+- name: Dynamics 365 Implementation Guide
+  kind: product
+  skill: F3
+  status: current
+  source: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-105
+  match: phrase
+  residency_required: false
+  note: Guidance, not a service
+- name: Power Platform adoption guidance
+  kind: product
+  skill: F3
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/guidance/adoption/methodology
+  accessed: '2026-12-09'
+  fact_id: F-PP-104
+  match: phrase
+  residency_required: false
+  note: Guidance, not a service
+- name: Power Platform Well-Architected
+  kind: product
+  skill: F4
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/power-platform/well-architected/
+  accessed: '2026-12-09'
+  fact_id: F-PP-103
+  match: phrase
+  residency_required: false
+  note: Guidance, not a service
+- name: Microsoft Purview
+  kind: product
+  skill: F6
+  status: current
+  source: https://learn.microsoft.com/en-us/purview/purview
+  accessed: '2026-12-09'
+  fact_id: F-PP-099
+  match: phrase
+  residency_required: true
+  note: Matrix home A6 and F6; Purview Data Map is A6's
+- name: Microsoft Purview Data Loss Prevention
+  kind: feature
+  skill: F6
+  status: current
+  source: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+  accessed: '2026-12-09'
+  fact_id: F-PP-100
+  match: phrase
+  residency_required: true
+  note: DLP for Microsoft 365 Copilot locations is preview. Not the same as Power Platform data policies
+- name: Microsoft 365 data location
+  kind: feature
+  skill: F7
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations
+  accessed: '2026-12-09'
+  fact_id: F-PP-118
+  match: phrase
+  residency_required: true
+  note: Index page; per-service data location is on linked pages
+- name: Power Platform geography
+  kind: feature
+  skill: F7
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/regions-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-121
+  match: phrase
+  residency_required: true
+  note: Where an environment is created binds its data to that geographic location; countries covered are for M1.2
+- name: canvas apps
+  kind: feature
+  skill: P1
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/getting-started
+  accessed: '2026-12-09'
+  fact_id: F-PP-040
+  match: phrase
+  residency_required: true
+- name: Code Apps
+  kind: feature
+  skill: P1
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-042
+  match: phrase
+  residency_required: true
+  note: Page title uses "code apps"; no preview notice in page text
+- name: Copilot chat in model-driven apps
+  kind: feature
+  skill: P1
+  status: unverified
+  observed_status: retired
+  renamed_to: Microsoft Copilot
+  source: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-ai-copilot
+  accessed: '2026-12-09'
+  fact_id: F-PP-065
+  match: phrase
+  residency_required: false
+  note: Alias map previous name; page says deprecation starts January 2026 for environments not enabled for Dynamics 365 apps
+- name: Dynamics 365
+  kind: product
+  skill: P1
+  status: current
+  source: https://learn.microsoft.com/en-us/dynamics365/get-started/
+  accessed: '2026-12-09'
+  fact_id: F-PP-052
+  match: phrase
+  residency_required: true
+  note: Generic name; individual apps are not named in the checked lines
+- name: generative pages
+  kind: feature
+  skill: P1
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/generative-pages
+  accessed: '2026-12-09'
+  fact_id: F-PP-053
+  match: phrase
+  residency_required: true
+  note: Page limits the in-browser experience to environments in the United States, Great Britain, Australia or Singapore; connectors, custom APIs and GitHub models are preview
+- name: Microsoft 365 Copilot in model-driven apps
+  kind: feature
+  skill: P1
+  status: unverified
+  source: https://learn.microsoft.com/en-us/power-apps/user/use-microsoft-365-copilot-model-driven-apps
+  accessed: '2026-12-09'
+  fact_id: F-PP-036
+  match: phrase
+  residency_required: true
+  note: Alias map current name. The Learn pages say Microsoft Copilot in model-driven apps; the page URL says microsoft-365-copilot
+- name: model-driven apps
+  kind: feature
+  skill: P1
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/model-driven-app-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-041
+  match: phrase
+  residency_required: true
+- name: Power Apps
+  kind: product
+  skill: P1
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/powerapps-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-039
+  match: phrase
+  residency_required: true
+  note: Umbrella for canvas and model-driven apps
+- name: Power Apps mobile offline
+  kind: feature
+  skill: P1
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/power-apps/mobile/mobile-offline-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-115
+  match: phrase
+  residency_required: true
+  note: The model-driven apps overview page labels its link "Mobile offline overview (preview)"; this page carries no preview notice. Pages disagree, see second fact
+- name: business units
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/wp-security-cds
+  accessed: '2026-12-09'
+  fact_id: F-PP-074
+  match: phrase
+  residency_required: true
+  note: Dataverse security concept; filtered table record ownership is preview
+- name: column-level security
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/field-level-security
+  accessed: '2026-12-09'
+  fact_id: F-PP-075
+  match: phrase
+  residency_required: true
+- name: Dataverse
+  kind: service
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro
+  accessed: '2026-12-09'
+  fact_id: F-PP-045
+  match: phrase
+  residency_required: true
+- name: Dataverse custom APIs
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api
+  accessed: '2026-12-09'
+  fact_id: F-PP-071
+  match: phrase
+  residency_required: true
+  note: Background operations for custom APIs are preview
+- name: Dataverse long term retention
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-retention-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-069
+  match: phrase
+  residency_required: true
+- name: Dataverse plug-ins
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/plug-ins
+  accessed: '2026-12-09'
+  fact_id: F-PP-072
+  match: phrase
+  residency_required: true
+- name: Dataverse search
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/configure-relevance-search-organization
+  accessed: '2026-12-09'
+  fact_id: F-PP-068
+  match: phrase
+  residency_required: true
+- name: elastic tables
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-elastic-tables
+  accessed: '2026-12-09'
+  fact_id: F-PP-067
+  match: phrase
+  residency_required: true
+  note: Bulk operation messages for elastic tables are preview
+- name: Power Fx
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/power-fx/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-073
+  match: phrase
+  residency_required: false
+  note: Expression language
+- name: service protection API limits
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits
+  accessed: '2026-12-09'
+  fact_id: F-PP-070
+  match: phrase
+  residency_required: false
+  note: Platform limit, not a data-handling service
+- name: virtual tables
+  kind: feature
+  skill: P2
+  status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-virtual-entities
+  accessed: '2026-12-09'
+  fact_id: F-PP-066
+  match: phrase
+  residency_required: true
+  note: Data stays in the external source
+- name: Power Pages
+  kind: product
+  skill: P3
+  status: current
+  source: https://learn.microsoft.com/en-us/power-pages/introduction
+  accessed: '2026-12-09'
+  fact_id: F-PP-043
+  match: phrase
+  residency_required: true
+  note: P1 uses the short form "Pages"
+- name: Power Pages table permissions
+  kind: feature
+  skill: P3
+  status: current
+  source: https://learn.microsoft.com/en-us/power-pages/security/table-permissions
+  accessed: '2026-12-09'
+  fact_id: F-PP-122
+  match: phrase
+  residency_required: true
+  note: Custom access type within table permissions is preview
+- name: Power Pages web roles
+  kind: feature
+  skill: P3
+  status: current
+  source: https://learn.microsoft.com/en-us/power-pages/security/create-web-roles
+  accessed: '2026-12-09'
+  fact_id: F-PP-123
+  match: phrase
+  residency_required: true
+- name: agent flows
+  kind: feature
+  skill: P4
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-061
+  match: phrase
+  residency_required: true
+  note: Standard harness page; workflows page describes a newer workflows experience on the Microsoft Copilot harness
+- name: AI Builder
+  kind: feature
+  skill: P4
+  status: current
+  source: https://learn.microsoft.com/en-us/ai-builder/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-047
+  match: phrase
+  residency_required: true
+  note: Some AI Builder features remain in preview; the product itself is described as available
+- name: cloud flows
+  kind: feature
+  skill: P4
+  status: current
+  source: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+  accessed: '2026-12-09'
+  fact_id: F-PP-083
+  match: phrase
+  residency_required: true
+- name: computer use
+  kind: feature
+  skill: P4
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+  accessed: '2026-12-09'
+  fact_id: F-PP-084
+  match: phrase
+  residency_required: true
+  note: Copilot Studio computer use tool; the Microsoft Copilot harness version is preview
+- name: desktop flows
+  kind: feature
+  skill: P4
+  status: current
+  source: https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction
+  accessed: '2026-12-09'
+  fact_id: F-PP-082
+  match: phrase
+  residency_required: true
+- name: Power Automate
+  kind: product
+  skill: P4
+  status: current
+  source: https://learn.microsoft.com/en-us/power-automate/getting-started
+  accessed: '2026-12-09'
+  fact_id: F-PP-044
+  match: phrase
+  residency_required: true
+- name: business skills feature
+  kind: feature
+  skill: P5
+  status: unverified
+  observed_status: preview
+  source: https://learn.microsoft.com/en-us/microsoft-sales-copilot/business-skills-dataverse
+  accessed: '2026-12-09'
+  fact_id: F-PP-064
+  match: phrase
+  residency_required: true
+  note: Dataverse business skills; page is prerelease documentation
+- name: child agents
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+  accessed: '2026-12-09'
+  fact_id: F-PP-086
+  match: phrase
+  residency_required: true
+- name: connected agents
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+  accessed: '2026-12-09'
+  fact_id: F-PP-087
+  match: phrase
+  residency_required: true
+  note: Some connection types on the page (Foundry agents, Fabric data agents, Microsoft 365 Agents SDK agents) are preview
+- name: Copilot Studio
+  kind: product
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+  accessed: '2026-12-09'
+  fact_id: F-PP-046
+  match: phrase
+  residency_required: true
+  note: Page name is Microsoft Copilot Studio; its app creation experience is preview
+- name: Customer Conversation harness
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-060
+  match: phrase
+  residency_required: true
+- name: GitHub Copilot harness
+  kind: feature
+  skill: P5
+  status: unverified
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+  accessed: '2026-12-09'
+  fact_id: F-PP-037
+  match: phrase
+  residency_required: true
+  note: Alias map previous name. The licensing page still uses it while the harness overview uses Microsoft Copilot harness; direction of any rename not confirmed
+- name: knowledge sources
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+  accessed: '2026-12-09'
+  fact_id: F-PP-120
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Copilot Studio grounding
+- name: Microsoft Copilot harness
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-058
+  match: phrase
+  residency_required: true
+  note: Alias map entry; a licensing page uses the name GitHub Copilot harness
+- name: Microsoft Teams
+  kind: product
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoftteams/teams-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-050
+  match: phrase
+  residency_required: true
+  note: Channel for Copilot Studio agents (D-P5-04)
+- name: Model Context Protocol
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp
+  accessed: '2026-12-09'
+  fact_id: F-PP-085
+  match: phrase
+  residency_required: true
+  note: Abbreviation MCP
+- name: standard harness
+  kind: feature
+  skill: P5
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-059
+  match: phrase
+  residency_required: true
+- name: advanced connector policies
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+  accessed: '2026-12-09'
+  fact_id: F-PP-095
+  match: phrase
+  residency_required: false
+  note: Not named in the catalogue; found while checking connector classification
+- name: connector classification
+  kind: feature
+  skill: P6
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification
+  accessed: '2026-12-09'
+  fact_id: F-PP-091
+  match: phrase
+  residency_required: false
+  note: Data policy setting
+- name: connector endpoint filtering
+  kind: feature
+  skill: P6
+  status: unverified
+  observed_status: preview
+  source: https://learn.microsoft.com/en-us/power-platform/admin/connector-endpoint-filtering
+  accessed: '2026-12-09'
+  fact_id: F-PP-096
+  match: phrase
+  residency_required: false
+  note: 'Catalogue wording: endpoint filtering'
+- name: data loss prevention policies
+  kind: feature
+  skill: P6
+  status: unverified
+  source: https://learn.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy
+  accessed: '2026-12-09'
+  fact_id: F-PP-035
+  match: phrase
+  residency_required: false
+  note: Alias map previous name. The strategy page treats DLP policies as one kind of data policy; no page found says the name was replaced
+- name: data movement across regions
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+  accessed: '2026-12-09'
+  fact_id: F-PP-094
+  match: phrase
+  residency_required: true
+  note: Tenant or environment setting for Copilot and generative AI features; no preview notice for the setting itself. The page lists features and where they process data; M1.2 should read it
+- name: data policies
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+  accessed: '2026-12-09'
+  fact_id: F-PP-056
+  match: phrase
+  residency_required: true
+  note: Alias map entry; see the alias fact
+- name: Dataverse intelligence
+  kind: feature
+  skill: P6
+  status: renamed
+  renamed_to: Work IQ
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intelligence
+  accessed: '2026-12-09'
+  fact_id: F-PP-063
+  match: phrase
+  residency_required: false
+  note: Alias map previous name
+- name: developer environments
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-055
+  match: phrase
+  residency_required: true
+  note: Unmanaged developer environments are deprecated; they must be managed before 2026-12-15
+- name: DLP policies
+  kind: feature
+  skill: P6
+  status: unverified
+  source: https://learn.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy
+  accessed: '2026-12-09'
+  fact_id: F-PP-035
+  match: case-sensitive-phrase
+  residency_required: false
+  note: Alias map previous name; same evidence as data loss prevention policies. Not the same as Microsoft Purview DLP
+- name: Managed Environments
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-054
+  match: phrase
+  residency_required: true
+- name: Power Platform admin center
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/admin-documentation
+  accessed: '2026-12-09'
+  fact_id: F-PP-049
+  match: phrase
+  residency_required: false
+  note: Admin tool; residency of its data is covered under tenant settings
+- name: Power Platform environments
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-093
+  match: phrase
+  residency_required: true
+  note: Page also deprecates Dataverse for Teams environments and unmanaged developer environments
+- name: tenant isolation
+  kind: feature
+  skill: P6
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/admin/cross-tenant-restrictions
+  accessed: '2026-12-09'
+  fact_id: F-PP-092
+  match: phrase
+  residency_required: true
+  note: Cross-tenant isolation reports are preview
+- name: Work IQ
+  kind: feature
+  skill: P6
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/business-applications-work-iq
+  accessed: '2026-12-09'
+  fact_id: F-PP-062
+  match: phrase
+  residency_required: true
+  note: Environment setting; the page also has preview sections (Copilot Cowork, Dynamics 365 ERP)
+- name: Dynamics 365 Customer Engagement (on-premises)
+  kind: product
+  skill: S5
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/dynamics365/customerengagement/on-premises/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-108
+  match: phrase
+  residency_required: true
+  note: Version 9.1 documentation; page says the online SKU plan for Customer Engagement is no longer available to online customers since October 2019
+- name: Azure DevOps
+  kind: product
+  skill: X1
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops
+  accessed: '2026-12-09'
+  fact_id: F-PP-113
+  match: phrase
+  residency_required: true
+  note: Repository and pipeline data location matters (D-X1-01)
+- name: Bicep
+  kind: product
+  skill: X1
+  status: current
+  source: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-114
+  match: case-sensitive-phrase
+  residency_required: false
+  note: Infrastructure-as-code language, a tool
+- name: Dataverse Git integration
+  kind: feature
+  skill: X1
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/alm/git-integration/overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-089
+  match: phrase
+  residency_required: true
+- name: GitHub
+  kind: product
+  skill: X1
+  status: unverified
+  source: https://docs.github.com/en/get-started/start-your-journey/about-github-and-git
+  accessed: '2026-12-09'
+  match: case-sensitive-phrase
+  residency_required: true
+  note: Only docs.github.com found, which is not a source type allowed by the brief; no fact written
+- name: Pipelines in Power Platform
+  kind: feature
+  skill: X1
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/alm/pipelines
+  accessed: '2026-12-09'
+  fact_id: F-PP-088
+  match: phrase
+  residency_required: true
+  note: Deployment pipelines; stores solution artefacts
+- name: solutions
+  kind: feature
+  skill: X1
+  status: current
+  source: https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm
+  accessed: '2026-12-09'
+  fact_id: F-PP-117
+  match: case-sensitive-phrase
+  residency_required: false
+  note: Power Platform solutions (ALM packaging)
+- name: declarative agents
+  kind: feature
+  skill: several
+  status: current
+  source: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent
+  accessed: '2026-12-09'
+  fact_id: F-PP-098
+  match: phrase
+  residency_required: true
+  note: Microsoft 365 Copilot extensibility; owner open until M1.3
+- name: Microsoft 365 Copilot
+  kind: product
+  skill: several
+  status: unverified
+  observed_status: current
+  source: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview
+  accessed: '2026-12-09'
+  fact_id: F-PP-101
+  match: phrase
+  residency_required: true
+  note: Page says the Microsoft 365 Copilot app is now called Microsoft Copilot; the licensed Copilot is still sold under this name. Open scope until M1.3
+- name: Microsoft 365 Copilot app
+  kind: product
+  skill: several
+  status: renamed
+  renamed_to: Microsoft Copilot
+  source: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-ai-security
+  accessed: '2026-12-09'
+  fact_id: F-PP-102
+  match: phrase
+  residency_required: false
+  note: App name, not the licence name
+- name: SharePoint
+  kind: product
+  skill: several
+  status: current
+  source: https://learn.microsoft.com/en-us/sharepoint/introduction
+  accessed: '2026-12-09'
+  fact_id: F-PP-051
+  match: case-sensitive-phrase
+  residency_required: true
+  note: 'Open scope: SharePoint versus Dataverse for documents (until M1.3)'
+- name: Success by Design
+  kind: product
+  skill: several
+  status: current
+  source: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+  accessed: '2026-12-09'
+  fact_id: F-PP-106
+  match: phrase
+  residency_required: false
+  note: Delivery framework behind S1 to S6

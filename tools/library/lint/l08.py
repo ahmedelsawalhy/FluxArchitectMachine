@@ -7,18 +7,21 @@
    missing fact warns daily and fails at release.
 
 Names come from the subject list (spec/lint-rules.md, "How L08 finds names"): fact subjects of type product, service, feature
-or model; the `current` names of the alias map; and the M1.1 names-only inventory when `inventory/names.yml` exists (a missing
-inventory is normal until M1.1). Matching is case-insensitive on whole phrases, longest first, in the body of a skill and in
+or model; the `current` names of the alias map; and the entries of the M1.1 names inventory that have `residency_required: true`
+(a missing inventory is normal until M1.1; a malformed one is an error, whatever the mode). Matching is case-insensitive on
+whole phrases, longest first, except for inventory entries marked `case-sensitive-phrase`, in the body of a skill and in
 references and cards, ignoring code fences and link targets. A name is reported once per file, at its first occurrence. An
 illustrative residency record does not count as the residency fact."""
 from __future__ import annotations
 
+import json
 import re
 
+import jsonschema
 import yaml
 
 from ..findings import Finding, ERROR
-from ..loaders import load_yaml, line_of
+from ..loaders import line_of, load_yaml_text
 from . import Context, Result
 from .util import find_phrases, load_aliases, prose_view, split_body
 
@@ -58,24 +61,75 @@ def section_gap(section: str) -> str:
     return " and ".join(missing)
 
 
-def _inventory_names(ctx: Context) -> tuple[list[str], str]:
+def _item_lines(text: str) -> list[int]:
+    """File line of each top-level list item (a line that starts with '- ' in column one)."""
+    return [i for i, line in enumerate(text.splitlines(), 1) if line.startswith("- ")]
+
+
+def _inventory(ctx: Context) -> tuple[list[dict], list[Finding]]:
+    """The valid inventory entries and a finding for each problem. A malformed inventory is an error at every severity level,
+    because every name it lists would otherwise be silently ignored or trusted."""
     path = ctx.root / INVENTORY_FILE
     if not path.is_file():
-        return [], ""
+        return [], []                      # normal until M1.1
+    problems: list[Finding] = []
+
+    def problem(line: int, message: str) -> None:
+        problems.append(Finding(ID, INVENTORY_FILE, line, ERROR, message))
+
+    text = ctx.read(path)
     try:
-        data = load_yaml(path)
+        data = load_yaml_text(text)
     except yaml.YAMLError as exc:
-        return [], f"inventory is not valid YAML: {str(exc).splitlines()[0]}"
-    if isinstance(data, dict):
-        data = data.get("names")
+        problem(0, f"inventory is not valid YAML: {str(exc).splitlines()[0]}")
+        return [], problems
     if not isinstance(data, list):
-        return [], "inventory is neither a list nor a mapping with a names list"
-    names = [item if isinstance(item, str) else item.get("name") if isinstance(item, dict) else None for item in data]
-    return [n for n in names if isinstance(n, str)], ""
+        problem(0, "inventory must be a YAML list of records (spec/inventory.schema.json)")
+        return [], problems
+    schema_path = ctx.root / "spec" / "inventory.schema.json"
+    if not schema_path.is_file():
+        problem(0, "spec/inventory.schema.json is missing, so the inventory cannot be checked")
+        return [], problems
+    validator = jsonschema.Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
+    lines = _item_lines(text)
+    bad: set[int] = set()
+    by_record: dict[int | None, list] = {}
+    for error in sorted(validator.iter_errors(data), key=lambda e: [str(p) for p in e.path]):
+        by_record.setdefault(error.path[0] if error.path and isinstance(error.path[0], int) else None, []).append(error)
+    for index, errors in by_record.items():          # one finding per record: the first error, and how many more there are
+        if index is not None:
+            bad.add(index)
+        first = errors[0]
+        field = ".".join(str(p) for p in list(first.path)[1:])
+        more = f" (and {len(errors) - 1} more)" if len(errors) > 1 else ""
+        problem(lines[index] if index is not None and index < len(lines) else 0,
+                f"record {index + 1 if index is not None else '?'} fails the schema" + (f" at {field}" if field else "") + f": {first.message[:100]}{more}")
+    seen: dict[str, int] = {}
+    for index, entry in enumerate(data):
+        if index in bad or not isinstance(entry, dict):
+            continue
+        where = lines[index] if index < len(lines) else 0
+        key = _key(entry["name"])
+        if key in seen:
+            problem(where, f"{entry['name']} is listed twice (first at record {seen[key] + 1})")
+            bad.add(index)
+            continue
+        seen[key] = index
+        fact_id = entry.get("fact_id")
+        if fact_id is not None:
+            fact = ctx.register.get(fact_id)
+            if fact is None:
+                problem(where, f"{entry['name']}: fact_id {fact_id} is not in the register")
+                bad.add(index)
+            elif entry["status"] != "unverified" and fact.status != "verified":
+                problem(where, f"{entry['name']}: status {entry['status']} needs a verified fact, but {fact_id} is {fact.status}")
+                bad.add(index)
+    return [e for i, e in enumerate(data) if i not in bad and isinstance(e, dict)], problems
 
 
-def subject_list(ctx: Context) -> tuple[dict[str, str], str]:
-    """key -> display name for every name the rule can detect, and a problem found while reading the optional inventory."""
+def subject_list(ctx: Context) -> tuple[dict[str, str], set[str], list[Finding]]:
+    """key -> display name for every name the rule can detect, the keys that must match in the case given, and the findings
+    from reading the inventory. Inventory entries with residency_required false are not detected: they only record a name."""
     names: dict[str, str] = {}
     for fact in ctx.register.facts.values():
         subject = fact.data.get("subject")
@@ -84,11 +138,15 @@ def subject_list(ctx: Context) -> tuple[dict[str, str], str]:
     entries, _ = load_aliases(ctx.root)       # a missing or broken alias map is L06's finding
     for entry in entries or []:
         names.setdefault(_key(entry["current"]), " ".join(entry["current"].split()))
-    inventory, problem = _inventory_names(ctx)
-    for name in inventory:
-        names.setdefault(_key(name), " ".join(name.split()))
+    inventory, problems = _inventory(ctx)
+    exact: set[str] = set()
+    for entry in inventory:
+        if entry["residency_required"]:
+            names.setdefault(_key(entry["name"]), " ".join(entry["name"].split()))
+            if entry["match"] == "case-sensitive-phrase":
+                exact.add(_key(entry["name"]))
     names.pop("", None)
-    return names, problem
+    return names, exact, problems
 
 
 def residency_subjects(ctx: Context) -> set[str]:
@@ -104,9 +162,8 @@ def check(ctx: Context) -> Result:
     findings: list[Finding] = []
     missing_fact_severity = ctx.severity_warn_error_at_release()
     required = set(ctx.vocab.get("residency_check_required", []))
-    names, problem = subject_list(ctx)
-    if problem:
-        findings.append(Finding(ID, INVENTORY_FILE, 0, missing_fact_severity, problem))
+    names, exact, inventory_findings = subject_list(ctx)
+    findings.extend(inventory_findings)
     covered = residency_subjects(ctx)
     ids = ctx.skill_ids()
     phrases = list(names.values())
@@ -115,7 +172,7 @@ def check(ctx: Context) -> Result:
     def scan(rel: str, text: str, first_line: int) -> None:
         view = prose_view(text)
         seen: set[str] = set()
-        for start, _end, phrase in find_phrases(view, phrases):
+        for start, _end, phrase in find_phrases(view, phrases, exact):
             key = _key(phrase)
             if key in seen or key in covered:
                 continue

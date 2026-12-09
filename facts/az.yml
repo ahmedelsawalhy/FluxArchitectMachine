@@ -1,0 +1,2219 @@
+- id: F-AZ-004
+  kind: status
+  subject:
+    name: Azure Service Bus
+    type: service
+  claim: Azure Service Bus is described as a fully managed enterprise message broker.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Service Bus is a fully managed enterprise message broker with message queues and publish-subscribe topics.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-005
+  kind: status
+  subject:
+    name: Service Bus dead-letter queue
+    type: feature
+  claim: Service Bus queues and topic subscriptions provide a secondary dead-letter subqueue.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Service Bus queues and topic subscriptions provide a secondary subqueue, called a dead-letter queue (DLQ).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-006
+  kind: status
+  subject:
+    name: Azure Event Grid
+    type: service
+  claim: Azure Event Grid is described as a fully managed publish-subscribe service.
+  value: Current; the only preview notice on the page is for MQTT bridging with Azure IoT Operations
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/event-grid/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Event Grid is a highly scalable and fully managed publish-subscribe service for message distribution.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-007
+  kind: status
+  subject:
+    name: Azure Event Hubs
+    type: service
+  claim: Azure Event Hubs is described as a fully managed real-time data streaming platform.
+  value: Current; only large message support is marked preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Event Hubs is a fully managed, real-time data streaming platform that can ingest millions of events per second with low latency.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-008
+  kind: status
+  subject:
+    name: Azure Logic Apps
+    type: service
+  claim: Azure Logic Apps is described as a cloud service for automating business process workflows and integrating systems.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Logic Apps is a cloud service and platform for automating enterprise business process workflows and integrating services, systems, apps, and data
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-009
+  kind: status
+  subject:
+    name: Logic Apps Consumption and Standard hosting options
+    type: feature
+  claim: A logic app resource is created with either the Consumption or the Standard hosting option.
+  value: Both hosting options are current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/logic-apps/single-tenant-overview-compare
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When you create a logic app resource, you select either the Consumption or Standard hosting option.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-010
+  kind: status
+  subject:
+    name: Azure Functions
+    type: service
+  claim: Azure Functions is described as a serverless solution for building apps.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Functions is a serverless solution that allows you to build robust apps while using less code
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-011
+  kind: status
+  subject:
+    name: Functions Flex Consumption plan
+    type: feature
+  claim: The Flex Consumption plan is listed as generally available.
+  value: Generally available (Linux container support for the worker only is preview)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Flex Consumption plan Azure Functions Generally available (GA) Linux (worker-only preview)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-012
+  kind: status
+  subject:
+    name: Functions Premium plan
+    type: feature
+  claim: The Premium plan is listed as generally available.
+  value: Generally available
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Premium plan Azure Functions GA Linux
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-013
+  kind: status
+  subject:
+    name: Functions Dedicated plan
+    type: feature
+  claim: The Dedicated plan is listed as generally available.
+  value: Generally available
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dedicated plan Azure Functions GA Linux
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-014
+  kind: status
+  subject:
+    name: Functions Consumption plan
+    type: feature
+  claim: 'The Consumption plan is listed as a legacy plan: Windows is generally available and Linux is retired.'
+  value: Legacy; Windows GA, Linux retired
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Consumption plan (legacy) Azure Functions Windows - GA Linux - Retired
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-015
+  kind: status
+  subject:
+    name: Azure Data Factory
+    type: service
+  claim: The Azure Data Factory page names Data Factory in Microsoft Fabric as its next generation.
+  value: Current, with Fabric named as the next generation
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/data-factory/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Factory in Microsoft Fabric is the next generation of Azure Data Factory, with a simpler architecture, built-in AI, and new features.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-016
+  kind: status
+  subject:
+    name: Azure Data Factory
+    type: service
+  claim: Existing Azure Data Factory workloads can upgrade to Data Factory in Microsoft Fabric.
+  value: Upgrade path to Fabric offered; ADF not described as retired
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/data-factory/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Existing ADF workloads can upgrade to Fabric to access new capabilities across data science, real-time analytics, and reporting.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-017
+  kind: status
+  subject:
+    name: Data Factory in Microsoft Fabric
+    type: service
+  claim: Data Factory in Microsoft Fabric is described as available, with no preview or retirement notice.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Data Factory in Microsoft Fabric helps you solve one of business''s toughest challenges: turning scattered data into useful insights.'
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-018
+  kind: status
+  subject:
+    name: Fabric pipelines
+    type: feature
+  claim: Fabric Data Factory has pipelines with activities such as Fabric notebook and Spark job definition.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Pipeline activities - Fabric notebook, HDInsight activity, Spark job definition, stored procedure, SQL scripts, and more.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-019
+  kind: status
+  subject:
+    name: Azure API Management
+    type: service
+  claim: Azure API Management is described as a hybrid, multicloud management platform for APIs.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure API Management is a hybrid, multicloud management platform for APIs across all environments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-020
+  kind: status
+  subject:
+    name: AI gateway in Azure API Management
+    type: feature
+  claim: The AI gateway in API Management is a set of capabilities for managing AI backends.
+  value: Current; the unified model API within it is preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The AI gateway in Azure API Management is a set of capabilities that help you manage your AI backends effectively.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-021
+  kind: status
+  subject:
+    name: MCP server in API Management
+    type: feature
+  claim: A REST API managed in API Management can be exposed as a remote MCP server.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/api-management/export-rest-mcp-server
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: In API Management, you can expose a REST API managed in API Management as a remote Model Context Protocol (MCP) server
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-022
+  kind: status
+  subject:
+    name: API Management workspaces
+    type: feature
+  claim: API Management workspaces are described as available, with a migration path from preview workspaces.
+  value: Current (the page covers migrating earlier preview workspaces)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/api-management/workspaces-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This article provides an overview of API Management workspaces and how they empower decentralized API development teams
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-023
+  kind: status
+  subject:
+    name: Microsoft Foundry
+    type: product
+  claim: Microsoft Foundry is described as a platform unifying agents, models and tools.
+  value: Current; some capabilities are in preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Foundry unifies agents, models, and tools under a single management grouping with built-in enterprise-readiness capabilities
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-024
+  kind: status
+  subject:
+    name: Microsoft Foundry
+    type: product
+  claim: The Foundry page says some of its capabilities are in preview.
+  value: Some capabilities in preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Some capabilities are in preview. For current status, see the general availability overview.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-025
+  kind: status
+  subject:
+    name: Microsoft Foundry
+    type: product
+  claim: The Foundry page lists Azure AI Studio and Azure AI Foundry as previous brand names for Microsoft Foundry.
+  value: Azure AI Studio and Azure AI Foundry are now Microsoft Foundry
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dimension Previous Current Brand Azure AI Studio / Azure AI Foundry Microsoft Foundry
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-026
+  kind: status
+  subject:
+    name: Foundry Tools
+    type: product
+  claim: The Foundry page lists Azure AI Services as the previous brand name for Foundry Tools.
+  value: Azure AI Services is now Foundry Tools
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Foundry Brand Azure AI Services Foundry Tools Portal Foundry (classic) Foundry
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-027
+  kind: status
+  subject:
+    name: Foundry Tools
+    type: product
+  claim: Foundry Tools is described as a set of APIs and models for building AI applications.
+  value: Current; a few listed tools are retired or scheduled for retirement
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Foundry Tools help developers and organizations rapidly create intelligent, cutting-edge, market-ready, and responsible applications
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-028
+  kind: status
+  subject:
+    name: Foundry Models
+    type: product
+  claim: 'Foundry Models in the model catalog are described as two categories: sold by Azure, and from partners and community.'
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Foundry Models in the model catalog comprise two main categories, namely Foundry Models sold by Azure and Foundry Models from partners and community.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-029
+  kind: status
+  subject:
+    name: Azure OpenAI
+    type: service
+  claim: The Foundry Models page headings use the name Azure OpenAI in Microsoft Foundry models.
+  value: Azure OpenAI continues under the Foundry Models heading
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure OpenAI in Microsoft Foundry models Azure OpenAI is powered by a diverse set of models with different capabilities and price points.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-030
+  kind: status
+  subject:
+    name: Azure OpenAI Service
+    type: service
+  claim: The deployment types page still uses the name Azure OpenAI Service (disagrees with the Foundry Models page heading).
+  value: Page still says Azure OpenAI Service
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For details, see the Azure SLA for Azure OpenAI Service.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-031
+  kind: status
+  subject:
+    name: Foundry IQ
+    type: service
+  claim: Foundry IQ (Azure AI Search) is described as a fully managed, cloud-hosted service.
+  value: Current; one service named with both names
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Foundry IQ (Azure AI Search) is a fully managed, cloud-hosted service that connects your data to AI.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-032
+  kind: status
+  subject:
+    name: agentic retrieval
+    type: feature
+  claim: The Foundry IQ page lists classic search and agentic retrieval as generally available with some capabilities in preview.
+  value: Generally available, with some capabilities in preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Region restrictions No Yes Status Generally available Generally available, with some capabilities in preview
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-033
+  kind: status
+  subject:
+    name: classic search
+    type: feature
+  claim: Foundry IQ supports classic search and retrieval-augmented generation.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Foundry IQ supports classic search and retrieval-augmented generation (RAG).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-034
+  kind: status
+  subject:
+    name: Azure AI Content Safety
+    type: service
+  claim: Azure AI Content Safety powers safety and security guardrails for core models and agents.
+  value: Current; several public preview capabilities retire on 2027-04-30
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft provides safety and security guardrails for core models and agents, powered by Azure AI Content Safety.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-035
+  kind: status
+  subject:
+    name: Azure AI Content Safety
+    type: service
+  claim: Several Azure AI Content Safety public preview capabilities retire on 30 April 2027.
+  value: Preview capabilities retire 2027-04-30
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'The following Azure AI Content Safety public preview capabilities retire on April 30, 2027:'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-036
+  kind: status
+  subject:
+    name: Foundry Agent Service
+    type: service
+  claim: Foundry Agent Service is described as a managed platform for AI agents.
+  value: Current; some features are preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Foundry Agent Service is a managed platform for building, deploying, and scaling AI agents.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-037
+  kind: status
+  subject:
+    name: Foundry prompt agent and hosted agent
+    type: feature
+  claim: Foundry offers prompt agents, voice-based prompt agents and hosted agents.
+  value: Current; the page marks some related features as preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: define a prompt agent or a voice-based prompt agent and let Foundry run it, package your own code as a hosted agent
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-038
+  kind: status
+  subject:
+    name: Microsoft Agent Framework
+    type: product
+  claim: Agent Framework brings together agents, harness agent and other areas; the Go version is in public preview.
+  value: Current; Agent Framework for Go is in public preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/agent-framework/overview/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Important Agent Framework for Go is in public preview and requires Go 1.26 or later.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-039
+  kind: status
+  subject:
+    name: AI Red Teaming Agent
+    type: feature
+  claim: The AI Red Teaming Agent is described as a tool for finding safety risks in generative AI systems.
+  value: Current; no preview or retirement notice on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/ai-red-teaming-agent
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The AI Red Teaming Agent is a powerful tool designed to help organizations proactively find safety risks associated with generative AI systems
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-040
+  kind: status
+  subject:
+    name: Foundry content filters
+    type: feature
+  claim: Foundry governance lists content filters among its controls.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-foundry
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Governance and security: Apply Microsoft Entra identity, role-based access control, content filters, network isolation, and Azure Policy.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-041
+  kind: status
+  subject:
+    name: Global Standard
+    type: feature
+  claim: The Foundry deployment types table lists Global Standard as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Global Standard GlobalStandard Any Azure region Pay-per-token General workloads, highest quota
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-042
+  kind: status
+  subject:
+    name: Global Provisioned
+    type: feature
+  claim: The Foundry deployment types table lists Global Provisioned as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Global Provisioned GlobalProvisionedManaged Any Azure region Reserved PTU Predictable high-throughput
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-043
+  kind: status
+  subject:
+    name: Global Batch
+    type: feature
+  claim: The Foundry deployment types table lists Global Batch as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Global Batch GlobalBatch Any Azure region 50% discount, 24-hr Large async jobs
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-044
+  kind: status
+  subject:
+    name: Data Zone Standard
+    type: feature
+  claim: The Foundry deployment types table lists Data Zone Standard as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Zone Standard DataZoneStandard Within data zone Pay-per-token EU/US/APAC data zone compliance
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-045
+  kind: status
+  subject:
+    name: Data Zone Provisioned
+    type: feature
+  claim: The Foundry deployment types table lists Data Zone Provisioned as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Zone Provisioned DataZoneProvisionedManaged Within data zone Reserved PTU Data zone + predictable throughput
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-046
+  kind: status
+  subject:
+    name: Data Zone Batch
+    type: feature
+  claim: The Foundry deployment types table lists Data Zone Batch as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Zone Batch DataZoneBatch Within data zone 50% discount Large async jobs with data zone
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-047
+  kind: status
+  subject:
+    name: Standard deployment type
+    type: feature
+  claim: The Foundry deployment types table lists Standard deployment type as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Standard Standard Within Azure geography Pay-per-token Geography compliance, low volume
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-048
+  kind: status
+  subject:
+    name: Regional Provisioned
+    type: feature
+  claim: The Foundry deployment types table lists Regional Provisioned as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Regional Provisioned ProvisionedManaged Within Azure geography Reserved PTU Geography compliance + throughput
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-049
+  kind: status
+  subject:
+    name: Developer deployment type
+    type: feature
+  claim: The Foundry deployment types table lists Developer deployment type as a deployment type with its data-processing scope.
+  value: Listed deployment type; no preview or retirement notice for it
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Developer DeveloperTier Any Azure region Pay-per-token Fine-tuned model evaluation only
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-050
+  kind: status
+  subject:
+    name: Microsoft Fabric
+    type: product
+  claim: Microsoft Fabric is described as an analytics platform for end-to-end data workflows.
+  value: Current; Fabric IQ workload is preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Fabric is an analytics platform that supports end-to-end data workflows, including data ingestion, transformation
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-051
+  kind: status
+  subject:
+    name: Power BI
+    type: product
+  claim: Power BI is described as Microsoft's business analytics platform.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power BI is Microsoft's business analytics platform that helps you turn data into actionable insights.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-052
+  kind: status
+  subject:
+    name: Link to Microsoft Fabric
+    type: feature
+  claim: The Link to Microsoft Fabric feature in Power Apps makes Dataverse data available in OneLake.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-view-in-fabric
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Link to Microsoft Fabric feature built into Power Apps makes all your Dynamics 365 and Power Apps data available in Microsoft OneLake
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-053
+  kind: status
+  subject:
+    name: Azure Synapse Link for Dataverse
+    type: feature
+  claim: Azure Synapse Link for Dataverse was renamed from Export to data lake and existing links keep running.
+  value: Current; formerly Export to data lake (renamed May 2021)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-data-lake
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Synapse Link for Dataverse was formerly known as Export to data lake.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-054
+  kind: status
+  subject:
+    name: Azure Synapse Link for Dataverse
+    type: feature
+  claim: Existing Azure Synapse Links keep running and new links are created from the Link data page.
+  value: Current, now under Link data > Other Links
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-data-lake
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Your existing links keep running with no migration or relink required.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-055
+  kind: status
+  subject:
+    name: Azure Synapse Analytics
+    type: service
+  claim: Azure Synapse is described as an enterprise analytics service.
+  value: Current; Data Explorer pools are marked preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Synapse is an enterprise analytics service that accelerates time to insight across data warehouses and big data systems.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-056
+  kind: status
+  subject:
+    name: Microsoft Purview
+    type: product
+  claim: Microsoft Purview as a whole is described as available.
+  value: Current (data governance capabilities only are being retired)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/purview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Purview is a comprehensive set of solutions that helps your organization govern, protect, and manage data in the era of AI
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-057
+  kind: status
+  subject:
+    name: Microsoft Purview Data Map
+    type: feature
+  claim: Microsoft Purview data governance capabilities, including Data Map, accept no new accounts and stay in maintenance mode to 12 November 2027.
+  value: Retirement announced; maintenance mode through 2027-11-12
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/data-map
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: New Microsoft Purview data governance accounts can no longer be created, and existing data governance capabilities will remain in maintenance mode through November 12, 2027.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-058
+  kind: status
+  subject:
+    name: Microsoft Purview Unified Catalog
+    type: feature
+  claim: Microsoft Purview Unified Catalog and classic data governance capabilities are being retired.
+  value: Being retired; Purview as a whole is not
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/unified-catalog
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Purview Unified Catalog and classic Microsoft Purview data governance capabilities (formerly Azure Purview) are being retired.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-059
+  kind: status
+  subject:
+    name: Azure App Service
+    type: service
+  claim: Azure App Service is described as a platform for web apps, mobile back ends and APIs.
+  value: Current; App Service Builder is public preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/app-service/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure App Service is a platform that lets you run web applications, mobile back ends, and RESTful APIs
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-060
+  kind: status
+  subject:
+    name: Azure Container Apps
+    type: service
+  claim: Azure Container Apps is described as a serverless platform for containerised applications.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/container-apps/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Container Apps is a serverless platform for running containerized applications without managing the underlying infrastructure.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-061
+  kind: status
+  subject:
+    name: Azure SQL
+    type: service
+  claim: Azure SQL is described as a family of managed SQL Server engine products in Azure.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure SQL is a family of managed, secure, and intelligent products that use the SQL Server database engine in the Azure cloud.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-062
+  kind: status
+  subject:
+    name: Azure Cosmos DB
+    type: service
+  claim: Azure Cosmos DB is described as a fully managed NoSQL and vector database.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/cosmos-db/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Cosmos DB is a fully managed NoSQL and vector database.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-063
+  kind: status
+  subject:
+    name: Azure Storage
+    type: service
+  claim: Azure Storage is described as Microsoft's cloud storage platform.
+  value: Current; Elastic SAN Next Generation is preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Azure Storage platform is Microsoft's cloud storage solution for modern data storage scenarios.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-064
+  kind: status
+  subject:
+    name: Azure Key Vault
+    type: service
+  claim: Azure Key Vault is described as a key management solution with Standard and Premium tiers.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Key Vault is one of several key management solutions in Azure, and helps solve the following problems
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-065
+  kind: status
+  subject:
+    name: Azure Key Vault
+    type: service
+  claim: Azure Key Vault has two service tiers, Standard and Premium.
+  value: 'Two tiers: Standard, Premium'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Azure Key Vault offers two service tiers to meet different security and compliance requirements:'
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-066
+  kind: status
+  subject:
+    name: Azure Key Vault Managed HSM
+    type: service
+  claim: Managed HSM is described as a fully managed single-tenant HSM service.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Key Vault Managed HSM (Hardware Security Module) is a fully managed, highly available, single-tenant, standards-compliant cloud service
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-067
+  kind: status
+  subject:
+    name: Microsoft Defender for Cloud
+    type: service
+  claim: Defender for Cloud is described as a Cloud Native Application Protection Platform.
+  value: Current; expanding to the Defender portal
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Defender for Cloud is a Cloud Native Application Protection Platform (CNAPP)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-068
+  kind: status
+  subject:
+    name: Microsoft Sentinel
+    type: service
+  claim: Microsoft Sentinel is described as a cloud-native SIEM solution.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Sentinel is a cloud-native SIEM solution that delivers scalable, cost-efficient security across multicloud and multiplatform environments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-069
+  kind: status
+  subject:
+    name: Microsoft Sentinel
+    type: service
+  claim: Sentinel will not be supported in the Azure portal after 31 March 2027 and will be available only in the Defender portal.
+  value: Azure portal support ends 2027-03-31
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: After March 31, 2027, Microsoft Sentinel will no longer be supported in the Azure portal
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-070
+  kind: status
+  subject:
+    name: Microsoft cloud security benchmark
+    type: guidance
+  claim: The Microsoft cloud security benchmark provides security best practices for Azure and multicloud.
+  value: Current (v1); v2 is preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/security/benchmark/azure/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Microsoft cloud security benchmark provides prescriptive best practices and recommendations to help improve the security of workloads, data, and services
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-071
+  kind: status
+  subject:
+    name: Microsoft cloud security benchmark v2
+    type: guidance
+  claim: The Microsoft cloud security benchmark v2 is in preview.
+  value: Preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/security/benchmark/azure/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Microsoft cloud security benchmark v2 (preview) provides enhanced Azure-focused guidance with expanded security domains
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-072
+  kind: status
+  subject:
+    name: Azure Policy
+    type: service
+  claim: Azure Policy is described as enforcing organisational standards and assessing compliance.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This overview describes how Azure Policy helps to enforce organizational standards and to assess compliance at-scale.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-073
+  kind: status
+  subject:
+    name: Azure Monitor
+    type: service
+  claim: Azure Monitor is described as Microsoft's unified observability service.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Monitor is Microsoft's unified observability service for collecting, analyzing, and acting on telemetry from cloud and hybrid environments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-074
+  kind: status
+  subject:
+    name: Application Insights
+    type: feature
+  claim: Application Insights is described as an APM feature of Azure Monitor.
+  value: Current; automatic AKS instrumentation is preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Monitor Application Insights is an application performance monitoring (APM) feature of Azure Monitor.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-075
+  kind: status
+  subject:
+    name: Log Analytics workspace
+    type: feature
+  claim: A Log Analytics workspace is described as a data store for log data.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A Log Analytics workspace is a data store into which you can collect any type of log data
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-076
+  kind: status
+  subject:
+    name: Availability zones
+    type: feature
+  claim: Many Azure regions provide availability zones, separated groups of datacenters in a region.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Many Azure regions provide availability zones, which are separated groups of datacenters within a region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-077
+  kind: status
+  subject:
+    name: Azure landing zones
+    type: guidance
+  claim: An Azure landing zone is a multi-subscription environment architecture with a platform landing zone and workload landing zones.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: An Azure landing zone is a proven and flexible architecture for governing, securing, and scaling a multi-subscription Azure environment.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-078
+  kind: status
+  subject:
+    name: workload landing zone
+    type: guidance
+  claim: Cloud Adoption Framework changed the term application landing zone to workload landing zone in October 2026.
+  value: Renamed October 2026
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/whats-new
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: '"Application landing zones" are now called "Workload landing zones"'
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-079
+  kind: status
+  subject:
+    name: Azure Front Door
+    type: service
+  claim: Azure Front Door is described as improving availability, latency, scalability and security for applications.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Whether you're delivering content and files or developing global applications and APIs, Azure Front Door enhances your user experience
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-080
+  kind: status
+  subject:
+    name: Azure Web Application Firewall
+    type: service
+  claim: Azure Web Application Firewall is described as protecting web applications from common exploits.
+  value: Current; WAF on Azure CDN is preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/web-application-firewall/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Web Application Firewall provides centralized protection of your web applications from common exploits and vulnerabilities.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-081
+  kind: status
+  subject:
+    name: Azure Application Gateway
+    type: service
+  claim: Azure Application Gateway is described as a web traffic load balancer.
+  value: Current (v2 SKUs only)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/application-gateway/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Application Gateway is a web traffic load balancer that helps you manage traffic to your web applications.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-082
+  kind: status
+  subject:
+    name: Application Gateway V1
+    type: service
+  claim: Application Gateway V1 was retired on 28 April 2026.
+  value: Retired 2026-04-28
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/application-gateway/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft deprecated Application Gateway V1 on April 28, 2023 and retired it on April 28, 2026.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-083
+  kind: status
+  subject:
+    name: Azure Virtual Network
+    type: service
+  claim: Azure Virtual Network is described as the building block for private networks in Azure.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Virtual Network provides the fundamental building block for your private network in Azure.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-084
+  kind: status
+  subject:
+    name: Azure private endpoint
+    type: feature
+  claim: A private endpoint is a network interface using a private IP address from your virtual network.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A private endpoint is a network interface that uses a private IP address from your virtual network.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-085
+  kind: status
+  subject:
+    name: Microsoft Entra
+    type: product
+  claim: Microsoft Entra is described as a family of identity and network access products.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Entra is a family of identity and network access products that helps organizations implement a Zero Trust security strategy.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-086
+  kind: status
+  subject:
+    name: Microsoft Entra ID
+    type: product
+  claim: Microsoft renamed Azure Active Directory (Azure AD) to Microsoft Entra ID.
+  value: Azure Active Directory and Azure AD are now Microsoft Entra ID
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/new-name
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft renamed Azure Active Directory (Azure AD) to Microsoft Entra ID to communicate the multicloud, multiplatform functionality of the products
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-087
+  kind: status
+  subject:
+    name: Microsoft Entra External ID
+    type: product
+  claim: Microsoft Entra External ID is described as solutions for working with people outside an organisation.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Entra External ID combines powerful solutions for working with people outside your organization.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-088
+  kind: status
+  subject:
+    name: Azure AD B2C
+    type: product
+  claim: Azure AD B2C is not available to purchase for new customers from 1 May 2025.
+  value: Closed to new customers since 2025-05-01; existing tenants supported
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Effective May 1, 2025, Azure AD B2C will no longer be available to purchase for new customers.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-089
+  kind: status
+  subject:
+    name: Microsoft Entra Conditional Access
+    type: feature
+  claim: Conditional Access is described as bringing signals together to make decisions and enforce policies.
+  value: Current; targeting agents is preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Entra Conditional Access brings signals together, to make decisions, and enforce organizational policies.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-090
+  kind: status
+  subject:
+    name: managed identities
+    type: feature
+  claim: Managed identities are described as removing the need to manage credentials.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Managed identities eliminate the need for developers to manage these credentials.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-091
+  kind: status
+  subject:
+    name: Microsoft Entra Agent ID
+    type: feature
+  claim: Agent identities are identity accounts in Microsoft Entra ID for AI agents.
+  value: Current; the page shows no preview notice
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Agent identities are identity accounts within Microsoft Entra ID that provide unique identification and authentication capabilities for AI agents.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-092
+  kind: status
+  subject:
+    name: Azure RBAC
+    type: feature
+  claim: Azure role-based access control manages access to Azure resources.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure role-based access control (Azure RBAC) helps you manage who has access to Azure resources
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-093
+  kind: status
+  subject:
+    name: Privileged Identity Management
+    type: service
+  claim: Privileged Identity Management is a Microsoft Entra ID service for managing access to important resources.
+  value: Current; some PIM capabilities are preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Privileged Identity Management (PIM) is a service in Microsoft Entra ID that enables you to manage, control, and monitor access to important resources
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-094
+  kind: status
+  subject:
+    name: workload identity federation
+    type: feature
+  claim: Workload identity federation enables access to Entra-protected resources without managing secrets.
+  value: Current
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Learn how workload identity federation enables secure access to Microsoft Entra protected resources without managing secrets.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-095
+  kind: status
+  subject:
+    name: Azure region UAE North
+    type: service
+  claim: The Azure regions list shows UAE North (Dubai, programmatic name uaenorth) with 3 availability zones and UAE Central as its paired region.
+  value: 'UAE North: Dubai, 3 availability zones, paired with UAE Central, geography UAE. Preview or restricted icons are not visible in the page text.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE North 3 UAE Central Dubai UAE uaenorth
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-096
+  kind: status
+  subject:
+    name: Azure region UAE Central
+    type: service
+  claim: The Azure regions list shows UAE Central (Abu Dhabi, programmatic name uaecentral) with no availability zones and UAE North as its paired region.
+  value: 'UAE Central: Abu Dhabi, availability zones N/A, paired with UAE North, geography UAE. Preview or restricted icons are not visible in the page text.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE Central N/A UAE North Abu Dhabi UAE uaecentral
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-097
+  kind: status
+  subject:
+    name: Azure region Saudi Arabia East
+    type: service
+  claim: The Azure regions list shows Saudi Arabia East (Dammam, programmatic name saudiarabiaeast) with 3 availability zones and no paired region.
+  value: 'Saudi Arabia East: Dammam, 3 availability zones, paired region N/A, geography Saudi Arabia. Preview or restricted icons are not visible in the page text.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Saudi Arabia East 3 N/A Dammam Saudi Arabia saudiarabiaeast
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+- id: F-AZ-098
+  kind: status
+  subject:
+    name: Azure region Saudi Arabia East
+    type: service
+  claim: Microsoft announced on 31 August 2026 that the Saudi Arabia East datacenter region would be available to customers in November 2026.
+  value: 'Saudi Arabia East: announced 31 August 2026 as available to customers in November 2026 (Eastern Province, three availability zones). Press release; whether supported services are live is not stated.'
+  source:
+    type: microsoft
+    url: https://news.microsoft.com/source/emea/2026/08/microsoft-announces-saudi-arabia-east-datacenter-region-will-be-available-in-november-2026/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft today confirmed its Saudi Arabia East datacenter region will be available to customers in November 2026
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-099
+  kind: status
+  subject:
+    name: Azure geographies in the Middle East
+    type: product
+  claim: The Azure geographies page lists UAE North, UAE Central and Saudi Arabia East among regions where Azure is available or coming soon, without separating the two states.
+  value: 'Listed as ''available or coming soon'': UAE North, UAE Central, Saudi Arabia East (page does not give each region''s status).'
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Israel Central, Qatar Central, UAE North, UAE Central, and Saudi Arabia East.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-100
+  kind: capability
+  subject:
+    name: Azure regions with restricted access
+    type: guidance
+  claim: The Azure regions list legend says some regions are restricted to specific customer scenarios, such as disaster recovery within a geographic area, and need an access request.
+  value: 'Restricted regions: access only for specific customer scenarios (for example disaster recovery within a geographic area); request access per subscription. The legend icon is not visible in page text, so which UAE or KSA region carries it is not established.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-list
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Access to this region is restricted to support specific customer scenarios, such as disaster recovery within a specific geographic area.
+  status: unverified
+  volatility: volatile
+  recheck_by: '2027-03-09'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-101
+  kind: capability
+  subject:
+    name: Azure region pairs
+    type: guidance
+  claim: The region pairs page lists UAE Central and UAE North as paired with each other.
+  value: UAE Central <-> UAE North (symmetrical pair).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-paired
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: UAE Central UAE North UAE North UAE Central
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-102
+  kind: capability
+  subject:
+    name: Azure region pairs
+    type: guidance
+  claim: The region pairs page shows Saudi Arabia East (and Qatar Central) with no paired region.
+  value: Saudi Arabia East has no paired region (N/A); Qatar Central also N/A.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-paired
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Qatar Central N/A Saudi Arabia East N/A
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-103
+  kind: capability
+  subject:
+    name: Azure region pairs
+    type: guidance
+  claim: Microsoft says almost all regions are in the same geography as their pair, to meet data residency requirements.
+  value: Almost all region pairs sit in one geography; exceptions are listed in the Azure regions list.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-paired
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To meet data residency requirements, almost all regions reside within the same geography as their pair.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-104
+  kind: capability
+  subject:
+    name: Azure region pairs
+    type: guidance
+  claim: Many Azure regions are not paired and use availability zones as their primary redundancy.
+  value: Nonpaired regions rely on availability zones for redundancy; services can still offer geo-redundancy without a pair.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-paired
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: However, many regions aren't paired, and instead use availability zones as their primary means of redundancy.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-105
+  kind: capability
+  subject:
+    name: Azure region pairs
+    type: guidance
+  claim: Deploying a resource to a region that is in a pair does not by itself make it more resilient or give automatic high availability.
+  value: Pairing does not automatically give resilience, high availability, disaster recovery or failover; customers plan their own.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-paired
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Deploying resources to a region in a pair doesn't automatically make them more resilient, nor does it provide automatic high availability
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-106
+  kind: capability
+  subject:
+    name: Azure geography
+    type: guidance
+  claim: Microsoft states that every Azure region is in a single geography that serves as a fixed data residency boundary.
+  value: Geography = fixed data residency boundary; choose regions inside the required geography.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/reliability/regions-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Every region is contained within a single geography that serves as a fixed data residency boundary.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-107
+  kind: capability
+  subject:
+    name: Azure regional services
+    type: guidance
+  claim: Microsoft says most Azure services let the customer pick the region where customer data is stored and processed, and Microsoft may replicate to other regions for resiliency but not outside the selected Geo.
+  value: 'Most Azure services: customer picks the region; Microsoft does not store or process customer data outside the selected Geo (exceptions are listed on the page).'
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Most Azure services enable you to specify the region where your customer data will be stored and processed.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-108
+  kind: capability
+  subject:
+    name: Azure regional services
+    type: guidance
+  claim: Microsoft may copy customer data between regions within a Geo for redundancy or other operational purposes, for example geo-redundant storage.
+  value: Copies between regions inside one Geo are allowed for redundancy and operations; no outside-Geo storage or processing without customer authorisation.
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft may copy customer data between regions within a given Geo for data redundancy or other operational purposes.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-109
+  kind: capability
+  subject:
+    name: Azure single-region data residency
+    type: guidance
+  claim: Microsoft lists services that can keep customer data in a single region only in Singapore, Hong Kong or Brazil South; UAE and Saudi Arabia are not named.
+  value: Single-region data residency (no replication elsewhere in the Geo) is documented only for Singapore, Hong Kong and Brazil South; for all other regions data is stored in the Geo.
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: to store customer data only in a single region in Singapore, Hong Kong, or Brazil South
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-110
+  kind: capability
+  subject:
+    name: Foundry Models deployment types (Global)
+    type: feature
+  claim: Global deployment types (Global Standard, Global Provisioned, Global Batch) may process inference data in any Azure region; data at rest stays in the designated Azure geography.
+  value: 'Global types: processing in any Azure region; data at rest in the designated geography.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Global types: May be processed in any Azure region'
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-111
+  kind: capability
+  subject:
+    name: Foundry Models deployment types (Data Zone)
+    type: feature
+  claim: Data Zone deployment types process data only within the Microsoft-specified data zone, which the page names as US, EU or Asia Pacific (APAC).
+  value: 'Data Zone types: processing only within the US, EU or APAC data zone. The page names no Middle East data zone.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Data Zone types: The service processes data only within the Microsoft-specified data zone (US, EU, or Asia Pacific (APAC)).'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-112
+  kind: capability
+  subject:
+    name: Foundry Models deployment types (Standard and Regional Provisioned)
+    type: feature
+  claim: Standard and Regional Provisioned types process prompts and responses within the customer-specified Azure geography, possibly between regions of that geography.
+  value: 'Standard and Regional Provisioned: processing within the chosen Azure geography, possibly moving between its regions for operational purposes.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Prompts and responses are processed within the customer-specified Azure geography and might be processed between regions within that geography
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-113
+  kind: capability
+  subject:
+    name: Foundry Models deployment types
+    type: feature
+  claim: For all deployment types, data stored at rest remains in the designated Azure geography.
+  value: 'Stored at rest: designated Azure geography, for all deployment types (Developer type gives no data-residency guarantee).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data stored at rest remains in the designated Azure geography.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-114
+  kind: capability
+  subject:
+    name: Foundry Models Global Batch
+    type: feature
+  claim: Global Batch (GlobalBatch) processes data in any Azure region, with a 50 percent discount and a 24-hour target.
+  value: 'Global Batch: any Azure region, 50% discount, 24-hour target turnaround.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Global Batch GlobalBatch Any Azure region 50% discount, 24-hr
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-115
+  kind: capability
+  subject:
+    name: Foundry Models Data Zone Batch
+    type: feature
+  claim: Data Zone Batch (DataZoneBatch) processes data within the data zone, with a 50 percent discount.
+  value: 'Data Zone Batch: within the data zone, 50% discount.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Zone Batch DataZoneBatch Within data zone 50% discount
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-116
+  kind: capability
+  subject:
+    name: Foundry Models Global Provisioned
+    type: feature
+  claim: Global Provisioned (GlobalProvisionedManaged) processes data in any Azure region and uses reserved provisioned throughput units.
+  value: 'Global Provisioned: any Azure region, reserved PTU.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Global Provisioned GlobalProvisionedManaged Any Azure region Reserved PTU
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-117
+  kind: capability
+  subject:
+    name: Foundry Models Data Zone Provisioned
+    type: feature
+  claim: Data Zone Provisioned (DataZoneProvisionedManaged) processes data within the data zone and uses reserved provisioned throughput units.
+  value: 'Data Zone Provisioned: within the data zone, reserved PTU.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data Zone Provisioned DataZoneProvisionedManaged Within data zone Reserved PTU
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-118
+  kind: capability
+  subject:
+    name: Foundry Models Regional Provisioned
+    type: feature
+  claim: Regional Provisioned (ProvisionedManaged) processes data within the Azure geography and uses reserved provisioned throughput units.
+  value: 'Regional Provisioned: within the Azure geography, reserved PTU.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Regional Provisioned ProvisionedManaged Within Azure geography Reserved PTU
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-119
+  kind: capability
+  subject:
+    name: Foundry Models Standard deployment
+    type: feature
+  claim: Standard deployments (code Standard) process data within the Azure geography and bill per token.
+  value: 'Standard: within the Azure geography, pay-per-token.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Standard Standard Within Azure geography Pay-per-token Geography compliance, low volume
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-120
+  kind: capability
+  subject:
+    name: Foundry Models Developer deployment type
+    type: feature
+  claim: The Developer deployment type processes data in any Azure region, is for fine-tuned model evaluation only, and has no data-residency guarantee.
+  value: 'Developer: any Azure region, 24-hour lifetime, no SLA, no data-residency guarantee.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Developer DeveloperTier Any Azure region Pay-per-token Fine-tuned model evaluation only (24-hour lifetime, no SLA or data-residency guarantee)
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-121
+  kind: capability
+  subject:
+    name: Foundry Models data zones
+    type: feature
+  claim: Microsoft may add regions to either data zone without prior notice.
+  value: Data zone membership can change without prior notice; check the per-region breakdown at the time of design.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft can add regions to either data zone without prior notice to improve capacity and availability.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-122
+  kind: capability
+  subject:
+    name: Foundry Models Global and DataZone deployments (abuse monitoring data)
+    type: feature
+  claim: For Global and DataZone deployments, data at rest including the abuse monitoring data store is kept in the customer-designated geography.
+  value: 'Abuse monitoring data store (Global and DataZone deployments): stored in the customer-designated geography.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: including the abuse monitoring data store created for Global and DataZone deployments, is stored in the customer-designated geography
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-123
+  kind: capability
+  subject:
+    name: Foundry Models batch processing
+    type: feature
+  claim: 'Batch processing is a Global deployment type: data at rest stays in the designated geography until capacity is available, and processing may occur in any geography where the model is deployed.'
+  value: 'Batch (Global): at rest in the designated geography; processing in any geography where the model is deployed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Batch processing is a Global deployment type; data stored at rest remains in the designated Azure geography until processing capacity becomes available
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-124
+  kind: capability
+  subject:
+    name: Foundry Models Global deployments
+    type: feature
+  claim: The Azure data-residency page says Global deployments may process prompts and completions for inference or fine-tuning in any Microsoft Foundry region globally.
+  value: 'Global deployments: inference or fine-tuning processing in any Foundry region globally.'
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: may process prompts and completions sent to and output by that deployment, for inferencing or fine-tuning, in any Microsoft Foundry region globally
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-125
+  kind: capability
+  subject:
+    name: Foundry Models fine-tuning (Global and DataZone deployments)
+    type: feature
+  claim: For fine-tuned models on Global or DataZone deployment types, training data, validation data and custom model weights may be stored temporarily outside the selected Geo.
+  value: 'Fine-tuning with Global or DataZone type: training data, validation data and weights may be temporarily stored outside the selected Geo.'
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the training data, validation data, and/or custom model weights may be stored temporarily outside the selected Geo
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-AZ-126
+  kind: capability
+  subject:
+    name: Customer Lockbox for Microsoft Azure
+    type: feature
+  claim: Customer Lockbox lets the customer approve or reject Microsoft access to customer data in the rare cases where Microsoft needs it.
+  value: 'Customer Lockbox: customer approves or rejects Microsoft engineer access to customer data.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customer Lockbox for Microsoft Azure provides an interface for your organization to review and approve or reject customer data access requests.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-127
+  kind: capability
+  subject:
+    name: Customer Lockbox for Microsoft Azure
+    type: feature
+  claim: Customer Lockbox needs an Azure support plan of at least Developer level.
+  value: 'Prerequisite: Azure support plan, minimum Developer.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: your organization must have an Azure support plan with a minimum level of Developer.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-128
+  kind: capability
+  subject:
+    name: Customer Lockbox for Microsoft Azure
+    type: feature
+  claim: Customer Lockbox does not trigger for external legal demands for data.
+  value: 'Exclusion: external legal demands do not trigger Lockbox requests.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: External legal demands for data also don't trigger Customer Lockbox requests.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-129
+  kind: capability
+  subject:
+    name: Customer Lockbox for Microsoft Azure
+    type: feature
+  claim: Customer Lockbox does not trigger in emergency 'break glass' scenarios outside standard operating procedures.
+  value: 'Exclusion: emergency scenarios needing urgent Microsoft action to restore access or prevent data loss or to investigate a security or abuse incident.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Emergency scenarios that fall outside of standard operating procedures and require urgent action from Microsoft to restore access to online services
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-AZ-130
+  kind: capability
+  subject:
+    name: Customer Lockbox for Microsoft Azure supported services
+    type: feature
+  claim: The Customer Lockbox supported-services list includes Azure Monitor (Log Analytics).
+  value: Lockbox supports Azure Monitor (Log Analytics). The page gives no per-region or per-country limits.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure Logic Apps Azure Monitor (Log Analytics) Azure Red Hat OpenShift
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-131
+  kind: capability
+  subject:
+    name: Customer Lockbox for Microsoft Azure supported services
+    type: feature
+  claim: The Customer Lockbox supported-services list includes OpenAI.
+  value: Lockbox supports OpenAI (as named on the page). The page gives no per-region or per-country limits.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Entra Diagnostics Data OpenAI Spring Cloud Unified Vision Service
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-132
+  kind: capability
+  subject:
+    name: Microsoft support engineers' access to customer data
+    type: guidance
+  claim: Microsoft says its engineers have no default access to cloud customer data and are granted access under management oversight only when necessary.
+  value: No default engineer access to customer data; access is granted under management oversight when necessary.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/trust-center/privacy/data-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft engineers don't have default access to cloud customer data. Instead, they are granted access, under management oversight, only when necessary.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-133
+  kind: capability
+  subject:
+    name: Microsoft operations and support personnel
+    type: guidance
+  claim: Microsoft operations and support personnel are available around the clock around the globe, which the page does not tie to any country.
+  value: Operations and support staff work 24x7 around the globe; the page gives no in-country support commitment.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/trust-center/privacy/data-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft operations and support personnel are available 24 hours a day, 365 days a year around the globe.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-134
+  kind: capability
+  subject:
+    name: Azure remote operation by Microsoft personnel
+    type: guidance
+  claim: Microsoft personnel and subprocessors outside the Geo may remotely operate data processing systems in the Geo but will not access Customer Data without authorisation.
+  value: Remote operation from outside the Geo is allowed; access to Customer Data needs customer authorisation.
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: personnel (including subprocessors) located outside the Geo may remotely operate data processing systems in the Geo but will not access Customer Data without your authorization.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-135
+  kind: capability
+  subject:
+    name: Azure customer data location in access
+    type: guidance
+  claim: Microsoft says customers and their users may move, copy or access customer data from any location globally.
+  value: Customer-side access is not restricted by data location.
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You and your users may move, copy, or access your customer data from any location globally.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-AZ-136
+  kind: capability
+  subject:
+    name: Microsoft Online Services subprocessors
+    type: guidance
+  claim: Microsoft publishes a Subprocessors List naming subprocessors authorised to process customer data or personal data.
+  value: Public Microsoft Online Services Subprocessors List; subprocessors are contractually bound to Microsoft's commitments.
+  source:
+    type: microsoft
+    url: https://azure.microsoft.com/en-us/explore/global-infrastructure/data-residency/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The publicly disclosed Microsoft Online Services Subprocessors List identifies subprocessors authorized to process customer data or personal data.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-137
+  kind: capability
+  subject:
+    name: Microsoft Online Services subprocessors
+    type: guidance
+  claim: Microsoft defines subprocessors as subcontractors hired to perform work that may require access to customer or personal data.
+  value: 'Subprocessors: subcontractors with possible data access, limited to delivering the hired functions.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/trust-center/privacy/data-access
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Subprocessors are subcontractors hired by Microsoft to perform work that may require access to such data.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-138
+  kind: capability
+  subject:
+    name: Azure Monitor Log Analytics workspace
+    type: service
+  claim: Each Log Analytics workspace resides in one Azure region, so the workspace region decides where its log data is held.
+  value: Workspace = one Azure region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-design
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Each Log Analytics workspace resides in a particular Azure region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-139
+  kind: capability
+  subject:
+    name: Azure Monitor Log Analytics workspace
+    type: service
+  claim: For keeping data in a particular geography Microsoft advises one workspace per region with such requirements.
+  value: 'Geography requirement: separate workspace per region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-design
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'If you have requirements for keeping data in a particular geography: Create a separate workspace for each region with such requirements.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-AZ-140
+  kind: capability
+  subject:
+    name: Azure Monitor diagnostic settings
+    type: feature
+  claim: For regional resources, a Storage account or Event Hubs diagnostic-settings destination must be in the same region as the monitored resource.
+  value: 'Diagnostic settings: Storage and Event Hubs destinations must be in the monitored resource''s region (for regional resources).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: For regional resources, the destination must be in the same region as the monitored resource (applies to Storage accounts and Event Hubs).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'

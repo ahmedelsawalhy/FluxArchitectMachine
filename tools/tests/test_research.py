@@ -73,6 +73,8 @@ class TextTests(unittest.TestCase):
     def test_excerpt_shorter_than_five_words_proves_nothing(self):
         self.assertEqual(research.excerpt_problem("Preview"), "the excerpt has 1 words; at least 5 are needed to prove anything")
         self.assertIsNone(research.excerpt_problem("one two three four five"))
+        self.assertIsNone(research.excerpt_problem(" ".join(["w"] * 25)))
+        self.assertEqual(research.excerpt_problem(" ".join(["w"] * 26)), "the excerpt has 26 words; the register allows at most 25")
 
     def test_page_warning(self):
         self.assertIn("very short", research.page_warning("<html>hi</html>", "hi", "text/html"))
@@ -207,6 +209,12 @@ class VerifyTests(TreeCase):
         out = research.verify_records([record(excerpt="UAE North")], self.cache, TODAY, opener=good_net())
         self.assertFalse(out[0]["check"]["excerpt_found"])
         self.assertIn("at least 5", out[0]["check"]["reason"])
+
+    def test_an_excerpt_over_25_words_is_not_accepted_even_if_present(self):
+        long = " ".join(LONG_TEXT.split()[:26])
+        out = research.verify_records([record(excerpt=long)], self.cache, TODAY, opener=good_net())
+        self.assertFalse(out[0]["check"]["excerpt_found"])
+        self.assertIn("at most 25", out[0]["check"]["reason"])
 
     def test_input_records_are_not_modified(self):
         rec = record()

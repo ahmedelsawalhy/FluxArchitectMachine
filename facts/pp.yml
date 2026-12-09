@@ -1,0 +1,2321 @@
+- id: F-PP-001
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform macro region geography
+    type: feature
+  claim: Dynamics 365 and Power Platform customers choose the macro region geography where customer data is stored.
+  value: Customer chooses the macro region geography; a default datacenter region applies inside it.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can choose the macro region geography where you want your customer data to be stored.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-002
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform macro region geography
+    type: feature
+  claim: Microsoft may replicate Dynamics 365 and Power Platform customer data to other datacenter regions within the macro region geography.
+  value: Replication across datacenter regions within the macro region, for performance, scale and durability, except where otherwise specified.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft might replicate your customer data to other datacenter regions within a macro region geography for data performance, scale, and durability
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-003
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform datacenter region selection
+    type: feature
+  claim: Selecting a specific datacenter region needs Advanced Data Residency on all Microsoft 365 seats in the tenant; with it, data is stored at rest within the selected datacenter region.
+  value: ADR on 100% of Microsoft 365 seats gives datacenter region choice; data at rest stays in the selected region. Without ADR the platform assigns a region inside the macro region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If you're a customer who meets ADR criteria, your Dynamics 365 and Power Platform data is stored at rest within your selected datacenter region.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-004
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform macro region geography
+    type: feature
+  claim: The macro region geography is the data residency boundary and the page says it must not be read as a legal, regulatory, tax or compliance-defined area.
+  value: Macro region = Microsoft's service-placement and data-residency boundary, not a legal jurisdiction; no residency guarantee beyond contractual commitments.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The platform doesn't expand residency guarantees beyond contractual commitments.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-005
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform environments
+    type: feature
+  claim: A Power Platform environment can be created in a different region from the tenant's, and the apps, Dataverse databases, connections and gateways in it stay in that environment's region.
+  value: Environment region can differ from the Microsoft Entra tenant's home region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/regions-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can create an environment in a different region than where your tenant resides.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-006
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform global services
+    type: feature
+  claim: Dataverse table and column names are replicated globally for support and troubleshooting, while table content stays in the geo.
+  value: 'Exception: Dataverse table and column names replicated globally (content stays in geo).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dataverse table and column names (formerly called entity and field names) are replicated globally for support and troubleshooting purposes
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-007
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform global services
+    type: feature
+  claim: Application name, description and logo are stored globally for Dynamics 365 and Power Platform.
+  value: 'Exception: application name, description and logo stored globally.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Additionally, certain types of customer data, such as the application name, application description, and application logo, are stored globally.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-008
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform pre-release services
+    type: feature
+  claim: Preview, beta or other pre-release services typically store customer data in the United States but may store it globally.
+  value: 'Pre-release services: typically United States, possibly global.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Preview, beta, or other pre-release services, which typically store customer data in the United States but may store it globally.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-009
+  kind: capability
+  subject:
+    name: Dynamics Lifecycle Services
+    type: service
+  claim: The Dynamics Lifecycle Services administration portal stores certain customer data, including usage and diagnostic logs, on servers in the United States.
+  value: 'Lifecycle Services: code and metadata, data packages, usage and diagnostic logs, and support-request content held in the United States.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Microsoft Dynamics Lifecycle Services: The administration portal stores certain customer data on servers located in the United States'
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-010
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform datacenter region changes
+    type: feature
+  claim: Microsoft says a customer's datacenter region might change within the macro region boundary, including when Microsoft needs to provide support, troubleshoot or meet legal requirements.
+  value: Default datacenter region can change inside the macro region; support, troubleshooting and legal requirements are named as circumstances.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When Microsoft needs to provide customer support, troubleshoot the service, or comply with legal requirements.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-011
+  kind: capability
+  subject:
+    name: Dynamics 365 and Power Platform on UAE tenants
+    type: guidance
+  claim: The Product Terms say the DPA statement that copies of Customer Data are stored in a different place from the primary equipment does not apply to Dynamics 365 and Power Platform in the United Arab Emirates (and South Africa).
+  value: 'UAE: DPA ''copies stored in a different place'' statement does not apply to Dynamics 365 and Power Platform. The page does not say where copies are held.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'where the primary computer equipment processing the Customer Data is located." do not apply to the following geographies: United Arab Emirates and South Africa.'
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-012
+  kind: status
+  subject:
+    name: Dynamics 365 datacenter regions
+    type: product
+  claim: The Dynamics 365 region list gives UAE its own region URL (crm15.dynamics.com); Saudi Arabia is not in the list.
+  value: 'UAE: crm15.dynamics.com. No Saudi Arabia entry in the region and URL list.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/new-datacenter-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: ZAF crm14.dynamics.com UAE crm15.dynamics.com GER crm16.dynamics.com
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-013
+  kind: status
+  subject:
+    name: Power Platform and Dynamics 365 macro region geography
+    type: feature
+  claim: The United Arab Emirates is listed in the 'Europe, UK, Middle East, Africa' macro region geography; Saudi Arabia is not named in any macro region.
+  value: UAE is in macro region 5 (Europe, UK, Middle East, Africa; not EUDB). No Saudi Arabia entry.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 5 Europe, UK, Middle East, Africa United Kingdom, France, Germany, Norway, Sweden, Switzerland, Poland, Italy, Europe2, South Africa, United Arab Emirates (UAE)
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-014
+  kind: capability
+  subject:
+    name: Power Platform and Dynamics 365 generative AI features
+    type: feature
+  claim: If the Move data across regions checkbox is not selected, no data is sent outside the region, but some features may not work.
+  value: 'Checkbox off: no data leaves the region; some Copilot and generative AI features unavailable.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: When you don't select the Move data across regions checkbox, no data is sent outside of the region.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-015
+  kind: capability
+  subject:
+    name: Power Platform and Dynamics 365 generative AI features
+    type: feature
+  claim: Data moves across regions only if the model is not deployed locally or as capacity overflow (or on a reliability issue); Microsoft says it does not log, store or retain the input or output during this process.
+  value: Cross-region movement is conditional (model not local, overflow); no logging, storage or retention during the movement, per the page.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Moving data across regions only happens if the required model isn't deployed locally, if capacity is maxed out as overflow
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-016
+  kind: capability
+  subject:
+    name: Power Platform and Dynamics 365 generative AI features
+    type: feature
+  claim: Microsoft says it does not log, store or retain any input or output data when data moves across regions for these features.
+  value: No logging, storage or retention of prompts and outputs during cross-region movement.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft doesn't log, store, or retain any input or output data during this process.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-017
+  kind: capability
+  subject:
+    name: Copilot Studio
+    type: service
+  claim: In Copilot Studio, cross-geo data movement can vary by model, and some models may process data outside the environment's geographic region even when cross-geo movement is restricted.
+  value: Some Copilot Studio models process outside the environment's geography even with cross-geo movement restricted.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Some models might process data outside your environment's geographic region, even when cross-geo data movement is restricted.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-018
+  kind: capability
+  subject:
+    name: Copilot Studio
+    type: service
+  claim: Copilot Studio keeps customer data in the chosen Azure geographic location with some exceptions, such as support, compliance and global services.
+  value: Customer data stays in the chosen geography, with exceptions (support and compliance transfers, global services, app name, description and logo).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Microsoft ensures that customer data in Copilot Studio stays within the chosen Azure geographic location, with some exceptions:'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-019
+  kind: capability
+  subject:
+    name: Copilot Studio
+    type: service
+  claim: Copilot Studio may transfer data to provide customer support, troubleshoot problems or comply with legal requirements.
+  value: 'Exception: support, troubleshooting and legal-compliance transfers; destination not stated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Support and compliance: To provide customer support, troubleshoot problems, or comply with legal requirements, the system might transfer data.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-020
+  kind: capability
+  subject:
+    name: Copilot Studio
+    type: service
+  claim: If a tenant's location is not in the Copilot Studio data locations table, Copilot Studio stores data in the United States.
+  value: 'Tenant location not in the table: data stored in the United States.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: If a tenant's location isn't listed in the data locations table, data is stored in the United States.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-021
+  kind: capability
+  subject:
+    name: Microsoft 365 Data Location Card
+    type: feature
+  claim: Microsoft points customers to the Data Location Card in the Microsoft 365 admin center for tenant-specific data location.
+  value: 'Tenant-specific location: Data Location Card in the Microsoft 365 admin center.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Use the Data Location Card in the Microsoft 365 admin center for Tenant-specific information
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-022
+  kind: status
+  subject:
+    name: Microsoft 365 Advanced Data Residency
+    type: product
+  claim: The United Arab Emirates is on the Advanced Data Residency list of Local Region Geographies; Saudi Arabia is not on it.
+  value: UAE tenants are eligible for ADR (Default Geography UAE). Saudi Arabia is not in the list.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/advanced-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Spain, Sweden, Switzerland, Taiwan, United Arab Emirates, and United Kingdom.
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-023
+  kind: capability
+  subject:
+    name: Microsoft 365 Advanced Data Residency
+    type: product
+  claim: ADR commits Customer Data to be stored at rest within the country or region for eligible tenants, and its core services include Microsoft 365 Copilot and Copilot Chat.
+  value: 'ADR: Customer Data at rest in the Local Region Geography; core services Exchange Online, SharePoint, OneDrive, Teams, Microsoft 365 Copilot, Copilot Chat.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/advanced-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'Local Region Geography commitment: Customer Data stored at rest within your specific country or region for eligible Tenants.'
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-024
+  kind: status
+  subject:
+    name: Microsoft 365 Multi-Geo
+    type: product
+  claim: Microsoft 365 Multi-Geo is offered in the United Arab Emirates geography (PreferredDataLocation ARE); Saudi Arabia is not in the offered list.
+  value: Multi-Geo geographies include United Arab Emirates (ARE). No Saudi Arabia entry.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Taiwan TWN United Arab Emirates ARE United Kingdom GBR United States NAM
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-025
+  kind: capability
+  subject:
+    name: Microsoft 365 Multi-Geo
+    type: product
+  claim: Exchange Online, SharePoint, OneDrive, Teams and Microsoft Copilot and Copilot Chat are available for Multi-Geo configuration.
+  value: 'Multi-Geo workloads: Exchange Online, SharePoint, OneDrive, Teams, Copilot and Copilot Chat.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Exchange Online, SharePoint, OneDrive, Microsoft Teams, and Microsoft Copilot and Copilot Chat are available for Multi-Geo configuration.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-026
+  kind: capability
+  subject:
+    name: Microsoft Copilot (data, privacy and security page)
+    type: feature
+  claim: For customers outside the EU, Microsoft says Microsoft Copilot queries may be processed in the US, EU or other regions.
+  value: 'Non-EU customers: queries processed in the US, EU or other regions. Page title is ''Data, Privacy, and Security for Microsoft Copilot''; it is not a country-specific statement.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Customers outside the EU may have their queries processed in the US, EU, or other regions.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-027
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot in-country data processing
+    type: feature
+  claim: Microsoft describes in-country processing as Copilot interactions being processed, under normal operations, in data centers within the nation's borders.
+  value: 'In-country processing: processed within the nation''s borders under normal operations (Microsoft blog, 4 November 2025).'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: With in-country processing, Copilot interactions are processed, under normal operations, in data centers located within a nation's borders
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-07'
+- id: F-PP-028
+  kind: status
+  subject:
+    name: Microsoft 365 Copilot in-country data processing
+    type: feature
+  claim: A Microsoft blog dated 4 November 2025 says local inferencing for Microsoft 365 Copilot interactions is expected in the UAE by the end of 2026; the same page also lists the UAE among countries added in 2026.
+  value: 'UAE: expected by end of 2026 per the 4 November 2025 blog (not confirmed as delivered). Saudi Arabia is not named.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: is expected to become available in Australia, India, the United Arab Emirates, United Kingdom and the United States by the end of 2026
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-029
+  kind: residency
+  subject:
+    name: Dynamics 365 and Power Platform (Dataverse)
+    type: service
+  claim: For Dynamics 365 and Power Platform, the UAE is a region inside the 'Europe, UK, Middle East, Africa' macro region; Saudi Arabia is not named in any macro region.
+  value: 'UAE: a selectable datacenter region (ADR needed to pin it) inside macro region 5; at rest in the selected region with documented global exceptions; backup location unknown. KSA: not named.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 5 Europe, UK, Middle East, Africa United Kingdom, France, Germany, Norway, Sweden, Switzerland, Poland, Italy, Europe2, South Africa, United Arab Emirates (UAE)
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Environment in a tenant with Advanced Data Residency on all Microsoft 365 seats and the UAE datacenter region selected. Without ADR the platform assigns a region within the macro region, which can be outside the UAE.
+    uae:
+      regions_available:
+      - United Arab Emirates (UAE)
+      stored:
+        value: in-country-with-exceptions
+        note: With ADR and the UAE region selected, data at rest is in the selected region; the exceptions are the globally stored items listed below. Without ADR, placement inside the UAE is not guaranteed.
+        see_fact: F-PP-003
+      processed:
+        value: unknown
+        note: 'Open question: where are Dataverse and app runtime processing done for a UAE environment? Generative AI processing is in the separate generative AI record.'
+      logged:
+        value: unknown
+        note: 'Open question: where are telemetry and diagnostic logs for a UAE environment held? Lifecycle Services logs are in the United States (see_fact), which applies only to Lifecycle Services.'
+        see_fact: F-PP-009
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup copies held? The Product Terms say the DPA ''copies stored in a different place'' statement does not apply to the UAE, and no page gives the copy location.'
+        see_fact: F-PP-011
+      support-access:
+        value: unknown
+        note: 'Open question: from where can Microsoft support reach a UAE environment? The page says the datacenter region can change for support, troubleshooting or legal reasons.'
+        see_fact: F-PP-010
+      cross_border_exceptions:
+      - facet: stored
+        what: Dataverse table and column names (not table content)
+        destination: Replicated globally; no destination stated
+        controlling_setting: none
+      - facet: stored
+        what: Application name, application description and application logo
+        destination: Stored globally; no destination stated
+        controlling_setting: none
+      controlling_setting: Datacenter region chosen at environment creation (needs Advanced Data Residency on all Microsoft 365 seats)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: in which macro region and datacenter region is a Saudi Arabia tenant''s Dataverse data stored? Saudi Arabia is not named in the macro region list or the Dynamics 365 region and URL list.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt shows the UAE in a macro region. The stored facet rests on see_fact pp-cap-03 (ADR region selection) and is conditional on ADR. Exceptions come from pp-cap-06 and pp-cap-07. All KSA facets are unknown because no page names Saudi Arabia for these services.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-030
+  kind: residency
+  subject:
+    name: Copilots and generative AI features in Power Platform and Dynamics 365
+    type: feature
+  claim: For a Power Platform or Dynamics 365 environment hosted in the UAE, Azure OpenAI Service for these features is hosted in the United States and Bing Search data is stored and processed in the United States.
+  value: 'UAE-hosted environment: prompts and outputs may be processed in the US (Azure OpenAI) when ''Move data across regions'' is on; Bing in the US. Checkbox off: no data leaves the region, some features unavailable. KSA: not named.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Brazil Canada Japan Korea South Africa United Arab Emirates United States United States
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Environment hosted in the UAE with the 'Move data across regions' checkbox selected (and, for Bing, the Bing search checkbox selected). Generally available Copilot and generative AI features are on by default.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where are prompts and outputs of these features stored? The page says Microsoft does not log, store or retain input or output during cross-region movement; storage of feature data in the environment is not described here.'
+        see_fact: F-PP-016
+      processed:
+        value: leaves-the-country
+        note: 'Table row: for UAE-hosted environments Azure OpenAI Service is hosted in the United States, not ''In region''. With the checkbox cleared, the page says no data is sent outside the region, and some features then do not work.'
+        see_fact: F-PP-014
+      logged:
+        value: unknown
+        note: 'Open question: are prompts and outputs logged anywhere? The page says Microsoft does not log them during cross-region movement (see_fact); in-region logging is not described.'
+        see_fact: F-PP-016
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: backup or disaster recovery of feature data is not described on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: support access to feature data is not described on this page.'
+      cross_border_exceptions:
+      - facet: processed
+        what: Prompts (inputs) and outputs (results) of Copilot and generative AI features, sent to Azure OpenAI Service
+        destination: United States
+        controlling_setting: Move data across regions checkbox in the Generative AI features card of the Power Platform admin center
+      - facet: processed
+        what: Search data for the Bing search feature (page says data is stored and processed for Bing in the United States)
+        destination: United States
+        controlling_setting: Bing search checkbox in the Generative AI features card (needs Move data across regions selected)
+      controlling_setting: Move data across regions checkbox (Power Platform admin center, environment, Generative AI features)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: Saudi Arabia is not in the region table; where would a Saudi-hosted environment''s feature data be stored or processed?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt (table row) supports processed for the UAE, including Bing. The checkbox behaviour rests on pp-cap-14 and pp-cap-16. Other facets are unknown. The table does not name Saudi Arabia.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-031
+  kind: residency
+  subject:
+    name: Copilot Studio
+    type: service
+  claim: Copilot Studio lists the United Arab Emirates as a Dataverse region with Azure regions UAE North and UAE Central (Dubai, Abu Dhabi); Saudi Arabia is not in the table.
+  value: 'UAE: data stored in UAE North and UAE Central with documented exceptions (support and compliance transfers, global services); AI model processing can vary by model. KSA: not in the table (page rule: unlisted tenant location is stored in the US).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: United Arab Emirates (UAE) UAE North, UAE Central Dubai, Abu Dhabi
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Agent built on the Microsoft Copilot harness or the standard harness in Copilot Studio, with the environment in the UAE Dataverse region. The Customer Conversation harness has different supported geographies.
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: in-country-with-exceptions
+        note: 'Page: customer data stays within the chosen Azure geographic location with exceptions; Microsoft might replicate data to other regions in the same geography.'
+        see_fact: F-PP-018
+      processed:
+        value: unknown
+        note: 'Open question: where are Copilot Studio model calls processed for a UAE environment? The page says cross-geo behaviour varies by model and some models process outside the geography even when restricted; the generative AI table shows Azure OpenAI in the United States for UAE-hosted environments.'
+        see_fact: F-PP-017
+      logged:
+        value: unknown
+        note: 'Open question: where are agent logs and analytics held for a UAE environment?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backups held? The page says data might be replicated to other regions in the same geography.'
+      support-access:
+        value: unknown
+        note: 'Open question: the page says the system might transfer data to provide customer support, troubleshoot or comply with legal requirements, with no destination stated.'
+        see_fact: F-PP-019
+      cross_border_exceptions:
+      - facet: stored
+        what: Data transferred to provide customer support, troubleshoot problems or comply with legal requirements
+        destination: Not stated
+        controlling_setting: none
+      - facet: stored
+        what: Application name, application description and application logo; services that operate globally (Entra ID, multifactor authentication, Microsoft 365 admin center onboarding data, email marketing)
+        destination: Global; no destination stated
+        controlling_setting: none
+      controlling_setting: Environment (Dataverse) region
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: Saudi Arabia is not in the data locations table. The page says an unlisted tenant location is stored in the United States; no page names Saudi Arabia, so the Saudi position is not confirmed.'
+        see_fact: F-PP-020
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt (table row) names the UAE regions. Stored rests on see_fact pp-cap-18; exceptions on pp-cap-19 and the page text. All KSA facets are unknown because the table does not name Saudi Arabia.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-032
+  kind: residency
+  subject:
+    name: Microsoft 365 core services content (Exchange Online, SharePoint, OneDrive, Teams chat, Copilot interactions)
+    type: service
+  claim: For a tenant provisioned in the United Arab Emirates, Microsoft commits to store Exchange Online mailbox content, SharePoint site content, OneDrive files, Teams chat messages and stored Copilot interaction content at rest only within that Geo; Saudi Arabia is not in the list.
+  value: 'UAE tenant: listed content at rest only in the UAE Geo (Product Terms). KSA: Saudi Arabia is not named in the Product Terms, ADR or Multi-Geo lists.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: the United Arab Emirates, or the United States, Microsoft will store the following Customer Data at rest only within that Geo
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Tenant provisioned in the United Arab Emirates under the Product Terms commitment (no ADR needed); ADR and Multi-Geo add commitments. Scope is the listed content, not every kind of Customer Data.
+    uae:
+      regions_available: unknown
+      stored:
+        value: in-country
+        note: 'Product Terms: the listed content (mailbox content, SharePoint site content and files, OneDrive files, Teams chat messages, stored content of Microsoft 365 Copilot and Copilot Chat interactions) is stored at rest only within the UAE Geo.'
+      processed:
+        value: unknown
+        note: 'Open question: where is Microsoft 365 content processed (for example Exchange, Teams service processing, search indexing) for a UAE tenant? The Product Terms address storage at rest.'
+      logged:
+        value: unknown
+        note: 'Open question: where are audit, diagnostic and telemetry logs for a UAE tenant held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup copies and disaster recovery copies held for a UAE tenant?'
+      support-access:
+        value: unknown
+        note: 'Open question: from where can Microsoft support reach UAE tenant content? See the general rules on Lockbox and engineers'' access.'
+      cross_border_exceptions: []
+      controlling_setting: Tenant provisioning country (Default Geography)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is a Saudi Arabia tenant''s content stored? Saudi Arabia is not in the Product Terms list of geographies, the ADR list or the Multi-Geo list.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt supports stored for the UAE for the listed content. Other facets are unknown. The facts pp-m365-02 and pp-m365-04 show the UAE in the ADR and Multi-Geo lists; no page lists Saudi Arabia.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-033
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot (in-country processing of interactions)
+    type: feature
+  claim: Microsoft's 4 November 2025 blog says local inferencing for Microsoft 365 Copilot interactions is expected in the UAE by the end of 2026; no page found confirms it is live.
+  value: 'UAE: in-country processing announced (expected by end of 2026 per the blog); stored content in the UAE Geo per Product Terms; current processing location unknown. KSA: not named.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: is expected to become available in Australia, India, the United Arab Emirates, United Kingdom and the United States by the end of 2026
+  status: unverified
+  volatility: residency
+  recheck_by: '2027-02-07'
+  residency:
+    configuration: Microsoft 365 Copilot for a tenant provisioned in the UAE; in-country processing is an announced option, not confirmed as available.
+    uae:
+      regions_available: unknown
+      stored:
+        value: in-country
+        note: Product Terms commit stored content of Copilot interactions at rest within the UAE Geo for a tenant provisioned there (see the Microsoft 365 core services record).
+        see_fact: F-PP-032
+      processed:
+        value: unknown
+        note: 'Open question: is in-country processing of Copilot prompts and responses live for UAE tenants today? The blog is dated 4 November 2025 and gives different timings in two places (2026 expansion; expected by end of 2026).'
+        see_fact: F-PP-027
+      logged:
+        value: unknown
+        note: 'Open question: where are Copilot interaction logs and audit records held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are Copilot interaction backups held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from where can Microsoft support reach Copilot interaction content?'
+      cross_border_exceptions: []
+      controlling_setting: Tenant Default Geography (and the in-country processing option when available)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where are a Saudi Arabia tenant''s Copilot interactions stored? Saudi Arabia is not named in the Product Terms list.'
+      processed:
+        value: unknown
+        note: 'Open question: where are Copilot prompts processed for a Saudi tenant? Saudi Arabia is not among the countries named for in-country processing.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt is an expectation dated November 2025, not a confirmed availability. Stored rests on pp-res-04. Processing is unknown. No page names Saudi Arabia.
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-034
+  kind: status
+  subject:
+    name: Copilot Credits
+    type: product
+  claim: From 2025-09-01 the common currency for Copilot Studio agents changed from messages to Copilot Credits.
+  value: Copilot Studio messages renamed Copilot Credits
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Starting on September 1, 2025, the common currency for agents changed from messages to Copilot Credits.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-035
+  kind: status
+  subject:
+    name: data policies
+    type: feature
+  claim: Learn uses data policies as the term and describes data loss prevention (DLP) policies as included within them; the page does not say the DLP name was replaced.
+  value: Data policies is the current term; DLP policies named as part of it; no rename statement
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/guidance/adoption/dlp-strategy
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data policies, including data loss prevention (DLP) policies, act as guardrails to help prevent users from unintentionally exposing organizational data
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-036
+  kind: status
+  subject:
+    name: Microsoft 365 Copilot in model-driven apps
+    type: feature
+  claim: Learn recommends switching from Copilot chat in Power Apps to Microsoft Copilot in model-driven apps; the page names the successor Microsoft Copilot, not Microsoft 365 Copilot in model-driven apps.
+  value: Copilot chat deprecated for some model-driven apps; successor named Microsoft Copilot
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-ai-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: We recommend switching to Microsoft Copilot. During the transition period, makers can enable either one or both chat experiences.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-037
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: The standard harness licensing page still refers to agents powered by the GitHub Copilot harness, while the harness overview page calls it the Microsoft Copilot harness.
+  value: Two names in use on two Learn pages
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: instruction-based skills that you add to agents powered by the GitHub Copilot or Customer Conversation harness
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-038
+  kind: status
+  subject:
+    name: Work IQ
+    type: feature
+  claim: The setting formerly known as Dataverse intelligence (preview) is now the Work IQ setting.
+  value: Dataverse intelligence renamed Work IQ
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intelligence
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The setting formerly known as Dataverse intelligence (preview) is now the Work IQ setting.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-039
+  kind: status
+  subject:
+    name: Power Apps
+    type: product
+  claim: Microsoft Learn uses the name Power Apps for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/powerapps-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Apps is a suite of apps, services, and connectors, as well as a data platform
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-040
+  kind: status
+  subject:
+    name: canvas apps
+    type: feature
+  claim: Microsoft Learn uses the name canvas apps for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/getting-started
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Canvas apps are custom business applications you can create in Microsoft Power Apps without writing code.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-041
+  kind: status
+  subject:
+    name: model-driven apps
+    type: feature
+  claim: Microsoft Learn uses the name model-driven apps for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/model-driven-app-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Model-driven apps are especially well suited to process driven apps that are data dense and make it easy for users to move between related records.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-042
+  kind: status
+  subject:
+    name: Code Apps
+    type: feature
+  claim: Microsoft Learn uses the name Code Apps for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Apps code apps help developers build and run custom business web apps from code-first IDEs such as Visual Studio Code on a managed platform.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-043
+  kind: status
+  subject:
+    name: Power Pages
+    type: product
+  claim: Microsoft Learn uses the name Power Pages for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Power Pages is a secure, enterprise-grade, low-code software as a service (SaaS) platform for creating, hosting, and administering modern external-facing business websites.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-044
+  kind: status
+  subject:
+    name: Power Automate
+    type: product
+  claim: Microsoft Learn uses the name Power Automate for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/getting-started
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Automate helps you optimize business processes across your organization and automate repetitive tasks.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-045
+  kind: status
+  subject:
+    name: Dataverse
+    type: service
+  claim: Microsoft Learn uses the name Dataverse for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dataverse lets you securely store and manage data that's used by business applications.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-046
+  kind: status
+  subject:
+    name: Copilot Studio
+    type: product
+  claim: Microsoft Learn uses the name Copilot Studio for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Copilot Studio is a graphical, low-code studio for building and managing AI-powered agents and workflows.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-047
+  kind: status
+  subject:
+    name: AI Builder
+    type: feature
+  claim: Microsoft Learn uses the name AI Builder for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/ai-builder/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: With AI Builder, a Microsoft Power Platform feature, you can create and use AI models that optimize your business processes.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-048
+  kind: status
+  subject:
+    name: Power BI
+    type: product
+  claim: Microsoft Learn uses the name Power BI for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power BI is Microsoft's business analytics platform that helps you turn data into actionable insights.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-049
+  kind: status
+  subject:
+    name: Power Platform admin center
+    type: feature
+  claim: Microsoft Learn uses the name Power Platform admin center for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/admin-documentation
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Use the Power Platform admin center to manage environments, security, Copilot, monitoring, deployments, licensing, and support across Power Platform and some Dynamics 365 apps.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-050
+  kind: status
+  subject:
+    name: Microsoft Teams
+    type: product
+  claim: Microsoft Learn uses the name Microsoft Teams for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoftteams/teams-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Teams is the place to have informal chats, iterate quickly on a project, work with team files, and collaborate on shared deliverables.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-051
+  kind: status
+  subject:
+    name: SharePoint
+    type: product
+  claim: Microsoft Learn uses the name SharePoint for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/sharepoint/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: SharePoint and OneDrive in Microsoft 365 are cloud-based services that help organizations share and manage content, knowledge, and applications
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-052
+  kind: status
+  subject:
+    name: Dynamics 365
+    type: product
+  claim: Microsoft Learn uses the name Dynamics 365 for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: This documentation introduces you to Dynamics 365 across all apps and services, and it includes implementation guidance.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-053
+  kind: status
+  subject:
+    name: generative pages
+    type: feature
+  claim: Generative pages in model-driven apps are described as available, with connectors, custom APIs and GitHub models still in preview and the in-browser experience limited to four countries' regions.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/generative-pages
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Generative pages are an AI-driven experience designed to simplify, accelerate, and improve your app design process in model-driven apps.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-054
+  kind: status
+  subject:
+    name: Managed Environments
+    type: feature
+  claim: Microsoft Learn uses the name Managed Environments for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Managed environments are a suite of premium capabilities that allow admins to manage Power Platform at scale
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-055
+  kind: status
+  subject:
+    name: developer environments
+    type: feature
+  claim: Unmanaged developer environments are deprecated and must be managed before 2026-12-15 to be kept.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Unmanaged developer environments are deprecated. To keep an existing developer environment, enable Managed Environments on it before December 15, 2026.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-056
+  kind: status
+  subject:
+    name: data policies
+    type: feature
+  claim: Microsoft Learn uses the name data policies for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Data policies let you govern how agents connect and interact with data and services, both within and outside your organization.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-057
+  kind: status
+  subject:
+    name: Copilot Credits
+    type: product
+  claim: Microsoft Learn uses the name Copilot Credits for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Copilot Credits are the common currency across Copilot Studio capabilities.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-058
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: Microsoft Learn uses the name Microsoft Copilot harness for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Microsoft Copilot harness is the most capable option, built for reasoning-heavy agents and workflows that need to complete complex business processes.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-059
+  kind: status
+  subject:
+    name: standard harness
+    type: feature
+  claim: Microsoft Learn uses the name standard harness for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The standard harness powers rule-based agents and agent flows.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-060
+  kind: status
+  subject:
+    name: Customer Conversation harness
+    type: feature
+  claim: Microsoft Learn uses the name Customer Conversation harness for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Customer Conversation harness powers agents that answer questions and resolve issues for customers over voice and chat.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-061
+  kind: status
+  subject:
+    name: agent flows
+    type: feature
+  claim: Microsoft Learn uses the name agent flows for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The standard harness powers rule-based agents and agent flows.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-062
+  kind: status
+  subject:
+    name: Work IQ
+    type: feature
+  claim: Work IQ is the context and intelligence layer for Microsoft Copilot and agents, with some capabilities (Copilot Cowork, Dynamics 365 ERP) marked preview.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/business-applications-work-iq
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Work IQ is the context and intelligence layer for Microsoft Copilot and agents.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-063
+  kind: status
+  subject:
+    name: Dataverse intelligence
+    type: feature
+  claim: The Dataverse intelligence (preview) setting has been renamed the Work IQ setting.
+  value: Renamed to Work IQ
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intelligence
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The setting formerly known as Dataverse intelligence (preview) is now the Work IQ setting.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-064
+  kind: status
+  subject:
+    name: business skills feature
+    type: feature
+  claim: The Dataverse business skills feature is documented as a preview feature.
+  value: Preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-sales-copilot/business-skills-dataverse
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Important This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-065
+  kind: status
+  subject:
+    name: Copilot chat in model-driven apps
+    type: feature
+  claim: Copilot chat in Power Apps is a preview feature that Learn says will be deprecated for model-driven apps in some environments from January 2026.
+  value: Retired or deprecated
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-ai-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Copilot chat in Power Apps is a preview feature that will be deprecated for model-driven apps in environments not enabled for Dynamics 365 apps, starting
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-066
+  kind: status
+  subject:
+    name: virtual tables
+    type: feature
+  claim: Microsoft Learn uses the name virtual tables for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-virtual-entities
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A virtual table is a custom table in Microsoft Dataverse that has columns containing data from an external data source.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-067
+  kind: status
+  subject:
+    name: elastic tables
+    type: feature
+  claim: Microsoft Learn uses the name elastic tables for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-elastic-tables
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: An elastic table is a table managed by Microsoft Dataverse.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-068
+  kind: status
+  subject:
+    name: Dataverse search
+    type: feature
+  claim: Microsoft Learn uses the name Dataverse search for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/configure-relevance-search-organization
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dataverse search delivers fast and comprehensive search results across multiple tables in a single list, sorted by relevance.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-069
+  kind: status
+  subject:
+    name: Dataverse long term retention
+    type: feature
+  claim: Microsoft Learn uses the name Dataverse long term retention for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-retention-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Dataverse supports custom retention policies to securely retain unlimited data long term in a cost-efficient way.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-070
+  kind: status
+  subject:
+    name: service protection API limits
+    type: feature
+  claim: Microsoft Learn uses the name service protection API limits for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Because the service protection API limits are based on a per user basis, portal applications can hit service protection API limits based on the amount
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-071
+  kind: status
+  subject:
+    name: Dataverse custom APIs
+    type: feature
+  claim: Microsoft Learn uses the name Dataverse custom APIs for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Use custom APIs to create your own APIs in Dataverse.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-072
+  kind: status
+  subject:
+    name: Dataverse plug-ins
+    type: feature
+  claim: Microsoft Learn uses the name Dataverse plug-ins for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/plug-ins
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A plug-in is a custom event handler that runs in response to a specific event raised during processing of a Microsoft Dataverse data operation.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-073
+  kind: status
+  subject:
+    name: Power Fx
+    type: feature
+  claim: Microsoft Learn uses the name Power Fx for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/power-fx/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Fx is the low-code language that Microsoft Power Platform uses.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-074
+  kind: status
+  subject:
+    name: business units
+    type: feature
+  claim: Microsoft Learn uses the name business units for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/wp-security-cds
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Business units work with security roles to determine a user's access.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-075
+  kind: status
+  subject:
+    name: column-level security
+    type: feature
+  claim: Microsoft Learn uses the name column-level security for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/field-level-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Use column-level security to manage access to data in specific columns.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-076
+  kind: status
+  subject:
+    name: Dataverse capacity storage
+    type: feature
+  claim: Microsoft Learn uses the name Dataverse capacity storage for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Licenses for Microsoft Dataverse capacity-based storage model The following licenses provide capacity by using the new storage model.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-077
+  kind: status
+  subject:
+    name: Pay-as-you-go plan
+    type: product
+  claim: Microsoft Learn uses the name Pay-as-you-go plan for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/pay-as-you-go-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Pay-as-you-go is a new way to pay for Power Apps and Power Automate using an Azure subscription
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-078
+  kind: status
+  subject:
+    name: Pay-as-you-go plan
+    type: product
+  claim: Power Apps licensing FAQ still labels the pay-as-you-go plan as preview.
+  value: FAQ labels it Preview; overview page does not
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: 'You postpay only for the number of users who used the app in a month. See Preview: Pay-as-you-go plan.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-079
+  kind: status
+  subject:
+    name: Power Apps Premium
+    type: product
+  claim: Microsoft Learn uses the name Power Apps Premium for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Apps Premium is licensed per user and entitles the licensed user to build, modernize, and run unlimited custom applications
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-080
+  kind: status
+  subject:
+    name: Power Apps per user plan
+    type: product
+  claim: The Power Apps per user plan has been renamed Power Apps Premium.
+  value: Renamed to Power Apps Premium
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Apps per user has been renamed Power Apps Premium.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-081
+  kind: status
+  subject:
+    name: Power Apps per app plan
+    type: product
+  claim: Microsoft Learn uses the name Power Apps per app plan for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Power Apps per app allows users to run specific apps.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-082
+  kind: status
+  subject:
+    name: desktop flows
+    type: feature
+  claim: Microsoft Learn uses the name desktop flows for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Desktop flows broaden the existing robotic process automation (RPA) capabilities in Power Automate and enable you to automate all repetitive desktop processes.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-083
+  kind: status
+  subject:
+    name: cloud flows
+    type: feature
+  claim: Microsoft Learn uses the name cloud flows for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Cloud flows are automated workflows that connect your apps and services to help you automate tasks and processes.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-084
+  kind: status
+  subject:
+    name: computer use
+    type: feature
+  claim: Microsoft Learn uses the name computer use for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Computer use is a tool in Copilot Studio that lets your agent interact with and automate tasks on a Windows computer.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-085
+  kind: status
+  subject:
+    name: Model Context Protocol
+    type: feature
+  claim: Microsoft Learn uses the name Model Context Protocol for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You can extend your agent with tools by using Model Context Protocol (MCP).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-086
+  kind: status
+  subject:
+    name: child agents
+    type: feature
+  claim: Microsoft Learn uses the name child agents for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Child agents are lightweight agents within your existing agent.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-087
+  kind: status
+  subject:
+    name: connected agents
+    type: feature
+  claim: Microsoft Learn uses the name connected agents for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Consider breaking your agent into multiple connected agents when the ability for your agent to differentiate between the available tools, based on their name and
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-088
+  kind: status
+  subject:
+    name: Pipelines in Power Platform
+    type: feature
+  claim: Microsoft Learn uses the name Pipelines in Power Platform for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/alm/pipelines
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Admins easily configure automated deployment pipelines in minutes rather than days or weeks.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-089
+  kind: status
+  subject:
+    name: Dataverse Git integration
+    type: feature
+  claim: Microsoft Learn uses the name Dataverse Git integration for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/alm/git-integration/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Use Git integration with developer environments, not in your test or production environments.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-090
+  kind: status
+  subject:
+    name: CoE Starter Kit
+    type: product
+  claim: The Power Platform CoE Starter Kit is no longer actively maintained.
+  value: Retired or deprecated
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/guidance/coe/starter-kit
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Note The Power Platform CoE Starter Kit is no longer actively maintained.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-091
+  kind: status
+  subject:
+    name: connector classification
+    type: feature
+  claim: Classic data policies classify connectors into Business, Non-Business and Blocked data groups; a newer page says advanced connector policies replace this model.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/dlp-connector-classification
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The three data groups are the Business data group, the Non-Business data group, and the Blocked data group.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-092
+  kind: status
+  subject:
+    name: tenant isolation
+    type: feature
+  claim: Microsoft Learn uses the name tenant isolation for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/cross-tenant-restrictions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Tenant isolation allows Power Platform administrators to effectively govern the movement of tenant data from Microsoft Entra authorized data sources to and from their tenant.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-093
+  kind: status
+  subject:
+    name: Power Platform environments
+    type: feature
+  claim: Microsoft Learn uses the name Power Platform environments for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A Power Platform environment is a space to store, manage, and share your organization's business data, apps, chatbots, and flows.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-094
+  kind: status
+  subject:
+    name: data movement across regions
+    type: feature
+  claim: Microsoft Learn uses the name data movement across regions for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: However, you might need to allow data movement across regions to use all Copilot and generative AI features.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-095
+  kind: status
+  subject:
+    name: advanced connector policies
+    type: feature
+  claim: Advanced connector policies replace the Business, Non-Business and Blocked classification model of classic data policies.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: It replaces the Business, Non-Business, and Blocked classification model in classic data policies with a strict allowlist that blocks all connectors by default.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-096
+  kind: status
+  subject:
+    name: connector endpoint filtering
+    type: feature
+  claim: Connector endpoint filtering is documented as a preview feature.
+  value: Preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/connector-endpoint-filtering
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Important This is a preview feature. Preview features aren't meant for production use and might have restricted functionality.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-097
+  kind: status
+  subject:
+    name: Microsoft 365
+    type: product
+  claim: Microsoft Learn uses the name Microsoft 365 for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft 365 for enterprise is a complete, intelligent solution that empowers everyone to be creative and work together securely.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-098
+  kind: status
+  subject:
+    name: declarative agents
+    type: feature
+  claim: Microsoft Learn uses the name declarative agents for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Declarative agents provide a goal-directed conversational experience that's powered by Microsoft 365 Copilot.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-099
+  kind: status
+  subject:
+    name: Microsoft Purview
+    type: product
+  claim: Microsoft Learn uses the name Microsoft Purview for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/purview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Purview is a comprehensive set of solutions that helps your organization govern, protect, and manage data in the era of AI, wherever your data
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-100
+  kind: status
+  subject:
+    name: Microsoft Purview Data Loss Prevention
+    type: feature
+  claim: Microsoft Learn uses the name Microsoft Purview Data Loss Prevention for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: In Microsoft Purview, you implement data loss prevention by defining and applying DLP policies.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-101
+  kind: status
+  subject:
+    name: Microsoft 365 Copilot
+    type: product
+  claim: Microsoft 365 Copilot is sold as an add-on licence for Microsoft 365 apps; the overview page shows it as available.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: You don't have the Microsoft 365 Copilot add-on license and don't have access to Copilot in Word, Excel, PowerPoint, and OneNote.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-102
+  kind: status
+  subject:
+    name: Microsoft 365 Copilot app
+    type: product
+  claim: The Microsoft 365 Copilot app is now called Microsoft Copilot.
+  value: Renamed to Microsoft Copilot
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-ai-security
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Note The Microsoft 365 Copilot app is now called Microsoft Copilot.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-103
+  kind: status
+  subject:
+    name: Power Platform Well-Architected
+    type: guidance
+  claim: Microsoft Learn uses the name Power Platform Well-Architected for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/well-architected/
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Design modern application workloads that are built to change and built to last.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says unclear.'
+- id: F-PP-104
+  kind: status
+  subject:
+    name: Power Platform adoption guidance
+    type: guidance
+  claim: Microsoft Learn uses the name Power Platform adoption guidance for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/guidance/adoption/methodology
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Power Platform adoption guidance helps you create and implement business and technology strategies for success with Microsoft Power Platform.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-105
+  kind: status
+  subject:
+    name: Dynamics 365 Implementation Guide
+    type: guidance
+  claim: Microsoft Learn uses the name Dynamics 365 Implementation Guide for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Dynamics 365 implementation guide helps you plan and run solutions that include Dynamics 365 apps and services.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-106
+  kind: status
+  subject:
+    name: Success by Design
+    type: guidance
+  claim: Microsoft Learn uses the name Success by Design for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft created Success by Design, a framework and practice, to help project teams implement Dynamics 365.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-107
+  kind: status
+  subject:
+    name: agents maturity model
+    type: guidance
+  claim: Microsoft Learn uses the name agents maturity model for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/maturity-model-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The agentic AI maturity model provides a structured framework to help you understand where you are in your agent adoption journey and what you need
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says does-not-support.'
+- id: F-PP-108
+  kind: status
+  subject:
+    name: Dynamics 365 Customer Engagement (on-premises)
+    type: product
+  claim: Dynamics 365 Customer Engagement (on-premises) version 9.1 is documented, and the online SKU plan is no longer available to online customers since October 2019.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/customerengagement/on-premises/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Dynamics 365 Customer Engagement (on-premises) is a customer relationship management business solution that helps you improve marketing capabilities for your business, drive your sales higher,
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says does-not-support.'
+- id: F-PP-109
+  kind: status
+  subject:
+    name: Azure Synapse Link for Dataverse
+    type: feature
+  claim: Learn says the Azure Synapse Link branding will be retired soon and the experience is reached from Link data in Power Apps.
+  value: Renamed to Link to Data lake
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-synapse
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Note Azure Synapse Link branding will be retired soon. In Power Apps, open Link data to access this experience.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-110
+  kind: status
+  subject:
+    name: Link to Microsoft Fabric
+    type: feature
+  claim: Microsoft Learn uses the name Link to Microsoft Fabric for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/azure-synapse-link-view-in-fabric
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: The Link to Microsoft Fabric feature built into Power Apps makes all your Dynamics 365 and Power Apps data available in Microsoft OneLake, the built-in
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-111
+  kind: status
+  subject:
+    name: Microsoft Fabric
+    type: service
+  claim: Microsoft Learn uses the name Microsoft Fabric for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Microsoft Fabric is an analytics platform that supports end-to-end data workflows, including data ingestion, transformation, real-time stream processing, analytics, and reporting.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-112
+  kind: status
+  subject:
+    name: Power BI embedded analytics
+    type: feature
+  claim: Microsoft Learn uses the name Power BI embedded analytics for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedding
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: use one of the Power BI embedded analytics solutions described in this article
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-113
+  kind: status
+  subject:
+    name: Azure DevOps
+    type: product
+  claim: Microsoft Learn uses the name Azure DevOps for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Azure DevOps is a cloud-based platform that provides integrated tools for software development teams.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-114
+  kind: status
+  subject:
+    name: Bicep
+    type: product
+  claim: Microsoft Learn uses the name Bicep for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Bicep is Azure's native infrastructure-as-code (IaC) language.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-115
+  kind: status
+  subject:
+    name: Power Apps mobile offline
+    type: feature
+  claim: The mobile offline overview page for Power Apps describes mobile offline as available with no preview notice.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/mobile/mobile-offline-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To get started with mobile offline, an app maker needs to enable and define the tables that are available for offline use by using the
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Not verified: the support check says unclear.'
+- id: F-PP-116
+  kind: status
+  subject:
+    name: Power Apps mobile offline
+    type: feature
+  claim: The model-driven apps overview page labels its mobile offline overview link as preview.
+  value: Linked as preview on the model-driven apps overview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/model-driven-app-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Get started with Power Apps mobile Mobile offline overview (preview)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+- id: F-PP-117
+  kind: status
+  subject:
+    name: solutions
+    type: feature
+  claim: Microsoft Learn uses the name solutions for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Solutions are the mechanism for implementing application lifecycle management (ALM) in Power Apps and Power Automate.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-118
+  kind: status
+  subject:
+    name: Microsoft 365 data location
+    type: feature
+  claim: Microsoft Learn uses the name Microsoft 365 data location for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Select the link for each service to understand Data Residency commitments and how to determine data location.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says unclear.'
+- id: F-PP-119
+  kind: status
+  subject:
+    name: Power Platform requests
+    type: feature
+  claim: Microsoft Learn uses the name Power Platform requests for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: there are limits to the number of Power Platform Requests users can make across Power Platform
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-120
+  kind: status
+  subject:
+    name: knowledge sources
+    type: feature
+  claim: Microsoft Learn uses the name knowledge sources for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Knowledge sources ground your agent's responses in enterprise data.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-121
+  kind: status
+  subject:
+    name: Power Platform geography
+    type: feature
+  claim: Microsoft Learn uses the name Power Platform geography for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/regions-overview
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: Environments can be created in different regions, and are bound to that geographic location.
+  status: unverified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt. Not verified: the support check says unclear.'
+- id: F-PP-122
+  kind: status
+  subject:
+    name: Power Pages table permissions
+    type: feature
+  claim: Microsoft Learn uses the name Power Pages table permissions for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/security/table-permissions
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: To allow access to Dataverse records in Power Pages sites, you'll need to configure table permissions and associate the table permissions to web roles.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
+- id: F-PP-123
+  kind: status
+  subject:
+    name: Power Pages web roles
+    type: feature
+  claim: Microsoft Learn uses the name Power Pages web roles for this product or feature and describes it as in the excerpt.
+  value: Current; no preview or retirement notice for it on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/security/create-web-roles
+    publisher: Microsoft
+  accessed: '2026-12-09'
+  excerpt: A web role is basically a collection of permissions to the content of your site.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-07'
+  note: 'Researcher''s observation on 2026-12-09: a search of the page text found no preview or retirement notice for it; this absence is not proved by the excerpt.'
