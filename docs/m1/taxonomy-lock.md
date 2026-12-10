@@ -46,4 +46,4 @@ the design review is split, F4 owning the method (D-F4-03) and S3 the readiness 
 
 Wording amended on 2026-12-10 by owner answer Q2 (`docs/m1/open-questions.md` section 1): D-P1-07 starts by asking per channel whether Arabic and right-to-left matter; the decision count stays at 124.
 
-Amended on 2026-12-10 by OD15, OD20 and OD21: the catalogue grows from 124 to 131 decisions (Foundations 27 to 29, Power Platform 33 to 38). D-F7-06 is added; D-P2-05 is split in three, D-P4-03, D-F4-03 and D-P5-05 each in two, and D-P6-06 is split from D-P6-02. The S3 run ceiling in `spec/budget.md` section 3 moves from 108,220 to 112,060.
+Amended on 2026-12-10 by OD15, OD20 and OD21: the catalogue grows from 124 to 131 decisions (Foundations 27 to 29, Power Platform 33 to 38). D-F7-06 is added; D-P2-05 is split in three, D-P4-03, D-F4-03 and D-P5-05 each in two, and D-P6-06 is split from D-P6-02. The S3 run ceiling in `spec/budget.md` section 3 moves from 108,220 to 112,060 (T0), and to 114,160 after the A8 and A9 key-input reads (OD22 item 4, recomputed with the real tools; an estimate, re-measured at the first checkpoint).

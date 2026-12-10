@@ -39,3 +39,5 @@ One line per spec: what it decides, the milestone that drafts it, who drafts it,
 Decisions owned across the 29 skills: 131 (catalogue: 131 decisions, of which 5 are cross-cutting, none owned twice).
 
 Amended 2026-12-10 (OD15, OD20, OD21): seven decisions added by splits and D-F7-06.
+
+Amended 2026-12-10 (OD22 items 2 and 4): the scenario-seed limit is two to four per skill (the seed counts in the table above are as the M1 specs wrote them); the A8 and A9 key-input reads are added to the catalogue and their Inputs tables, so the open question on key inputs missing from the catalogue is answered in both specs (D-F2-04 stays a loop-back feed to A9). The decision count stays 131.

@@ -40,7 +40,7 @@ Expected decisions describe judgement, not product facts. Any product fact the g
 
 ### How many
 
-Two or three per skill. The level-2 spec (M1.4) holds only **scenario seeds**, never expected answers: one line each with the
+Two to four per skill. The level-2 spec (M1.4) holds only **scenario seeds**, never expected answers: one line each with the
 situation, the decision under test (a decision ID the skill owns), the suggested consuming tier and the discriminating
 condition (`facts-trap`, `conflict`, `missing-fact`, `residency-verdict`, `trade-off`, `stop-and-ask`; the template lists what
 each means). A seed is written so that it can separate a skill from an unaided model; a situation any model answers well
@@ -149,9 +149,9 @@ Budgets (*assumption*, from the roadmap's 8k target):
 - **S3** is divided as in `spec/s3-flow.md`: an orchestrator and **one sub-agent per step** (16 rows). Orchestrator at most
   **4,000** (catalogue, S3 body, step table). Each step sub-agent loads the common file once and only the decision sections
   its row names, at most **8,000** load tokens (no catalogue). Each decision record at most **300** handoff tokens, and at
-  most **3,000** (10 records) handed to one step. **Run ceiling** (*assumption*, re-measured in M2): 4,000 + the sum over
-  steps of (common file 1,350 + 420 per decision section + 300 per record handed in) = **112,060** tokens for the 113
-  decisions of the current table, assuming about 315 words (420 tokens) per decision section. The arithmetic is in
+  most **3,000** (10 records) handed to one step. **Run ceiling** (*estimate*, re-measured at the first checkpoint, F5 and P5): 4,000 + the sum over
+  steps of (common file 1,350 + 420 per decision section + 300 per record handed in) = **114,160** tokens for the 113
+  decisions of the current table and the 137 records handed in, assuming about 315 words (420 tokens) per decision section. The arithmetic is in
   `spec/budget.md` section 3; recompute it when the step table changes. The ceiling counts load and records handed in; a
   reference or card a section names counts against the step's 8,000 and is reported. A full run exceeds today's about 41k
   single-architect load; the owner accepted a total-token ceiling with one sub-agent per step. Records handed out and

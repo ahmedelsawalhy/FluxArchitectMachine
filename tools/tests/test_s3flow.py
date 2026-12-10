@@ -1,5 +1,7 @@
 """The S3 flow parser, on the real spec/s3-flow.md and on small hand-built flows."""
+import re
 import unittest
+import warnings
 
 from tools.library.catalogue import load_catalogue, parse_catalogue
 from tools.library.s3flow import ParseError, load_s3flow, parse_s3flow
@@ -99,6 +101,53 @@ class RealFlow(unittest.TestCase):
         entry = [d for d, p in self.flow.placements(self.cat).items() if p == ["entry"]]
         self.assertEqual((in_rows, len(entry), len(outside)), (113, 2, 16))
         self.assertEqual(in_rows + len(entry) + len(outside), len(self.cat.decisions))
+
+    def run_table(self):
+        """Per step: (label, decisions, records handed in, load, handed in tokens), by the rule of spec/budget.md section 3: 1,350
+        + 420 per decision, 300 per distinct earlier record the row's key inputs name (plus the baseline records), at most 10;
+        steps 12 and 13 count at the cap."""
+        baseline = ("D-F5-01", "D-F7-01", "D-F7-02", "D-F2-03")
+        rows = []
+        for step in self.flow.steps:
+            records = {k for d in step.decisions for k in self.cat.decisions[d].key_inputs
+                       if self.flow.is_entry(k) or ((p := self.flow.position(k)) is not None and p[0] < step.index)}
+            records |= {b for b in baseline if (p := self.flow.position(b)) is not None and p[0] < step.index}
+            counted = 10 if step.label in ("12", "13") else min(len(records), 10)
+            rows.append((step.label, len(step.decisions), counted, 1350 + 420 * len(step.decisions), 300 * counted))
+        return rows
+
+    def test_budget_section_3_table_matches_the_flow_and_the_catalogue(self):
+        """The run ceiling is an estimate and the 8,000-token step figure a warning level (OD22): this test fails only when the
+        budget's table and the real catalogue and flow disagree, never because a step is large."""
+        text = (REPO / "spec" / "budget.md").read_text(encoding="utf-8")
+        table = {}
+        for line in text.split("\n"):
+            m = re.match(r"\| (1[abcd]|\d{1,2}) \| (\d+) \| (\d+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) \|", line)
+            if m:
+                table[m.group(1)] = tuple(int(v.replace(",", "")) for v in m.groups()[1:])
+        rows = self.run_table()
+        self.assertEqual(len(table), 16)
+        for label, decisions, records, load, handed in rows:
+            self.assertEqual(table[label], (decisions, records, load, handed, load + handed), f"step {label}")
+        step_sum = sum(load + handed for _, _, _, load, handed in rows)
+        self.assertEqual((sum(r[1] for r in rows), sum(r[2] for r in rows), step_sum), (113, 137, 110160))
+        self.assertIn(f"**{4000 + step_sum:,}**", text)
+        self.assertEqual(4000 + step_sum, 114160)
+        for label, _, _, load, _ in rows:
+            if load > 8000:
+                warnings.warn(f"S3 step {label} loads {load} tokens, over the 8,000-token step figure (a warning level, OD22)")
+
+    def test_a8_and_a9_reads_are_key_inputs_and_d_f2_04_stays_a_loop_back_feed(self):
+        """OD22 item 4: the A8 and A9 reads are in the catalogue; D-F2-04 (step 12) is read by A9 (step 10) as a feed, not a key input."""
+        decisions = self.cat.decisions
+        self.assertTrue({"D-A8-04", "D-A1-02", "D-A2-03", "D-A2-04", "D-P4-05"} <= set(decisions["D-A8-02"].key_inputs))
+        self.assertTrue({"D-A8-03", "D-A8-02", "D-A5-05", "D-P6-04"} <= set(decisions["D-A9-01"].key_inputs))
+        self.assertTrue({"D-A9-01", "D-A3-03", "D-A7-02", "D-A7-03", "D-A6-01"} <= set(decisions["D-A9-02"].key_inputs))
+        self.assertTrue({"D-A9-01", "D-A9-02", "D-A8-02", "D-A7-02", "D-A7-03"} <= set(decisions["D-A9-03"].key_inputs))
+        self.assertTrue({"D-A9-03", "D-A8-03", "D-A3-04", "D-A5-05", "D-P2-06", "D-P4-03"} <= set(decisions["D-A9-04"].key_inputs))
+        self.assertGreater(self.flow.position("D-F2-04"), self.flow.position("D-A9-04"))
+        self.assertTrue(all("D-F2-04" not in decisions[d].key_inputs for d in ("D-A9-01", "D-A9-02", "D-A9-03", "D-A9-04")))
+        self.assertIn("A9", decisions["D-F2-04"].feeds)
 
     def test_step_lines_point_at_the_table_rows(self):
         lines = (REPO / "spec" / "s3-flow.md").read_text(encoding="utf-8").split("\n")

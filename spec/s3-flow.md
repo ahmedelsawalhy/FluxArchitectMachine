@@ -54,9 +54,9 @@ materially; otherwise `rejected` may be empty, but every other field is filled.
 
 ```yaml
 decision: D-A3-03
-chosen: <option>
-rejected: [{option: <option>, reason: "<D rule | not selected | appraisal>: <one line>"}]
-rule_fired: <S rule id | default>
+chosen: <option>                  # decision with parts: {A: <option>, B: <option>}
+rejected: [{option: <option>, reason: "<D rule | not selected | appraisal>: <one line>"}]   # decision with parts: add part: <letter>
+rule_fired: <S rule id | default>   # decision with parts: {A: S2, B: default}, one entry per part
 benefit: "<H|M|L>: <drivers met>"
 effort: <XS|S|M|L|XL> (assumption)   # vocabulary effort_scale; an assumption until M2
 time: "<low to high weeks> (assumption): <critical path>"
@@ -90,12 +90,12 @@ is the worst value among them; `unknown` is an open question with an owner. `ope
 S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
 
 - **Residency.** Every option a step has is `meets_requirement: no` for one country, judged on its facets in scope. S3 follows `depends_on` to the earliest cause, usually D-F7-05, D-F7-02, D-P1-01, D-P1-03 or D-A5-01,
-  and re-runs that step without the disqualified option. If no compliant option exists, F7 takes D-F7-03 and a named client owner signs off in writing.
+  and re-runs that step without the disqualified option. If no compliant option exists, F7 takes D-F7-03 and a named client owner accepts the exception in writing (common file section 8).
 - **Budget.** The roll-up exceeds the D-F1-03 envelope: S3 re-runs the step holding the largest cost item with its
   next-best option, or F1 re-scopes (D-F1-04).
 - **Policy gap.** A step selects a connector or an AI feature that the step 1d policy does not allow (D-P6-02 deny by default; D-P6-06 cross-tenant connections off unless named; D-P6-03 AI and cross-border features off unless enabled):
   S3 re-opens D-P6-02, D-P6-03 or D-P6-06 with the addition and re-runs only the records that cite the re-opened decision, from the step that selected the addition. An addition that moves data
-  across a country border is a residency exception: F7 takes D-F7-03 and a named client owner signs off in writing before the setting is enabled.
+  across a country border is a residency exception: F7 takes D-F7-03 and a named client owner accepts the exception in writing (common file section 8) before the setting is enabled.
 - **Late fact change.** Every record citing the fact in a cost field, or naming a service it covers, is re-opened.
 - Re-runs touch only steps downstream of the re-opened decision. After two loop-backs on the same disqualifier, S3 stops
   and escalates to the owner.
@@ -105,7 +105,8 @@ S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
 For each decision D-S3-01 marks not applicable, S3 writes a record with `chosen: not-applicable` and
 `rule_fired: not-applicable`, and loads no skill. `benefit`, `effort`, `time` and `risk` are `n/a`; costs and both
 residency entries are `not-in-scope`; `open_questions` is empty. The reason is the single entry in `open_question_details`
-(`id: not-applicable`, `question` stating why). The roll-up skips these records. Typical cases:
+(`id: not-applicable`, `question` stating why). A not-applicable decision written in parts takes a single `not-applicable`
+in `chosen` and in `rule_fired`, not one per part. The roll-up skips these records. Typical cases:
 
 - No AI use case: step 7 is dropped; D-P6-03 in step 1d still runs, because AI features can be on by default.
 - No Azure components: Azure decisions in A1, A7 and A9 are dropped, except D-A1-03 when on-premises systems are reached.

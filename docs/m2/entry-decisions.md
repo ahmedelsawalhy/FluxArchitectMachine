@@ -4,7 +4,9 @@
 
 This is the T0 deliverable of the M2 plan (`docs/plans/m2-pilot.md`, section "T0 Entry decisions and light gate D"). Light gate D (`docs/evidence-local/gate-d-t0.md`, a fresh Opus) returned PASS WITH CHANGES with 16 required changes. The part of this list that gate D allowed has been applied to the worktree for `claude/m2-pilot` (not committed when this was written): the catalogue and S3 flow edits, the owner-spec rows and citation moves, the preview-policy sweep, the vendor-documentation source type, the count tests, the digests and the `spec/budget.md` section 3 figures. The tables below were corrected to match what was applied, and the gate's numbered changes are cited where they changed a row. Items marked **OWNER CHOICE** are not decided here, and nothing marked "waiting for the owner" (section 9) was applied. Wording marked "draft proposal" is a proposal to be confirmed, not a fact. Owner decisions are cited as OD13, OD15 and OD18 to OD21 (`tracker.yml`); "review" means `docs/m2/bundled-decisions-review.md` and "plan" means `docs/plans/m2-pilot.md`. The real figures (131 decisions, 113 in the step rows, run ceiling 112,060) were reproduced with the repository's own `catalogue.py` and `s3flow.py`; the results of the checks and tests are in section 9.
 
-**Update after OD22 (2026-12-10).** The owner answered the open choices in section 8.3 and the items waiting in section 9.2. OC-1, OC-2, OC-3, OC-4, OC-5, OC-6 and OC-7 are marked answered where they appear, with what changed. Spend limits are removed (OD22 item 3): this document no longer states stop lines, and every figure in it is an estimate; the ledger and `tracker.yml` `token_actual` are updated after every agent batch and reported. The common-file text (section 5) and the labelled-parts paragraph (section 6.1) are now in `common/library-common.md` and `spec/skill-format.md`. Figures that move with the decision count or the A8 and A9 key-input reads are marked estimates to re-measure at the first checkpoint (CP1, F5 and P5); no figure is changed by this update.
+**Update after OD22 (2026-12-10).** The owner answered the open choices in section 8.3 and the items waiting in section 9.2. OC-1, OC-2, OC-3, OC-4, OC-5, OC-6 and OC-7 are marked answered where they appear, with what changed. Spend limits are removed (OD22 item 3): this document no longer states stop lines, and every figure in it is an estimate; the ledger and `tracker.yml` `token_actual` are updated after every agent batch and reported. The common-file text (section 5) and the labelled-parts paragraph (section 6.1) are now in `common/library-common.md` and `spec/skill-format.md`. Figures that move with the decision count or the A8 and A9 key-input reads are marked estimates to re-measure at the first checkpoint (CP1, F5 and P5); no figure was changed by that update.
+
+**Update after the OD22 recompute (2026-12-10).** The A8 and A9 key-input reads (OC-7) are applied to the catalogue and to the A8 and A9 Inputs tables (section 3.3a), the run ceiling and per-step loads are recomputed with the real tools (section 4.2a: ceiling 112,060 to **114,160**, per run 164,060, covered rows 43,260 of 110,160), and the scenario-seed limit text is two to four (OD22 item 2). The figures in sections 3.3 and 4.2 and in the paragraphs that quote 112,060, 112,960 or 113,860 are the T0 figures and stay as the history of that gate; section 4.2a holds the current ones. All are estimates, re-measured at the first checkpoint (F5 and P5).
 
 ## 2. Decisions this document settles
 
@@ -114,7 +116,31 @@ Each change appends the stated items to the end of the cell, after a comma and a
 | 62 | D-S6-03 (174) | Key inputs "D-X1-05, Microsoft release cycle" | ", D-S4-01, D-P6-01, D-F3-01, D-S6-02" | Outside the S3 table |
 | 63 | D-F7-01 (53) | Key inputs "D-F6-01, C1, C2, sector overlays, client policy" | ", D-F7-06" | D-F7-06 is in the same row, earlier (change 3 and 72) |
 
-Reads not added at T0 (gate change 3; **OC-7 answered by OD22 item 4: the A8 and A9 reads are added now, and the run ceiling and per-step loads are recomputed with the real tools and reported in a later task; the figures quoted here stay as estimates until then**): the A8 and A9 additions (A9 spec line 251; D-A8-02 feeding P2 and A7). OD21 item 9 and OD14 ask for the reads to be added where L09 allows, so the deferral is an owner choice, not a rule of the list. The reason is cost: the A9 reads push step 10 to the records cap (7 to 10 records, +900 tokens: ceiling 112,060 to 112,960), and the worst case for A8 and A9 together is a ceiling of 113,860 (about +1,800). The choice was to add them now (and re-baseline the figures above) or to leave them for M5; the owner chose to add them now (OD22). D-F2-04 runs at step 12, after A9, so a read of it stays a loop-back input in either case. Reads that name a later step stay loop-back inputs: D-A7-02 and D-A7-03 reading A1 decisions are added only where the A1 record is earlier (D-A7-03 is step 8, A1 step 5; D-A7-02 is step 4, so its A1 reads are not added); D-X1-04 feeding A1 and D-A8-02 feeding P2 and A7 are covered by the Feeds definition.
+Reads not added at T0 (gate change 3; **OC-7 answered by OD22 item 4: the A8 and A9 reads are added now (section 3.3a), and the run ceiling and per-step loads are recomputed with the real tools (section 4.2a); the figures quoted in this paragraph are the T0 estimates**): the A8 and A9 additions (A9 spec line 251; D-A8-02 feeding P2 and A7). OD21 item 9 and OD14 ask for the reads to be added where L09 allows, so the deferral is an owner choice, not a rule of the list. The reason is cost: the A9 reads push step 10 to the records cap (7 to 10 records, +900 tokens: ceiling 112,060 to 112,960), and the worst case for A8 and A9 together is a ceiling of 113,860 (about +1,800). The choice was to add them now (and re-baseline the figures above) or to leave them for M5; the owner chose to add them now (OD22). D-F2-04 runs at step 12, after A9, so a read of it stays a loop-back input in either case. Reads that name a later step stay loop-back inputs: D-A7-02 and D-A7-03 reading A1 decisions are added only where the A1 record is earlier (D-A7-03 is step 8, A1 step 5; D-A7-02 is step 4, so its A1 reads are not added); D-X1-04 feeding A1 and D-A8-02 feeding P2 and A7 are covered by the Feeds definition.
+
+#### 3.3a A8 and A9 key-input reads applied (OD22 item 4)
+
+Each change appends to the end of the cell, after a comma and a space, as in section 3.3. The reads are the ones the A8 and A9 specs name for the decision (the A9 list at its open-question row, the A8 and A9 Inputs tables and the rule texts), and each comes from an earlier step, from an earlier decision of the same skill row, or from a decision that runs earlier in the same step (L09 passes, checked by `scripts/run-tools.sh lint`). No option, rule or default changes.
+
+| # | Decision (catalogue line) | Cell | Append | Reason in the owner spec |
+|---|---|---|---|---|
+| R1 | D-A8-01 (139) | Key inputs | ", D-F7-01, D-F6-03" | D1 reads the facets in scope; the AI use cases and their risk level decide D2 and D3 (A8 Inputs, "AI use cases") |
+| R2 | D-A8-02 (140) | Key inputs; Feeds | ", D-A8-04, D-A1-02, D-A2-03, D-A2-04, D-P4-05"; Feeds ", A9" | D4 reads the baseline; vault network exposure, role access and stored secrets follow D-A1-02, D-A2-04 and D-A2-03; A8 reads which production flows run under a personal connection or a non-human identity (P4 feeds table). A9 reads D-A8-02 (R5, R7) |
+| R3 | D-A8-03 (141) | Key inputs | ", D-F7-02, D-F6-02" | D2 reads the regions per country; D8 reads the retention need ("D-F6-02 feeds this skill") |
+| R4 | D-A8-04 (142) | Key inputs | ", D-F7-01" | D2 and S3 read the requirement |
+| R5 | D-A9-01 (143) | Key inputs | ", D-A8-03, D-A8-02, D-A5-05, D-P6-04" | D5 and S3 read the security monitoring record; keys for telemetry stores; agent monitoring against the D-A5-05 boundary; the Power Platform admin and monitoring tooling |
+| R6 | D-A9-02 (144) | Key inputs | ", D-F7-01, D-A9-01, D-A3-03, D-A7-02, D-A7-03, D-A6-01" | D2 reads the requirement; D11 reads the tier chosen in D-A7-03, D-A3-03 and D-A7-02; D8 reads the analytics platform |
+| R7 | D-A9-03 (145) | Key inputs | ", D-A9-01, D-A9-02, D-A8-02, D-A7-02, D-A7-03" | the earlier A9 records are read in order; D7 reads the key record; the stores come from D-A7-02 and D-A7-03 |
+| R8 | D-A9-04 (146) | Key inputs | ", D-A9-01, D-A9-02, D-A9-03, D-A8-03, D-A3-04, D-A5-05, D-P2-06, D-P4-03" | D2 reads the telemetry chosen; D6 requires the alerts that these earlier records need |
+| R9 | D-F6-03 (53), D-F7-02 (55), D-A1-02 (109), D-A2-03 (114) | Feeds | ", A8" on each | each is now read by an A8 decision (R1 to R3) |
+
+Not added, and why:
+
+- D-F2-04 (read by A9): it runs at step 12, after A9 at step 10, so it stays a loop-back feed. Its Feeds cell already lists A9, so the catalogue records it; the A9 Inputs row says so.
+- D-P1-03 (AI use cases, read by D-A8-01), D-P1-01 (read by D-A8-04, "assume and label, re-open when it differs"), D-P6-02, D-P6-03 and D-P6-05 (read by D-A8-04 and decided after it in the same step): later steps or later in the same step, so loop-back reads recorded in the A8 Inputs table. D-A2-02, D-A1-04, D-A5-05 and D-P3-03 as mitigation owners of D-A8-01: they run after it, so they are re-open targets, not inputs.
+- Spec reads that are not in the A9 open-question list and stay read-through inputs through the step records (adding them costs no tokens, because step 10 is already at the cap of 10 records, and L09 would pass): D-F6-01, D-F7-05, D-P1-01, D-A1-01, D-A1-02, D-A8-04, D-A8-01 (S4 of D-A9-03), D-A5-02, D-A5-04, D-P2-05, D-P2-09, D-S2-02. **Owner choice (small):** add any of them as key inputs.
+
+Spec edits made with the reads: the A8 Inputs table marks each key input and gains the D-P4-05 row (with its missing-input handling: ask, else assume owner connections and label); the A9 Inputs table marks each key input and says D-F2-04 is a loop-back feed; the open-question row of A9 on the catalogue is answered; the A8 seed row now says the template allows four seeds.
 
 **OWNER CHOICE** items found in the key-input and Feeds review (no catalogue change made):
 
@@ -223,6 +249,39 @@ If the common file grows by the text of section 5 (about 180 words after gate ch
 
 Other budget edits. Applied (real tools, `budget.md` section 3): the table at lines 204 to 222 is replaced by the one above; line 224 reads "Ceiling = orchestrator 4,000 + 108,060 = **112,060** tokens per full run (16 x 1,350 = 21,600; 113 x 420 = 47,460; 130 x 300 = 39,000)"; the step cap sentence names step 4 and step 7 at 7,650 with 350 tokens left each; line 265 reads "run ceiling 112,060 (section 3)". Answered by OD22 item 5 (OC-6: basis unchanged, figures marked estimates; a later task recomputes them): A-10 (line 26) "(106 records)" becoming "(113 records)", line 82 (it quotes 108,220 and 106 records handed out), the 2a table, and lines 67, 95, 140 and 146 with the 1,123k, 1,404k, 14,671k and 30,803k figures derived from section 2a (gate change 8); they follow the one-fifth basis the owner kept. Until the later task, `budget.md` section 2a, A-10 and the S3 spec cost line still quote the 108,220-based run cost 156,020 (the S3 spec line now names the new ceiling and says so).
 
+### 4.2a Recomputed after the A8 and A9 key-input reads (2026-12-10, OD22 items 4 and 5)
+
+Method: the same model as section 4.2 (it reproduced the T0 table of 112,060 exactly from the T0 catalogue before any read was added), run on the catalogue and flow with the reads of section 3.3a, using the real `catalogue.py` and `s3flow.py` readers. Rates are `spec/budget.md`'s own: load per step 1,350 + 420 per decision (A-12, A-14), 300 per record handed in, at most 10 per step, orchestrator 4,000. The decision count does not change: 131 in the catalogue, 113 in the step rows, 2 entry records, 16 outside the table.
+
+| Step | Decisions | Distinct earlier records (T0, now) | Records counted (T0, now) | Load | Handed in | Step total (T0, now) |
+|---|---|---|---|---|---|---|
+| 1a | 7 | 1, 1 | 1, 1 | 4,290 | 300 | 4,590, 4,590 |
+| 1b | 7 | 2, 2 | 2, 2 | 4,290 | 600 | 4,890, 4,890 |
+| 1c | 4 | 7, 7 | 7, 7 | 3,030 | 2,100 | 5,130, 5,130 |
+| 1d | 6 | 8, 9 | 8, 9 | 3,870 | 2,700 | 6,270, **6,570** |
+| 2 | 8 | 9, 9 | 9, 9 | 4,710 | 2,700 | 7,410, 7,410 |
+| 3 | 6 | 10, 10 | 10, 10 | 3,870 | 3,000 | 6,870, 6,870 |
+| 4 | 15 | 15, 15 | 10, 10 | 7,650 | 3,000 | 10,650, 10,650 |
+| 5 | 3 | 9, 9 | 9, 9 | 2,610 | 2,700 | 5,310, 5,310 |
+| 6 | 12 | 22, 22 | 10, 10 | 6,390 | 3,000 | 9,390, 9,390 |
+| 7 | 15 | 14, 14 | 10, 10 | 7,650 | 3,000 | 10,650, 10,650 |
+| 8 | 7 | 19, 19 | 10, 10 | 4,290 | 3,000 | 7,290, 7,290 |
+| 9 | 2 | 7, 12 | 7, 10 | 2,190 | 2,100 to 3,000 | 4,290, **5,190** |
+| 10 | 4 | 7, 18 | 7, 10 | 3,030 | 2,100 to 3,000 | 5,130, **6,030** |
+| 11 | 5 | 16, 16 | 10, 10 | 3,450 | 3,000 | 6,450, 6,450 |
+| 12 | 5 | 7, 7 | 10, 10 | 3,450 | 3,000 | 6,450, 6,450 |
+| 13 | 7 | 6, 6 | 10, 10 | 4,290 | 3,000 | 7,290, 7,290 |
+| **Sum** | **113** | | 130, **137** | **69,060** | 39,000, **41,100** | 108,060, **110,160** |
+
+Arithmetic: loads 16 x 1,350 = 21,600 and 113 x 420 = 47,460, so 69,060 (unchanged). Handed in 137 x 300 = 41,100 (T0: 130 x 300 = 39,000). Step sum 69,060 + 41,100 = 110,160. Ceiling 4,000 + 110,160 = **114,160** (T0 112,060; +2,100 = 7 more records x 300: step 1d +1, step 9 +3, step 10 +3).
+
+- Run cost per S3 run (budget section 2a): 114,160 + 113 x 300 (33,900) + 16 x 1,000 (16,000) = **164,060** (T0 161,960; today's budget text had 156,020). Six runs at M6: 984,360, so the M6 cell is 984k; the M2 cell at the kept one-fifth basis is 984,360 / 5 = 196,872, about 197k; the S3 test-run total is 197k + 984k = 1,181k (was 1,123k). The Sonnet total of the earlier plan is 9,600k + 3,948k + 1,181k = 14,729k (was 14,671k); the M2 to M6 Sonnet total is 30,803k + 10k (M2) + 48k (M6) = 30,861k (M2 row 5,942k, M6 row 7,939k).
+- Covered rows at M2 (1a, 1b, 6, 7, 12, 13): 4,590 + 4,890 + 9,390 + 10,650 + 6,450 + 7,290 = 43,260, unchanged by the reads, of the 110,160 step sum: 39.3% (37.9% of the 114,160 ceiling). The one-fifth M2 cell stays (OC-6); it is a low estimate.
+- 8,000-token step figure (a warning level): the largest loads are step 4 and step 7 at 7,650 each, 350 under it. Only those two steps are within 1,000 tokens of 8,000; the next is step 6 at 6,390. The reads add no decision section, so no load moves.
+- Sensitivity, not applied (the budget keeps A-12's 1,350 until the first checkpoint re-measures it): the common file is now 1,223 words, about 1,835 tokens at 1.5 tokens a word. At that size each step load is 485 higher, step 4 and step 7 reach 8,135 (over the warning level by 135) and the ceiling is 114,160 + 16 x 485 = 121,920. The limits are advisory (OD22 item 1), so this is reported, not trimmed.
+
+All figures here are estimates to re-measure at the first checkpoint (F5 and P5). Pinned tests: the counts (131 decisions; 113, 2 and 16 in `test_s3flow.py`) are unchanged, so no pin moved; `test_s3flow.py` gains a check that the budget's section 3 table matches the real tools (the step cap is reported there as a warning, not a failure).
+
 ### 4.3 Owner-spec edits applied at T0 (counts by Grep)
 
 Only the records that move or are cited by ID are touched at T0. Counts are occurrences of the ID string in `spec/skills/*.md` before the edit. Gate change 1: a decision-table row for each new ID is written in its owner spec in the same change as the catalogue, F7 and P5 included, because `specs --complete` gives an SP04 error for each ID the owner spec lacks. Rule texts moved with the split decisions were moved word for word, with a short trace ("was D9 of D-P4-03") on each moved rule; the rules that stay keep their IDs.
@@ -241,11 +300,11 @@ New records for D-F7-06, D-P2-08, D-P2-09, D-P4-05, D-F4-04, D-P5-07 and D-P6-06
 
 **Preview-policy sweep** (gate change 2, plan T0 item (e), OD19 item 4, open-questions row 8). The Inputs row for the policy on preview features names F5 as its source, as A6 line 33 does: "F5 (D-F5-02 owns it through the shared acceptance rule, OD19); the client's tolerance comes from F4 D-F4-01". Applied to A1 (line 36, with the global-services half left with the owner), A2 (line 32), P1 (line 38), P3 (line 38), P5 (line 42) and X1 (line 48). The open questions are re-pointed at A2 (line 170, now answered by OD19 item 4) and P5 (line 204). P1 line 220 keeps asking the owner who may accept; the owner answer is the same rule and can be re-pointed at the P1 milestone.
 
-Not edited at T0: the A8 Inputs list has no row for D-P4-05 although it is now a feed to A8 (the A8 and A9 key-input reads are now approved, OC-7 answered by OD22 item 4).
+Not edited at T0: the A8 Inputs list has no row for D-P4-05 although it is now a feed to A8. Added after OD22 item 4 (section 3.3a): the A8 Inputs table has the D-P4-05 row.
 
 ### 4.4 Left to the owner skill's milestone
 
-The A8 and A9 key-input additions (section 3.3, OC-7, approved by OD22 item 4 for the OD22 batch); D-X1-04's feed to A1, which stays a loop-back feed; the X1 source rows for GitHub and Terraform, which can use `vendor-documentation` now that changes 64, 65 and 67 are applied (X1 lines 65 and 168), and the `render.py` host question (change 66, carried to X1 and gate I by OD22 item 6); the fourth seed in S1, S4 and S6 (OC-5, OD22 item 2); the Dynamics 365 licence option (F2, M3) and the AKS or virtual machine option (A7, M5) (OD22 item 7); L08 residency sections in S1, S4, S6 bodies; the A3 notification-hubs reference row. Per-decision references for the ten labelled-parts decisions are written at their skills' milestones.
+The A8 and A9 key-input additions (section 3.3a, OC-7: done after OD22 item 4); D-X1-04's feed to A1, which stays a loop-back feed; the X1 source rows for GitHub and Terraform, which can use `vendor-documentation` now that changes 64, 65 and 67 are applied (X1 lines 65 and 168), and the `render.py` host question (change 66, carried to X1 and gate I by OD22 item 6); the fourth seed in S1, S4 and S6 (OC-5, OD22 item 2); the Dynamics 365 licence option (F2, M3) and the AKS or virtual machine option (A7, M5) (OD22 item 7); L08 residency sections in S1, S4, S6 bodies; the A3 notification-hubs reference row. Per-decision references for the ten labelled-parts decisions are written at their skills' milestones.
 
 ## 5. Common-file text
 
@@ -387,7 +446,7 @@ The 330k and 65k are 300k + 30k Sonnet and 50k + 15k Opus: re-sectioning P2, P4,
 - The SP06 error for S1, S4 and S6 and the missing-fact coverage lost by relabelling a seed (OC-5): answered by OD22 item 2, a fourth seed is added and no seed is relabelled, so no coverage is lost.
 - The L01 and test limits on the common file and skill-format.md (OC-1): answered by OD22 item 1, advisory.
 - The A8 and A9 key-input reads were deferred (OC-7): answered by OD22 item 4, they are added now.
-- Step 4 and step 7 loads at 7,650 tokens leave 350 under the 8,000-token step figure; a longer common file nearly removes the margin. The figure is a warning level that is measured and reported (OD22 item 3).
+- Step 4 and step 7 loads at 7,650 tokens leave 350 under the 8,000-token step figure; a longer common file nearly removes the margin. The figure is a warning level that is measured and reported (OD22 item 3). With the common file now 1,223 words (about 1,835 tokens), the two loads would be 8,135 (section 4.2a).
 - Part-numbering changes stale 18 rule citations across specs.
 - D-F7-06's statement, the six draft residency lines, D-P5-07's line and the D-P6-03 feed to A6 are my draft wording; none is a fact, all are labelled, and F7 and the owner skill confirm them.
 - The "records handed in" model reproduces today's 127 exactly, but it is a model of the budget's rule, not a run; M2 measures the real figure.
@@ -404,8 +463,8 @@ All seven are **answered by OD22 (2026-12-10)**; the question text is kept, with
 - OC-3: D-A7-01 AKS or virtual machine option (section 3.3). **Answered by OD22 item 7:** added at A7's milestone (M5), nothing in the catalogue now. What changed: recorded here and in the plan.
 - OC-4: owner of container image and package storage (section 3.3). **Answered by OD22 item 7:** carried with the other ownerless gaps to M3. What changed: the carried-gaps paragraph names it.
 - OC-5: relabel one seed of each of S1, S4, S6 as `residency-verdict` (not the trade-off seed), or add a fourth seed, which also needs an SP06 rule change (section 3.4). **Answered by OD22 item 2: add a fourth seed.** What changed: a fourth residency-verdict seed in each of S1, S4 and S6, no existing seed relabelled, SP06 permits four, S1, S4 and S6 join `residency_check_required` (changes 68 to 71, with the tests).
-- OC-6: M2 S3 test-run cost basis, a fifth or 40% of the flow (section 4.2). **Answered by OD22 item 5: the basis stays** (the plan's figure; section 2a keeps one fifth). What changed: figures that move with the decision count or the A8 and A9 reads are marked estimates to re-measure at CP1 (F5 and P5); no number is changed yet.
-- OC-7: whether the A8 and A9 key-input reads are added now (ceiling 112,960 with the A9 reads, up to 113,860 with both) or left to M5 (section 3.3). **Answered by OD22 item 4: add them now.** What changed: the reads are added to the catalogue in the OD22 batch, and the run ceiling and per-step loads are recomputed with the real tools and reported; the figures in this document are estimates until then.
+- OC-6: M2 S3 test-run cost basis, a fifth or 40% of the flow (section 4.2). **Answered by OD22 item 5: the basis stays** (the plan's figure; section 2a keeps one fifth). What changed: figures that move with the decision count or the A8 and A9 reads are marked estimates to re-measure at CP1 (F5 and P5); they were recomputed with the real tools after the reads were added (section 4.2a: per run 164,060, M2 cell 197k, M6 cell 984k, S3 test runs 1,181k).
+- OC-7: whether the A8 and A9 key-input reads are added now (ceiling 112,960 with the A9 reads, up to 113,860 with both) or left to M5 (section 3.3). **Answered by OD22 item 4: add them now.** What changed: the reads are added to the catalogue (section 3.3a) and the run ceiling and per-step loads are recomputed with the real tools (section 4.2a): ceiling 114,160, +2,100 on 112,060 (the 113,860 worst case above assumed only step 9 and step 10 would rise by 900 each; step 1d also rises by 300 because D-A8-01 reads D-F6-03).
 
 ### 8.4 Not resolvable from the repository
 
@@ -425,7 +484,7 @@ Changes 1 to 65, 67 and 72 to 78 as corrected by gate changes 1 to 3, 7, 8 (sect
 | Changes 68 to 71 (`residency_check_required` for S1, S4, S6, matrix note, tracker flags, the open-question rows) and the SP06 seed relabelling | **Answered by OD22 item 2: a fourth seed instead of relabelling; made in the OD22 batch.** OC-5: SP06 becomes an error for S1, S4 and S6 until each has a `residency-verdict` seed; all four changes and the seed outcome land in one commit. The residency lines for D-S4-01, D-S6-01 and D-S6-03 are applied as draft proposals. |
 | `budget.md` section 2a figures, A-10 (106 records), line 82 and lines 67, 95, 140, 146 | **Answered by OD22 item 5: basis unchanged; figures marked estimates; recomputed in a later task.** OC-6: the M2 cell basis (a fifth or 40%). Figures ready: per run 161,960 (112,060 + 113 x 300 + 16 x 1,000), six runs 971,760, a fifth 194,352. |
 | Change 66 (`tools/library/render.py` `TRUSTED_SOURCE_TYPES`) | **Answered by OD22 item 6: not applied; carried to X1 and gate I.** It widens the KB's trusted-link host list, which `spec/kb-bridge.md` lines 27 and 48 fix at three types; OD21 item 6 approved a lower-trust label only. Question for the owner and gate I at the X1 milestone. |
-| A8 and A9 key-input reads | **Answered by OD22 item 4: added now.** OC-7: against OD21 item 9 and OD14, deferred for cost. A9 reads: step 10 goes from 7 to 10 records (+900 tokens), ceiling 112,960. Both specs together: up to 113,860. |
+| A8 and A9 key-input reads | **Answered by OD22 item 4: added now.** OC-7: against OD21 item 9 and OD14, deferred for cost. A9 reads: step 10 goes from 7 to 10 records (+900 tokens). A8 reads: step 9 from 7 to 10 (+900) and step 1d from 8 to 9 (+300). Ceiling 114,160 (section 4.2a), against the 113,860 worst case. |
 
 ### 9.3 Results
 
