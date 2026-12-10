@@ -1,6 +1,6 @@
 # Spec regeneration ledger (OD17)
 
-Budget: about 7,000,000 tokens, outside the M2 table. Notice to the owner at 100% (7,000,000); stop and re-plan at 125% (8,750,000). Figures are sub-agent totals reported by the harness (lower bounds; they may include cached reads); the main thread is excluded.
+Budget: about 7,000,000 tokens (OD17), raised by the owner to about 13,000,000 (OD18, 2026-12-10), outside the M2 table. Notice to the owner at 100% of 13,000,000; stop and re-plan at 125% (16,250,000). (The 100% notice at 7M was given after batch 3.) Figures are sub-agent totals reported by the harness (lower bounds; they may include cached reads); the main thread is excluded.
 
 | Batch | Work | Sonnet | Opus | Running total | % of 7M |
 |---|---|---|---|---|---|
