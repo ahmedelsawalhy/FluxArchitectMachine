@@ -151,3 +151,11 @@ Owner to decide:
 1. Approve the D-P6-02 split. Keeping isolation as part C with a wider catalogue residency line fails the test on inputs and rules.
 2. Whether part C of D-P6-03 stays, given it can only be R1 outside the United States.
 3. Who owns the Copilot in Fabric setting and the Microsoft 365 web search policy (P6 open question, line 176): P6 would add parts to D-P6-03; A6 or a Microsoft 365 admin would take them outside it.
+
+## Owner decisions on this review (OD20, OD21)
+
+OD20 approved the first list as recommended: split D-P2-05 (D-P2-08 search, D-P2-09 retention, D-P2-05 narrowed to capacity), D-P4-03 (new D-P4-05), D-F4-03 (new D-F4-04) and D-P5-05 (new D-P5-07); keep D-P2-02, D-S4-01, D-S6-01, D-S6-02, D-A4-02, D-P5-01 and D-P5-03 as labelled parts.
+
+OD21 approved the addendum: **D-P6-02 splits** (new **D-P6-06**, tenant isolation, owned by P6, S3 step 1d, after D-P6-02 and before D-P6-03); **D-P6-03 stays** as four labelled parts, with the Copilot data-sharing part kept (always off outside the US); the Copilot in Fabric and Microsoft 365 web search settings are owned by P6 and become further parts of D-P6-03. The extra T0 cost for the splits is approved: about 300k Sonnet and 50k Opus for the first four, about 30k Sonnet and 15k Opus for D-P6-06.
+
+Approved totals: 124 decisions become 130 (131 with D-F7-06); S3 decisions 106 to 112 (113); run ceiling 108,220 to 110,740 (111,160). Ten decisions use the labelled-parts format: the seven kept from the first list, D-P5-05 and D-P6-02 (after their splits) and D-P6-03. The catalogue and every dependent file change at T0, after light gate D.

@@ -92,7 +92,7 @@ description: Use when setting Power Platform tenant and environment topology, da
 |Which AI features each setting controls and where they process|residency|yes|data movement page, Tenant settings|
 |Tenant services that follow the tenant home location|residency|yes|Entra data residency, Intune data store, Microsoft 365 data residency key terms, Data storage|
 |Where admin and monitoring data are held|residency|yes|admin centre page, Data storage|
-|Unmanaged developer environments: deprecation date (the Dataverse for Teams environments deprecation is dated on the same page)|volatile|no|Environments overview, Managed Environments page|
+|Unmanaged developer environments: deprecation date (the Dataverse for Teams environments deprecation is dated on the same page); a research check on 2026-12-10 found 2026-12-15 unchanged, with suspension from that date, deletion from 2027-01-15, no new unmanaged ones since 2026-11-15 and one managed developer environment per user, to be added to the register at M5 research|volatile|no|Environments overview, Managed Environments page|
 |Managed Environments feature and licence scope|semi-stable|no|Managed Environments page|
 |Cross-tenant isolation reports are preview|volatile|no|tenant isolation page|
 |Names: data policies, DLP policies, Work IQ setting, Copilot Credits, Microsoft Copilot harness|semi-stable|no|data policy strategy and Work IQ pages|
