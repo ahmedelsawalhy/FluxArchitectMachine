@@ -395,7 +395,8 @@ class Checker:
             self.check_ownership(s, sections)
             f = size_finding("SP10", s.rel, count_words(s.text), "spec", MAX_WORDS)
             if f:
-                self.findings.append(f)
+                # Advisory at any size (OD14, OD16): a spec is not cut to fit the word guide.
+                self.findings.append(Finding(f.rule, f.file, f.line, WARN, f.message))
         for decision, files in sorted(owners.items()):
             if len(files) > 1:
                 for rel in files:

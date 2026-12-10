@@ -61,7 +61,7 @@ or warnings, 1 errors, 2 could not run; `--complete` also requires a spec for ev
 | SP07 | Volatility class is in the vocabulary; class `residency` exactly when a residency record is needed; fact IDs appear only in the Residency relevance table |
 | SP08 | The table has one row each for `uae` and `ksa`; each facet cell is `unknown`, a register fact ID, `n/a` (not for skills that need a residency check) or, for F skills other than F7, `points to F7` |
 | SP09 | Build cost and, for a skill, the drafting tier (Sonnet or Opus) are stated |
-| SP10 | At most 900 words (warns up to 10% over, errors beyond) |
+| SP10 | About 900 words as a guide; warns at any size above it and never fails (a spec is not cut to fit; owner decisions OD14 and OD16) |
 
 ## Template
 

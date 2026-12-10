@@ -450,14 +450,14 @@ class Ownership(SpecCase):
 
 
 class Size(SpecCase):
-    def test_a_warning_band_then_an_error(self):
+    def test_over_the_guide_warns_at_any_size(self):
         padding = lambda n: "\n" + " ".join(["word"] * n) + "\n"
         base = skill_spec()
         over = 900 - count_words(base)
         self.spec(base + padding(over + 40))               # inside the 10% band: 940 words
         self.assertEqual(self.rules(), [("SP10", "warn")])
         self.spec(base + padding(over + 200))              # beyond the band
-        self.assertEqual(self.rules(), [("SP10", "error")])
+        self.assertEqual(self.rules(), [("SP10", "warn")])
         self.spec(base + padding(over - 5))
         self.assertEqual(self.findings(), [])
 
