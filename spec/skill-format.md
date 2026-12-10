@@ -21,7 +21,7 @@ Released frontmatter carries only `name` and `description`: valid in the plugin 
 
 `common/library-common.md` loads once per task, before the first skill body (in S3, once per step sub-agent). It holds the
 rule order, the residency check, the rule for unknown values, the appraisal fill rules, the decision record, the capability
-switch, and the common checks and escalations. A skill never repeats these; it points to the common file's section. The
+switch, the common checks and escalations, and who may accept a risk or waive a criterion (section 8 of that file). A skill never repeats these; it points to the common file's section. The
 common file owns no decisions, carries no facts and is not one of the three references a stage may load.
 
 ## 3. Body order
@@ -63,13 +63,22 @@ Each decision subsection has these parts, in this order.
 5. **Options**: a table of option, fit criteria and the disqualify rules that can remove it. At least two options; "keep the
    current design" is an option when it is realistic.
 
+**Decisions with parts.** A decision that answers more than one question, each with its own options, may be written as
+parts A, B and so on under one decision ID, only when the options and rules belong strictly to that one decision;
+otherwise split it. Each part has a heading `Part A: <title>` deeper than the decision heading, one level below it, and its
+own scope line, disqualify rules, select rules, default and options. A scope line under the decision heading may say that
+the parts are independent; no rule line sits outside a part. Rule IDs are scoped to the part and numbered from 1 in each;
+cite them as `D-S4-01 B.S2`. Every part has its own default. The decision record is one record: `chosen` and `rule_fired`
+hold one entry per part, keyed by the part letter (common file, section 4). A decision without parts is written as before.
+
 The decision ends with a decision record (common file, section 4). `rule_fired` is the select rule or `default`; each rejected
 option names the disqualify rule that removed it.
 
 **Every rule must be reachable.** For each disqualify rule there is an input that fires it. For each select rule there is an
 input where no earlier select rule chooses and this one does. Order the select rules so that a broader condition never
 precedes a narrower one it contains. The sidecar's `rule_triggers` lists
-them: for each rule of each owned decision, including `default`, an entry `{decision, rule, trigger_input}` where
+them: for each rule of each owned decision, including `default`, an entry `{decision, rule, trigger_input}`, plus `part`
+for a decision with parts (each part has its own entries, and the same rule ID in two parts needs one entry each), where
 `trigger_input` is one sentence naming an input that fires it. Lint rule L15 requires it.
 
 Rules test the requirement ("messages must be processed in order"), not the product ("use sessions"). A volatile fact in a
@@ -83,6 +92,11 @@ by decision section: a step sub-agent reads the common file once and, for each d
 subsection or per-decision reference (`spec/s3-flow.md`). Lint rule L17 checks this.
 
 ## 6. Size budgets
+
+The word limits of the common file and of this file are advisory (OD22): lint L01 and the self-check warn above them and do
+not fail, the size is measured and reported, and nothing is shortened to fit. The other limits below are guides too
+(OD14): an over-size skill is reported to the owner with the reason and is never trimmed to fit; L01's 10% rule
+applies to them as `spec/lint-rules.md` states. The limit of two other skills per stage stays an error.
 
 A word is a whitespace-separated token; frontmatter and HTML comments are excluded, and table syntax counts. The body budget is measured on the rendered body, so a drafter aims at
 about 1,100 source words to leave room for the markers' expansion.

@@ -54,7 +54,7 @@ Non-goals: mirroring Microsoft documentation; project facts inside skills; skill
    skills and three references. The reference figure is advisory: lint warns above it, load tokens are measured and reported, and no content is cut to fit (owner decision OD15).
 4. **Cards**: a card is a fixed-shape reference of 150 to 250 words (for example an Azure service card), loaded only when a step
    names it; it counts within the three (advisory) references.
-5. A shared **common file** (about 900 words) loads once per task and is not one of the three references.
+5. A shared **common file** (about 900 words, advisory: it now holds the acceptance and waiver rules, is measured and reported, and is not shortened to fit, OD22) loads once per task and is not one of the three references.
 
 ### 2.2 A skill is a decision aid
 Frontmatter has `name` and `description` only (the description is the catalogue line). The other fields live in a sidecar, `skill.meta.yml`, next to `SKILL.md`: the **decisions it owns**, its inputs, outputs, assumptions, fact IDs, Microsoft source, owner and review date. The linter reads the sidecar; it is never shipped.
@@ -165,14 +165,14 @@ reference; generative pages and Code Apps P1; every Azure service in the owner's
 
 Gates at **every** milestone: **D** design, **P** plan, **I** implementation, **R** release, each by a fresh Opus without the
 drafting context (light version when the milestone is small), then a **coherence review** by Opus at milestone end. M0 includes its own milestone-end coherence review and its own budget
-(`spec/budget.md`), with the same stop at 25% over. Reviewers read
+(`spec/budget.md`), tracked in the same way (budgets are estimates; no spend limit, OD22). Reviewers read
 catalogue, decision catalogue, diffs, lint output, test scores and token measurements, and sample skill bodies within a token
 budget. A milestone closes only when its exit criteria hold and the tracker shows no open items. Two failed fix rounds stop the
 work for a re-plan. Release of anything the KB runs in production needs the owner's explicit approval.
 
 **Standard entry and exit for M1 to M7.** Entry: the previous milestone has closed (M1's entry is "M0b closed", since M1 produces
 the specs), this milestone's skill specs are approved and its facts are researched. Exit: every skill released with evidence (lint clean, facts verified, scenario scores beat the
-baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget.
+baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens reported against budget.
 
 Effort labels (S, M, L) are planning assumptions, replaced by measured figures at M2. M0 starts first. The owner decided that the KB
 quick wins are not rushed (see M0a).
@@ -270,8 +270,10 @@ About 300k Sonnet tokens per skill (research, draft, fact check, tests), 29 skil
 (four gates plus a coherence review across 11 milestones, lighter for small ones): order of 9M Sonnet and 7.5M Opus tokens (about 50 reviews at about 150k), plus scenario
 tests on the consuming tier. Not yet counted: context packs C1 and C2 count as about two extra skill-equivalents, the S3 second pass
 as about one, scenario tests on the Opus tier are unbudgeted until M2, and M9 has no review allocation yet (set at its P gate). Grading (Sonnet grades Sonnet-tier scenarios with a 25% Opus sample; Opus grades Opus-tier scenarios such as TT-03, TT-05 and TT-08 in full: about 3.9M Sonnet and 1.3M Opus) and the S3 test runs (about 1.1M Sonnet) are costed in `spec/budget.md`. **Projected totals: about 14.7M Sonnet (13.5M without S3 test runs), 9.8M Opus and 1.1M Haiku**, well above the order of magnitude above; the owner acknowledges this or cuts scope. They are driven by 300k Sonnet per skill, 150k Opus per review and 6.5k per grade, all assumptions re-measured in M2. The 8k
-single-country and 11.5k two-country targets depend on measured scenarios, because the structural caps alone allow about 15k. Budget is split by tier and by milestone; S3 runs **one sub-agent per step**, which loads the common file once and only the decision sections in its row; its run ceiling is 112,060 tokens (assumption, arithmetic in `spec/budget.md`). Reviews batch skills and read diffs, lint and scores, not whole bodies. Haiku does mechanical checks. Stop and re-plan at 25%
-over budget in any milestone. Every milestone report states actual against budget.
+single-country and 11.5k two-country targets depend on measured scenarios, because the structural caps alone allow about 15k. Budget is split by tier and by milestone; S3 runs **one sub-agent per step**, which loads the common file once and only the decision sections in its row; its run ceiling is 112,060 tokens (assumption, arithmetic in `spec/budget.md`). Reviews batch skills and read diffs, lint and scores, not whole bodies. Haiku does mechanical checks. Budgets are estimates, not limits (OD22): there is no stop line, no spend notice
+and no ask-before-spending rule. The ledger and `tracker.yml` `token_actual` are updated after every agent batch and reported to the
+owner, and the 8,000-token step cap, the run ceiling and the S3 load checks are warnings that are measured and reported, with no skill trimmed
+to fit. The owner's global stop-loss and production-approval rules are not changed by this. Every milestone report states actual against budget.
 
 ### 4.3 Risks carried by this plan
 KB lint and integrity coupling (a slip in M0a or the bridge halts every KB agent run: worktree, tests, owner approval); residency fact

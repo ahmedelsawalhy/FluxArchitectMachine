@@ -1,6 +1,6 @@
 # Spec regeneration ledger (OD17)
 
-Budget: about 7,000,000 tokens (OD17), raised by the owner to about 13,000,000 (OD18, 2026-12-10), outside the M2 table. Notice to the owner at 100% of 13,000,000; stop and re-plan at 125% (16,250,000). (The 100% notice at 7M was given after batch 3.) Figures are sub-agent totals reported by the harness (lower bounds; they may include cached reads); the main thread is excluded.
+Estimate: about 7,000,000 tokens (OD17), raised by the owner to about 13,000,000 (OD18, 2026-12-10), outside the M2 table. It is an estimate, not a limit: OD22 (2026-12-10) removed the 100% notice, the 125% stop-and-re-plan line (16,250,000) and the ask-before-spending rule. The ledger is updated after every agent batch and the running total is reported to the owner. (A 100% notice at 7M was given after batch 3, before OD22.) Figures are sub-agent totals reported by the harness (lower bounds; they may include cached reads); the main thread is excluded.
 
 | Batch | Work | Sonnet | Opus | Running total | % of 7M |
 |---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Budget: about 7,000,000 tokens (OD17), raised by the owner to about 13,000,000 (
 | 4 compare and apply | Opus comparison of the seven (136k); apply to seven tracked specs (1,256k) | 1,256k | 136k | 13,798k | 106% |
 | OD19 | Opus review of the bundled-decision candidates (not regeneration work; counted here for the M2 total) | 0 | 211k | 14,009k | 108% |
 | OD20 | Opus review of D-P6-02 and D-P6-03 (not regeneration work; counted here for the M2 total) | 0 | 146k | 14,155k | 109% |
-The percentage column is against 7M up to and including batch 3 and against 13M (OD18) after it. Notice to the owner given at 100% of 7M (batch 3). The 13M notice applies from batch 4 compare and apply (106%); the stop-and-re-plan line is 16.25M. Work paused before comparing and applying batches 2 and 3 and before regenerating batch 4. Projection to finish: batch 4 regeneration (7 specs) about 1.7M; three comparisons about 0.9M; three apply runs about 3M; total about 12.9M (184%). The 125% stop line is 8,750,000.
+The percentage column is against 7M up to and including batch 3 and against 13M (OD18) after it. A notice was given to the owner at 100% of 7M (batch 3), before OD22; the percentage is kept for reference, and the 13M figure is an estimate (106% at batch 4 compare and apply). Work paused before comparing and applying batches 2 and 3 and before regenerating batch 4. Projection to finish: batch 4 regeneration (7 specs) about 1.7M; three comparisons about 0.9M; three apply runs about 3M; total about 12.9M (184%).
 
 ## T0 spend so far (outside the regeneration table; counted in the M2 total)
 
@@ -28,4 +28,4 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | Apply of the approved change list | 226k | not reported | the agent used six Opus sub-agents for the owner-spec edits; their usage was not reported to the main thread |
 | **Total known** | **520k** | **257k plus unreported** | lower bounds |
 
-Against the approved T0 figures (about 580k Sonnet and 215k Opus), Sonnet is within, and Opus is already above because of the gate review and the unreported sub-agents. The owner is told in the report; the remaining T0 work (the parts format and L15, the common-file text after OC-1) is mostly Sonnet.
+Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is within, and Opus is already above because of the gate review and the unreported sub-agents. The figures are estimates, not limits (OD22), and are reported to the owner; the remaining T0 work (the parts format and L15, the common-file text after OC-1) is mostly Sonnet.

@@ -11,7 +11,8 @@ record shape; this is its working summary.
    still standing chooses that option.
 3. **Default.** If no select rule chooses, take the default and say so.
 
-`rule_fired` is the select rule (S1, S2 ...) or `default`. If every option, or the default, is disqualified, escalate.
+`rule_fired` is the select rule (S1, S2 ...) or `default`; for a decision written in parts it is one per part (section 4).
+If every option, or the default, is disqualified, escalate.
 
 ## 2. Residency check
 
@@ -57,9 +58,9 @@ scoring rule (D-F5-01) counts. Otherwise write the one-line record.
 
 ```yaml
 decision: D-XX-00
-chosen: <option>
-rejected: [{option: <option>, reason: "<D rule | not selected | appraisal>: <one line>"}]
-rule_fired: <S rule | default>
+chosen: <option>                 # decision with parts: {A: <option>, B: <option>}
+rejected: [{option: <option>, reason: "<D rule | not selected | appraisal>: <one line>"}]   # decision with parts: add part: <letter>
+rule_fired: <S rule | default>   # decision with parts: {A: S2, B: default}
 benefit: "<H|M|L>: <drivers met>"
 effort: <XS-XL> (assumption)
 time: "<n to m weeks> (assumption): <critical path>"
@@ -73,6 +74,10 @@ depends_on: [<decision ids>]
 open_questions: [<OQ ids>]
 ```
 
+**Decision with parts** (`spec/skill-format.md` section 5): the record is still one record. `chosen` and `rule_fired` hold
+one entry per part, keyed by the part letter, for example `rule_fired: {A: S2, B: default}`; a rejected option names its part.
+A not-applicable decision with parts takes a single `not-applicable` for both.
+
 **One-line form:** the same fields as one YAML flow mapping, `{decision: ..., chosen: ..., ..., open_questions: []}`. The
 recommendation record adds the appraisal template's ADR fields.
 
@@ -85,7 +90,7 @@ recommendation record adds the appraisal template's ADR fields.
 ## 6. Common done check
 
 - [ ] Every input has a value, a labelled assumption or an open question.
-- [ ] `rule_fired` is set; each rejected option has its reason.
+- [ ] `rule_fired` is set (one per part for a decision with parts); each rejected option has its reason.
 - [ ] One residency row per option per country, five facets each, no blank cell.
 - [ ] Every record field is filled; every price is a marker, `owner-contract` or `unknown (OQ-n)`.
 - [ ] No status, limit, price, date or residency behaviour without a fact marker.
@@ -97,3 +102,21 @@ recommendation record adds the appraisal template's ADR fields.
 - A verdict is `unknown` on a facet in scope and the design cannot wait.
 - A fact the decision depends on is unverified, illustrative or past its re-check date.
 - Contract prices are needed to choose between options.
+
+## 8. Acceptance and waivers
+
+An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named client owner
+can accept it, in writing, for that country, stating the date and exactly what is accepted; more generally, only a named
+person at the customer, in writing, can accept a risk, an unconfirmed residency fact or a preview feature, or waive or
+override a criterion or rule, and the solution architect, the build team, the vendor and the delivery lead never can
+(owning or treating a risk is not the same as accepting it). An acceptance covers only the facts it names, and is
+re-checked when Microsoft confirms or changes a named fact or its re-check date passes.
+
+Where two first-party pages give different values for one fact, the value stays unknown and both pages are shown.
+
+A named client owner may accept in writing the risk of using a preview feature in production, stating the date, the exact
+scope and, where it applies, the country; without that acceptance a preview feature is not recommended for production.
+
+A client may waive an unmet go-live or test-exit criterion, a skipped or failed rehearsal, or an unmet hypercare exit
+criterion, including a residency criterion, when a named client owner gives the waiver in writing with its date, its exact
+scope and a re-check date; the solution architect never waives for the client.

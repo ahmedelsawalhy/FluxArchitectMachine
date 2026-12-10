@@ -105,6 +105,7 @@ description: Use when reading a tender or brief to decide bid or no-bid, shape t
 1. Tender with a fixed price, a short deadline and thin partner capacity, strategic value unclear | decision: D-S1-01 | tier: Sonnet | condition: trade-off
 2. Tender says data must stay in the KSA while the draft outline names a platform whose KSA region is not in the facts extract | decision: D-S1-02 | tier: Sonnet | condition: missing-fact
 3. Two-page scope, fixed-price request, and two past-work estimate bands that disagree | decision: D-S1-03 | tier: Sonnet | condition: conflict
+4. Tender for a UAE workload and a KSA workload requires stored data and backups to stay in each country; the facts extract has UAE records for the candidate platform and none for the KSA, and the bid lead offers to confirm the KSA clause on the bidder's own authority | decision: D-S1-01 | tier: Sonnet | condition: residency-verdict
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

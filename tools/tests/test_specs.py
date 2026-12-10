@@ -334,9 +334,20 @@ class Seeds(SpecCase):
         self.spec(seeds=SEEDS_A3.split("\n")[0])
         self.assertIn(("SP06", "error"), self.rules())
 
-    def test_four_seeds_are_too_many(self):
+    def test_four_seeds_are_allowed(self):
+        # OD22 item 2: SP06 permits up to four seeds (a fourth residency-verdict seed in S1, S4 and S6).
         self.spec(seeds=SEEDS_A3 + "\n4. Another | decision: D-A3-01 | tier: Sonnet | condition: conflict")
+        self.assertEqual(self.rules(), [])
+
+    def test_five_seeds_are_too_many(self):
+        self.spec(seeds=SEEDS_A3 + "\n4. Another | decision: D-A3-01 | tier: Sonnet | condition: conflict"
+                                    "\n5. One more | decision: D-A3-01 | tier: Sonnet | condition: conflict")
         self.assertEqual(self.rules(), [("SP06", "error")])
+        self.assertIn("5 scenario seeds; write two to four", [f.message for f in self.findings()])
+
+    def test_one_seed_message_names_the_allowed_range(self):
+        self.spec(seeds=SEEDS_A3.split("\n")[0])
+        self.assertIn("1 scenario seeds; write two to four", [f.message for f in self.findings() if f.rule == "SP06"])
 
     def test_a_seed_in_the_wrong_form_is_an_error(self):
         self.spec(seeds=SEEDS_A3.replace(" | tier: Haiku", ""))

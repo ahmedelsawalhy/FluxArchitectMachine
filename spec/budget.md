@@ -3,6 +3,8 @@
 Status: **planning assumptions**, derived from ROADMAP 4.2 and re-baselined on 2026-12-10 with the costs measured in M0b and M1 (section 2c). The M2 to M6
 figures are still estimates: the cost of drafting a skill has not been measured (no skill exists yet), and M2 measures it. Figures are tokens in thousands (k) or millions (M).
 
+**Budgets are estimates, not limits (OD22, 2026-12-10).** There is no stop line, no spend notice and no ask-before-spending rule. Spend is still tracked: the ledger and `tracker.yml` `token_actual` are updated after every agent batch and reported to the owner. The 8,000-token step cap, the S3 run ceiling and the S3 load checks below are warnings that are measured and reported; no skill is trimmed to fit them. The owner's global stop-loss and production-approval rules are not changed by this.
+
 Two different costs are tracked and never added together:
 
 - **Load tokens**: skill text an agent reads when it does a task. Paid on every task, by the consuming tier. Target: a typical single-country task loads at most about 8k (ROADMAP section 0); a two-country task has its own budget of 11.5k (A-15).
@@ -25,7 +27,7 @@ Two different costs are tracked and never added together:
 | A-13 | Opus-tier scenarios are graded in full by Opus, with no Sonnet grade. Among the typical tasks these are TT-03, TT-05 and TT-08 (18 of the 54 answers per scoring round). | Owner decision, round 2 of gate D |
 | A-10 | S3 runs one sub-agent per step (16 steps). Records handed in (300 each, at most 10 per step) count in the run ceiling (section 3). Outside it: 300 per record handed out (106 records) and about 1,000 per step for the dispatch prompt and task (assumed). | `spec/test-method.md` section 6; dispatch figure assumed |
 | A-11 | C1 and C2 core packs are planned at about 1,500 words (2,250 tokens) each. This is a guide, not a cap: legal content is never trimmed to fit (OD14, OD15); the measured size is reported against A-15 and a miss goes to the owner. Sector overlays are references. | `spec/test-method.md` section 6 |
-| A-12 | The shared common file loads once per task and is at most about 900 words (1,350 tokens). In S3 it loads once per step sub-agent. | `spec/skill-format.md` section 6 |
+| A-12 | The shared common file loads once per task and is about 900 words (1,350 tokens). The limit is advisory (OD22): the file now carries section 8 (acceptance and waivers) and is measured and reported, not shortened; 1,350 stays as the planning figure until it is re-measured at the first checkpoint. In S3 it loads once per step sub-agent. | `spec/skill-format.md` section 6 |
 | A-14 | A decision section (scope line, rules, default, options) is about 315 words, so about 420 tokens at A-7 (the skeleton's two decisions average about this). An S3 step loads one per decision in its row. | Assumption; M2 measures |
 | A-15 | A two-country task loads both core packs, so it has its own budget: median at most 11,500 load tokens. If M2 measures a fail, the M2 option is a residency-core extract per pack. | Owner decision, round 2 of gate D; assumption until M2 |
 
@@ -35,27 +37,27 @@ the M7 role files, the M8 fact sweep and the M9 re-checks. Each of these milesto
 ## 2. Build cost by tier and milestone
 
 Skills per milestone follow `tracker.yml` (`built_in`). Sonnet = skills x 300k (A-1) plus adjustments (A-5, A-6). Haiku = 10% of Sonnet (A-3). Opus = reviews x 150k (A-2) plus
-decision-rule drafting (A-4). "Stop at" is 125% of the budget: at 25% over in any milestone, any tier, stop and re-plan (ROADMAP 4.2).
+decision-rule drafting (A-4). The figures are estimates. A milestone or tier that runs more than 25% over is flagged in the milestone report with its cause and a revised figure; nothing stops (OD22).
 
-| Milestone | Skills built | Sonnet | Sonnet stop at | Haiku | Haiku stop at | Opus reviews | Opus drafting | Opus total | Opus stop at |
-|---|---|---|---|---|---|---|---|---|---|
-| M0a | 0 | set at its P gate | | set at its P gate | | 600k | 0 | 600k | 750k |
-| M0 | 0 | see section 4 | | see section 4 | | 750k | 600k | 1,350k | 1,688k |
-| M0b | 0 | 1,300k | 1,625k | 150k | 188k | 600k | 0 | 600k (the trial, reduced by the owner, used 994k Opus on top: 8 runs and 2 batched grading passes) | 750k |
-| M1 | 0 (31 specs) | 3,200k | 4,000k | 150k | 188k | 950k (plan `docs/plans/m1-inventory-baseline-specs.md`; includes 160k of calibration runs) | 0 | 950k | 1,188k |
-| M2 | 5 (F5, F7, P5, A3, S3) | 5,932k | 7,415k | 150k | 188k | 1,100k | 1,159k (drafting 180k, grading sample 280k, typical tasks 699k) | 2,259k | 2,824k |
-| M3 | 5 (F1 to F4, F6) + C1, C2 | 5,150k | 6,438k | 210k | 263k | 1,100k | 280k (grading sample) | 1,380k | 1,725k |
-| M4 | 5 (P1 to P4, P6) | 4,550k | 5,688k | 150k | 188k | 1,100k | 340k (drafting 60k, grading sample 280k) | 1,440k | 1,800k |
-| M5 | 8 (A1, A2, A4 to A9) | 7,280k | 9,100k | 240k | 300k | 1,100k | 508k (drafting 60k, grading sample 448k) | 1,608k | 2,010k |
-| M6 | 6 (X1, S1, S2, S4 to S6) + S3 final | 7,891k | 9,864k | 210k | 263k | 1,100k | 1,095k (drafting 60k, grading sample 336k, typical tasks 699k) | 2,195k | 2,744k |
-| M7 | 0 | set at its P gate | | set at its P gate | | 600k | 0 | 600k | 750k |
-| M8 | 0 | set at its P gate | | set at its P gate | | 600k | 0 | 600k | 750k |
-| M9 | ongoing | set per release | | set per release | | per patch release | 0 | per release | |
-| **Derived total (M2 to M6)** | 29 skills | **30,803k** | | **960k** | | 5,500k | 3,382k | **8,882k** | |
+| Milestone | Skills built | Sonnet | Haiku | Opus reviews | Opus drafting | Opus total |
+|---|---|---|---|---|---|---|
+| M0a | 0 | set at its P gate | set at its P gate | 600k | 0 | 600k |
+| M0 | 0 | see section 4 | see section 4 | 750k | 600k | 1,350k |
+| M0b | 0 | 1,300k | 150k | 600k | 0 | 600k (the trial, reduced by the owner, used 994k Opus on top: 8 runs and 2 batched grading passes) |
+| M1 | 0 (31 specs) | 3,200k | 150k | 950k (plan `docs/plans/m1-inventory-baseline-specs.md`; includes 160k of calibration runs) | 0 | 950k |
+| M2 | 5 (F5, F7, P5, A3, S3) | 5,932k | 150k | 1,100k | 1,159k (drafting 180k, grading sample 280k, typical tasks 699k) | 2,259k |
+| M3 | 5 (F1 to F4, F6) + C1, C2 | 5,150k | 210k | 1,100k | 280k (grading sample) | 1,380k |
+| M4 | 5 (P1 to P4, P6) | 4,550k | 150k | 1,100k | 340k (drafting 60k, grading sample 280k) | 1,440k |
+| M5 | 8 (A1, A2, A4 to A9) | 7,280k | 240k | 1,100k | 508k (drafting 60k, grading sample 448k) | 1,608k |
+| M6 | 6 (X1, S1, S2, S4 to S6) + S3 final | 7,891k | 210k | 1,100k | 1,095k (drafting 60k, grading sample 336k, typical tasks 699k) | 2,195k |
+| M7 | 0 | set at its P gate | set at its P gate | 600k | 0 | 600k |
+| M8 | 0 | set at its P gate | set at its P gate | 600k | 0 | 600k |
+| M9 | ongoing | set per release | set per release | per patch release | 0 | per release |
+| **Derived total (M2 to M6)** | 29 skills | **30,803k** | **960k** | 5,500k | 3,382k | **8,882k** |
 
 The M2 to M6 rows above were **re-baselined on 2026-12-10** (section 2c explains each figure). The earlier planning rows were Sonnet 1,500k, 2,100k, 1,500k, 2,400k and 2,100k (9,600k in total) and Opus 930k, 750k, 810k, 810k and 810k (4,110k in total); they counted 300k Sonnet per skill and 150k per review, and left runs, most grading and the typical-task runs out of the milestone figure.
 
-M1 actual (lower bound, sub-agent totals at completion, main thread excluded): Sonnet about 4,500k against 3,200k (stop line 4,000k); Opus about 1,290k against 950k (stop line 1,188k); Haiku none. Both stop lines were passed without a re-plan (finding F-017). The largest Sonnet items were the residency batches (about 1.6M), the inventory (about 1.0M) and the 31 specs (about 1.2M, including stalled and re-run agents).
+M1 actual (lower bound, sub-agent totals at completion, main thread excluded): Sonnet about 4,500k against 3,200k; Opus about 1,290k against 950k; Haiku none. Both tiers overran their budgets without a re-plan (finding F-017). The largest Sonnet items were the residency batches (about 1.6M), the inventory (about 1.0M) and the 31 specs (about 1.2M, including stalled and re-run agents).
 
 Comparison with ROADMAP 4.2 ("order of 9M Sonnet and 7.5M Opus"): Sonnet is 8.7M for the 29 skills (29 x 300k); A-5 brings it to 9.0M and A-6 to 9.6M. Opus reviews are
 50 x 150k = 7.5M, the same figure as ROADMAP 4.2; with M0's own drafting (600k) and A-4 (360k) the Opus total is about 8.5M. Haiku adds about 1.1M including M0.
@@ -83,6 +85,8 @@ The S3 full-run test (A-10) costs per run the run ceiling (section 3, 108,220) p
 **156,020 per run**, on the consuming tier (assumed Sonnet). Two S3 scenarios x 3 runs gives 936k at M6; at M2 only a fifth of the flow exists (assumption),
 so 187k. S3 answers are graded within the skill grading above.
 
+Basis kept (OD22): the M2 cell stays at one fifth of the flow (187k above), and the test-run cost basis of the M2 plan (`docs/plans/m2-pilot.md`, budget section) is unchanged. The covered rows are 40% of the run ceiling, so the fifth is a low estimate; the figure is not changed now. The figures that change with the decision count (131) or with the A8 and A9 key-input reads (the run ceiling, the 106 and 108,220 quoted in this section and the 1,123k, 1,404k, 14,671k and 30,803k derived from them) are estimates, re-measured at the first checkpoint (F5 and P5). The arithmetic is updated in a later task.
+
 | Milestone | Skills tested | Sonnet grading | Opus sample | Typical tasks (Sonnet / Opus) | S3 test runs (Sonnet) |
 |---|---|---|---|---|---|
 | M2 | 5 | 600k | 165k | 234k / 176k | 187k |
@@ -92,7 +96,7 @@ so 187k. S3 answers are graded within the skill grading above.
 | M6 | 6 | 720k | 198k | 234k / 175k | 936k |
 | **Total** | 29 | **3,480k** | **957k** | **468k / 351k** | **1,123k** |
 
-Grading totals: Sonnet 3,948k and Opus 1,308k (stop at 125%: 4,935k and 1,635k). The S3 test runs are extra Sonnet build cost of 1,123k (stop at 1,404k). Revision re-tests beyond the 25%
+Grading totals: Sonnet 3,948k and Opus 1,308k. The S3 test runs are extra Sonnet build cost of 1,123k. Revision re-tests beyond the 25%
 allowance, and any full Opus re-grade triggered by the calibration rule, are not included; the milestone report records them.
 
 ### 2b. Spawn overhead and the test runner (measured at M0b.4 and M1)
@@ -139,7 +143,7 @@ M1 proceeds on the Read-only type for grading; M2 decides the runner after its p
 | Typical tasks, each scoring round (M2 and M6) | grades only: 234k Sonnet, 176k Opus | **1,195k Sonnet, 699k Opus** | 54 answers at 11.2k a grade (36 Sonnet-tier, 9 of them also sampled by Opus, 18 Opus-tier), plus the 54 runs at about 22k each (assumption: half with a pack, half without, 5k copying). The earlier plan did not price the runs. |
 | S3 runs, M2 and M6 | 187k and 936k | unchanged | Run ceiling (section 3), assumption. |
 
-Per skill the Sonnet cost is therefore 300k + 400k + 210k = **910k** and the Opus grading sample is **56k**; Haiku stays at 10% of the draft figure (A-3). Each milestone is: skills x 910k, plus C1 and C2 (600k, M3), S3 final (300k, M6), S3 runs (M2, M6) and the typical-task round (M2, M6) for Sonnet; and five reviews x 220k, plus drafting (A-4), the grading sample and the typical-task round for Opus. Section 2 holds the results and the stop lines (125%).
+Per skill the Sonnet cost is therefore 300k + 400k + 210k = **910k** and the Opus grading sample is **56k**; Haiku stays at 10% of the draft figure (A-3). Each milestone is: skills x 910k, plus C1 and C2 (600k, M3), S3 final (300k, M6), S3 runs (M2, M6) and the typical-task round (M2, M6) for Sonnet; and five reviews x 220k, plus drafting (A-4), the grading sample and the typical-task round for Opus. Section 2 holds the results.
 
 | Tier | M2 to M6 plan (earlier) | M2 to M6 plan (re-baselined) | Change |
 |---|---|---|---|
@@ -153,7 +157,7 @@ Spent so far, lower bounds from `tracker.yml`: M0 Sonnet 804k and Opus 1,260k; M
 (a) An API script that runs and grades by itself, reading and writing files, removes the start-up and copying cost. It needs an API key and a different set-up (F-015, owner question 5); the saving is not measured. (b) Fewer answers per skill: 9 instead of 15 (for example 3 runs in each of 2 conditions for 1.5 scenarios on average, instead of 2.5) would cut about 40% of runs and grading, about 244k a skill and about 7.1M Sonnet in all. (c) Accept the cost.
 Option (b) weakens the power to separate a skill from an unaided model (F-016) and needs the owner's say.
 
-**Checkpoint rule (added because the M1 stop line was missed).** (1) The main thread adds every sub-agent's reported total to `token_actual` in `tracker.yml` at the end of each batch, before starting the next, and compares each tier with its stop line. (2) At 100% of a tier's budget the main thread tells the owner in the next message; at 125% it stops and re-plans before any further agent runs. (3) M2 has a measuring stop: after the first two skills (F5 and P5) have been drafted, run and graded, the main thread reports the measured 300k, 400k and 210k and re-baselines M3 to M6 before continuing, whatever the variance. Any tier more than 25% from the estimate at that point changes the M2 to M6 plan, not only the M2 row.
+**Checkpoint rule (changed by OD22: tracking and reporting, no stop line).** (1) The main thread adds every sub-agent's reported total to `token_actual` in `tracker.yml` and to the ledger at the end of each batch, before starting the next, and reports the running figure against each tier's budget to the owner. (2) There is no notice level and no stop level: a tier over its estimate is reported, not stopped. (3) M2 has a measuring checkpoint: after the first two skills (F5 and P5) have been drafted, run and graded, the main thread reports the measured 300k, 400k and 210k and re-baselines M3 to M6, whatever the variance. A tier more than 25% from the estimate at that point is flagged to the owner with the cause and a revised figure for the M2 to M6 plan, not only the M2 row.
 
 ## 3. Load tokens
 
@@ -222,7 +226,7 @@ a roll-up table and count at the cap.
 | **Sum** | **113** | **130** | **69,060** | **39,000** | **108,060** |
 
 Ceiling = orchestrator 4,000 + 108,060 = **112,060** tokens per full run (16 x 1,350 = 21,600; 113 x 420 = 47,460; 130 x 300 = 39,000). Every step's load
-is within the 8,000 step cap (largest: step 4 and step 7, 7,650 each). Step 4 and step 7 each leave 350 tokens: room for a card, not for a 2,250-token reference, so a reference at those steps is loaded in place of a decision section, not in addition. Recompute when the step table changes. Records handed out
+is under the 8,000 step cap, a warning level that is measured and reported, not a limit that fails; no skill is trimmed to fit it (largest: step 4 and step 7, 7,650 each). Step 4 and step 7 each leave 350 tokens: room for a card, not for a 2,250-token reference, so a reference at those steps is loaded in place of a decision section, not in addition. Recompute when the step table changes. Records handed out
 and dispatch (A-10) are outside the ceiling and costed in section 2a.
 
 By consuming tier: Haiku (mechanical checks), Sonnet (research, drafting, most roles) and Opus (solution architect, review) all use the same 8k target. The roadmap sets no
@@ -230,24 +234,24 @@ lower ceiling for the cheaper tiers; M2 measures whether one is needed. For comp
 
 ## 4. M0 budget
 
-M0 is a size M milestone. Its own budget is set here (the M0 plan requires it). The 25% stop rule applies per tier and in total.
+M0 is a size M milestone. Its own budget is set here (the M0 plan requires it). It is an estimate: actual spend is reported per tier and in total, and nothing stops at a level (OD22).
 
-| Tier | What it pays for | Budget | Stop at (125%) |
-|---|---|---|---|
-| Opus | Reviews: the gate D and gate P reviews (including the second plan round) and the coherence review (5 review-equivalents, A-2) | 750k | 938k |
-| Opus | Drafting the format, appraisal template, facts residency design, decision catalogue, S3 flow, test method (judgement work, ROADMAP M0 models) | 600k | 750k |
-| Sonnet | Facts schema files, bridge design, tracker, matrix, dispositions, budget, integration checks | 600k | 750k |
-| Haiku | Scrub runs, name and word-count checks | 100k | 125k |
-| **Total** | | **2,050k** | **2,563k** |
+| Tier | What it pays for | Budget |
+|---|---|---|
+| Opus | Reviews: the gate D and gate P reviews (including the second plan round) and the coherence review (5 review-equivalents, A-2) | 750k |
+| Opus | Drafting the format, appraisal template, facts residency design, decision catalogue, S3 flow, test method (judgement work, ROADMAP M0 models) | 600k |
+| Sonnet | Facts schema files, bridge design, tracker, matrix, dispositions, budget, integration checks | 600k |
+| Haiku | Scrub runs, name and word-count checks | 100k |
+| **Total** | | **2,050k** |
 
-Stop rule: if any tier reaches 125% of its figure, or the total reaches 2,563k, stop and re-plan before more work (also stop after two failed fix rounds on one gate, ROADMAP section 4).
+Two failed fix rounds on one gate still stop the work for a re-plan (ROADMAP section 4). That is a design rule, not a spend rule.
 Actual spend is recorded in `tracker.yml` (`token_actual` of M0) at T7 and reported against this table.
 
 ## 5. Milestone report: table to fill
 
 Each milestone report states actual against budget (ROADMAP 4.2). Copy the table, one row per tier, and add the load row.
 
-| Field | Budget | Actual | Variance | Over 25%? |
+| Field | Budget | Actual | Variance | Over 25% (flag only)? |
 |---|---|---|---|---|
 | Sonnet build tokens | | | | |
 | Haiku build tokens | | | | |
@@ -262,7 +266,7 @@ Each milestone report states actual against budget (ROADMAP 4.2). Copy the table
 |---|---|---|---|
 | Typical task, skill text loaded (tokens) | 8k | | |
 | Largest scenario task (tokens) | 8k; two-country 11.5k | | |
-| S3, per step and in total (once S3 exists) | 8,000 per step; run ceiling 112,060 (section 3) | | |
+| S3, per step and in total (once S3 exists) | 8,000 per step; run ceiling 112,060 (section 3): warning levels, measured and reported | | |
 
 | Report item | Value |
 |---|---|
@@ -274,4 +278,4 @@ Each milestone report states actual against budget (ROADMAP 4.2). Copy the table
 | Risks | |
 | Next milestone | |
 
-Variance is (actual - budget) / budget. Any cell over 25% triggers the stop-and-re-plan rule; the report names the cause and the revised figure.
+Variance is (actual - budget) / budget. Any cell over 25% is flagged: the report names the cause and the revised figure, and work continues (OD22).

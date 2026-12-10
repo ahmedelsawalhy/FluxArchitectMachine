@@ -56,12 +56,20 @@ class RealRepository(unittest.TestCase):
         self.assertEqual(len([l for l in r.stderr.splitlines() if l.strip()]), 1, r.stderr)
         self.assertIn("term list", r.stderr)
 
-    def test_shared_files_are_inside_their_word_budgets(self):
-        self.assertLessEqual(count_words((REPO / "common" / "library-common.md").read_text(encoding="utf-8")), 900)
-        self.assertLessEqual(count_words((REPO / "spec" / "skill-format.md").read_text(encoding="utf-8")), 1500)
+    def test_shared_file_word_limits_are_advisory_and_the_counts_are_reported(self):
+        # OD22 item 1: the common file (about 900 words) and spec/skill-format.md (about 1,500) are measured and reported; above
+        # the limit L01 warns with the measured count and never fails, and nothing is shortened to fit.
+        report = run(REPO, release=False, today=TODAY, only={"L01"})
+        for rel, label, limit in (("common/library-common.md", "common file", 900), ("spec/skill-format.md", "skill format", 1500)):
+            with self.subTest(file=rel):
+                words = count_words((REPO / rel).read_text(encoding="utf-8"))
+                self.assertGreater(words, 0)
+                found = [f for f in report.findings if f.file == rel]
+                self.assertEqual([f.severity for f in found], ["warn"] if words > limit else [])
+                if words > limit:
+                    self.assertIn(f"{label} has {words} words, over the {limit}", found[0].message)
 
     def test_regression_figures_for_the_word_count_rule(self):
-        self.assertEqual(count_words((REPO / "common" / "library-common.md").read_text(encoding="utf-8")), 896)
         skeleton = (REPO / "spec" / "skeleton" / "SKILL.md").read_text(encoding="utf-8")
         self.assertEqual(count_words(skeleton), 1182)
 
@@ -77,6 +85,18 @@ class RealRepository(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertGreater(report.checked[rule], 0)
         self.assertEqual(sorted(report.checked), sorted(set(ALL_RULES) - {HYGIENE}))        # every rule ran, even if on nothing
+
+    def test_residency_check_required_names_21_skills_and_the_matrix_and_tracker_agree(self):
+        # OD19, OD21 and OD22 item 2 (change list rows 68 to 71): S1, S4 and S6 join the list.
+        required = load_yaml(REPO / "spec" / "vocabulary.yml")["residency_check_required"]
+        self.assertEqual(len(required), len(set(required)))
+        self.assertEqual(len(required), 21)
+        self.assertTrue({"S1", "S4", "S6"} <= set(required))
+        r11 = next(r for r in load_yaml(REPO / "matrix.yml")["requirements"] if r["id"] == "R11")
+        self.assertTrue(set(required) <= set(r11["evidence"]["skills"]), set(required) - set(r11["evidence"]["skills"]))
+        self.assertIn(f"mandatory in the {len(required)} skills listed in residency_check_required", r11["note"])
+        flags = {s["id"]: s["residency_check_required"] for s in load_yaml(REPO / "tracker.yml")["skills"]}
+        self.assertEqual({k for k, v in flags.items() if v}, set(required))
 
     def test_invalid_fact_examples_fail_the_fact_schema_as_intended(self):
         schema = json.loads((REPO / "facts" / "fact.schema.json").read_text(encoding="utf-8"))

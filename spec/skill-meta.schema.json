@@ -122,7 +122,7 @@
       }
     },
     "rule_triggers": {
-      "description": "One entry per decision rule (every D and S rule, and the default) of each owned decision: an input that fires it. Optional in this schema; lint rule L15 requires it from M2. Each decision must be in decisions_owned.",
+      "description": "One entry per decision rule (every D and S rule, and the default) of each owned decision: an input that fires it. For a decision written in parts, one entry per rule and default of each part, carrying the part letter. Optional in this schema; lint rule L15 requires it from M2. Each decision must be in decisions_owned.",
       "type": "array",
       "uniqueItems": true,
       "items": {
@@ -138,6 +138,11 @@
             "description": "The decision ID.",
             "type": "string",
             "pattern": "^D-(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])-[0-9]{2}$"
+          },
+          "part": {
+            "description": "The part letter, required when the decision is written in parts (spec/skill-format.md section 5); rule IDs are scoped to the part. Omitted for a decision without parts.",
+            "type": "string",
+            "pattern": "^[A-Z]$"
           },
           "rule": {
             "description": "A disqualify rule ID (D1, D2 ...), a select rule ID (S1, S2 ...) or default (decision_rules in the vocabulary).",

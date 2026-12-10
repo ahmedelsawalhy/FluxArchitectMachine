@@ -45,11 +45,27 @@ class L01(Both, SkeletonCase):
                 self.pad_body_to(words)
                 self.assert_same("L01", errors, warns)
 
-    def test_common_file_boundaries(self):
-        for words, errors, warns in ((900, 0, 0), (990, 0, 1), (991, 1, 0)):
+    def test_common_file_limit_is_advisory(self):
+        # OD22 item 1: over 900 words warns at any size, never fails, and the warning reports the measured count.
+        for words, errors, warns in ((900, 0, 0), (901, 0, 1), (990, 0, 1), (991, 0, 1), (2500, 0, 1)):
             with self.subTest(words=words):
                 self.put("common/library-common.md", "# Common\n\n" + " ".join(["w"] * (words - 2)) + "\n")
                 self.assert_same("L01", errors, warns)
+                if warns:
+                    self.assertIn(f"common file has {words} words", messages(self.lint("L01"), "L01", "warn")[0])
+
+    def test_skill_format_limit_is_advisory(self):
+        # OD22 item 1: spec/skill-format.md is measured against about 1,500 words and only ever warns.
+        for words, errors, warns in ((1500, 0, 0), (1501, 0, 1), (1651, 0, 1), (4000, 0, 1)):
+            with self.subTest(words=words):
+                self.put("spec/skill-format.md", "# Skill format\n\n" + " ".join(["w"] * (words - 3)) + "\n")
+                self.assert_same("L01", errors, warns)
+                if warns:
+                    self.assertIn(f"skill format has {words} words", messages(self.lint("L01"), "L01", "warn")[0])
+
+    def test_no_skill_format_file_is_not_a_finding(self):
+        self.assertFalse((self.src / "spec" / "skill-format.md").exists())
+        self.assert_same("L01", 0)
 
     def test_card_boundaries_apply_in_both_directions(self):
         cases = ((150, 0, 0), (250, 0, 0), (149, 0, 1), (135, 0, 1), (134, 1, 0), (251, 0, 1), (275, 0, 1), (276, 1, 0))
@@ -160,6 +176,15 @@ class L03(Both, SkeletonCase):
     def test_missing_sidecar(self):
         (self.skill / "skill.meta.yml").unlink()
         self.assertTrue(any("no skill.meta.yml" in m for m in messages(self.lint("L03"), "L03")))
+
+    def test_schema_accepts_a_part_letter_and_refuses_lower_case(self):
+        # A rule_triggers entry of a decision written in parts carries the part letter (spec/skill-format.md section 5, OD22).
+        entry = "  - {decision: D-A3-02, rule: D1, trigger_input:"
+        for part, errors in (("A", 0), ("Z", 0), ("a", 1), ("AB", 1), ("1", 1)):
+            with self.subTest(part=part):
+                self.setUp()
+                self.edit_meta(lambda s: s.replace(entry, f"  - {{decision: D-A3-02, part: '{part}', rule: D1, trigger_input:", 1))
+                self.assert_same("L03", errors)
 
 
 class L05(Both, SkeletonCase):
@@ -272,6 +297,15 @@ class L17(Both, SkeletonCase):
         self.assert_same("L17", 0, 1)
         self.add_decisions(["D-A3-05"])
         self.assert_same("L17", 1)
+
+    def test_part_headings_do_not_break_the_completeness_check(self):
+        # Regression guard: a decision written in parts (level-4 `Part X` headings, each part complete) passes L17.
+        part = ("\n#### Part {p}: Question {p}\n\nOnce per interface.\n\n**Disqualify (apply all, in order)**\n\n- **D1.** x.\n\n"
+                "**Select (first match wins)**\n\n- **S1.** y.\n\n- **Default.** **A**: z.\n\n**Options**\n\n| a | b |\n|---|---|\n| A | B |\n")
+        text = "\n### D-A3-01 A decision in parts\n\nScope: parts A and B are independent.\n" + part.format(p="A") + part.format(p="B")
+        self.edit_skill(lambda s: s.replace("\n## Residency check", text + "\n## Residency check", 1))
+        self.edit_meta(lambda s: s.replace("  - D-A3-03\n", "  - D-A3-03\n  - D-A3-01\n", 1))
+        self.assert_same("L17", 0)
 
     def test_incomplete_decision_section(self):
         self.edit_skill(lambda s: s.replace("**Options**", "**Choices**", 1))

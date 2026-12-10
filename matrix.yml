@@ -98,12 +98,12 @@ requirements:
   - id: R11
     text: "UAE and KSA data residency accounted for in every related detail"
     evidence:
-      skills: [F7, C1, C2, P1, P2, P3, P4, P5, P6, A1, A2, A3, A4, A5, A6, A7, A8, A9, X1, S3, S5]
+      skills: [F7, C1, C2, P1, P2, P3, P4, P5, P6, A1, A2, A3, A4, A5, A6, A7, A8, A9, X1, S1, S3, S4, S5, S6]
       spec_files: [spec/vocabulary.yml, spec/facts-schema.md, spec/appraisal-template.md, spec/skill-format.md, spec/skill-meta.schema.json, common/library-common.md]
       other: ["residency-baseline.md (M1.2)", "Residency record on service and feature facts"]
       milestones: [M0, M1, M2, M3, M4, M5, M6]
     status: planned
-    note: "The residency check is mandatory in the 18 skills listed in residency_check_required; the F skills other than F7 point to F7. Judged per country."
+    note: "The residency check is mandatory in the 21 skills listed in residency_check_required; the F skills other than F7 point to F7. Judged per country."
   - id: R12
     text: "Benefit, effort/time and cost weighed in every decision"
     evidence:

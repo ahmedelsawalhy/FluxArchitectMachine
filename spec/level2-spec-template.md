@@ -21,7 +21,7 @@ pipeline (stage `M<n>.<skill>.spec`). Names come from `spec/vocabulary.yml`; dec
   Give each a volatility class. Residency behaviour is always class `residency`. Do not assign fact IDs here; research does.
 - **Residency relevance** is stated per country and per facet. Write `unknown` where M1.2 has no verified answer and list it
   as an open question. Name which facets D-F7-01 is expected to put in scope for the data the skill handles. F skills other than F7 write "points to F7".
-- **Scenario seeds** are one line each, two or three per skill, in the form
+- **Scenario seeds** are one line each, two to four per skill (owner decision OD22), in the form
   `<situation> | decision: <decision ID> | tier: <consuming model tier> | condition: <kind>`. They hold no expected answer: a later
   agent that is not the drafter writes the full scenarios (`spec/test-method.md` section 1). The condition names what makes the
   seed discriminate between a model with the skill and one without it: `facts-trap` (the facts extract holds a value that
@@ -57,7 +57,7 @@ or warnings, 1 errors, 2 could not run; `--complete` also requires a spec for ev
 | SP03 | Every section is present, in order, with the template's table columns; no empty cell or placeholder |
 | SP04 | Every decision ID is in the catalogue and owned by this skill; every decision the catalogue gives this skill is listed once; placement is `body` or `per-decision`, at most three `body`; a pack lists none |
 | SP05 | No decision appears in two specs |
-| SP06 | Two or three seeds in the stated form, a decision this skill owns, a tier and a condition from the lists, one `trade-off`, and for `residency_check_required` skills one `residency-verdict`; wording that states an expected answer warns |
+| SP06 | Two to four seeds in the stated form, a decision this skill owns, a tier and a condition from the lists, one `trade-off`, and for `residency_check_required` skills one `residency-verdict`; wording that states an expected answer warns |
 | SP07 | Volatility class is in the vocabulary; class `residency` exactly when a residency record is needed; fact IDs appear only in the Residency relevance table |
 | SP08 | The table has one row each for `uae` and `ksa`; each facet cell is `unknown`, a register fact ID, `n/a` (not for skills that need a residency check) or, for F skills other than F7, `points to F7` |
 | SP09 | Build cost and, for a skill, the drafting tier (Sonnet or Opus) are stated |

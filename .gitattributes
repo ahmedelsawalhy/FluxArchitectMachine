@@ -1,1 +1,13 @@
+# Text files use Unix line endings (LF) in the index and in every checkout, whatever core.autocrlf says (standing rule SR1, OD22).
 * text=auto eol=lf
+# The types the repository holds are always text, so they never depend on content detection. Shell scripts and the
+# extension-less git hooks fail under CRLF. PowerShell reads LF scripts as they are.
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.txt text eol=lf
+scripts/hooks/* text eol=lf

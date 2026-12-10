@@ -160,8 +160,8 @@ skills:
     layer: delivery
 
 # Skills that must carry a residency check in the body (ROADMAP 2.2, body item 3).
-# The F skills other than F7 point to F7 instead of carrying their own check.
-residency_check_required: [P1, P2, P3, P4, P5, P6, A1, A2, A3, A4, A5, A6, A7, A8, A9, X1, S3, S5]
+# The F skills other than F7 point to F7 instead of carrying their own check. S1, S4 and S6 joined on 2026-12-10 (OD19, OD21, OD22).
+residency_check_required: [P1, P2, P3, P4, P5, P6, A1, A2, A3, A4, A5, A6, A7, A8, A9, X1, S1, S3, S4, S5, S6]
 
 # ---------------------------------------------------------------------------
 # Context packs and sector overlays (ROADMAP section 3, "Core context packs").
@@ -337,10 +337,12 @@ recommendation_status:
 
 # Decision rules in a skill (spec/skill-format.md section 5): disqualify rules all apply in order; select rules, first match
 # wins; then the default. rule_fired in a record is a select rule ID or "default"; an S3 record for a decision that does not
-# apply (spec/s3-flow.md) uses "not-applicable".
+# apply (spec/s3-flow.md) uses "not-applicable". A decision written in parts (A, B ...) keeps one record with one rule_fired
+# per part, keyed by the part letter; rule IDs are scoped to the part (OD22; a not-applicable decision takes one not-applicable).
 decision_rules:
   disqualify_id_pattern: '^D[1-9][0-9]*$'
   select_id_pattern: '^S[1-9][0-9]*$'
+  part_id_pattern: '^[A-Z]$'
   default: default
   not_applicable: not-applicable
 

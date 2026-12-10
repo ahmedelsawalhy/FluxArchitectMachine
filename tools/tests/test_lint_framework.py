@@ -76,7 +76,7 @@ class CodeFences(unittest.TestCase):
     def test_l15_ignores_rules_inside_a_tilde_fence(self):
         text = "### D-A3-01 T\n\n~~~\n- **D1.** in a fence\n~~~\n\n- **S1.** real.\n"
         found = l15._scan(text, 1)
-        self.assertEqual(sorted(found["D-A3-01"][1]), ["S1"])
+        self.assertEqual(sorted(found["D-A3-01"].rules), [(None, "S1")])      # rules keyed by (part, rule); no part here
 
 
 class VocabularyPatterns(unittest.TestCase):

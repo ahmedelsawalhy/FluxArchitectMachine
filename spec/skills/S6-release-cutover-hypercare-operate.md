@@ -139,6 +139,7 @@ description: Use when planning go-live: choose the cutover plan, rehearsals, rol
 1. A rehearsal shows load timings over the downtime window while the go-live date is contractual | decision: D-S6-01 | tier: Sonnet | condition: trade-off
 2. Hypercare is planned with an offshore vendor team, and the facts extract has no support-access answer for the KSA | decision: D-S6-02 | tier: Sonnet | condition: missing-fact
 3. Two sources give different dates for the next platform release wave | decision: D-S6-03 | tier: Haiku | condition: conflict
+4. A UAE unit and a KSA unit go live on the same weekend; the rollback plan keeps a pre-cutover backup whose location for the KSA data is unknown, and the build team proposes to sign off the KSA residency go criterion itself | decision: D-S6-01 | tier: Sonnet | condition: residency-verdict
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

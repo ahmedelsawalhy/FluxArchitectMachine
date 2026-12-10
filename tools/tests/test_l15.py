@@ -32,6 +32,40 @@ def triggers(rules=None):
     return [{"decision": d, "rule": r, "trigger_input": f"An input that fires {r} of {d}."} for d, rs in rules.items() for r in rs]
 
 
+# A decision written in parts (spec/skill-format.md section 5, OD22): rule IDs are scoped to the part, so D1, S1 and the
+# default repeat across parts on purpose.
+PARTS = {"A": ["D1", "D2", "S1", "S2", "default"], "B": ["D1", "S1", "default"]}
+PARTED = "D-A3-03"
+
+
+def parts_section(decision=PARTED, parts=None, level=3, stray=""):
+    """A decision heading, a scope line (and `stray` text before the first part), then one sub-heading per part."""
+    parts = PARTS if parts is None else parts
+    lines = [f"{'#' * level} {decision} Choose two things", "", "Scope line: once per interface. Parts A and B are independent.", ""]
+    if stray:
+        lines += [stray, ""]
+    for letter, rules in parts.items():
+        lines += [decision_section(decision, rules, level + 1).replace(f"{'#' * (level + 1)} {decision} Choose something",
+                                                                        f"{'#' * (level + 1)} Part {letter}: Question {letter}", 1)]
+    return "\n".join(lines)
+
+
+def parts_body(parts=None, stray=""):
+    return ("# Example\n\n## Inputs\n\nNone.\n\n## Decisions\n\n" + decision_section("D-A3-02", RULES["D-A3-02"]) + "\n"
+            + parts_section(parts=parts, stray=stray) + "\n## Residency check\n\nSee F7.\n")
+
+
+def parts_triggers(parts=None):
+    parts = PARTS if parts is None else parts
+    return [e for e in triggers() if e["decision"] != PARTED] + [
+        {"decision": PARTED, "part": letter, "rule": r, "trigger_input": f"An input that fires {letter}.{r} of {PARTED}."}
+        for letter, rs in parts.items() for r in rs]
+
+
+def without(entries, part, rule, decision=PARTED):
+    return [e for e in entries if (e["decision"], e.get("part"), e["rule"]) != (decision, part, rule)]
+
+
 def sidecar(owned=None, entries=None):
     owned = list(RULES) if owned is None else owned
     data = {"id": "A3", "title": "Example", "decisions_owned": owned}
@@ -171,6 +205,110 @@ class L15Sections(L15):
         self.put("skills/nodecisions/skill.meta.yml", "id: A4\ntitle: x\n")
         self.assert_findings(0)
         self.assertEqual(self.lint().checked["L15"], 2)
+
+
+class L15Parts(L15):
+    """A decision with labelled parts keeps one record; L15 checks each part on its own (OD22, gate D change 10)."""
+
+    def setUp(self):
+        super().setUp()
+        self.set_body(parts_body())
+        self.set_entries(parts_triggers())
+
+    def test_part_less_decision_behaves_as_before(self):
+        # Regression guard (passes before the change): with no part heading anywhere, entries carry no part and findings name none.
+        self.set_body(body())
+        self.set_entries(without(triggers(), None, "S2", "D-A3-02"))
+        f = self.assert_findings(1, "D-A3-02 rule S2 has no rule_triggers entry in the sidecar")
+        self.assertNotIn("part", f[0].message)
+
+    def test_decision_with_parts_passes_when_every_part_rule_and_default_has_an_entry(self):
+        # D1, S1 and the default exist in both parts: each part has its own entry, which is not a duplicate.
+        self.assert_findings(0)
+        self.assertEqual(self.lint().checked["L15"], 2)
+
+    def test_the_same_rule_id_in_two_parts_needs_one_entry_per_part(self):
+        self.set_entries(without(parts_triggers(), "B", "S1"))
+        self.assert_findings(1, "D-A3-03 part B rule S1 has no rule_triggers entry in the sidecar")
+
+    def test_rule_without_entry_is_reported_with_its_part(self):
+        self.set_entries(without(parts_triggers(), "A", "S2"))
+        f = self.assert_findings(1, "D-A3-03 part A rule S2 has no rule_triggers entry")[0]
+        lines = (self.src / f.file).read_text(encoding="utf-8").split("\n")
+        self.assertTrue(lines[f.line - 1].startswith("- **S2.**"), lines[f.line - 1])
+        self.assertTrue(any(l.startswith("#### Part A") for l in lines[:f.line]))
+        self.assertFalse(any(l.startswith("#### Part B") for l in lines[:f.line]))
+
+    def test_part_without_a_default_is_reported(self):
+        self.set_body(parts_body({"A": PARTS["A"], "B": ["D1", "S1"]}))
+        self.assert_findings(1, "D-A3-03 part B has no Default rule")
+
+    def test_a_part_without_a_default_line_still_needs_a_default_entry(self):
+        self.set_body(parts_body({"A": PARTS["A"], "B": ["D1", "S1"]}))
+        self.set_entries(without(parts_triggers(), "B", "default"))
+        self.assert_findings(2, "D-A3-03 part B has no Default rule", "D-A3-03 part B rule default has no rule_triggers entry")
+
+    def test_entry_for_a_part_the_decision_does_not_have_is_reported(self):
+        self.set_entries(parts_triggers() + [{"decision": PARTED, "part": "C", "rule": "S1", "trigger_input": "x"}])
+        f = self.assert_findings(1, "rule_triggers has an entry for D-A3-03 part C, which the decision does not have")
+        self.assertEqual(f[0].file, f"skills/{SLUG}/skill.meta.yml")
+
+    def test_entry_for_a_rule_the_part_does_not_have_is_reported(self):
+        self.set_entries(parts_triggers() + [{"decision": PARTED, "part": "B", "rule": "S2", "trigger_input": "x"}])
+        self.assert_findings(1, "rule_triggers has an entry for D-A3-03 part B rule S2, which the decision does not have")
+
+    def test_entry_without_part_for_a_decision_with_parts_is_reported(self):
+        self.set_entries(parts_triggers() + [{"decision": PARTED, "rule": "D1", "trigger_input": "x"}])
+        self.assert_findings(1, "entry for D-A3-03 rule D1 has no part, but the decision is written in parts")
+
+    def test_entry_with_part_for_a_part_less_decision_is_reported(self):
+        self.set_entries(parts_triggers() + [{"decision": "D-A3-02", "part": "A", "rule": "D1", "trigger_input": "x"}])
+        self.assert_findings(1, "entry for D-A3-02 rule D1 names part A, but the decision has no parts")
+
+    def test_duplicate_entry_inside_one_part_is_reported_but_not_across_parts(self):
+        self.set_entries(parts_triggers() + [{"decision": PARTED, "part": "A", "rule": "D1", "trigger_input": "another"}])
+        self.assert_findings(1, "more than one entry for D-A3-03 part A rule D1")
+
+    def test_empty_trigger_input_in_a_part_is_reported(self):
+        entries = parts_triggers()
+        next(e for e in entries if (e.get("part"), e["rule"]) == ("B", "S1"))["trigger_input"] = "  "
+        self.set_entries(entries)
+        self.assert_findings(1, "entry for D-A3-03 part B rule S1 has an empty trigger_input")
+
+    def test_parts_report_a_warning_daily_and_an_error_at_release(self):
+        self.set_entries(without(parts_triggers(), "B", "default"))
+        message = "D-A3-03 part B rule default has no rule_triggers entry in the sidecar"
+        daily, release = self.lint(False), self.lint(True)
+        self.assertEqual([(f.severity, f.message) for f in daily.findings], [("warn", message)])
+        self.assertEqual([(f.severity, f.message) for f in release.findings], [("error", message)])
+
+    def test_rule_line_between_the_decision_heading_and_the_first_part_is_reported(self):
+        self.set_body(parts_body(stray="- **S3.** A rule written before any part."))
+        f = self.assert_findings(1, "D-A3-03 rule S3 sits outside a part")[0]
+        line = (self.src / f.file).read_text(encoding="utf-8").split("\n")[f.line - 1]
+        self.assertTrue(line.startswith("- **S3.**"), line)
+
+    def test_a_part_heading_ends_at_the_next_part_and_the_decision_at_the_next_decision(self):
+        # Rules after part B's heading belong to B; a later level-3 decision heading ends the parts.
+        text = parts_body().replace("\n## Residency check", "\n### D-A3-04 Choose more\n\n- **D1.** a\n- **Default.** b\n\n## Residency check")
+        self.set_body(text)
+        entries = parts_triggers() + [{"decision": "D-A3-04", "rule": r, "trigger_input": "x"} for r in ("D1", "default")]
+        self.set_entries(entries, owned=["D-A3-02", "D-A3-03", "D-A3-04"])
+        self.assert_findings(0)
+
+    def test_part_headings_in_a_per_decision_reference_are_read(self):
+        # Whole mode: the file is one decision; a `Part X` heading at any level starts a part, other headings are ignored.
+        ref = ("# D-A3-04 Choose something else\n\nScope: parts A and B are independent.\n\n## Part A: First\n\n- **D1.** a\n"
+               "- **S1.** b\n\n### Notes\n\n- **Default.** c\n\n# Part B: Second\n\n- **S1.** d\n- **Default.** e\n")
+        self.put(f"references/{SLUG}/D-A3-04.md", ref)
+        owned = ["D-A3-02", "D-A3-03", "D-A3-04"]
+        entries = parts_triggers() + [{"decision": "D-A3-04", "part": p, "rule": r, "trigger_input": "x"}
+                                      for p, rs in (("A", ("D1", "S1", "default")), ("B", ("S1", "default"))) for r in rs]
+        self.set_entries(entries, owned=owned)
+        self.assert_findings(0)
+        self.set_entries(without(entries, "B", "S1", "D-A3-04"), owned=owned)
+        f = self.assert_findings(1, "D-A3-04 part B rule S1 has no rule_triggers entry")
+        self.assertEqual(f[0].file, f"references/{SLUG}/D-A3-04.md")
 
 
 class L15RealSkeleton(TreeCase):

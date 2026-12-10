@@ -21,6 +21,7 @@ SPEC_DIR = "spec/skills"
 MAX_WORDS = 900
 MAX_DESCRIPTION_WORDS = 40
 MAX_BODY_PLACEMENTS = 3
+MIN_SEEDS, MAX_SEEDS = 2, 4         # SP06: two to four seeds (OD22 item 2)
 TIERS = ("Haiku", "Sonnet", "Opus")
 CONDITIONS = ("facts-trap", "conflict", "missing-fact", "residency-verdict", "trade-off", "stop-and-ask")
 FACETS = ("stored", "processed", "logged", "backup-or-dr", "support-access")
@@ -271,8 +272,8 @@ class Checker:
         if sec is None:
             return
         seeds = [(n, m.group(1)) for n, t in sec.lines if (m := re.match(r"^\s*\d+[.)]\s+(.+)$", t))]
-        if not 2 <= len(seeds) <= 3:
-            self.add(s.rel, sec.line, ERROR, "SP06", f"{len(seeds)} scenario seeds; write two or three")
+        if not MIN_SEEDS <= len(seeds) <= MAX_SEEDS:
+            self.add(s.rel, sec.line, ERROR, "SP06", f"{len(seeds)} scenario seeds; write two to four")
         conditions: list[str] = []
         for number, seed in seeds:
             parts = [p.strip() for p in seed.split(" | ")]

@@ -1,10 +1,13 @@
-"""L01 Structure and size: body sections in order; size budgets with a 10% warn band."""
+"""L01 Structure and size: body sections in order; size budgets with a 10% warn band. The common file (about 900 words) and
+`spec/skill-format.md` (about 1,500 words) are advisory (owner decision OD22): above their limit they warn at any size, with
+the measured count, and never fail; nothing is shortened to fit."""
 from __future__ import annotations
 
 import re
 
 from . import Result
-from ..findings import Finding, ERROR
+from ..findings import Finding, ERROR, WARN
+from ..words import count_words
 from .util import headings, rendered_words, size_finding
 
 ID = "L01"
@@ -12,6 +15,13 @@ RELEASE_ONLY = False
 
 SECTIONS = ["Inputs", "Decisions", "Residency check", "Appraisal", "Output", "Done check", "Escalate when", "Capability switch"]
 DECISION_REF = re.compile(r"^D-[A-Z0-9]+-[0-9]{2}\.md$")
+COMMON_WORDS = 900               # advisory (OD22)
+SKILL_FORMAT_REL, SKILL_FORMAT_WORDS = "spec/skill-format.md", 1500     # advisory (OD22)
+
+
+def _advisory(f: Finding | None) -> Finding | None:
+    """A shared-file size finding is a warning at any size: measured and reported, never a reason to cut text."""
+    return f and Finding(f.rule, f.file, f.line, WARN, f.message)
 
 
 def _section_bodies(body: str) -> dict[str, str]:
@@ -57,7 +67,13 @@ def check(ctx) -> Result:
     common = ctx.common_path()
     if common.is_file():
         res.checked += 1
-        f = size_finding(ID, ctx.rel(common), rendered_words(ctx, ctx.read(common), ctx.rel(common)), "common file", 900)
+        f = _advisory(size_finding(ID, ctx.rel(common), rendered_words(ctx, ctx.read(common), ctx.rel(common)), "common file", COMMON_WORDS))
+        if f:
+            res.findings.append(f)
+    skill_format = ctx.root / SKILL_FORMAT_REL
+    if skill_format.is_file():
+        res.checked += 1
+        f = _advisory(size_finding(ID, SKILL_FORMAT_REL, count_words(ctx.read(skill_format)), "skill format", SKILL_FORMAT_WORDS))
         if f:
             res.findings.append(f)
     for ref in ctx.shared_reference_files():
