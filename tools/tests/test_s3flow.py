@@ -48,17 +48,28 @@ class RealFlow(unittest.TestCase):
         step2 = self.flow.steps[4]
         self.assertEqual(step2.decisions[:8], ("D-P1-01", "D-P1-02", "D-P1-03", "D-P1-04", "D-P1-05", "D-P1-06", "D-P1-07", "D-F2-01"))
         step1b = self.flow.steps[1]
-        self.assertEqual(step1b.decisions, ("D-F6-01", "D-F6-02", "D-F6-03", "D-F7-01", "D-F7-05", "D-F7-02"))  # not numeric order
+        self.assertEqual(step1b.decisions, ("D-F6-01", "D-F6-02", "D-F6-03", "D-F7-06", "D-F7-01", "D-F7-05", "D-F7-02"))  # not numeric order
         self.assertEqual([g.skill for g in step2.groups], ["P1", "F2"])
 
     def test_position_is_row_index_and_place_in_row(self):
         self.assertEqual(self.flow.position("D-F1-01"), (0, 0))
-        self.assertEqual(self.flow.position("D-F7-02"), (1, 5))
+        self.assertEqual(self.flow.position("D-F7-02"), (1, 6))
         self.assertEqual(self.flow.position("D-P1-06"), (4, 5))
         self.assertEqual(self.flow.position("D-F1-04"), (14, 4))
         self.assertLess(self.flow.position("D-F7-05"), self.flow.position("D-F7-02"))
         self.assertIsNone(self.flow.position("D-S1-01"))
         self.assertIsNone(self.flow.position("D-S2-01"))
+
+    def test_split_decisions_keep_their_order_in_the_flow(self):
+        pos = self.flow.position
+        self.assertLess(pos("D-P2-08"), pos("D-P2-09"))
+        self.assertLess(pos("D-P2-09"), pos("D-P2-05"))
+        self.assertLess(pos("D-P4-05"), pos("D-P4-03"))
+        self.assertGreater(pos("D-P5-07"), pos("D-P5-05"))
+        self.assertLess(pos("D-P6-02"), pos("D-P6-06"))
+        self.assertLess(pos("D-P6-06"), pos("D-P6-03"))
+        self.assertLess(pos("D-F4-03"), pos("D-F4-04"))
+        self.assertLess(pos("D-F4-04"), pos("D-S3-04"))
 
     def test_entry_records_are_the_two_s2_records(self):
         self.assertEqual(self.flow.entry, ("D-S2-01", "D-S2-03"))
@@ -82,11 +93,11 @@ class RealFlow(unittest.TestCase):
                     self.assertIn(d, self.cat.decisions)
                     self.assertEqual(self.cat.decisions[d].skill, g.skill, d)
 
-    def test_row_and_outside_and_entry_account_for_all_124(self):
+    def test_row_and_outside_and_entry_account_for_all_131(self):
         in_rows = sum(len(s.decisions) for s in self.flow.steps)
         outside = [d for d, p in self.flow.placements(self.cat).items() if p == ["outside"]]
         entry = [d for d, p in self.flow.placements(self.cat).items() if p == ["entry"]]
-        self.assertEqual((in_rows, len(entry), len(outside)), (106, 2, 16))
+        self.assertEqual((in_rows, len(entry), len(outside)), (113, 2, 16))
         self.assertEqual(in_rows + len(entry) + len(outside), len(self.cat.decisions))
 
     def test_step_lines_point_at_the_table_rows(self):

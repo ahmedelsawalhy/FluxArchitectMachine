@@ -35,7 +35,7 @@ description: Use when designing a Power Pages portal or other external-facing ap
 |Verification channel for anonymous submissions (email, SMS, voice) and its service|D-A3-06|assume and label: email only; ask first|
 |Existing site estate: sign-in set-up, web roles, table permissions, anonymous pages, logic placement, any existing Azure AD B2C tenant|Owner (client)|ask; if still missing assume no existing site, label it, and skip the keep-current options|
 |Business rules and integration points that site logic must enforce or call|S2 requirements record|ask|
-|Policy on preview features in production, and any written acceptance of preview risk by a named client owner (shared acceptance rule, common file; F5 D-F5-02)|Owner|assume "not allowed" and no acceptance, and label|
+|Policy on preview features in production, and any written acceptance of preview risk by a named client owner (shared acceptance rule, common file; F5 D-F5-02)|F5 (D-F5-02 owns it through the shared acceptance rule, OD19); the client's tolerance comes from F4 D-F4-01|assume "not allowed" and no acceptance, and label|
 |Sector overlay and C1 or C2 rules on identification, consent and government entities|C1, C2|ask; rules not yet verified are recorded as open questions and never invented|
 |Client entity type (government entity or private)|Owner, C1|ask; it decides which national-scheme onboarding route applies|
 |Support model: who can reach site data and from which country|D-F3-03|assume and label: unknown, so the support-access cell stays unknown|

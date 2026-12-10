@@ -388,6 +388,8 @@ source_types:
     meaning: A UAE or KSA regulator or government publication; ranked above law-firm or press pages.
   - type: standard
     meaning: A published standard from a standards body.
+  - type: vendor-documentation
+    meaning: "Documentation from a vendor other than Microsoft for a product the library covers, for example GitHub, Terraform or a third-party migration tool. Lower trust than microsoft: it states what the vendor says, never sets a residency verdict for a Microsoft service, and a skill that uses it names the vendor and calls the value the vendor's statement."
 
 # Re-check periods in days. These are the roadmap's planning values; ROADMAP 2.3 gives volatile as 90 days
 # and residency facts their own 60-day class.

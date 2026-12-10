@@ -45,3 +45,5 @@ the design review is split, F4 owning the method (D-F4-03) and S3 the readiness 
 3. A declarative agent for Microsoft 365 Copilot can be built with no Copilot Studio agent at all. D-P1-03 offers Copilot Studio, Foundry or custom code and has no option for it. Should D-P1-03 gain a fourth option, or does D-P5-06 cover the case alone? Recommendation: D-P5-06 covers it (it already lists the declarative agent as an option and reads D-P1-03); add the option at M4 if P5's trials show the platform choice goes wrong without it.
 
 Wording amended on 2026-12-10 by owner answer Q2 (`docs/m1/open-questions.md` section 1): D-P1-07 starts by asking per channel whether Arabic and right-to-left matter; the decision count stays at 124.
+
+Amended on 2026-12-10 by OD15, OD20 and OD21: the catalogue grows from 124 to 131 decisions (Foundations 27 to 29, Power Platform 33 to 38). D-F7-06 is added; D-P2-05 is split in three, D-P4-03, D-F4-03 and D-P5-05 each in two, and D-P6-06 is split from D-P6-02. The S3 run ceiling in `spec/budget.md` section 3 moves from 108,220 to 112,060.

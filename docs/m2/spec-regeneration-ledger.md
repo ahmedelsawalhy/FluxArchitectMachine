@@ -17,3 +17,15 @@ Budget: about 7,000,000 tokens (OD17), raised by the owner to about 13,000,000 (
 | OD19 | Opus review of the bundled-decision candidates (not regeneration work; counted here for the M2 total) | 0 | 211k | 14,009k | 108% |
 | OD20 | Opus review of D-P6-02 and D-P6-03 (not regeneration work; counted here for the M2 total) | 0 | 146k | 14,155k | 109% |
 The percentage column is against 7M up to and including batch 3 and against 13M (OD18) after it. Notice to the owner given at 100% of 7M (batch 3). The 13M notice applies from batch 4 compare and apply (106%); the stop-and-re-plan line is 16.25M. Work paused before comparing and applying batches 2 and 3 and before regenerating batch 4. Projection to finish: batch 4 regeneration (7 specs) about 1.7M; three comparisons about 0.9M; three apply runs about 3M; total about 12.9M (184%). The 125% stop line is 8,750,000.
+
+## T0 spend so far (outside the regeneration table; counted in the M2 total)
+
+| Item | Sonnet | Opus | Note |
+|---|---|---|---|
+| Research check of the 2026-12-15 cut-off | 91k | 0 | OD21 item 10 |
+| T0 entry-decisions draft and change list | 203k | 0 | one agent |
+| Light gate D review (fresh Opus) | 0 | 257k | one agent; the T0 plan line for gate D was 100k |
+| Apply of the approved change list | 226k | not reported | the agent used six Opus sub-agents for the owner-spec edits; their usage was not reported to the main thread |
+| **Total known** | **520k** | **257k plus unreported** | lower bounds |
+
+Against the approved T0 figures (about 580k Sonnet and 215k Opus), Sonnet is within, and Opus is already above because of the gate review and the unreported sub-agents. The owner is told in the report; the remaining T0 work (the parts format and L15, the common-file text after OC-1) is mostly Sonnet.

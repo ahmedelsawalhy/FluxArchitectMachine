@@ -130,7 +130,7 @@ description: Use when choosing the threat model method, secrets and key manageme
 | Azure Policy limits and preview items | volatile | no | Azure Policy limits page, to find |
 | Customer Lockbox for Azure: support plan prerequisite, supported services, exclusions (legal demands, emergency access) | semi-stable | no | Customer Lockbox overview |
 | Power Platform Customer Lockbox: Managed Environments requirement, exclusions (Azure OpenAI-powered features, Copilot AI data sharing) | semi-stable | no | Power Platform Customer Lockbox page |
-| Power Platform data policies and Managed Environments as baseline controls (connector classification, tenant isolation); P6 owns the decision and A8 reads it | semi-stable | no | Managed Environments and data policy pages (shared with P6) |
+| Power Platform data policies and Managed Environments as baseline controls (connector classification; tenant isolation, D-P6-06); P6 owns the decision and A8 reads it | semi-stable | no | Managed Environments and data policy pages (shared with P6) |
 | Power Platform virtual network support and the Key Vault connector reaching a private vault (research note lead; unverified) | volatile | no | Power Platform virtual network page, to find (shared with A1) |
 | Microsoft threat modelling guidance: methods, tooling and status; Security Development Lifecycle | semi-stable | no | Microsoft threat modelling and SDL pages, to find |
 | AI and agent threat mitigations: prompt shields, guardrails, AI Red Teaming Agent status, preview retirements, UAE North availability | volatile | no | Content Safety, Foundry guardrail and red-teaming pages (shared with A5) |

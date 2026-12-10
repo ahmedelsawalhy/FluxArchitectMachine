@@ -41,13 +41,22 @@ class RealCatalogue(unittest.TestCase):
     def setUpClass(cls):
         cls.cat = load_catalogue(REPO)
 
-    def test_holds_124_decisions_as_the_prose_says(self):
-        self.assertEqual(len(self.cat.decisions), 124)
-        self.assertEqual(self.cat.declared_total, 124)
+    def test_holds_131_decisions_as_the_prose_says(self):
+        self.assertEqual(len(self.cat.decisions), 131)
+        self.assertEqual(self.cat.declared_total, 131)
+
+    def test_new_decisions_start_with_choose_and_are_owned_once(self):
+        new = {"D-F4-04": "F4", "D-F7-06": "F7", "D-P2-08": "P2", "D-P2-09": "P2", "D-P4-05": "P4", "D-P5-07": "P5", "D-P6-06": "P6"}
+        for did, skill in new.items():
+            self.assertIn(did, self.cat.decisions)
+            d = self.cat.decisions[did]
+            self.assertEqual(d.skill, skill, did)
+            self.assertTrue(d.text.startswith("Choose "), did)
+        self.assertEqual(len([d for d in self.cat.decisions.values() if d.id in new]), 7)
 
     def test_section_counts_match_the_prose(self):
         counts = Counter(d.section for d in self.cat.decisions.values())
-        self.assertEqual(dict(counts), {"Foundations": 27, "Power Platform": 33, "Azure": 39, "Cross-cutting": 5, "Delivery": 20})
+        self.assertEqual(dict(counts), {"Foundations": 29, "Power Platform": 38, "Azure": 39, "Cross-cutting": 5, "Delivery": 20})
         self.assertEqual(self.cat.declared_by_section, dict(counts))
 
     def test_every_id_matches_the_pattern_and_its_owner_is_the_id_prefix(self):

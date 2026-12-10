@@ -17,7 +17,7 @@ item must validate against the schema. `facts/examples/` holds teaching records;
 | `subject` | Current name of what the fact is about, and its type (product, service, feature, model, regulation, guidance). |
 | `claim` | The statement the fact supports, in one sentence. |
 | `value` | Text the render build puts in place of the marker; short enough for a sentence or table cell. |
-| `source` | `type` (`microsoft`, `official-issuer` or `standard`), `url` (https) and `publisher`. A regulation fact needs `official-issuer` or `standard`. |
+| `source` | `type` (`microsoft`, `official-issuer`, `standard` or `vendor-documentation`), `url` (https) and `publisher`. A regulation fact needs `official-issuer` or `standard`. A residency fact for a Microsoft service never rests on `vendor-documentation`. A skill states such a fact as the vendor's statement. |
 | `accessed` | Date the source was last read and the excerpt found on it. Rendered as the checked date. |
 | `excerpt` | Verbatim text from the source, at most 25 words. The re-check uses it as a presence test. |
 | `status` | `verified` (excerpt found at the URL on the accessed date and supports the claim), `assumption` (needs `note`) or `unverified`. |

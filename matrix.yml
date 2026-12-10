@@ -208,6 +208,12 @@ products:
       - {kind: card, skill: A3, path: references/azure-services/functions.md}
     milestone: M2
     status: planned
+  - product: Azure Communication Services
+    homes:
+      - {kind: skill, skill: A3}
+      - {kind: card, skill: A3, path: references/azure-services/communication-services.md}
+    milestone: M2
+    status: planned
   - product: Container Apps
     homes:
       - {kind: skill, skill: A7}
@@ -345,7 +351,6 @@ also_named:
   - {product: Managed Environments, kind: skill, skill: P6, milestone: M4, status: planned}
   - {product: Microsoft 365 Copilot, kind: skill, skill: P5, milestone: M4, status: planned}
   - {product: SharePoint in Microsoft 365, kind: skill, skill: P2, milestone: M4, status: planned}
-  - {product: Azure Communication Services, kind: skill, skill: A3, milestone: M2, status: planned}
 
 # Open until the taxonomy lock: nothing is open after M1.3 (Microsoft 365 Copilot has its home in P5, D-P5-06).
 open_scope: []

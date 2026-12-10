@@ -1,4 +1,4 @@
-# Invalid example: source type 'blog' is not in the vocabulary (microsoft, official-issuer, standard).
+# Invalid example: source type 'blog' is not in the vocabulary (microsoft, official-issuer, standard, vendor-documentation).
 # Expected failure: source.type enum.
 id: F-AZ-903
 kind: status

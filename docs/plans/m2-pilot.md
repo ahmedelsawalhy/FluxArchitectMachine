@@ -48,6 +48,7 @@ Evidence that must stay out of the public repository (transcripts, raw answers, 
 ## Tasks
 
 ### T0 Entry decisions and light gate D (before any drafting)
+*Pointer (2026-12-10): the figures below are the approved text and stay as written. The figures after T0 are in `docs/m2/entry-decisions.md` sections 3 and 4: 131 decisions, 113 in the step rows, S3 run ceiling 112,060 (not 108,640), covered rows 43,260 of 108,060 (40.0%).*
 Write `docs/m2/entry-decisions.md` (about 100k Sonnet) and run a light gate D by a fresh Opus (about 100k). Decisions:
 - **F-018 upstream records.** Fixtures: `tests/fixtures/upstream/<scenario id>.yml`, decision records in the template shape, `fixture: true`, never register facts, never loaded by a skill.
 - **S3 coverage at M2.** The orchestrator is the main thread, driven by the harness (the Read-only runner cannot spawn agents). Covered rows: 1a (D-S3-01, D-F5-01 only; the F1 and F4 decisions are unbuilt),

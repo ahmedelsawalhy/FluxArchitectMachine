@@ -29,7 +29,7 @@ description: Use when choosing the identity provider and tenant model, authentic
 | National scheme facts, country rules and sector overlay | C1, C2 (loaded for D-A2-05) | ask; a scheme with no verified source is recorded as an open question and never invented |
 | Existing identity estate: tenants, directory sync, any B2C tenant or other external identity platform, current Conditional Access policies | Owner, client | ask |
 | Existing licences, in particular the Entra ID tier | Owner | ask; keep tier-dependent options with an open question and never assume a licence |
-| Policy on preview features in production, in particular Conditional Access for agents | Owner | assume "not allowed" and label |
+| Policy on preview features in production, in particular Conditional Access for agents | F5 (D-F5-02 owns it through the shared acceptance rule, OD19); the client's tolerance comes from F4 D-F4-01 | assume "not allowed" and label |
 | Contract prices | Owner | register list price if one exists, else unknown with an open question; never estimate |
 
 ## Outputs
@@ -167,5 +167,5 @@ description: Use when choosing the identity provider and tenant model, authentic
 | D-X1-04 (deployment identity) overlaps D-A2-03: confirm that A2 chooses the identity type and X1 applies it to pipelines | Owner at M6 entry | D-A2-03 S2, D-X1-04 |
 | Whether Microsoft sovereign or partner offerings in the UAE or the KSA include Entra services and what they keep in the country | Research with F7 | D-F7-05 coupling, residency table |
 | No decision owns the support-access facet (carried from M1): who states it for identity data | Owner | support-access cell for both countries |
-| Whether the default assumption that preview features are not allowed in production is acceptable to the owner | Owner | D5 of D-A2-02, D6 of D-A2-03 |
+| Whether the default assumption that preview features are not allowed in production is acceptable to the owner. Answered by OD19 item 4: F5 D-F5-02 owns the policy through the shared acceptance rule, and only a named client owner's written acceptance (named owner, date, exact scope, per country where it applies) lifts the default | F5 (D-F5-02) | D5 of D-A2-02, D6 of D-A2-03 |
 | Adding rows to matrix.yml for the External ID and managed identities cards proposed above | Owner | card list, M5 exit check |

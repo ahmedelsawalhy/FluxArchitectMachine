@@ -35,7 +35,7 @@ description: Use when choosing the build platform, app type, agent platform, dat
 |Offline and connectivity facts, device estate and device policy|S2 requirements, owner|ask; if still missing, online only is not assumed and the record opens a question|
 |Language and right-to-left need per channel (Arabic, English, other, or not in scope)|owner, S2 requirements|ask; never assume Arabic is required or excluded (OD12)|
 |Official sources that require a language for an interface or content|C1, C2|ask; if no record exists, the "not in scope" option stays available and an open question is recorded|
-|Client policy on preview features|owner|ask; if still missing, treat preview as barred in production and label it|
+|Client policy on preview features|F5 (D-F5-02 owns it through the shared acceptance rule, OD19); the client's tolerance comes from F4 D-F4-01|ask; if still missing, treat preview as barred in production and label it|
 |Whether Advanced Data Residency is on all Microsoft 365 seats of the tenant|owner|ask; if still missing, UAE stored for Dataverse is open, not assumed|
 |Contract prices per country for Power Apps, Dynamics 365, Copilot Studio, Foundry and Azure|owner contract|assume and label: register list prices with their checked date, or unknown with an open question|
 |Embedded analytics host choice (loop-back)|D-A6-03|ignore until A6 runs; on a loop-back re-open D-P1-02|

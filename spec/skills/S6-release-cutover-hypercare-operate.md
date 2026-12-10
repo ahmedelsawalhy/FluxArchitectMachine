@@ -47,7 +47,7 @@ description: Use when planning go-live: choose the cutover plan, rehearsals, rol
 | Named client owner for acceptance of unconfirmed residency facts, of preview-feature risk and for waivers of unmet go criteria, per country | Owner (shared acceptance rule, F5 D-F5-02; common file) | ask; without a named owner no acceptance is recorded, the residency verdict stays not confirmed and a preview feature stays out |
 | Existing release practice and incident process of the client | Client | ask; used only by S4 and RC5 of D-S6-03; if none exists RC5 is not offered |
 | Notices to public bodies or regulators due around go-live or during hypercare | C1, C2, sector overlay, client legal | assume none found and label "confirm with the client or legal"; a rule not found is not a rule absent |
-| Agents and AI components in the unit, with their model and deployment records | D-P5-01 to D-P5-06, D-A5-01, D-A5-02 | ask when the unit names agents or models; otherwise write not-applicable and label that none are in the unit |
+| Agents and AI components in the unit, with their model and deployment records | D-P5-01 to D-P5-07, D-A5-01, D-A5-02 | ask when the unit names agents or models; otherwise write not-applicable and label that none are in the unit |
 | Whether this is the first go-live of the solution or a later release | Owner | ask; the two are treated differently (D12 and S5 of D-S6-02) |
 
 ## Outputs

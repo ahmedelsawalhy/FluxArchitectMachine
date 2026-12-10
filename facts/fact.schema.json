@@ -61,7 +61,7 @@
         "type": {
           "description": "Vocabulary source_types[].type.",
           "type": "string",
-          "enum": ["microsoft", "official-issuer", "standard"]
+          "enum": ["microsoft", "official-issuer", "standard", "vendor-documentation"]
         },
         "url": {
           "type": "string",

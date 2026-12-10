@@ -33,7 +33,7 @@ description: Use when choosing the Azure landing zone and subscription layout, n
 | Internet-facing endpoints and where their users are | Requirements record, owner | ask |
 | API gateway choice (tier, internal or external) | D-A4-01 | assume and label: no gateway; a loop-back (D-S3-02) re-runs D-A1-02 when D-A4-01 adds one |
 | On-premises address ranges, sites and carriers, per country | Owner (client) | ask; if missing, D6 of D-A1-03 and D8 of D-A1-02 are not applied and an open question is raised |
-| Client policy on preview features and on global services | Owner | ask; assume preview is not allowed in production and label it |
+| Client policy on preview features and on global services | F5 (D-F5-02 owns it through the shared acceptance rule, OD19); the client's tolerance comes from F4 D-F4-01 (global services: owner) | ask; assume preview is not allowed in production and label it |
 | Run volumes (requests, bandwidth, circuits, gateways) and contract prices | Owner; facts register for list prices | unknown with an open question; never estimate |
 | Facts and residency records for each option | Facts register | mark unknown with an open question; never fill from memory |
 

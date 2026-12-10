@@ -204,25 +204,25 @@ a roll-up table and count at the cap.
 | Step | Decisions | Records in | Load (1,350 + 420 x decisions) | Handed in (300 x records) | Step total |
 |---|---|---|---|---|---|
 | 1a | 7 | 1 | 4,290 | 300 | 4,590 |
-| 1b | 6 | 1 | 3,870 | 300 | 4,170 |
-| 1c | 4 | 6 | 3,030 | 1,800 | 4,830 |
-| 1d | 5 | 8 | 3,450 | 2,400 | 5,850 |
+| 1b | 7 | 2 | 4,290 | 600 | 4,890 |
+| 1c | 4 | 7 | 3,030 | 2,100 | 5,130 |
+| 1d | 6 | 8 | 3,870 | 2,400 | 6,270 |
 | 2 | 8 | 9 | 4,710 | 2,700 | 7,410 |
-| 3 | 6 | 9 | 3,870 | 2,700 | 6,570 |
-| 4 | 13 | 10 | 6,810 | 3,000 | 9,810 |
+| 3 | 6 | 10 | 3,870 | 3,000 | 6,870 |
+| 4 | 15 | 10 | 7,650 | 3,000 | 10,650 |
 | 5 | 3 | 9 | 2,610 | 2,700 | 5,310 |
-| 6 | 11 | 10 | 5,970 | 3,000 | 8,970 |
-| 7 | 14 | 10 | 7,230 | 3,000 | 10,230 |
+| 6 | 12 | 10 | 6,390 | 3,000 | 9,390 |
+| 7 | 15 | 10 | 7,650 | 3,000 | 10,650 |
 | 8 | 7 | 10 | 4,290 | 3,000 | 7,290 |
 | 9 | 2 | 7 | 2,190 | 2,100 | 4,290 |
 | 10 | 4 | 7 | 3,030 | 2,100 | 5,130 |
 | 11 | 5 | 10 | 3,450 | 3,000 | 6,450 |
 | 12 | 5 | 10 | 3,450 | 3,000 | 6,450 |
-| 13 | 6 | 10 | 3,870 | 3,000 | 6,870 |
-| **Sum** | **106** | **127** | **66,120** | **38,100** | **104,220** |
+| 13 | 7 | 10 | 4,290 | 3,000 | 7,290 |
+| **Sum** | **113** | **130** | **69,060** | **39,000** | **108,060** |
 
-Ceiling = orchestrator 4,000 + 104,220 = **108,220** tokens per full run (16 x 1,350 = 21,600; 106 x 420 = 44,520; 127 x 300 = 38,100). Every step's load
-is within the 8,000 step cap (largest: step 7, 7,230). Step 7 leaves 770 tokens and step 4 leaves 1,190: room for a card, not for a 2,250-token reference, so a reference at those steps is loaded in place of a decision section, not in addition. Recompute when the step table changes. Records handed out
+Ceiling = orchestrator 4,000 + 108,060 = **112,060** tokens per full run (16 x 1,350 = 21,600; 113 x 420 = 47,460; 130 x 300 = 39,000). Every step's load
+is within the 8,000 step cap (largest: step 4 and step 7, 7,650 each). Step 4 and step 7 each leave 350 tokens: room for a card, not for a 2,250-token reference, so a reference at those steps is loaded in place of a decision section, not in addition. Recompute when the step table changes. Records handed out
 and dispatch (A-10) are outside the ceiling and costed in section 2a.
 
 By consuming tier: Haiku (mechanical checks), Sonnet (research, drafting, most roles) and Opus (solution architect, review) all use the same 8k target. The roadmap sets no
@@ -262,7 +262,7 @@ Each milestone report states actual against budget (ROADMAP 4.2). Copy the table
 |---|---|---|---|
 | Typical task, skill text loaded (tokens) | 8k | | |
 | Largest scenario task (tokens) | 8k; two-country 11.5k | | |
-| S3, per step and in total (once S3 exists) | 8,000 per step; run ceiling 108,220 (section 3) | | |
+| S3, per step and in total (once S3 exists) | 8,000 per step; run ceiling 112,060 (section 3) | | |
 
 | Report item | Value |
 |---|---|

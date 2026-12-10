@@ -14,21 +14,21 @@ the only entry records.
 | # | Step | Owning skill: decisions | Entry condition |
 |---|---|---|---|
 | 1a | Framing, targets and appraisal rule | F1: D-F1-01, D-F1-02, D-F1-03; S3: D-S3-01; F4: D-F4-01, D-F4-02; F5: D-F5-01 | Requirements record |
-| 1b | Data governance and residency per country | F6: D-F6-01, D-F6-02, D-F6-03; F7: D-F7-01, D-F7-05, D-F7-02 (reads C1, C2, sector overlay) | Countries in scope named |
+| 1b | Data governance and residency per country | F6: D-F6-01, D-F6-02, D-F6-03; F7: D-F7-06, D-F7-01, D-F7-05, D-F7-02 (reads C1, C2, sector overlay) | Countries in scope named |
 | 1c | Operating model, team and cost basis | F3: D-F3-01, D-F3-02, D-F3-03; F2: D-F2-03 | Team, partner and agreements known or labelled unknown |
-| 1d | Security baseline and platform guardrails | A8: D-A8-04, D-A8-01; P6: D-P6-05, D-P6-02, D-P6-03 | 1a to 1c records |
+| 1d | Security baseline and platform guardrails | A8: D-A8-04, D-A8-01; P6: D-P6-05, D-P6-02, D-P6-06, D-P6-03 | 1a to 1c records |
 | 2 | Platform choice | P1: D-P1-01 to D-P1-07; F2: D-F2-01 | Step 1 records |
 | 3 | Identity | A2: D-A2-01 to D-A2-05; P3: D-P3-01 | Step 2 records |
-| 4 | Data | P2: D-P2-01 to D-P2-04, D-P2-07, D-P2-05, D-P2-06; A7: D-A7-02; A6: D-A6-01 to D-A6-04; P3: D-P3-02 | D-P1-04 |
+| 4 | Data | P2: D-P2-01 to D-P2-04, D-P2-07, D-P2-08, D-P2-09, D-P2-05, D-P2-06; A7: D-A7-02; A6: D-A6-01 to D-A6-04; P3: D-P3-02 | D-P1-04 |
 | 5 | Networking and connectivity | A1: D-A1-01, D-A1-02, D-A1-03 | Systems to reach listed in the requirements record |
-| 6 | Integration | A3: D-A3-01 to D-A3-06; P4: D-P4-01 to D-P4-03; A4: D-A4-01, D-A4-04 | Interfaces listed in the requirements record |
-| 7 | AI | A5: D-A5-01 to D-A5-05; P5: D-P5-01 to D-P5-06; A4: D-A4-02, D-A4-03; P4: D-P4-04 | D-P1-03 names an AI use case |
+| 6 | Integration | A3: D-A3-01 to D-A3-06; P4: D-P4-01, D-P4-02, D-P4-05, D-P4-03; A4: D-A4-01, D-A4-04 | Interfaces listed in the requirements record |
+| 7 | AI | A5: D-A5-01 to D-A5-05; P5: D-P5-01 to D-P5-05, D-P5-07, D-P5-06; A4: D-A4-02, D-A4-03; P4: D-P4-04 | D-P1-03 names an AI use case |
 | 8 | Hosting | P3: D-P3-03, D-P3-04; A1: D-A1-04; A7: D-A7-01, D-A7-03; P6: D-P6-01, D-P6-04 | Components from steps 2 to 7 |
 | 9 | Security | A8: D-A8-02, D-A8-03 | Steps 3 to 8 records |
 | 10 | Operations and resilience | A9: D-A9-01 to D-A9-04 | Steps 4 to 9 records |
 | 11 | ALM | X1: D-X1-01 to D-X1-05 | D-P6-01, D-A1-01 |
 | 12 | Cost-benefit roll-up | F2: D-F2-02, D-F2-04, D-F2-05; F5: D-F5-02; F1: D-F1-04 | Every applicable step has a record |
-| 13 | ADRs, review and readiness | F5: D-F5-03; F7: D-F7-03, D-F7-04; F4: D-F4-03; S3: D-S3-03, D-S3-04 | D-F1-04 is proceed |
+| 13 | ADRs, review and readiness | F5: D-F5-03; F7: D-F7-03, D-F7-04; F4: D-F4-03, D-F4-04; S3: D-S3-03, D-S3-04 | D-F1-04 is proceed |
 
 
 A row is one sub-agent. It takes the decisions in the order shown and receives the earlier records its decisions read. Outside the table: D-S3-02 (loop-back) can be taken at any step, and F7 takes D-F7-03 whenever
@@ -90,12 +90,12 @@ is the worst value among them; `unknown` is an open question with an owner. `ope
 S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
 
 - **Residency.** Every option a step has is `meets_requirement: no` for one country, judged on its facets in scope. S3 follows `depends_on` to the earliest cause, usually D-F7-05, D-F7-02, D-P1-01, D-P1-03 or D-A5-01,
-  and re-runs that step without the disqualified option. If no compliant option exists, F7 takes D-F7-03 and the owner signs off.
+  and re-runs that step without the disqualified option. If no compliant option exists, F7 takes D-F7-03 and a named client owner signs off in writing.
 - **Budget.** The roll-up exceeds the D-F1-03 envelope: S3 re-runs the step holding the largest cost item with its
   next-best option, or F1 re-scopes (D-F1-04).
-- **Policy gap.** A step selects a connector or an AI feature that the step 1d policy does not allow (D-P6-02 deny by default; D-P6-03 AI and cross-border features off unless enabled):
-  S3 re-opens D-P6-02 or D-P6-03 with the addition and re-runs only the records that cite the re-opened decision, from the step that selected the addition. An addition that moves data
-  across a country border is a residency exception: F7 takes D-F7-03 and the owner signs off before the setting is enabled.
+- **Policy gap.** A step selects a connector or an AI feature that the step 1d policy does not allow (D-P6-02 deny by default; D-P6-06 cross-tenant connections off unless named; D-P6-03 AI and cross-border features off unless enabled):
+  S3 re-opens D-P6-02, D-P6-03 or D-P6-06 with the addition and re-runs only the records that cite the re-opened decision, from the step that selected the addition. An addition that moves data
+  across a country border is a residency exception: F7 takes D-F7-03 and a named client owner signs off in writing before the setting is enabled.
 - **Late fact change.** Every record citing the fact in a cost field, or naming a service it covers, is re-opened.
 - Re-runs touch only steps downstream of the re-opened decision. After two loop-backs on the same disqualifier, S3 stops
   and escalates to the owner.
