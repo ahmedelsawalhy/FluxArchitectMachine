@@ -193,7 +193,9 @@ Worked ceiling for a typical task at M6, with the loading rule (a stage skill is
 | **Typical ceiling, one skill and one reference** | **7,260** (within the 8k target, leaves about 740 tokens) |
 | Add one other skill body (maximum) | 9,060 |
 | Rule maximum: three skill bodies and three references | 15,360 |
-| Two-country task, maximum sizes: catalogue, common file, two skill bodies, two core packs (4,500) | 11,310 (within the 11,500 two-country budget, A-15) |
+| Two-country task, maximum sizes: catalogue, common file, two skill bodies, two core packs (4,500) | 11,310 with the 1,350-token common file used in this table; 11,795 at the measured 1,835 tokens, which is over the 11,500 two-country budget (A-15) by that estimate |
+
+The common file was measured at 1,223 words (about 1,835 tokens at A-7; it moves by a few words with each edit), not the 1,350 tokens the table uses: at 1,835 the one-skill ceiling is 7,745 (still within 8k), one other skill body 9,545, the rule maximum 15,845, and the two-country task 11,795, which is over the 11,500 budget by this estimate. The common-file size is re-measured at the first checkpoint (F5 and P5); nothing is shortened to fit (OD22).
 
 The rule maximum is above the 8k target. The reference and card limits are advisory (owner decision OD15): lint warns above them, the load of every measured task is reported against the targets, and no skill content is cut to meet a target; a miss goes to the owner. The structural limits do not guarantee 8k; the measured scenario tasks do (`tests/scenarios/typical-tasks.md`,
 `spec/test-method.md`). Context packs count as load but not against the skill and reference limits. TT-03 and TT-05 are two-country tasks: they are held to

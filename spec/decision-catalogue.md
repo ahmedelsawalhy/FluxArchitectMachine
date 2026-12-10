@@ -74,7 +74,7 @@ Delivery 20. Every decision has exactly one owning skill, and every skill owns a
 | D-P2-03 | Choose the table type per data set: standard, elastic or virtual | Volume, access pattern, audit needs | A3, A7, F2 | Where each table type's data is held; for virtual tables, where the source holds it |
 | D-P2-04 | Choose the extensibility mechanism: Power Fx, low-code or code plug-ins, custom APIs | Logic complexity, D-F3-02 | X1, A3, P3 | Where any service called from the logic runs |
 | D-P2-05 | Choose the storage-capacity design: forecast by category, file storage included, and the response when it exceeds the entitlement | Volumes, D-P2-07, D-P2-09 | F2 | - |
-| D-P2-06 | Choose the throughput approach under Dataverse service protection limits (batching, concurrency, retry) | Peak load, D-F4-01 | A3, P4, S5 | - |
+| D-P2-06 | Choose the throughput approach under Dataverse service protection limits (batching, concurrency, retry) | Peak load, D-F4-01 | A3, A9, P4, S5 | - |
 | D-P2-07 | Choose where documents and content live: SharePoint or Microsoft 365, Dataverse file and image columns, or Azure Storage, and how records link to them | Document volumes and types, D-P1-04, D-F6-02 | A7, P5, F2 | Where each store holds files and their search index, per country |
 | D-P2-08 | Choose the Dataverse search design: indexed tables, default scope, none, or search handed outside Dataverse | D-P2-01, D-F6-01, D-P1-07 | A5, P5 | Where the search index is held, per country |
 | D-P2-09 | Choose the retention design: keep online, long-term retention, archive out, or scheduled deletion | D-F6-02, D-P2-01, volumes | S5, A7, A9, F2 | Where retained and archived data are held, per country |

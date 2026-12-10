@@ -76,7 +76,7 @@ open_questions: [<OQ ids>]
 
 **Decision with parts** (`spec/skill-format.md` section 5): the record is still one record. `chosen` and `rule_fired` hold
 one entry per part, keyed by the part letter, for example `rule_fired: {A: S2, B: default}`; a rejected option names its part.
-A not-applicable decision with parts takes a single `not-applicable` for both.
+A not-applicable decision with parts takes a single `not-applicable` in `chosen` and in `rule_fired`, not one per part.
 
 **One-line form:** the same fields as one YAML flow mapping, `{decision: ..., chosen: ..., ..., open_questions: []}`. The
 recommendation record adds the appraisal template's ADR fields.
@@ -105,7 +105,7 @@ recommendation record adds the appraisal template's ADR fields.
 
 ## 8. Acceptance and waivers
 
-An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named client owner
+An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named person at the customer
 can accept it, in writing, for that country, stating the date and exactly what is accepted; more generally, only a named
 person at the customer, in writing, can accept a risk, an unconfirmed residency fact or a preview feature, or waive or
 override a criterion or rule, and the solution architect, the build team, the vendor and the delivery lead never can
@@ -114,9 +114,9 @@ re-checked when Microsoft confirms or changes a named fact or its re-check date 
 
 Where two first-party pages give different values for one fact, the value stays unknown and both pages are shown.
 
-A named client owner may accept in writing the risk of using a preview feature in production, stating the date, the exact
+A named person at the customer may accept in writing the risk of using a preview feature in production, stating the date, the exact
 scope and, where it applies, the country; without that acceptance a preview feature is not recommended for production.
 
 A client may waive an unmet go-live or test-exit criterion, a skipped or failed rehearsal, or an unmet hypercare exit
-criterion, including a residency criterion, when a named client owner gives the waiver in writing with its date, its exact
+criterion, including a residency criterion, when a named person at the customer gives the waiver in writing with its date, its exact
 scope and a re-check date; the solution architect never waives for the client.

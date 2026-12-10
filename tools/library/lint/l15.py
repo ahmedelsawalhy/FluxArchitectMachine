@@ -12,7 +12,13 @@ part runs to the next part heading or the end of the decision. In a per-decision
 starts a part. Rule IDs are scoped to the part, so each part is checked on its own: every rule and the default of each part
 needs an entry carrying that part's letter, every part needs a default line, and the same rule ID in two parts needs one
 entry each. A rule line between the decision heading and its first part is reported. An entry without `part` for a decision
-with parts, or with `part` for a decision without parts, is reported. A decision without parts is checked as before."""
+with parts, or with `part` for a decision without parts, is reported. A decision without parts is checked as before.
+
+Layout faults that would otherwise merge or drop rules are reported (gate-od22 review S4): a part letter used twice in one
+decision; a rule ID (or Default) written twice in one scope, a part or a part-less decision; a heading or bold label that
+looks like a part but is not a `Part X` heading (any case of `part x`, or `**Part A**`), which starts no part; and a `Part`
+heading at or above the decision heading's level, which ends the decision. A non-Part heading at or above the current part
+heading's level ends the part, so rules after it sit outside any part and are reported as such."""
 from __future__ import annotations
 
 import re
@@ -29,6 +35,8 @@ HEADING = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$")
 RULE_LINE = re.compile(r"^[ \t]*(?:[-*+][ \t]+)?\*\*(D[1-9][0-9]*|S[1-9][0-9]*|[Dd]efault)\.?\*\*")
 DECISION_HEADING = re.compile(rf"({DECISION_ID})\b")
 PART_HEADING = re.compile(r"Part[ \t]+([A-Z])\b")
+LOOSE_PART = re.compile(r"part[ \t]+[a-z]\b", re.IGNORECASE)           # looks like a part heading in any case
+PART_LABEL = re.compile(r"^[ \t]*(?:[-*+][ \t]+)?\*\*[ \t]*part[ \t]+[a-z]\b", re.IGNORECASE)   # a bold label, not a heading
 
 Key = tuple[str | None, str]          # (part letter or None, rule ID or "default")
 
@@ -36,10 +44,31 @@ Key = tuple[str | None, str]          # (part letter or None, rule ID or "defaul
 class Section:
     """One decision as written: its heading line, its parts (letter -> heading line) and its rules keyed by (part, rule)."""
 
-    def __init__(self, line: int):
+    def __init__(self, decision: str, line: int):
+        self.decision = decision
         self.line = line
         self.parts: dict[str, int] = {}
         self.rules: dict[Key, int] = {}
+        self.problems: list[tuple[int, str]] = []    # (line, message): layout faults found while reading the decision
+
+    def start_part(self, letter: str, line: int) -> None:
+        if letter in self.parts:
+            self.problems.append((line, f"{self.decision} has part {letter} twice (first at line {self.parts[letter]}): "
+                                        "each part letter is used once in a decision"))
+        else:
+            self.parts[letter] = line
+
+    def add_rule(self, part: str | None, rule: str, line: int) -> None:
+        if (part, rule) in self.rules:
+            scope = "part" if part else "decision"
+            self.problems.append((line, f"{_label(self.decision, part, rule)} is written more than once (first at line "
+                                        f"{self.rules[(part, rule)]}): a rule ID is used once in its {scope}"))
+        else:
+            self.rules[(part, rule)] = line
+
+    def not_a_part(self, text: str, line: int) -> None:
+        self.problems.append((line, f"{self.decision}: '{text}' looks like a part label but is not a 'Part X: ...' heading "
+                                    "(capital P, capital letter), so it starts no part"))
 
     def outside(self) -> dict[str, int]:
         """Rule lines that sit before the first part heading of a decision written in parts."""
@@ -59,8 +88,9 @@ def _scan(text: str, first_line: int, whole: str | None = None) -> dict[str, Sec
     found: dict[str, Section] = {}
     current: tuple[str, int] | None = None          # (decision, heading level)
     part: str | None = None
+    part_level = 0                                  # heading level of the current part; 0 when outside a part
     if whole:
-        found[whole] = Section(first_line)
+        found[whole] = Section(whole, first_line)
         current = (whole, 0)
     lines = text.split("\n")
     for i, (line, inside) in enumerate(zip(lines, fenced_lines(lines))):
@@ -71,26 +101,33 @@ def _scan(text: str, first_line: int, whole: str | None = None) -> dict[str, Sec
         if h:
             level, title = len(h.group(1)), h.group(2)
             p = PART_HEADING.match(title)
-            if whole:
-                if p:
-                    part = p.group(1)
-                    found[whole].parts.setdefault(part, number)
-                continue
-            m = DECISION_HEADING.match(title)
+            loose = not p and LOOSE_PART.match(title)
+            m = None if whole else DECISION_HEADING.match(title)
             if m:
-                current, part = (m.group(1), level), None
-                found.setdefault(m.group(1), Section(number))
+                current, part, part_level = (m.group(1), level), None, 0
+                found.setdefault(m.group(1), Section(m.group(1), number))
             elif current and level <= current[1]:
-                current, part = None, None
+                if p or loose:
+                    found[current[0]].problems.append((number, (
+                        f"{current[0]}: heading '{title}' is at or above the level of the {current[0]} heading, so it ends "
+                        f"{current[0]} and the rules under it are not read; a part heading goes one level below the decision heading")))
+                current, part, part_level = None, None, 0
             elif current and p:
-                part = p.group(1)
-                found[current[0]].parts.setdefault(part, number)
+                part, part_level = p.group(1), level
+                found[current[0]].start_part(part, number)
+            elif current:
+                if loose:
+                    found[current[0]].not_a_part(title, number)
+                if part_level and level <= part_level:      # a sibling heading ends the part; later rules sit outside it
+                    part, part_level = None, 0
             continue
         if current:
             r = RULE_LINE.match(line)
             if r:
                 rule = "default" if r.group(1).lower() == "default" else r.group(1)
-                found[current[0]].rules.setdefault((part, rule), number)
+                found[current[0]].add_rule(part, rule, number)
+            elif PART_LABEL.match(line):
+                found[current[0]].not_a_part(line.strip(), number)
     return found
 
 
@@ -143,6 +180,8 @@ def check(ctx) -> Result:
                 add(meta_rel, 1, f"no section for {d} in the body or references, so its rule_triggers cannot be checked")
 
         for d, (file, sec) in examined.items():
+            for line, message in sec.problems:
+                add(file, line, message)
             for rule, line in sec.outside().items():
                 add(file, line, f"{d} rule {rule} sits outside a part: a decision written in parts has every rule inside a part")
             for part, line in sec.parts.items():

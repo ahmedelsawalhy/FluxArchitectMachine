@@ -143,7 +143,7 @@ Budgets (*assumption*, from the roadmap's 8k target):
   ("about"); above 8,800 fails.
 - **Two-country task** (TT-03, TT-05, and any task with both countries in scope): its own stated budget, median at most
   **11,500** load tokens (*assumption*, re-measured in M2), because it loads both core packs (about 4,500 tokens). 11,501 to
-  12,650 is a warning; above 12,650 fails. The maximum composition in `spec/budget.md` section 3 is 11,310. If M2 measures
+  12,650 is a warning; above 12,650 fails. The maximum composition in `spec/budget.md` section 3 is 11,310 at the table's 1,350-token common file and about 11,795 at the measured common file (an estimate, re-measured at the first checkpoint; a warning level, not a limit). If M2 measures
   a fail, the M2 option is a residency-core extract per pack loaded in place of the full pack; the budget is never raised
   silently.
 - **S3** is divided as in `spec/s3-flow.md`: an orchestrator and **one sub-agent per step** (16 rows). Orchestrator at most

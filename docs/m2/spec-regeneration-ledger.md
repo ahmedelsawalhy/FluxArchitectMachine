@@ -26,6 +26,13 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | T0 entry-decisions draft and change list | 203k | 0 | one agent |
 | Light gate D review (fresh Opus) | 0 | 257k | one agent; the T0 plan line for gate D was 100k |
 | Apply of the approved change list | 226k | not reported | the agent used six Opus sub-agents for the owner-spec edits; their usage was not reported to the main thread |
-| **Total known** | **520k** | **257k plus unreported** | lower bounds |
+| OD22 tools batch (L01, parts and L15, SP06, residency list, seeds) | 0 | 235k | one Opus agent |
+| OD22 docs batch (common file, plan, budget wording, open questions) | 226k | 0 | one agent |
+| OD22 acceptance sweep across 18 specs | 0 | 258k | one Opus agent |
+| OD22 A8 and A9 reads and recomputed S3 figures | 278k | 0 | one agent |
+| Fresh Opus review of the OD22 changes | 0 | 291k | read only; three blockers found and fixed |
+| OD22 review fixes (blockers and should-fix) | 154k | 0 | one agent |
+| OD22 L15 part-scope gaps (tests first) | 0 | 110k | one Opus agent |
+| **Total known** | **1,178k** | **1,151k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
 
-Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is within, and Opus is already above because of the gate review and the unreported sub-agents. The figures are estimates, not limits (OD22), and are reported to the owner; the remaining T0 work (the parts format and L15, the common-file text after OC-1) is mostly Sonnet.
+Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is now about double and Opus about five times, mainly because of the OD22 batches (the acceptance sweep, the independent review, the recompute and the L15 parts work were not in the T0 estimate). The figures are estimates, not limits (OD22), and are reported to the owner; the T0 work is complete; the figures are re-baselined in the report to the owner.

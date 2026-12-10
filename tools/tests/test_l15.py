@@ -44,7 +44,7 @@ def parts_section(decision=PARTED, parts=None, level=3, stray=""):
     lines = [f"{'#' * level} {decision} Choose two things", "", "Scope line: once per interface. Parts A and B are independent.", ""]
     if stray:
         lines += [stray, ""]
-    for letter, rules in parts.items():
+    for letter, rules in (parts.items() if isinstance(parts, dict) else parts):   # a list of pairs may repeat a letter
         lines += [decision_section(decision, rules, level + 1).replace(f"{'#' * (level + 1)} {decision} Choose something",
                                                                         f"{'#' * (level + 1)} Part {letter}: Question {letter}", 1)]
     return "\n".join(lines)
@@ -100,6 +100,10 @@ class L15(TreeCase):
         for text in contains:
             self.assertTrue(any(text in f.message for f in daily.findings), (text, daily.findings))
         return daily.findings
+
+    def assert_reported(self, *contains):
+        """Like assert_findings, without a count: for layouts that also draw the knock-on findings of a broken scope."""
+        return self.assert_findings(len(self.lint().findings), *contains)
 
 
 class L15Coverage(L15):
@@ -309,6 +313,109 @@ class L15Parts(L15):
         self.set_entries(without(entries, "B", "S1", "D-A3-04"), owned=owned)
         f = self.assert_findings(1, "D-A3-04 part B rule S1 has no rule_triggers entry")
         self.assertEqual(f[0].file, f"references/{SLUG}/D-A3-04.md")
+
+
+class L15PartScopes(L15):
+    """Layouts that used to merge or drop rules without a finding (gate-od22 review S4)."""
+
+    def setUp(self):
+        super().setUp()
+        self.set_body(parts_body())
+        self.set_entries(parts_triggers())
+
+    def test_a_part_letter_used_twice_is_reported(self):
+        blocks = [("A", PARTS["A"]), ("B", PARTS["B"]), ("A", ["S3"])]
+        self.set_body(parts_body(blocks))
+        self.set_entries(parts_triggers() + [{"decision": PARTED, "part": "A", "rule": "S3", "trigger_input": "x"}])
+        f = self.assert_findings(1, "D-A3-03 has part A twice")[0]
+        lines = (self.src / f.file).read_text(encoding="utf-8").split("\n")
+        self.assertEqual(lines[f.line - 1], "#### Part A: Question A")
+        self.assertTrue(any(l.startswith("#### Part B") for l in lines[:f.line - 1]))
+
+    def test_a_rule_id_written_twice_in_one_part_is_reported(self):
+        self.set_body(parts_body({"A": ["D1", "D1", "S1", "default"], "B": PARTS["B"]}))
+        self.set_entries(parts_triggers({"A": ["D1", "S1", "default"], "B": PARTS["B"]}))
+        f = self.assert_findings(1, "D-A3-03 part A rule D1 is written more than once")[0]
+        lines = (self.src / f.file).read_text(encoding="utf-8").split("\n")
+        self.assertTrue(lines[f.line - 1].startswith("- **D1.**"))
+        self.assertTrue(lines[f.line - 2].startswith("- **D1.**"), "the finding points at the second D1")
+
+    def test_a_rule_id_written_twice_in_a_part_less_decision_is_reported(self):
+        rules = {"D-A3-02": ["D1", "S1", "S1", "default"], "D-A3-03": RULES["D-A3-03"]}
+        self.set_body(body(rules))
+        self.set_entries(triggers({"D-A3-02": ["D1", "S1", "default"], "D-A3-03": RULES["D-A3-03"]}))
+        f = self.assert_findings(1, "D-A3-02 rule S1 is written more than once")[0]
+        self.assertNotIn("part", f.message.split(" is written")[0])
+
+    def test_a_second_default_line_in_one_part_is_reported(self):
+        text = parts_body()
+        i = text.index("#### Part A")
+        self.set_body(text[:i] + text[i:].replace("- **Default.** The default option.", "- **Default.** The default option.\n- **Default.** Again.", 1))
+        self.assert_findings(1, "D-A3-03 part A rule default is written more than once")
+
+    def test_a_part_heading_with_a_lowercase_word_or_letter_is_reported_and_starts_no_part(self):
+        for heading in ("#### part b: Question B", "#### Part b: Question B"):
+            with self.subTest(heading=heading):
+                self.set_body(parts_body().replace("#### Part B: Question B", heading))
+                found = self.assert_reported(f"'{heading[5:]}' looks like a part label")
+                # Part B's rules are not merged into part A: they are reported as outside any part.
+                self.assertTrue(any("D-A3-03 rule S1 sits outside a part" in f.message for f in found), found)
+                self.assertFalse(any("part A rule S1 is written more than once" in f.message for f in found), found)
+
+    def test_all_part_headings_lowercase_no_longer_pass_with_a_part_less_sidecar(self):
+        # No valid part: the decision reads as part-less, so the repeated IDs of the two would-be parts are reported.
+        text = parts_body().replace("#### Part A: Question A", "#### part a: Question A").replace("#### Part B: Question B", "#### part b: Question B")
+        self.set_body(text)
+        merged = {"D-A3-02": RULES["D-A3-02"], PARTED: PARTS["A"]}
+        self.set_entries(triggers(merged))
+        self.assert_findings(5, "'part a: Question A' looks like a part label", "'part b: Question B' looks like a part label",
+                             "D-A3-03 rule D1 is written more than once", "D-A3-03 rule S1 is written more than once",
+                             "D-A3-03 rule default is written more than once")
+
+    def test_a_bold_part_label_instead_of_a_heading_is_reported(self):
+        for label in ("**Part A: Question A**", "- **Part A.** Question A"):
+            with self.subTest(label=label):
+                text = parts_body().replace("#### Part A: Question A", label).replace("#### Part B: Question B", label.replace("A", "B"))
+                self.set_body(text)
+                self.set_entries(triggers({"D-A3-02": RULES["D-A3-02"], PARTED: PARTS["A"]}))
+                self.assert_findings(5, f"'{label}' looks like a part label", f"'{label.replace('A', 'B')}' looks like a part label",
+                                     "D-A3-03 rule D1 is written more than once")
+
+    def test_rules_under_a_non_part_heading_at_part_level_sit_outside_a_part(self):
+        self.set_body(parts_body().replace("\n## Residency check", "\n#### Shared rules\n\n- **S9.** Shared.\n\n## Residency check"))
+        self.set_entries(parts_triggers() + [{"decision": PARTED, "part": "B", "rule": "S9", "trigger_input": "x"}])
+        self.assert_findings(2, "D-A3-03 rule S9 sits outside a part",
+                             "rule_triggers has an entry for D-A3-03 part B rule S9, which the decision does not have")
+
+    def test_a_deeper_heading_inside_a_part_keeps_its_rules_in_the_part(self):
+        # Regression guard (passes before the change): part B's default sits under a level-5 heading and stays in part B.
+        old = "- **S1.** Select text for S1.\n- **Default.** The default option.\n\n**Options**"
+        text = parts_body()
+        self.assertEqual(text.count(old), 1)
+        self.set_body(text.replace(old, "- **S1.** Select text for S1.\n\n##### Notes\n\n- **Default.** The default option.\n\n**Options**"))
+        self.assert_findings(0)
+
+    def test_a_part_heading_at_the_decision_level_is_reported(self):
+        self.set_body(parts_body().replace("#### Part B: Question B", "### Part B: Question B"))
+        self.assert_findings(4, "'Part B: Question B' is at or above the level of the D-A3-03 heading, so it ends D-A3-03",
+                             "rule_triggers has an entry for D-A3-03 part B, which the decision does not have")
+
+    def test_reference_rule_before_the_first_part_is_reported(self):
+        ref = "# D-A3-04 Choose\n\nScope.\n\n- **S3.** Stray.\n\n## Part A: First\n\n- **D1.** a\n- **Default.** b\n"
+        self.put(f"references/{SLUG}/D-A3-04.md", ref)
+        owned = ["D-A3-02", "D-A3-03", "D-A3-04"]
+        self.set_entries(parts_triggers() + [{"decision": "D-A3-04", "part": "A", "rule": r, "trigger_input": "x"} for r in ("D1", "default")], owned=owned)
+        f = self.assert_findings(1, "D-A3-04 rule S3 sits outside a part")[0]
+        self.assertEqual((f.file, f.line), (f"references/{SLUG}/D-A3-04.md", 5))
+
+    def test_reference_part_scopes_follow_the_same_rules(self):
+        ref = ("# D-A3-04 Choose\n\nScope.\n\n## Part A: First\n\n- **D1.** a\n- **D1.** again\n- **Default.** b\n\n"
+               "## part b: Second\n\n- **S1.** c\n\n## Part A: Third\n\n- **S2.** d\n")
+        self.put(f"references/{SLUG}/D-A3-04.md", ref)
+        owned = ["D-A3-02", "D-A3-03", "D-A3-04"]
+        self.set_entries(parts_triggers() + [{"decision": "D-A3-04", "part": "A", "rule": r, "trigger_input": "x"} for r in ("D1", "default", "S2")], owned=owned)
+        self.assert_findings(4, "D-A3-04 part A rule D1 is written more than once", "'part b: Second' looks like a part label",
+                             "D-A3-04 rule S1 sits outside a part", "D-A3-04 has part A twice")
 
 
 class L15RealSkeleton(TreeCase):
