@@ -6,3 +6,4 @@ Budget: about 7,000,000 tokens, outside the M2 table. Notice to the owner at 100
 |---|---|---|---|---|---|
 | 0 (before OD17, not counted) | Regenerate F7, A3, S3, F5, C1, A2; compare | 1,705k | 273k | n/a | n/a |
 | 0 apply and 1 regenerate | Apply batch 0 to six tracked specs (6 agents); regenerate P5, C2, A1, A5, A6, F6 (6 agents) | 2,629k | 0 | 2,629k | 38% |
+| 1 compare and apply | Opus comparison of P5, C2, A1, A5, A6, F6 (Opus 302k); apply to the six tracked specs (Sonnet 959k) | 959k | 302k | 3,890k | 56% |

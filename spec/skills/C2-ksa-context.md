@@ -7,53 +7,174 @@ milestone: M3
 description: Use when a design or residency decision involves Saudi Arabia and needs the national and sector regulator rules, government cloud policy, data governance and national identity onboarding, each with issuer, date and a confirm-with-legal label.
 
 ## Scope
-- Country: KSA (national and sector regulators). Covers all sectors: core rules in the pack; the seven sector overlays are specified here and built at M3 as references loaded only when the sector applies.
+- Country: KSA (national and sector regulators). Covers all sectors: core rules in the pack; the seven sector overlays (banking and finance, health, government, telecom, energy, education, other-regulated) are specified here and built at M3 as references loaded only when the sector applies.
 - Covers: personal data protection, cross-border transfer, cloud and cybersecurity controls, data governance, government cloud policy, sector rules, Nafath and Absher onboarding.
 - Leaves out: the residency requirement per data class (F7, D-F7-01), Microsoft service behaviour (register residency records), UAE (C1).
 - Every item is labelled "not legal advice; confirm with the client or legal" and carries issuer, date and source.
 
+**What the pack is.** A context pack owns no decisions (decision catalogue: context packs C1 and C2 own no decisions). It supplies regulatory and government-scheme facts that other skills read. It states what a rule says, who issued it, when, in what status and from which source. It never decides whether a solution complies, and it never sets the residency requirement for a data class (that is D-F7-01). It holds no engagement facts: the client's contract, tender conditions and policies stay in the knowledge base. The pack states no Microsoft product behaviour, region availability or price.
+
+**Covers, in more detail.**
+- Personal data protection: scope, lawful bases and consent, data subject rights, sensitive data categories, breach notification, records of processing, data protection officer duties and penalties.
+- Cross-border transfer of personal data: conditions, permitted destinations or safeguards, approvals, and any expectation of in-country storage or processing.
+- National data classification and data governance: class names and handling duties, if a national scheme exists. If it does, the pack supplies class names to D-F6-01; if not, it leaves them to the client.
+- Rules for cloud service providers and for customers using cloud services, if they exist: registration or classification of providers, hosting conditions by data class.
+- The national cybersecurity controls baseline for government bodies and other designated entities: controls, assessment and applicability to cloud workloads (it feeds D-A8-04).
+- Government cloud and data-hosting policy: which government data may use public cloud, and the in-country hosting conditions for government and regulated entities.
+- Sovereign and partner-operated cloud offerings for government and regulated entities, including the state investment fund, SITE and Microsoft memorandum of understanding (exploratory, non-binding, a dated announcement).
+- National digital identity sign-in (Nafath) and Absher sign-in: audiences, onboarding, relying-party eligibility, and where assertions and sign-in logs are processed.
+- Digital-government standards for citizen-facing portals and apps, including the accessibility standard in force (an input to F4).
+- Government procurement and tender conditions that affect hosting, data location, vendor eligibility or sign-in (an input to S1).
+- Remote and offshore access to in-country data by staff or vendors outside the KSA, and records retention and archiving rules where separate from the items above.
+- Electronic invoicing for Finance, Supply Chain Management and Commerce solutions (tax authority, phases, onboarding, submission).
+- Telecom rules on SMS sender names, consent and national-number traffic (an input to D-A3-06; A3 cites the pack and does not research them).
+- Regional, free-zone or special-zone data regimes inside the KSA. Whether any exists is not established by any source in the repository (open question); until it is, the pack records "not covered" for it and does not assume none exists.
+- The seven sector overlays.
+
+**Source rules.**
+- Rules come only from `official-issuer` pages (a KSA regulator or government publication). Law-firm and press pages rank below official pages and are not the basis of an item. Microsoft pages are not used for regulator rules; they are used only for the Microsoft side of an item.
+- A government or state-fund announcement is acceptable as a dated announcement only and is never proof of a requirement or of a delivered service (owner decision on M1 question 4).
+- Names of Saudi regulators, laws and instruments: no repository source names any of them. The names in this spec (the Saudi Data and AI Authority and its data office, the National Cybersecurity Authority, the Communications, Space and Technology Commission, the Digital Government Authority, the Saudi Central Bank, and the existence, title and enforcing authority of a personal data protection law, with the national controls named in the items) are each a candidate, unsourced, to confirm from an official source at M3. They are kept so research has a starting point and must not be read or repeated as established. No further regulator or law names are added until a source is held.
+- Names that the repository does carry from sources: the state investment fund and its press release; SITE (the register gives no expansion); the Absher site and its Business pages; the National Information Center, named as operator in the Absher Business footer; and the Zakat, Tax and Customs Authority, named in Microsoft documentation in the register with no official page read yet.
+
+**How each item is written.**
+- A rule is stated as a requirement ("an entity of type X must ..."), never as a product choice. No product name appears in a rule.
+- Each item records: issuer; instrument name and number; date of issue; date in force; date last amended (each "date not given" where the source gives none); status (in force, draft, announced, repealed or unknown); who is bound (government bodies, private entities, regulated entities, processors, providers); obligations for each of the five residency facets (stored, processed, logged, backup-or-dr, support-access), each `unknown` where the source is silent; sector or data class affected; official URL; language of the authoritative text; date read; volatility class; and the confirm label.
+- Language: official instruments may be published in Arabic first. The item records the language of the authoritative text and whether any English text is an official translation. Where only a translation is found, the item says so. The excerpt kept for the re-check is verbatim, 25 words or fewer, in the language read.
+- Arabic is never assumed to be a requirement (owner answer to M1 question 2). The pack records a language rule only where an official source states one.
+- An item with no issuer, date or URL after research is a lead: value `unknown`, an open question and the confirm label, never a rule.
+- Silence is never a finding. Each core topic and each overlay carries a coverage line: covered, not covered, or not researched. A consumer that finds no KSA rule must not read that as "no rule exists".
+- Status-bearing and volatile statements are facts in the register, cited with a fact marker once research has given them an ID. Where two first-party pages disagree, both values and dates are shown, the item names the one relied on and why, or says neither.
+
+**Position and readers.** One core pack per country in scope. It does not count against the two-other-skills limit and is not one of the three references (that limit is advisory, OD15). Readers:
+- F7: D-F7-01 reads the rule statements (issuer, date, status, who is bound) to set the requirement per class, country and facet; D-F7-05 reads the status and scope of sovereign and partner-operated offerings; D-F7-02 reads the pack through D-F7-01.
+- F6: D-F6-01 reads the national classification scheme and class names, if the pack supplies them.
+- A2: D-A2-05 reads the Nafath and Absher facts and the sign-in residency questions.
+- A8: D-A8-04 reads the national cybersecurity controls baseline and sector standards a control baseline must map to.
+- F4 reads the accessibility standard in force; S1 reads tender rules; A3 (D-A3-06) reads the telecom overlay on SMS sender names, consent and national-number traffic; S3 step 1b and F5 read it for country rules and sector overlays.
+- Sector overlays are read by the same consumers, only for the engagement's sector.
+
+**Form.** A core pack of about 1,500 words is planned as a guide, not a cap (OD14, OD15); legal content is never trimmed to fit. The measured size is reported to the owner at M3, who may choose a residency-core extract if the two-country budget fails.
+
+**Inputs the pack needs, and what happens when each is missing.**
+
+| Input | From (decision ID, skill or owner) | If missing: ask, assume and label, or stop |
+|---|---|---|
+| The KSA is in scope for the solution, and which workloads are in it | S3 step 1b, owner, client | stop: the pack is not loaded for a country the solution does not touch, and the country of each workload is never assumed |
+| Sector or sectors of the engagement | S2 requirements record, client | ask; until answered the pack gives core items only and states that no overlay was applied |
+| Whether the client or its users are a government body, a government-owned entity or a regulated entity | Client, S2 | ask; do not infer from the client's name |
+| Client residency policy and any rule the client states itself | Client, through D-F7-01 | ask; never assumed |
+| Data classes in the solution | D-F6-01 | ask through F6; the pack supplies instruments and class names if a national scheme exists, never the classes of a solution |
+| Who confirms regulatory items with legal, and by when | Owner | assume and label: "unconfirmed; confirm with the client or legal" on every item |
+| Audience of any national sign-in: citizens, residents, visitors, businesses, government staff | D-A2-01, client | ask |
+| Entity type and registration of the relying party for national sign-in (government or private; commercial registration details) | Client | ask; onboarding eligibility is not assumed |
+| Date of the request and the date each item was read | System, register | assume today's date and label; an item with no read date is treated as stale |
+| Microsoft region, sovereign offering and service residency facts for the KSA | Register, through F7 | assume `unknown` and record an open question; the pack never fills them |
+
+**Handling rules the pack applies when loaded.** The pack owns no decision, so these are handling rules, not disqualify or select rules. Each has a triggering input and a basis (catalogue, register or draft proposal).
+- H1 Requirement is F7's. Trigger: a consumer asks whether data of some class must stay in the KSA. The pack states the instruments it holds, with issuer, date and label, and hands the question to D-F7-01; it never writes the residency requirement. Basis: catalogue (D-F7-01 owns the requirement).
+- H2 Unsourced item. Trigger: after research an item has no issuer, date or URL. The pack writes it as a lead, value `unknown`, with an open question and the confirm label, never as a rule. Basis: draft proposal, from ROADMAP section 3 (issuer, date and source on every item) and spec/skill-format.md section 9 (unknowns are open questions).
+- H3 Announcement only. Trigger: the only source for an item is a press release or announcement, for example the state investment fund memorandum of understanding with SITE and Microsoft on sovereign cloud, or a news item cited by a client as proof of a requirement. The pack states it as a dated announcement, quotes its own limits (exploratory, non-binding, subject to requirements and regulatory approvals), and never as a requirement or a delivered service. Microsoft's September 2026 Middle East commitments are unverified and define nothing per country. Basis: register (the release says non-binding; owner decision on M1 question 4).
+- H4 Two official pages disagree. Trigger: two first-party pages give different values for one point. The pack shows both values, names the one relied on and why, and rules on neither if it cannot choose. Basis: register (baseline findings on contradictions between first-party pages).
+- H5 Other country's region. Trigger: a KSA workload is proposed in a UAE region or in a geography wider than the KSA, including on cost grounds. The pack does not soften the result: anything outside the KSA leaves the country, and it hands the question to D-F7-02. Basis: catalogue (D-F7-02) and the vocabulary residency definition.
+- H6 Microsoft behaviour asked of the pack. Trigger: a consumer asks what a Microsoft service keeps in the KSA, or whether a region or feature is offered there. The pack states that it holds no Microsoft behaviour, points to the register residency record for that service, and writes `unknown` where none exists. Basis: draft proposal, from the template (pack scope) and ROADMAP 2.3 (facts live in the register).
+- H7 Sector overlay load. Trigger: the engagement names a sector. The pack loads that overlay; several sectors load several overlays; if no sector matches it loads other-regulated; if the sector is unknown it asks and gives core items only. Basis: draft proposal, from the taxonomy lock (overlays load only when the sector needs them).
+- H8 Government work. Trigger: the client or its end users are a government body. The pack loads the government overlay and the sovereign and partner-operated offerings item first. Basis: draft proposal.
+- H9 National sign-in by analogy. Trigger: the notes assume the KSA national sign-in behaves like another country's scheme, or name its assurance levels, protocol or onboarding steps. The pack states only what an official source it holds says; the national scheme has no verified source today, so its properties are `unknown`; it does not carry UAE PASS properties across by analogy; and it recommends stopping and asking for D-A2-05. Basis: register (no verified source for Nafath, unreachable by script at M1) and catalogue D-A2-05.
+- H10 Absher named as sign-in. Trigger: the solution proposes Absher sign-in. The pack states only the site statements (audiences of citizens, residents and visitors; Individuals, Business and Government entries; the Business login offering Nafath or an Absher account; shared credentials with Absher Business; operation by the National Information Center per the site footer; Absher Business serving owners of companies and establishments). Whether a third party may use Absher as a relying party is `unknown`. Basis: register (Absher site facts).
+- H11 No sector and no client policy. Trigger: neither a sector overlay nor a client residency policy is supplied. The pack asks and assumes nothing about residency. Basis: vocabulary and spec/skill-format.md section 3 (country of each workload, facets in scope and residency classification are never assumed).
+- H12 Stale item. Trigger: an item is past its re-check date or has no read date. The pack states the date read, labels the item stale, and requires a re-check before it supports a residency verdict. Basis: ROADMAP 2.3 re-check rule.
+- H13 Arabic asked as a legal duty. Trigger: a consumer asks whether Arabic content or interface is legally required. The pack writes `unknown` with an open question unless an official source is held; never a default requirement. Basis: owner answer on M1 question 2.
+- H14 Electronic invoicing. Trigger: the solution includes Dynamics 365 Finance, Supply Chain Management or Commerce for a KSA entity. The pack states the tax-authority item with issuer, phases and label; what the Microsoft feature does is a register fact, not the pack. Basis: register (Microsoft pages name the tax authority and phase two); draft proposal for placing the item here.
+- H15 Translation only. Trigger: only an English translation of an instrument is found. The pack records the translation, marks its official status `unknown`, and states that the authoritative text may be in Arabic. Basis: draft proposal.
+- H16 Unconfirmed residency fact. Trigger: a residency fact the pack points to is unknown or unconfirmed. The pack does not turn it into an accepted risk: the OD13 rule (written in F5 D-F5-02 and the common file) applies, so the fact gets the verdict not confirmed, and only a named client owner can accept it, in writing, for the KSA, stating the date and exactly what is accepted. The solution architect cannot accept it for the client. Basis: owner decision OD13.
+
+**Residency notes for the KSA.** The pack holds public regulatory text and no customer data, so no facet of its own data is in scope. The notes below are the facts it points other skills to, per facet, each to be cited from the register at M2 and re-checked at M3. No register residency record gives any KSA facet a verified value (0 of 155 baseline cells at the M1 close), so every facet is `unknown` for the KSA. What each facet asks of the pack is which KSA instruments bind the data of other skills.
+- Stored: Microsoft's single-region residency page names only Singapore, Hong Kong and Brazil South and names neither the KSA nor the UAE (fact cited at M2). For Dynamics 365 and Power Platform, the region list gives the UAE its own region and does not list Saudi Arabia, and no macro region names Saudi Arabia. The regional URL list for Sales, Customer Service, Field Service and Marketing names no Saudi Arabia region. Microsoft 365 Advanced Data Residency and Multi-Geo lists include the UAE and not Saudi Arabia. Business Central lists Saudi Arabia as available with a partner localisation and the Azure geography UAE (verified); the register's reading that environments are deployed to the UAE geography is unverified, so it is an inference only, not backed by a residency record, that a KSA tenant's database there would leave the KSA. Whether any KSA instrument requires in-country storage per data class is an open question for the personal data, classification, cloud rules and government hosting items. D-F7-01 is expected to treat stored as in scope for any class a KSA rule or the client ties to in-country storage.
+- Processed: no register record gives a processing location for any Microsoft AI or Power Platform feature for the KSA. Global Foundry deployments might process in any region where the model is deployed (unverified), which is not the KSA by default. The Copilot Studio standard harness model table has a Saudi Arabia column and no UAE column, which gives availability, not a residency value. The cross-border transfer item decides whether processing outside the KSA is a rule breach or an exception (open). D-F7-01 is expected to treat processed as in scope wherever a transfer rule or the client covers AI inference or analytics.
+- Logged: the workspace replication page lists a Middle East region group (Qatar Central, UAE Central, UAE North) and not Saudi Arabia East; the Sentinel supported-regions table has a UAE row and no Saudi Arabia row (unverified). Where the national sign-in scheme and Absher hold sign-in logs is unknown: the register only shows that the Absher Business login offers Nafath. Whether any KSA rule covers audit, telemetry or sign-in logs is an open question.
+- Backup-or-dr: the Azure regions list shows Saudi Arabia East with three availability zones and no paired region, and geo-zone-redundant storage needs availability zones and a paired region, so an in-country secondary region for the KSA is not established (inference, open). Microsoft announced Saudi Arabia East for availability in November 2026; whether supported services are live is not stated. Whether a KSA rule limits backup or disaster recovery copies to the KSA is open.
+- Support-access: no page read says where Microsoft support engineers can reach customer data for the KSA; the Customer Lockbox availability page names neither the UAE nor Saudi Arabia (unverified). Whether any KSA rule limits remote or offshore access is open. D-F7-01 is expected to treat support-access as in scope for any class where the client or a rule restricts access from outside the KSA; no decision owns the facet today (M1 open questions, section 2C).
+- Sovereign status: the state investment fund release says the memorandum of understanding with SITE and Microsoft is exploratory and non-binding, subject to requirements and regulatory approvals (both verified). Microsoft's September 2026 Middle East announcement of sovereign-cloud partnerships, data-protection sovereignty commitments and Project Digital Shield for Kuwait, Qatar, Saudi Arabia and the UAE gives no per-country availability (all unverified). The Microsoft national partner cloud page names no KSA partner cloud (unverified), and the Microsoft Sovereign Cloud page describes European regions and names no UAE or Saudi Arabia region (unverified). Microsoft states that the Saudi Arabia East region lets customers host eligible workloads and data locally, without a service list (verified).
+- National sign-in: the Entra External ID page on custom OpenID Connect federation names no national identity scheme (verified, as an absence); the Absher site facts are the audiences, the Nafath login option, shared credentials, the National Information Center operator line and the Business audience; no verified source for Nafath exists.
+- UAE: C1's country, not this pack's. For a KSA workload a UAE region leaves the country (vocabulary residency definition; D-F7-02 rule). A UAE item never satisfies a KSA requirement.
+
 ## Issuers and sources
 | Issuer or source | URL | Source type | Used for |
 |---|---|---|---|
-| Saudi Data and AI Authority (SDAIA) and its data office | to find | official-issuer | Personal data law, transfer rules, data governance |
-| National Cybersecurity Authority (NCA) | to find | official-issuer | Cybersecurity and cloud controls |
-| Communications, Space and Technology Commission | to find | official-issuer | Cloud framework, telecom |
-| Digital Government Authority | to find | official-issuer | Government cloud policy |
-| Public Investment Fund press release on the sovereign-cloud MoU | https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/pif-site-and-microsoft-sign-mou-to-explore-sovereign-cloud-services-in-saudi-arabia/ | official-issuer | Sovereign cloud status |
-| Absher portal | https://www.absher.sa | official-issuer | Absher and Nafath sign-in, business onboarding |
-| Saudi Central Bank, health, energy and education authorities | to find | official-issuer | Sector rules |
+| Saudi Data and AI Authority (SDAIA) and its data office (candidate, unsourced, to confirm from an official source at M3) | to find | official-issuer | Personal data law, transfer rules, data governance and classification; whether a national classification scheme exists and supplies class names |
+| National Cybersecurity Authority (NCA) (candidate, unsourced, to confirm from an official source at M3) | to find | official-issuer | Cybersecurity controls baseline and cloud controls (D-A8-04 input) |
+| Communications, Space and Technology Commission (candidate, unsourced, to confirm from an official source at M3) | to find | official-issuer | Cloud framework (whether a cloud rules authority exists is open), telecom, SMS sender names, consent and national-number traffic (D-A3-06 input) |
+| Digital Government Authority (candidate, unsourced, to confirm from an official source at M3) | to find | official-issuer | Government cloud and data-hosting policy; digital-government standards and the accessibility standard in force (F4 input) |
+| Public Investment Fund press release on the sovereign-cloud MoU | https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/pif-site-and-microsoft-sign-mou-to-explore-sovereign-cloud-services-in-saudi-arabia/ | official-issuer | Sovereign cloud status: dated announcement only (2025-11-19), exploratory and non-binding; what SITE is (the register gives no expansion) |
+| Absher portal | https://www.absher.sa | official-issuer | Audiences (citizens, residents, visitors) and the Individuals, Business and Government entries of the Absher sign-in; Absher and Nafath sign-in, business onboarding |
+| Absher Business | https://www.absher.sa/wps/portal/business/Home | official-issuer | Business login methods (Nafath or Absher account), shared credentials with Absher Individuals, operator named in the footer |
+| Absher Business, about page | https://www.absher.sa/wps/portal/business/Home/homepublic/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi3QM8PN0N3A18LDyDTAwcnfxMTSxdnIwM_A30C7IdFQHA0d9H/?uri=nm:oid:absher.about | official-issuer | Audience of Absher Business (owners of companies and establishments) |
+| Nafath operator or national digital identity programme | to find (unreachable by script at M1; needs a browser-rendered or manual read) | official-issuer | Relying-party eligibility, onboarding and agreements, assurance levels, protocol and attributes, audiences, processing and sign-in log location |
+| National Information Center | to find | official-issuer | Operator of Absher Business per its site footer; any relying-party documentation for Absher |
+| Saudi Central Bank (candidate, unsourced, to confirm from an official source at M3), health, energy and education authorities | to find | official-issuer | Sector rules: banking and finance, health, energy and education overlays (each authority to be found) |
+| KSA official legislation portal or official gazette | to find | official-issuer | Instrument texts, dates of issue and in force, amendments, authoritative language |
+| KSA government procurement platform and tender rules | to find | official-issuer | Tender conditions item (S1 input) |
+| Zakat, Tax and Customs Authority (ZATCA) | to find (named in Microsoft documentation in the register; no official page read yet) | official-issuer | Electronic invoicing phases, onboarding and submission rules |
+| KSA government-sector rule makers and authorities for other regulated sectors | to find (list of other-regulated sectors to be established) | official-issuer | Government overlay; other-regulated overlay |
+| Authority for any regional or special-zone data regime in the KSA | to find (existence not established) | official-issuer | Regional regime item |
 
 ## Items to cover
 | Item | Country | Issuer | Volatility class | Residency record needed (yes or no) |
 |---|---|---|---|---|
-| Personal data protection law and implementing regulations | ksa | SDAIA | semi-stable | no |
-| Cross-border transfer regulation | ksa | SDAIA | volatile | no |
-| Essential cybersecurity controls | ksa | NCA | semi-stable | no |
-| Cloud cybersecurity controls | ksa | NCA | semi-stable | no |
-| Cloud computing regulatory framework and provider classification | ksa | Communications, Space and Technology Commission | semi-stable | no |
-| National data governance and classification policies | ksa | SDAIA (to confirm) | semi-stable | no |
-| Government cloud policy | ksa | Digital Government Authority (to confirm) | volatile | no |
-| Sovereign or partner-operated cloud offerings: status and what each keeps in the country | ksa | PIF and other bodies | residency | yes |
-| Banking and finance overlay: cybersecurity framework, outsourcing and cloud rules | ksa | Saudi Central Bank | semi-stable | no |
-| Health overlay: health data rules | ksa | health authorities (to find) | semi-stable | no |
-| Telecom overlay | ksa | Communications, Space and Technology Commission | semi-stable | no |
+| Personal data protection law and implementing regulations: scope, lawful bases and consent, data subject rights, sensitive data categories, breach notification, records of processing, data protection officer duties, penalties | ksa | SDAIA (candidate, unsourced, to confirm from an official source at M3) | semi-stable | no |
+| Cross-border transfer regulation: conditions, permitted destinations or safeguards, approvals, and any expectation of in-country storage or processing | ksa | SDAIA (candidate, unsourced, to confirm from an official source at M3) | volatile | no |
+| Essential cybersecurity controls: the national controls baseline for government bodies and other designated entities, assessment and applicability to cloud workloads (feeds D-A8-04) | ksa | NCA (candidate, unsourced, to confirm from an official source at M3) | semi-stable | no |
+| Cloud cybersecurity controls | ksa | NCA (candidate, unsourced, to confirm from an official source at M3) | semi-stable | no |
+| Cloud computing regulatory framework and provider classification: registration or classification of providers and hosting conditions by data class, if they exist | ksa | Communications, Space and Technology Commission (candidate, unsourced, to confirm from an official source at M3) | volatile | no |
+| National data governance and classification policies: class names and handling duties, if a national scheme exists (supplies class names to D-F6-01 or leaves them to the client) | ksa | SDAIA (candidate, unsourced, to confirm from an official source at M3) | semi-stable | no |
+| Government cloud policy: which government data may use public cloud, in-country hosting conditions for government and regulated entities | ksa | Digital Government Authority (candidate, unsourced, to confirm from an official source at M3) | volatile | no |
+| Sovereign or partner-operated cloud offerings: status and what each keeps in the country, including the state investment fund, SITE and Microsoft memorandum of understanding (exploratory, non-binding, dated announcement) | ksa | PIF and other bodies | residency | yes |
+| Banking and finance overlay: cybersecurity framework, outsourcing, cloud, data location and customer data rules | ksa | Saudi Central Bank (candidate, unsourced, to confirm from an official source at M3) | semi-stable | no |
+| Health overlay: health data rules and health authority rules | ksa | health authorities (to find) | semi-stable | no |
+| Telecom overlay: telecom and communications rules affecting hosting, data and number use, including SMS sender names, consent and national-number traffic (an input to D-A3-06) | ksa | Communications, Space and Technology Commission (candidate, unsourced, to confirm from an official source at M3) | semi-stable | no |
 | Energy overlay | ksa | to find | semi-stable | no |
-| Education overlay | ksa | to find | semi-stable | no |
-| Government overlay | ksa | Digital Government Authority, NCA | volatile | no |
-| Other-regulated overlay | ksa | to find | semi-stable | no |
-| Nafath and Absher onboarding: eligibility, business use, relying-party process | ksa | to find | volatile | no |
+| Education overlay: student data and technology rules | ksa | to find | semi-stable | no |
+| Government overlay: rules for government entities beyond the core government items, including shared government platforms and hosting mandates | ksa | Digital Government Authority, NCA (both candidate, unsourced, to confirm from an official source at M3) | volatile | no |
+| Other-regulated overlay: sectors not covered by the six above (list of sectors to be established) | ksa | to find | semi-stable | no |
+| Nafath and Absher onboarding: eligibility, business use, relying-party process, audiences, assurance levels, protocol and attributes | ksa | to find | volatile | no |
+| Where the national sign-in scheme processes identity assertions and holds sign-in logs, and where a federating identity provider does | ksa | Nafath operator (to find) | residency | yes |
+| Absher sign-in for individuals, businesses and government: audiences, link to Nafath, operator, whether third parties can use it as relying parties | ksa | Absher and the National Information Center | volatile | no |
+| Digital-government standards for citizen-facing portals and apps, including the accessibility standard in force (an input to F4) | ksa | digital government body (to find) | semi-stable | no |
+| Government procurement and tender conditions that affect hosting, data location, vendor eligibility or sign-in (an input to S1) | ksa | procurement authority (to find) | volatile | no |
+| Remote and offshore access to in-country data by staff or vendors outside the KSA: any rule, approval or logging duty | ksa | to find (no source establishes that a rule exists) | volatile | no |
+| Records retention and archiving rules for government and regulated data, where separate from the items above | ksa | to find | semi-stable | no |
+| Electronic invoicing: phases, onboarding, submission and clearance rules for Finance, Supply Chain Management and Commerce solutions | ksa | Zakat, Tax and Customs Authority (named in Microsoft documentation in the register; to confirm from an official page) | volatile | no |
+| Regional or special-zone data regimes inside the KSA, if any | ksa | to find (existence not established) | semi-stable | no |
 
 ## Estimate and ownership
-- Build cost: 300k Sonnet tokens (assumption; measured in M2)
+- Build cost: 300k Sonnet tokens (assumption; measured in M2). The expanded item list (24 items against 16 in the first plan) and the per-item record may raise it; M2 and M3 measure it.
 - Owner model tier for drafting: Sonnet, drafting from official sources with owner or legal confirmation
-- Retires or trims old packs: none (no predecessor pack)
+- Re-check cadence: the volatility classes above are provisional. Items that state a status (offerings, sign-in onboarding, transfer rules, procurement rules, electronic invoicing) are volatile; instruments and standards are semi-stable; residency-class items use the residency re-check period (vocabulary volatility classes; ROADMAP 2.3).
+- Sector overlays: seven references built at M3 from the rows above, each loaded only when the engagement's sector needs it.
+- Retires or trims old packs: none (no predecessor pack; spec/disposition.md). KSA national sign-in content is new in this pack.
 
 ## Open questions
 | Question | Owner | Blocks |
 |---|---|---|
-| Official URLs for the issuers marked "to find" | research | Issuer table, every item |
-| Source for Nafath relying-party onboarding; only the Absher sign-in page is in the register | research | Nafath item |
-| Current status of the transfer regulation and implementing regulations | research | Transfer and PDPL items |
+| Official URLs for the issuers marked "to find"; names, official URLs and issuing authorities for every item marked "to find": no source in the repository names the Saudi personal data law, its enforcing authority, the cross-border rules, the cybersecurity controls authority, any cloud rules authority, the digital government body, the procurement platform or the sector regulators, and the candidate names in this spec are unsourced | research | Issuer table, every item |
+| Source for Nafath relying-party onboarding; only the Absher sign-in page is in the register. Is the Nafath operator's documentation reachable (it was unreachable by script at M1), and does it publish relying-party eligibility, onboarding, assurance levels, protocol and attributes | research (browser-rendered or manual read) | Nafath item, D-A2-05 |
+| Current status of the transfer regulation and implementing regulations: what do the cross-border transfer rules require for personal data, and do they expect in-country storage or processing | research | Transfer and personal data items, D-F7-01 |
 | Who confirms items with legal, and when | owner | The confirm label on every item |
-| Authorities and sources for health, energy and education | research | Those three overlays |
-| How large is the pack with all 16 items (planned about 1,500 words, a guide; legal content is not trimmed to fit); if larger, report to the owner, who may choose a residency-core extract | M2 draft | Pack size |
+| Authorities and sources for each sector overlay (banking and finance, health, telecom, energy, education, government, other-regulated) and the list of sectors in other-regulated | research | The seven overlays |
+| Does a KSA national data classification scheme exist, and does it supply class names | research | National data classification item, D-F6-01 class names |
+| Does a KSA rule on cloud service providers or on customers' use of cloud exist, and what hosting conditions does it set by data class | research | Cloud framework item, D-F7-01 and D-F7-05 |
+| Where does the national sign-in scheme process identity assertions and hold sign-in logs, and does any source publish it; if not, the facets stay `unknown` | research, owner | Nafath residency item, D-A2-05 residency line |
+| Can a third party use Absher as a relying-party sign-in, or only Nafath; what is the National Information Center's role | research | Absher item, D-A2-05 |
+| What is SITE, and has the memorandum of understanding led to a binding agreement or a delivered service | research | Sovereign offerings item, D-F7-05 |
+| Microsoft's September 2026 Middle East commitments and "Project Digital Shield" are unverified and define nothing per country: what is offered in the KSA, to whom, and what each keeps in the country | research (register, Azure and F7 steps) | Sovereign offerings item, D-F7-05 |
+| Is the Saudi Arabia East region live, with which services, and with what in-country backup or disaster-recovery option given it has no region pair | research (Azure region availability step) | Residency notes, D-F7-02, D-F7-05 |
+| No first-party Microsoft page read names a Saudi Arabia region for Dynamics 365, Power Platform or Dataverse: where is a KSA tenant's data held, and does Business Central data for a KSA tenant sit in the UAE geography | research (register residency records) | Residency notes, D-F7-02 |
+| Do any KSA rules cover remote or offshore access to in-country data, audit and sign-in logs, or backup copies | research | Remote access item, support-access, logged and backup-or-dr notes, S6 and D-F7-01 |
+| Do any regional, free-zone or special-zone data regimes exist in the KSA | research | Regional regime item |
+| Is Arabic the authoritative language of the instruments, and are English texts official translations | research | Every item (language field), H15 |
+| Does any KSA rule require Arabic content or interface | research | H13, D-P1-07 input |
+| Does the electronic invoicing item belong in the core pack, in an overlay, or with the Finance localisation facts in the register | owner | Electronic invoicing item, H14 |
+| What are the KSA telecom rules on SMS sender names, consent and national-number traffic, and does the telecom overlay hold them (A3 cites them and does not research them) | research | Telecom overlay, D-A3-06 |
+| How to date each item when a page shows no date: use the instrument date, the date in force, or only the read date | research, owner | Date field of every item, H12 |
+| How large is the pack with all 24 items and the per-item record (planned about 1,500 words, a guide; legal content is not trimmed to fit); if larger, report to the owner, who may choose a residency-core extract | M3 draft | Pack size and the two-country load figure |
