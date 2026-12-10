@@ -95,7 +95,7 @@ about 1,100 source words to leave room for the markers' expansion.
 | Reference | at most about 1,500 words | rendered file |
 | Service card | 150 to 250 words | rendered file |
 | Per-decision reference | at most about 450 words | rendered file |
-| One stage's load | the skill, at most two other skills and three references | per step |
+| One stage's load | the skill, at most two other skills, and three references (advisory, OD15) | per step |
 
 Over budget: move tables and question banks into references; never cut the rules or the residency fact list.
 

@@ -50,10 +50,10 @@ Non-goals: mirroring Microsoft documentation; project facts inside skills; skill
 ### 2.1 Loading tiers
 1. **Catalogue line** per skill: name plus description sentence (at most 40 words, about 60 tokens), always visible.
 2. **Skill body**, at most about 1,200 words.
-3. **References** (comparison tables, question banks), loaded only when a step names them. A stage skill loads at most two other
-   skills and three references.
+3. **References** (comparison tables, question banks), loaded only when a step names them. A stage skill is expected to load at most two other
+   skills and three references. The reference figure is advisory: lint warns above it, load tokens are measured and reported, and no content is cut to fit (owner decision OD15).
 4. **Cards**: a card is a fixed-shape reference of 150 to 250 words (for example an Azure service card), loaded only when a step
-   names it; it counts within the three references.
+   names it; it counts within the three (advisory) references.
 5. A shared **common file** (about 900 words) loads once per task and is not one of the three references.
 
 ### 2.2 A skill is a decision aid

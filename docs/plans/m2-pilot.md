@@ -1,9 +1,9 @@
-# M2 Pilot: F5, F7, P5, A3, the S3 flow and the KB bridge: work plan (v3, after two plan-gate rounds)
+# M2 Pilot: F5, F7, P5, A3, the S3 flow and the KB bridge: work plan (v4, after two plan-gate rounds and the owner's answers)
 
-Status: v3, after the light second plan-gate round (approve with changes; applied here). Branch `claude/m2-pilot` (library worktree `m2-plan`); the bridge work is in a separate KB worktree (T6).
+Status: v4. v3 was approved with changes at the light second plan-gate round; the owner then answered the seven plan decisions (OD15, 2026-12-10) and this version applies them. Not yet approved for the start of work: the owner's reply on K9 and approval of the real scenario are open (see the end). Branch `claude/m2-pilot` (library worktree `m2-plan`); the bridge work is in a separate KB worktree (T6).
 Sources: ROADMAP M2 and 4.1 to 4.3, `spec/budget.md` (sections 2b, 2c and the checkpoint rule), `spec/test-method.md`, `spec/kb-bridge.md`, `spec/s3-flow.md`, the five pilot
 specs in `spec/skills/` (owner-reviewed 2026-12-10, OD13), `docs/m1/open-questions.md`, `tracker.yml` (findings F-009, F-010, F-012, F-014 to F-016, F-018 to F-021; RK-01 to RK-04).
-Round 1 (fresh Opus, high effort, 2026-12-10) returned changes-requested with 1 blocker, 16 majors and 5 minors; this version applies them (changes listed at the end).
+Round 1 (fresh Opus, high effort, 2026-12-10) returned changes-requested with 1 blocker, 16 majors and 5 minors; v2 and v3 applied them and round 2. v4 applies OD15 (changes listed at the end).
 
 ## Goal
 
@@ -13,13 +13,11 @@ Exit (ROADMAP M2): every pilot skill beats its baseline, residency and cost verd
 proven end to end by a real dispatch, all four gates and the coherence review pass, tokens are inside budget. M2 does not close on a recorded blocker, a merge
 that is only "waiting", or a skill that failed the win rule, unless the owner explicitly amends the exit in the current conversation.
 
-Rule from the owner (OD14): no skill is weakened to meet a size or token budget. An over-budget skill is reported with the reason; the owner decides. T0 and T1 make
-the tooling consistent with this (see T0, "Over-budget skills").
+Rules from the owner (OD14, OD15): no skill is weakened to meet a size, word, token or reference budget. An over-budget skill is reported with the reason; the owner decides. The three-reference limit is advisory: lint warns above it, load tokens are measured and reported, and nothing is cut to fit. Lint L12, `spec/test-method.md` section 7 rule 4, ROADMAP 2.1, `spec/skill-format.md` and `spec/budget.md` already say so (v4). T0 and T1 finish the rest (see T0, "Over-budget skills").
 
 ## Scope
 
-In: the five skills, their references and the five service cards A3's three scenarios exercise (Service Bus, Event Grid, Event Hubs, Azure Communication Services, Azure Data
-Factory); the S3 skill (orchestrator protocol, step table, step sub-agent protocol), tested on the covered steps; scenarios, trigger tests, scoring tools; bridge changes K1 to K9 in the KB
+In: the five skills, their references and the seven service cards A3's spec lists (Service Bus, Event Grid, Event Hubs, Logic Apps, Functions, Data Factory, Communication Services; OD15 decision 6); the S3 skill (orchestrator protocol, step table, step sub-agent protocol), tested on the covered steps; scenarios, trigger tests, scoring tools; bridge changes K1 to K9 in the KB
 (owner approval for each merge); measurements M2.7. Out: the other 24 skills and C1, C2; sector overlays; M0a; retiring any old pack; any role change (M7).
 Evidence that must stay out of the public repository (transcripts, raw answers, grade sheets, seeds, KB test output) goes to `docs/evidence-local/m2/` (gitignored).
 
@@ -53,17 +51,14 @@ Write `docs/m2/entry-decisions.md` (about 100k Sonnet) and run a light gate D by
 - **S3 coverage at M2.** The orchestrator is the main thread, driven by the harness (the Read-only runner cannot spawn agents). Covered rows: 1a (D-S3-01, D-F5-01 only; the F1 and F4 decisions are unbuilt),
   1b, 6, 7, 12 and 13, 41,280 of 104,220 ceiling tokens (40%, not a fifth). Rows 1b, 6, 7 and 1a are **partial** (decisions of unbuilt skills are absent): their measured load is reported with A-14 estimates added
   for the missing sections and is not claimed to prove the 8,000 step cap (step 7 has 770 tokens of headroom). D-S3-02 (loop-back) is exercised by the S3 seeds as a decision scenario, not by the full run.
-- **F-019 card list.** One list in `matrix.yml` (repository root), cited by the specs. ROADMAP 2.1 limits a stage skill to two other skills and three references (cards count within the three) in one task, and `spec/budget.md` section 3 rests its load ceiling on it, so **L12 stays per skill**. T0 proposes an added per-decision rule (a decision names at most three cards, loaded when that decision is taken) and a runtime sentence in the skill ("read the cards of the decision you are taking; never more than three at once"); because it changes how a roadmap load rule is read, it is owner decision 7 and T0 waits for the answer. Lint (T1) enforces whichever the owner chooses. A3 builds the cards its scenarios exercise (five, or three if the owner keeps the strict rule); its body names only built cards; the remaining cards (and A5 and A7's) are built at
-  M5, which reopens A3 for a minor revision recorded as a dependency in the tracker.
-- **F-020 feeds.** Define Feeds as "informs, plus loop-back"; list and fix the order breaches that touch the five pilots; the two gaps (data-flow mapping, support-access facet) go to F7 inside D-F7-01
-  (owner decision 2 below). Other breaches are fixed at their milestone.
-- **Over-budget skills (OD14).** Lint L01 and L12 can fail a skill that is over a size limit. T1 adds a sidecar field `size_waiver: {rule, reason, owner_decision}` that downgrades that size error to a warning for that skill and
-  appears in the milestone report; `spec/test-method.md` section 7 rule 4 changes from "trimming loses the win" to "report to the owner". Both are test-method and tooling changes made at this gate.
-- **Shared acceptance rule placement (T0 waits for owner decision 4).** The rule text (about 80 words, OD13) lives once in the common file, which loads once per task including every S3 step sub-agent; F5 D-F5-02 owns the decision logic and
-  cites it; F7, P5 and S3 point to it. Owner decision 4 below.
+- **F-019 card list.** One list in `matrix.yml` (repository root), cited by the specs. OD15 decision 6: the three-reference limit in ROADMAP 2.1 is advisory. Lint L12 warns above three references (done at v4, with its test) and still fails a body that names more than two other skills or names a file the sidecar does not list; the two-skill limit has shaped no spec so far and stays an error, and if a first draft hits it the case is reported to the owner, not trimmed. There is **no per-decision cap**. A skill may tell the agent to read the cards of the decision it is taking; that is efficiency guidance, not a limit. Load tokens are measured and reported (T8). A3 builds **all seven cards** its spec lists, so there is no deferral to M5 and no reopening of A3; its body names only built cards. A5 and A7 card lists are checked at their milestones.
+- **F-020 feeds, and the new decision D-F7-06 (OD15 decision 2).** Define Feeds as "informs, plus loop-back"; list and fix the order breaches that touch the five pilots. D-F7-06 is a new decision, the data-flow map: every hop the data takes, with the country each system sits in; owned by F7; placed in S3 row 1b before D-F7-01. Support access stays the F7 facet plus D-F3-03 (no new decision). T0 makes these changes explicitly and light gate D reviews each: the catalogue (124 to 125 decisions, with owner and feeds), the F7 spec (decision row, rules, records), the S3 flow table (row 1b gains one decision), the lint order rule, the digest, and `spec/budget.md` section 3 run-ceiling arithmetic (row 1b 4,170 to 4,590 tokens; decisions in the run 106 to 107; total 104,220 to 104,640; ceiling 108,220 to 108,640; covered rows 41,280 to 41,700; records handed out 106 to 107, 300 more). Other breaches are fixed at their milestone.
+- **Over-budget skills (OD14, OD15 decision 5).** The sidecar field `size_waiver: {rule, reason, owner_decision}` is added by T1 to the schema and lint L01 (per skill, set only by an owner decision, downgrades that size error to a warning for that skill and is listed in the milestone report). `spec/test-method.md` section 7 rule 4 already says "report to the owner" (changed at v4).
+- **Shared acceptance rule placement (OD15 decision 4, answered).** The rule text (about 80 words, OD13) lives once in the common file, which loads once per task including every S3 step sub-agent; F5 D-F5-02 owns the decision logic and cites it; F7, P5 and S3 point to it. T0 drafts the text and updates the OD13 note (done in the tracker at v4).
 - **Scenario shape.** File layout, the fixed answer line, `must_state` and `disqualifiers` for the acceptance rule.
-- **Role-map row for the dispatch** (T7) and the K9 long-path decision, written up here for the owner.
-Done when: the file exists, catalogue count and lint are unchanged or changed by an explicit, reviewed edit, and the light gate D passes.
+- **Role-map row for the dispatch** (T7).
+- **K9 long paths (waits for the owner's reply).** K9 sets the line-ending attribute and needs a Windows long-path decision for the library folder (the spike measured a longest absolute path of 134 characters in a worktree against a 260 limit, and `git add` silently tracked nothing for a path over 260 when `core.longpaths` was false). T0 writes it up with a recommendation: keep library paths short (slug and decision-file names are at most 42 characters) and do not change machine settings, with a lint check on path length, and asks the owner in plain English. T0 waits only for this reply.
+Done when: the file exists, the catalogue count moves from 124 to 125 and lint moves only by the explicit, reviewed edits above, and the light gate D passes.
 
 ### T1 Tooling `tools-v0.3.0` (TDD, alongside T2 and T3)
 New `tools/library/scenarios.py` and CLI commands, with tests:
@@ -71,7 +66,7 @@ New `tools/library/scenarios.py` and CLI commands, with tests:
 `scenario-collect` (store an answer under a run ID; flag an answer that lacks the fixed answer line's fields: recommended option, rejected options, per-country residency values, facts used, open questions; mark a repeat; cap repeats at two per run slot; report repeats per condition);
 `scenario-grade-sheet` (shuffle per pass with a recorded seed; strip condition, skill names, decision IDs, template headings and marker-style citations);
 `scenario-score` (run scores, scenario means, M = max(10, 2 SE), win rules 1 to 3, not-worth-keeping checks 1 to 4, calibration; grader variance **pooled across skills** because most scenarios are Opus-tier);
-`trigger-sheet` and `trigger-score`. Also: the per-decision loading rule in lint L12, the `size_waiver` field, the F-021 minors, the F-010 test with a session-only plugin directory (fallback if it fails: render plugin-root paths
+`trigger-sheet` and `trigger-score`. Also: the `size_waiver` field (schema, L01 downgrade, report line), the L12 advisory change tests (code already changed at v4), the F-021 minors, the F-010 test with a session-only plugin directory (fallback if it fails: render plugin-root paths
 into the skill text), and a lint false-positive log. **Load-token calibration:** a controlled run set (an agent reads file X and replies "OK", against one that reads nothing, for three file sizes and one table-heavy file);
 the measured tokens per word replaces 1.5 only through a recorded test-method change at a gate; the run records the files read from the runner's tool-call record where the main thread can see it, and from the agent's own report only where it cannot; a mismatch with the assembled list flags the run.
 Done when: tests green, lint and specs unchanged, every command runs on a dry scenario with a stub answer.
@@ -82,16 +77,16 @@ A3 seed 1 (Sonnet; the F-AZ-352 trap and the OD13 rule), seed 2 (Sonnet) and see
 by two conditions (36, 36 and 12), an average of 6 answers per scenario and 16.8 per skill; the 15-per-skill basis of OD11 is exceeded by 12%, which the budget below counts. Each set is checked against `spec/test-method.md` section 1 (KSA in scope; a case where the countries need different answers; a case where the right answer is to stop or ask) for the skills in
 `residency_check_required` (P5, A3, S3), and for F7, which owns the residency decisions; where a set lacks one, the writer adds the condition to one scenario, keeping the decision under test; that is a scenario-level change to a seed the owner reviewed, and it is shown to the owner at CP1. Each scenario has `expected`, `must_state`,
 `disqualifiers`, `grader_notes`, a discriminating condition, and the list of claims the grader treats as unsourced. Plus fixtures, plus full TT-03 and TT-04 files (the only typical tasks whose skills exist at M2; the other seven are
-"not measurable yet"). Scenarios are synthetic unless the owner supplies a task to anonymise (owner decision 3). Trigger prompts: 100 (10 positive and 10 negative per skill; at least 30 of the 50 negatives are near misses owned by a neighbouring skill
+"not measurable yet"). Scenarios are synthetic, plus one anonymised real task chosen by Claude from a project folder the owner named (OD15 decision 3): SC-A3-04, an A3 integration-style case on the missing-fact condition, written locally and shown to the owner for approval before anything is tracked (see the end). It is a 15th scenario and is **not in the budget table**: running it costs about 274k Sonnet (6 answers) and the owner chooses at CP1 whether it runs in addition or in place of a synthetic A3 seed. Trigger prompts: 100 (10 positive and 10 negative per skill; at least 30 of the 50 negatives are near misses owned by a neighbouring skill
 of the 31-entry catalogue, built from the descriptions in the specs). A separate agent reads the finished scenarios for leakage and for any set that gives away its answer. Done when: every scenario has all fields, fixtures validate, a dry `scenario-prep` works for each.
 
 ### T3 Research per skill (stage 2), F5 and P5 first; F7, A3 and S3 wait for CP1
-Per skill, from its "Facts to research" table: fetch, excerpt, support check by a separate reviewer, merge. Pilot skills research their own price facts (A3 tier prices and limits; P5 credit and licensing facts; F7 region and data-movement facts).
+Per skill, from its "Facts to research" table: fetch, excerpt, support check by a separate reviewer, merge. Pilot skills research their own price facts (A3 tier prices and limits for the seven cards; P5 credit and licensing facts; F7 region and data-movement facts).
 Residency records carry every facet value the page gives and `unknown` where it gives none; a KSA value is recorded only when a page gives one. The 66 unverified facts are triaged: any that a pilot decision cites is re-checked or the decision shows it as unverified; the rest stay carried.
 Done when: batches merged, lint clean, no pilot rule cites an unverified fact without saying so.
 
 ### T4 Draft and fact check (stages 3 and 4), F5 and P5 first; the others wait for CP1
-Sonnet drafts F5, A3 with its five cards and the S3 skeleton; Opus drafts the decision rules of F7, P5 and S3 (A-4). The drafter reads the spec **with the "Scenario seeds" section removed**, the register extract and the format spec, never the scenarios.
+Sonnet drafts F5, A3 with its seven cards and the S3 skeleton; Opus drafts the decision rules of F7, P5 and S3 (A-4). The drafter reads the spec **with the "Scenario seeds" section removed**, the register extract and the format spec, never the scenarios.
 A different agent fact-checks (Haiku: excerpt presence and links; Sonnet: support). Each skill passes lint (with a `size_waiver` only by an owner decision) and renders. Size and load are measured and reported, not trimmed (OD14). Done when: each skill lints clean and its fact check is recorded.
 
 ### T5 Scenario tests (stage 5), CP1, then the rest of the pilots; stage 6 batch review
@@ -135,6 +130,7 @@ the owner accepted in OD11 (Sonnet 5,932k, Opus 2,259k) put all skill work on So
 | Item | Sonnet | Opus | Haiku |
 |---|---|---|---|
 | Draft and research, 5 skills at 300k (A-1) | 1,500k | | |
+| A3's two extra cards beyond the five costed in 300k (Logic Apps, Functions): research, card drafting, about 35k each (assumption) | 70k | | 10k |
 | Sonnet-tier scenarios: 36 answers, runs 961k, grading 504k, Opus sample 9 answers | 1,465k | 126k | |
 | Haiku-tier scenarios: 12 answers, runs on Haiku 260k, Sonnet grading 168k, Opus sample 3 answers; copying 60k on Sonnet | 228k | 42k | 260k |
 | Opus-tier scenarios: 36 answers, runs on Opus 781k, Opus grading 504k; main-thread copying 180k on Sonnet | 180k | 1,285k | |
@@ -142,38 +138,42 @@ the owner accepted in OD11 (Sonnet 5,932k, Opus 2,259k) put all skill work on So
 | S3 full-run test: 3 runs with and 3 without, 6 sub-agents per run with overhead (assumption), 6 answers graded by Opus (84k), copying 30k on Sonnet | 30k | 504k | |
 | Trigger tests: 100 prompts in batches of 10, all on Sonnet (a stated deviation from test-method section 5: F7 is Opus-tier; assumption) | 150k | | |
 | T0 entry decisions and light gate D | 100k | 100k | |
+| T0 D-F7-06 changes (catalogue, F7 spec, S3 flow, lint order, digest, budget arithmetic; assumption) | 30k | | |
 | T1 tooling (basis: M1 T1 100k, T5 80k; about 9 modules, assumption) | 350k | | |
 | T2 scenarios, fixtures, trigger prompts, leakage read (14 scenarios at about 12k, fixtures, assumption) | 260k | | 50k |
 | T4 fact checks (Haiku mechanical) | | | 100k |
 | T6 bridge code and KB tests (8 changes at about 85k, KB code unmeasured, assumption); Opus code review | 700k | 250k | |
 | T7 and T8 dispatch, re-check of 20 facts, calibration runs | 250k | | 150k |
-| Opus drafting of decision rules F7, P5, S3 (A-4) | | 180k | |
+| Opus drafting of decision rules F7 (including D-F7-06), P5, S3 (A-4) | | 195k | |
 | Revision and re-test reserve | 200k | 250k | |
 | Reviews: plan gate (round 1 172k, round 2 about 21k, measured), stage 6 batch review 220k, gate I 250k, gate R 220k, coherence 220k | | 1,103k | |
-| **Sum** | **5,687k** | **4,082k** | **560k** |
-| **Plan budget (set)** | **5,700k** | **4,100k** | **600k** |
-| Stop at 125% | 7,125k | 5,125k | 750k |
+| **Sum** | **5,787k** | **4,097k** | **570k** |
+| **Plan budget (set)** | **5,800k** | **4,100k** | **600k** |
+| Stop at 125% | 7,250k | 5,125k | 750k |
 
-The 25% Opus sample rounds up per skill (13 answers, not 12), a 14k difference absorbed in the setting. Against OD11's M2 figure: Sonnet 232k lower, Opus 1,841k higher (about 81%), Haiku 450k higher; Sonnet and Opus together 9,800k against 8,191k (+20%). The main thread is Sonnet; its copying (about 5k per answer) is costed in the Sonnet column. The Opus rise is the 36 Opus-tier answers (the seeds set the tiers) and the S3 flow test; it is not discretionary under OD14. Levers the owner may use at CP1:
+The 25% Opus sample rounds up per skill (13 answers, not 12), a 14k difference absorbed in the setting. **The Sonnet figure changed from v3.** The owner approved 5,700k subject to decision 6 (OD15). Decision 6 (seven cards) adds 70k Sonnet and 10k Haiku, and D-F7-06 adds 30k Sonnet and 15k Opus, so Sonnet is set at 5,800k (sum 5,787k); Opus and Haiku keep the approved 4,100k and 600k (sums 4,097k and 570k). Against OD11's M2 figure: Sonnet 132k lower, Opus 1,841k higher (about 81%), Haiku 450k higher; Sonnet and Opus together 9,900k against 8,191k (+21%). The real scenario SC-A3-04 (about 274k Sonnet) is outside these sums. The main thread is Sonnet; its copying (about 5k per answer) is costed in the Sonnet column. The Opus rise is the 36 Opus-tier answers (the seeds set the tiers) and the S3 flow test; it is not discretionary under OD14. Levers the owner may use at CP1:
 fewer Opus-tier scenarios, or the API runner. M3 to M6 rows in `spec/budget.md` are re-baselined at CP1 and again at the M2 report, with consuming tiers costed from each skill's seeds.
 
 **Ledger rule.** After every agent batch the main thread adds the reported totals to `tracker.yml` `token_actual` for M2 and compares each tier with its stop line; the owner is told in the next message at 100% of a tier's budget; work stops and re-plans at 125%. Sub-agent totals are lower bounds; the main thread's own tokens are estimated and stated in the report. `token_budget` for M2 is set in the tracker at approval.
 
-## Decisions for the owner at plan approval
+## Decisions for the owner: answers (OD15, 2026-12-10) and what is still open
 
-1. **M2 budget:** Sonnet 5,700k, Opus 4,100k, Haiku 600k (above), instead of 5,932k and 2,259k. This also accepts 16.8 answers per skill (84 over five skills) instead of the 15 of OD11, and the Opus-tier share set by the seeds.
-2. **Gap owner (F-020):** F7 takes data-flow mapping and the support-access facet inside D-F7-01; one decision statement and the F7 spec change; the count stays at 124.
-3. **A real task:** do you want to supply one anonymised real task for the scenario set (decision 5)? If not, all scenarios are synthetic.
-4. **Shared acceptance rule placement:** OD13 said "written once in F5 D-F5-02". At run time a stand-alone F7, P5 or S3 task would not load F5, so the text is proposed in the common file (once per task), with F5 D-F5-02 owning and citing it. Confirm or keep it in F5.
-5. **Over-budget skills (OD14):** a `size_waiver` in the sidecar, set only by an owner decision, downgrades the size lint to a warning for that skill; the test-method not-worth-keeping rule 4 changes to "report to the owner".
-6. **Dispatch (T7):** if the real dispatch needs a pinned folder in the scheduled checkout you will be asked then; nothing is assumed now. Also for you: whether to extend the KB integrity check over its own tooling folder (kb-bridge section 8), and the K9 long-path decision (written up in T0).
-7. **Load rule (F-019, T0):** keep ROADMAP 2.1's three-reference limit per skill and task (recommended), adding a per-decision cap of three cards; or reading it per decision, which needs a ROADMAP 2.1 and `spec/budget.md` section 3 edit. T0 waits for this answer. T0 also waits for decision 4.
+1. **M2 budget: approved.** Sonnet 5,700k, Opus 4,100k, Haiku 600k, stop at 125%, with the Sonnet figure revised only where decision 6 changes it: it is now **5,800k** (decision 6 and D-F7-06; arithmetic in the budget section).
+2. **Data flow: answered.** New decision D-F7-06, owned by F7, in S3 row 1b before D-F7-01; 124 to 125 decisions; support access stays the F7 facet plus D-F3-03. T0 makes the explicit changes (T0, F-020).
+3. **Real task: Claude chooses.** Chosen and written locally as SC-A3-04; waits for the owner's approval of the anonymised text (below).
+4. **Shared acceptance rule: common file once**, F5 D-F5-02 owns and cites it (T0).
+5. **Over-size skills: yes to both**, `size_waiver` (T1) and test-method rule 4 (done).
+6. **Card limit: advisory.** L12 warns; no per-decision cap; A3 builds all seven cards; load measured and reported (done in lint and documents; budget re-costed).
+7. **KB integrity check over its own tooling folder:** left as is for M2, revisited at M7. **K9 long paths:** still open; T0 writes it up with a recommendation and the owner is asked in plain English. T0 waits only for this reply.
+8. **Dispatch (T7):** if the real dispatch needs a pinned folder in the scheduled checkout you will be asked then; nothing is assumed now.
+
+Open for the owner: the K9 reply; approval of the anonymised SC-A3-04 text; whether SC-A3-04 runs in addition (about 274k Sonnet) or in place of a synthetic A3 seed (CP1).
 
 ## Exit checklist
 
 - [ ] Gate D (light), P, I, R and coherence passed; findings closed or carried with an owner.
 - [ ] Each pilot skill: lint clean, facts verified or labelled, trigger proxy test, win rule, verdict in `tests/results/m2/summary.md`; every pilot skill beats its baseline (a failed skill is handled by test-method section 7 and the owner, not skipped).
-- [ ] TT-03 (partial) and TT-04 load tokens reported against 11.5k and 8k; S3 per-step and total load against 8,000 and 108,220 with partial rows marked.
+- [ ] TT-03 (partial) and TT-04 load tokens reported against 11.5k and 8k; S3 per-step and total load against 8,000 and 108,640 (after D-F7-06) with partial rows marked.
 - [ ] M, cost per skill, runner repeat rate, re-check accuracy and cost, and lint false positives measured and written into `spec/budget.md` and `spec/test-method.md`.
 - [ ] Bridge K1 to K9 built with tests and merged with the owner's approval; one real dispatch passed.
 - [ ] Tracker: five skills by stage with evidence; gates; token actuals against budget; F-009, F-010, F-012, F-015, F-016, F-018 to F-021 closed or carried; RK-01 to RK-04 updated.
@@ -189,4 +189,8 @@ Blocker 1: budget by consuming tier (above). 2: scenario sets mapped to test-met
 
 ## Changes from v2 (round 2)
 
-L12 stays per skill with an added per-decision cap, as owner decision 7 (T0 waits). Gate I moved to T6b before T7; merge without squashing. Budget: S3 full-run grading and its seed named, per-skill sample rounding, copying moved to the main thread's tier (Sonnet), trigger proxy deviation stated, plan-gate cost set to the measured figure; set at Sonnet 5,700k, Opus 4,100k, Haiku 600k. Real-harness trigger test recorded as F-022 (M8). F5 seed 3 reason, change-log and scenario-level change notes, tool-call record for files read, Haiku-tier runner check, decision 1 wording.
+(Superseded by v4: L12 is advisory, no per-decision cap.) Gate I moved to T6b before T7; merge without squashing. Budget: S3 full-run grading and its seed named, per-skill sample rounding, copying moved to the main thread's tier (Sonnet), trigger proxy deviation stated, plan-gate cost set to the measured figure; set at Sonnet 5,700k, Opus 4,100k, Haiku 600k. Real-harness trigger test recorded as F-022 (M8). F5 seed 3 reason, change-log and scenario-level change notes, tool-call record for files read, Haiku-tier runner check, decision 1 wording.
+
+## Changes from v3 (OD15, the owner's answers)
+
+Budget: Sonnet set at 5,800k (seven A3 cards, D-F7-06), Opus and Haiku unchanged. New decision D-F7-06 and its T0 edits (catalogue 124 to 125, F7 spec, S3 flow, lint order, digest, budget arithmetic). The three-reference limit is advisory: L12 warns, no per-decision cap, owner decision 7 of v3 removed, A3 builds all seven cards, no M5 reopening. Shared acceptance rule in the common file once. `size_waiver` and test-method rule 4. Real scenario SC-A3-04 (local, awaiting approval, outside the budget table). K9 long-path write-up in T0, T0 waits only for the owner's reply on it. Trigger-proxy note in test-method section 5 (F-022).

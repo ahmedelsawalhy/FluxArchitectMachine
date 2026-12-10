@@ -1,12 +1,13 @@
-"""L12 Reference limit: at most three references (a card counts as one) and two other skills named per skill; every file
-the body names is listed in the sidecar, except the skill's own per-decision references (`references/<slug>/<decision-id>.md`
-for an owned decision), which are not counted among the three."""
+"""L12 Reference limit: more than three references (a card counts as one) is an advisory warning, because load is measured and
+reported and a skill is not cut to fit (owner decision OD15); more than two other skills named per skill, and a file the body
+names that the sidecar does not list, are errors. The skill's own per-decision references (`references/<slug>/<decision-id>.md`
+for an owned decision) are not counted among the three."""
 from __future__ import annotations
 
 import re
 
 from . import Result
-from ..findings import Finding, ERROR
+from ..findings import Finding, ERROR, WARN
 from .util import as_list
 
 ID = "L12"
@@ -26,8 +27,9 @@ def check(ctx) -> Result:
         res.checked += 1
         listed = [r for r in as_list(sk.meta.get("references")) if isinstance(r, str)]   # a malformed field is L03's finding
         if len(listed) > limits["max_references"]:
-            res.findings.append(Finding(ID, f"{sk.rel}/skill.meta.yml", 1, ERROR,
-                                        f"{len(listed)} references listed, the limit is {limits['max_references']}"))
+            res.findings.append(Finding(ID, f"{sk.rel}/skill.meta.yml", 1, WARN,
+                                        f"{len(listed)} references listed, above the advisory limit of {limits['max_references']}; "
+                                        "report the measured load, do not cut content"))
         # A per-decision reference of this skill is not one of the three references (spec/skill-format.md section 5): the sidecar
         # cannot list it, and L17 requires the body to name it.
         owned = {d for d in as_list(sk.meta.get("decisions_owned")) if isinstance(d, str)}

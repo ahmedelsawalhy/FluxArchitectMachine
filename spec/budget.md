@@ -178,7 +178,7 @@ A 40-word description is about 60 tokens (A-7), so the line budget is about 60 t
 | M5 | 25 | 1,500 tokens |
 | M6 | 31 | 1,860 tokens |
 
-Worked ceiling for a typical task at M6, with the loading rule (a stage skill loads at most two other skills and three references; context packs are neither):
+Worked ceiling for a typical task at M6, with the loading rule (a stage skill is expected to load at most two other skills and, as an advisory figure, three references; context packs are neither):
 
 | Composition | Tokens |
 |---|---|
@@ -191,7 +191,7 @@ Worked ceiling for a typical task at M6, with the loading rule (a stage skill lo
 | Rule maximum: three skill bodies and three references | 15,360 |
 | Two-country task, maximum sizes: catalogue, common file, two skill bodies, two core packs (4,500) | 11,310 (within the 11,500 two-country budget, A-15) |
 
-The rule maximum is above the 8k target. The structural limits do not guarantee 8k; the measured scenario tasks do (`tests/scenarios/typical-tasks.md`,
+The rule maximum is above the 8k target. The reference and card limits are advisory (owner decision OD15): lint warns above them, the load of every measured task is reported against the targets, and no skill content is cut to meet a target; a miss goes to the owner. The structural limits do not guarantee 8k; the measured scenario tasks do (`tests/scenarios/typical-tasks.md`,
 `spec/test-method.md`). Context packs count as load but not against the skill and reference limits. TT-03 and TT-05 are two-country tasks: they are held to
 11,500 (A-15), not 8k. M3 (when C1 and C2 are built) measures real pack sizes; if M2 or M3 measures a fail, the option is a residency-core extract per pack,
 not a quietly higher budget. Load tokens per scenario task are recorded at every milestone and compared with 8k or 11.5k in the milestone report.

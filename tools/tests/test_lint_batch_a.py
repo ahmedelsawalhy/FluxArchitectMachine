@@ -196,7 +196,9 @@ class L12(Both, SkeletonCase):
 
     def test_four_references_listed(self):
         self.edit_meta(lambda s: s.replace("  - azure-services/logic-apps.md\n", "  - azure-services/logic-apps.md\n  - azure-services/event-grid.md\n"))
-        self.assertTrue(any("4 references" in m for m in messages(self.lint("L12"), "L12")))
+        rep = self.lint("L12")
+        self.assertTrue(any("4 references" in m for m in messages(rep, "L12", "warn")))
+        self.assertEqual(messages(rep, "L12", "error"), [])
 
     def test_body_names_a_file_the_sidecar_does_not_list(self):
         self.edit_skill(lambda s: s + "\nAlso read `azure-services/event-grid.md` when events are in scope.\n")

@@ -115,7 +115,7 @@ estimate; M2 fixes M, which then holds until M8 unless a coherence review change
 Per skill: 10 positive prompts and 10 negative ones, at least six of them near misses owned by a neighbouring skill in the
 decision catalogue. Each runs once on the consuming tier with the full catalogue visible. Pass: at least 9 positives and
 at most 1 negative load the skill (*assumption*). A fail allows one description revision; a second fail goes to the batch
-review. Layout of `tests/triggers/<skill id>.yml`: `positive:` and `negative:` lists whose items are a prompt string or `{prompt, near_miss_of: <skill id>}`.
+review. At M2 the trigger test runs as a batched proxy (an agent on the consuming tier sees the 31-entry catalogue and 10 prompts per call and names the skill it would load, or none): it tests how selectable a description is, not real harness loading; the real-harness test is deferred to plugin packaging (M8, finding F-022). Layout of `tests/triggers/<skill id>.yml`: `positive:` and `negative:` lists whose items are a prompt string or `{prompt, near_miss_of: <skill id>}`.
 
 ## 6. Token measures
 
@@ -167,7 +167,7 @@ After one revision (the reviser sees dimension scores and grader comments, not t
 2. *without* scores 90 or more on every scenario: the model decides well unaided and any gain is within grader noise;
 3. the win disappears when dimension 5 is excluded: the gain comes from citing supplied facts, which the register gives
    without the skill;
-4. its load tokens push a typical task or an S3 step over budget, and trimming loses the win.
+4. its load tokens push a typical task or an S3 step over budget: this is reported to the owner, who decides; it is never a reason to trim content or to withhold the skill by itself (OD14).
 
 Then the skill is not released. Its `scenario_test` stage becomes `deferred` in `tracker.yml` with the evidence, and the
 owner chooses: merge its decisions into another skill; demote its content to a reference another skill loads; or mark its
