@@ -10,4 +10,8 @@ Budget: about 7,000,000 tokens (OD17), raised by the owner to about 13,000,000 (
 | 2 regenerate | Regenerate X1, A9, F2, A8, S5, F1 (6 Sonnet agents) | 2,001k | 0 | 5,891k | 84% |
 | 3 regenerate | Regenerate P1, P2, P3, P4, P6, F3 (6 Sonnet agents) | 1,417k | 0 | 7,308k | 104% |
 
-Notice to the owner given at 100% (batch 3). Work paused before comparing and applying batches 2 and 3 and before regenerating batch 4. Projection to finish: batch 4 regeneration (7 specs) about 1.7M; three comparisons about 0.9M; three apply runs about 3M; total about 12.9M (184%). The 125% stop line is 8,750,000.
+| OD18 edit | A5 and F6 preview-risk acceptance (1 agent) | 129k | 0 | 7,437k | 57% of 13M |
+| 3 compare and apply | Opus comparison of P1, P2, P3, P4, P6, F3 (335k); apply to six tracked specs (1,053k) | 1,053k | 335k | 8,825k | 68% |
+| 2 compare and apply | Opus comparison of X1, A9, F2, A8, S5, F1 (365k); apply to six tracked specs (1,044k) | 1,044k | 365k | 10,234k | 79% |
+| 4 regenerate | Regenerate F4, S1, S2, S4, S6, A4, A7 (7 Sonnet agents) | 2,172k | 0 | 12,406k | 95% |
+The percentage column is against 7M up to and including batch 3 and against 13M (OD18) after it. Notice to the owner given at 100% of 7M (batch 3). Work paused before comparing and applying batches 2 and 3 and before regenerating batch 4. Projection to finish: batch 4 regeneration (7 specs) about 1.7M; three comparisons about 0.9M; three apply runs about 3M; total about 12.9M (184%). The 125% stop line is 8,750,000.

@@ -105,7 +105,7 @@ milestones:
       I: {status: not-started, verdict: null, date: null}
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
-    token_actual: {haiku: 0, sonnet: 8711000, opus: 768000, basis: "plan gate rounds 1 and 2 (Opus 193k) plus the owner-requested spec regeneration check (OD16): six Sonnet drafters 1,705k and one Opus comparison 273k; plus OD17 regeneration batches (docs/m2/spec-regeneration-ledger.md): 7,308k so far (batches 0 and 1, and the batch 2 and 3 regenerations; compare and apply of batches 2 and 3 and batch 4 paused for the owner); sub-agent totals, lower bound, may include cached reads; main thread excluded"}
+    token_actual: {haiku: 0, sonnet: 13109000, opus: 1468000, basis: "plan gate rounds 1 and 2 (Opus 193k) plus the owner-requested spec regeneration check (OD16): six Sonnet drafters 1,705k and one Opus comparison 273k; plus OD17 regeneration batches (docs/m2/spec-regeneration-ledger.md): 12,406k so far of 13M approved (OD18): batches 0 to 3 applied, batch 4 regenerated, batch 4 compare and apply to follow; sub-agent totals, lower bound, may include cached reads; main thread excluded"}
     token_budget: {haiku: 600000, sonnet: 6100000, opus: 4150000}
     open_findings: []
     note: "Includes M2.5a (KB-side bridge code, owner approval per change), M2.6 (bridge end to end), M2.7 (measure re-check cost and accuracy); measured figures replace the planning figures."
