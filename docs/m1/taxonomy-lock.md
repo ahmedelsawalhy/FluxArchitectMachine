@@ -29,13 +29,13 @@ the design review is split, F4 owning the method (D-F4-03) and S3 the readiness 
   The gap is a connector or AI feature chosen later in step 6 or 7 that the 1d policy does not allow. Decision: keep both at step 1d as the baseline (deny by default; AI and cross-border features off unless an enabling decision exists) and add a loop-back case in `spec/s3-flow.md`:
   a step that selects a connector or AI feature outside the policy re-opens D-P6-02 or D-P6-03 with the addition and re-runs the records that cite it from the step that selected the addition. An addition that moves data across a border is a residency exception: F7 takes D-F7-03 and the owner signs off. Closed.
   The catalogue input for D-P6-03 is read as "AI features named in the requirements record", which is known at entry.
-- **F-006 (two-country pack size).** `spec/budget.md` A-15 already shows 11,310 at maximum sizes against 11,500, with each core pack at most 1,500 words (A-11). Decision: keep the 1,500-word cap in the C1 and C2 specs;
+- **F-006 (two-country pack size).** `spec/budget.md` A-15 already shows 11,310 at maximum sizes against 11,500, with each core pack planned at about 1,500 words (A-11). Decision: keep 1,500 words as the planning guide in the C1 and C2 specs; since OD14 and OD15 (2026-12-10) it is not a cap, legal content is never trimmed to fit, and the measured size is reported to the owner;
   a residency-core extract per pack remains the fallback only if M3 measures a fail. Closed here, measured at M3.
 - **F-008 (source or rendered words).** Decision: the 1,200-word budget counts the **rendered** body, because the rendered body is what the agent loads. L01 already measures it; authors aim at about 1,100 source words
   to leave room for the markers' expansion. Closed; `spec/skill-format.md` says "rendered body" and now states the 1,100-word aim.
 - **F-011 (inventory path, `depends_on`, trigger layout).** Inventory path: `inventory/names.yml` (L08 reads it; M1.1 fills it). `depends_on` in sidecars stays optional; each M1.4 spec lists the skills whose records its decisions read
   (derived from the catalogue's key inputs, no extra research); L16 checks the decision IDs a skill's sidecar names in `depends_on` at M2, not the specs. Trigger tests: the layout in `spec/test-method.md` section 5. Closed.
-- **Sector overlays.** Specified in the C1 and C2 specs (M1.4) as a named list of sectors with issuer, loaded only when the engagement's sector needs one; built at M3. Core rules stay in the pack (at most 1,500 words).
+- **Sector overlays.** Specified in the C1 and C2 specs (M1.4) as a named list of sectors with issuer, loaded only when the engagement's sector needs one; built at M3. Core rules stay in the pack (planned at about 1,500 words, a guide; legal content is not trimmed to fit).
 - **Skill ID list in code.** `tools/library/catalogue.py` holds the skill ID pattern by hand; the tooling now reads it from `spec/vocabulary.yml` (`skill_id.pattern`).
 
 ## 4. Questions for the owner

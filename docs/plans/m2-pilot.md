@@ -57,7 +57,7 @@ Write `docs/m2/entry-decisions.md` (about 100k Sonnet) and run a light gate D by
 - **Shared acceptance rule placement (OD15 decision 4, answered).** The rule text (about 80 words, OD13) lives once in the common file, which loads once per task including every S3 step sub-agent; F5 D-F5-02 owns the decision logic and cites it; F7, P5 and S3 point to it. T0 drafts the text and updates the OD13 note (done in the tracker at v4).
 - **Scenario shape.** File layout, the fixed answer line, `must_state` and `disqualifiers` for the acceptance rule.
 - **Role-map row for the dispatch** (T7).
-- **K9 long paths (waits for the owner's reply).** K9 sets the line-ending attribute and needs a Windows long-path decision for the library folder (the spike measured a longest absolute path of 134 characters in a worktree against a 260 limit, and `git add` silently tracked nothing for a path over 260 when `core.longpaths` was false). T0 writes it up with a recommendation: keep library paths short (slug and decision-file names are at most 42 characters) and do not change machine settings, with a lint check on path length, and asks the owner in plain English. T0 waits only for this reply.
+- **K9 long paths (owner agreed 2026-12-10, OD16).** K9 sets the line-ending attribute and needs a Windows long-path decision for the library folder (the spike measured a longest absolute path of 134 characters in a worktree against a 260 limit, and `git add` silently tracked nothing for a path over 260 when `core.longpaths` was false). T0 writes it up with a recommendation: keep library paths short (slug and decision-file names are at most 42 characters) and do not change machine settings, with a lint check on path length, and the owner has agreed. T0 waits for nothing further.
 Done when: the file exists, the catalogue count moves from 124 to 125 and lint moves only by the explicit, reviewed edits above, and the light gate D passes.
 
 ### T1 Tooling `tools-v0.3.0` (TDD, alongside T2 and T3)
@@ -77,7 +77,7 @@ A3 seed 1 (Sonnet; the F-AZ-352 trap and the OD13 rule), seed 2 (Sonnet) and see
 by two conditions (36, 36 and 12), an average of 6 answers per scenario and 16.8 per skill; the 15-per-skill basis of OD11 is exceeded by 12%, which the budget below counts. Each set is checked against `spec/test-method.md` section 1 (KSA in scope; a case where the countries need different answers; a case where the right answer is to stop or ask) for the skills in
 `residency_check_required` (P5, A3, S3), and for F7, which owns the residency decisions; where a set lacks one, the writer adds the condition to one scenario, keeping the decision under test; that is a scenario-level change to a seed the owner reviewed, and it is shown to the owner at CP1. Each scenario has `expected`, `must_state`,
 `disqualifiers`, `grader_notes`, a discriminating condition, and the list of claims the grader treats as unsourced. Plus fixtures, plus full TT-03 and TT-04 files (the only typical tasks whose skills exist at M2; the other seven are
-"not measurable yet"). Scenarios are synthetic, plus one anonymised real task chosen by Claude from a project folder the owner named (OD15 decision 3): SC-A3-04, an A3 integration-style case on the missing-fact condition, written locally and shown to the owner for approval before anything is tracked (see the end). It is a 15th scenario and is **not in the budget table**: running it costs about 274k Sonnet (6 answers) and the owner chooses at CP1 whether it runs in addition or in place of a synthetic A3 seed. Trigger prompts: 100 (10 positive and 10 negative per skill; at least 30 of the 50 negatives are near misses owned by a neighbouring skill
+"not measurable yet"). Scenarios are synthetic, plus one anonymised real task chosen by Claude from a project folder the owner named (OD15 decision 3): SC-A3-04, an A3 integration-style case on the missing-fact condition, written locally and shown to the owner for approval before anything is tracked (see the end). The owner approved the anonymised text and chose to run it **in addition** (2026-12-10): it is a 15th scenario, Sonnet tier, 6 answers (3 runs by 2 conditions), tracked as `tests/scenarios/SC-A3-04.md`, and costed in the budget table (about 274k Sonnet and 28k Opus). That makes 90 answers over 15 scenarios. Trigger prompts: 100 (10 positive and 10 negative per skill; at least 30 of the 50 negatives are near misses owned by a neighbouring skill
 of the 31-entry catalogue, built from the descriptions in the specs). A separate agent reads the finished scenarios for leakage and for any set that gives away its answer. Done when: every scenario has all fields, fixtures validate, a dry `scenario-prep` works for each.
 
 ### T3 Research per skill (stage 2), F5 and P5 first; F7, A3 and S3 wait for CP1
@@ -138,6 +138,7 @@ the owner accepted in OD11 (Sonnet 5,932k, Opus 2,259k) put all skill work on So
 | S3 full-run test: 3 runs with and 3 without, 6 sub-agents per run with overhead (assumption), 6 answers graded by Opus (84k), copying 30k on Sonnet | 30k | 504k | |
 | Trigger tests: 100 prompts in batches of 10, all on Sonnet (a stated deviation from test-method section 5: F7 is Opus-tier; assumption) | 150k | | |
 | T0 entry decisions and light gate D | 100k | 100k | |
+| SC-A3-04, the real task (OD16): 6 Sonnet-tier answers, runs 160k, grading 84k, copying 30k, Opus sample 2 answers | 274k | 28k | |
 | T0 D-F7-06 changes (catalogue, F7 spec, S3 flow, lint order, digest, budget arithmetic; assumption) | 30k | | |
 | T1 tooling (basis: M1 T1 100k, T5 80k; about 9 modules, assumption) | 350k | | |
 | T2 scenarios, fixtures, trigger prompts, leakage read (14 scenarios at about 12k, fixtures, assumption) | 260k | | 50k |
@@ -147,11 +148,11 @@ the owner accepted in OD11 (Sonnet 5,932k, Opus 2,259k) put all skill work on So
 | Opus drafting of decision rules F7 (including D-F7-06), P5, S3 (A-4) | | 195k | |
 | Revision and re-test reserve | 200k | 250k | |
 | Reviews: plan gate (round 1 172k, round 2 about 21k, measured), stage 6 batch review 220k, gate I 250k, gate R 220k, coherence 220k | | 1,103k | |
-| **Sum** | **5,787k** | **4,097k** | **570k** |
-| **Plan budget (set)** | **5,800k** | **4,100k** | **600k** |
-| Stop at 125% | 7,250k | 5,125k | 750k |
+| **Sum** | **6,061k** | **4,125k** | **570k** |
+| **Plan budget (set)** | **6,100k** | **4,150k** | **600k** |
+| Stop at 125% | 7,625k | 5,188k | 750k |
 
-The 25% Opus sample rounds up per skill (13 answers, not 12), a 14k difference absorbed in the setting. **The Sonnet figure changed from v3.** The owner approved 5,700k subject to decision 6 (OD15). Decision 6 (seven cards) adds 70k Sonnet and 10k Haiku, and D-F7-06 adds 30k Sonnet and 15k Opus, so Sonnet is set at 5,800k (sum 5,787k); Opus and Haiku keep the approved 4,100k and 600k (sums 4,097k and 570k). Against OD11's M2 figure: Sonnet 132k lower, Opus 1,841k higher (about 81%), Haiku 450k higher; Sonnet and Opus together 9,900k against 8,191k (+21%). The real scenario SC-A3-04 (about 274k Sonnet) is outside these sums. The main thread is Sonnet; its copying (about 5k per answer) is costed in the Sonnet column. The Opus rise is the 36 Opus-tier answers (the seeds set the tiers) and the S3 flow test; it is not discretionary under OD14. Levers the owner may use at CP1:
+The 25% Opus sample rounds up per skill (13 answers, not 12), a 14k difference absorbed in the setting. **The Sonnet figure changed from v3.** The owner approved 5,700k subject to decision 6 (OD15). Decision 6 (seven cards) adds 70k Sonnet and 10k Haiku, and D-F7-06 adds 30k Sonnet and 15k Opus, so the sums were 5,787k Sonnet and 4,097k Opus. The owner then chose to run the real scenario SC-A3-04 in addition (OD16), which adds 274k Sonnet and 28k Opus: Sonnet is set at **6,100k** (sum 6,061k) and Opus at **4,150k** (sum 4,125k, 50k above the approved 4,100k); Haiku keeps 600k (sum 570k). Against OD11's M2 figure: Sonnet 168k higher, Opus 1,891k higher, Haiku 450k higher; Sonnet and Opus together 10,250k against 8,191k (+25%). This is a raise above what you approved at decision 1 and is stated to you in the message that records it. The spec regeneration check (OD16, six specs drafted without a word budget) is a separate owner-requested spend, logged in the ledger and reported; it is not in these sums. The main thread is Sonnet; its copying (about 5k per answer) is costed in the Sonnet column. The Opus rise is the 36 Opus-tier answers (the seeds set the tiers) and the S3 flow test; it is not discretionary under OD14. Levers the owner may use at CP1:
 fewer Opus-tier scenarios, or the API runner. M3 to M6 rows in `spec/budget.md` are re-baselined at CP1 and again at the M2 report, with consuming tiers costed from each skill's seeds.
 
 **Ledger rule.** After every agent batch the main thread adds the reported totals to `tracker.yml` `token_actual` for M2 and compares each tier with its stop line; the owner is told in the next message at 100% of a tier's budget; work stops and re-plans at 125%. Sub-agent totals are lower bounds; the main thread's own tokens are estimated and stated in the report. `token_budget` for M2 is set in the tracker at approval.
@@ -160,14 +161,14 @@ fewer Opus-tier scenarios, or the API runner. M3 to M6 rows in `spec/budget.md` 
 
 1. **M2 budget: approved.** Sonnet 5,700k, Opus 4,100k, Haiku 600k, stop at 125%, with the Sonnet figure revised only where decision 6 changes it: it is now **5,800k** (decision 6 and D-F7-06; arithmetic in the budget section).
 2. **Data flow: answered.** New decision D-F7-06, owned by F7, in S3 row 1b before D-F7-01; 124 to 125 decisions; support access stays the F7 facet plus D-F3-03. T0 makes the explicit changes (T0, F-020).
-3. **Real task: Claude chooses.** Chosen and written locally as SC-A3-04; waits for the owner's approval of the anonymised text (below).
+3. **Real task: Claude chose; approved.** SC-A3-04 (A3 integration style, missing-fact), anonymised text approved by the owner, tracked, runs in addition (OD16).
 4. **Shared acceptance rule: common file once**, F5 D-F5-02 owns and cites it (T0).
 5. **Over-size skills: yes to both**, `size_waiver` (T1) and test-method rule 4 (done).
 6. **Card limit: advisory.** L12 warns; no per-decision cap; A3 builds all seven cards; load measured and reported (done in lint and documents; budget re-costed).
-7. **KB integrity check over its own tooling folder:** left as is for M2, revisited at M7. **K9 long paths:** still open; T0 writes it up with a recommendation and the owner is asked in plain English. T0 waits only for this reply.
+7. **KB integrity check over its own tooling folder:** left as is for M2, revisited at M7. **K9 long paths:** the owner agreed to the recommendation (keep paths short, add a length check, change no machine setting). T0 has no open owner dependency.
 8. **Dispatch (T7):** if the real dispatch needs a pinned folder in the scheduled checkout you will be asked then; nothing is assumed now.
 
-Open for the owner: the K9 reply; approval of the anonymised SC-A3-04 text; whether SC-A3-04 runs in addition (about 274k Sonnet) or in place of a synthetic A3 seed (CP1).
+Answered since: K9, keep library paths short, add a path-length lint check, change no machine setting (T0 adds the check). The F2 row is restored, and the C1 and C2 1,500-word cap is reworded as a guide (OD16). Open for the owner: confirm the revised M2 budget (Sonnet 6,100k, Opus 4,150k) and the outcome of the spec regeneration check (below).
 
 ## Exit checklist
 
@@ -193,4 +194,4 @@ Blocker 1: budget by consuming tier (above). 2: scenario sets mapped to test-met
 
 ## Changes from v3 (OD15, the owner's answers)
 
-Budget: Sonnet set at 5,800k (seven A3 cards, D-F7-06), Opus and Haiku unchanged. New decision D-F7-06 and its T0 edits (catalogue 124 to 125, F7 spec, S3 flow, lint order, digest, budget arithmetic). The three-reference limit is advisory: L12 warns, no per-decision cap, owner decision 7 of v3 removed, A3 builds all seven cards, no M5 reopening. Shared acceptance rule in the common file once. `size_waiver` and test-method rule 4. Real scenario SC-A3-04 (local, awaiting approval, outside the budget table). K9 long-path write-up in T0, T0 waits only for the owner's reply on it. Trigger-proxy note in test-method section 5 (F-022).
+Budget: Sonnet set at 6,100k and Opus at 4,150k (seven A3 cards, D-F7-06, and the real scenario SC-A3-04 run in addition: 15 scenarios, 90 answers; OD16), Haiku unchanged. New decision D-F7-06 and its T0 edits (catalogue 124 to 125, F7 spec, S3 flow, lint order, digest, budget arithmetic). The three-reference limit is advisory: L12 warns, no per-decision cap, owner decision 7 of v3 removed, A3 builds all seven cards, no M5 reopening. Shared acceptance rule in the common file once. `size_waiver` and test-method rule 4. Real scenario SC-A3-04 (local, awaiting approval, outside the budget table). K9 long-path write-up in T0, T0 waits only for the owner's reply on it. Trigger-proxy note in test-method section 5 (F-022).

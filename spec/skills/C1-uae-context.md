@@ -54,4 +54,4 @@ description: Use when a design or residency decision involves the UAE and needs 
 | Current status of executive regulations for transfers | research | Transfer item |
 | Who confirms items with legal, and when | owner | The confirm label on every item |
 | Authorities and sources for energy and education | research | Those two overlays |
-| Do 15 items fit about 1,500 words, or does a residency-core extract apply | M2 draft | Pack size |
+| How large is the pack with all 15 items (planned about 1,500 words, a guide; legal content is not trimmed to fit); if larger, report to the owner, who may choose a residency-core extract | M2 draft | Pack size |
