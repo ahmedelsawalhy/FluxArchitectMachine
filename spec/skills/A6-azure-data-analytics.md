@@ -30,7 +30,7 @@ description: Use when choosing the analytics platform, how Dataverse data reache
 | Countries with a workload in the solution | S2 requirements record, D-F7-01 | stop; a country with no workload is written not-in-scope |
 | Existing estate: analytics platform, catalogue, Purview governance account, and the tenant's Fabric and Power BI home region | client, owner | ask; the home region is never assumed |
 | Sector rules or client policy on catalogue and lineage evidence | D-F6-01, C1, C2, sector overlay | ask |
-| Policy on preview features in production | F4, owner | assume and label as preview not accepted |
+| Policy on preview features in production, with each acceptance on file (feature, country, named owner, date, scope) | F5 (D-F5-02 owns it through the shared acceptance rule, OD19); the client's tolerance comes from F4 D-F4-01 | assume and label as preview not accepted; a tolerance without a named owner's written acceptance is not an acceptance |
 | Targets for analytics availability and recovery | D-F4-01 | assume and label as none stated; backup-or-dr is still recorded |
 | Named client owner who can accept an unconfirmed residency fact or an exception (shared acceptance rule in the common file, owned by F5 D-F5-02) | client, through the owner | ask; never assumed; an unnamed owner leaves the item pending and escalated |
 | The D-A6-01 record, as input to the later A6 decisions | D-A6-01 | stop; the A6 decisions run in order |
@@ -162,7 +162,7 @@ description: Use when choosing the analytics platform, how Dataverse data reache
 | Two Microsoft pages word the home-region rule differently (billing address of the first user, or location of the first user). Both are shown; which does the skill rely on? | research | D5 of D-A6-01 |
 | What does Microsoft commit in the Product Terms for the data location of Power BI and Fabric for a UAE and a Saudi tenant? The register holds only the core service listings | research | D1 of D-A6-01 for both countries |
 | Copilot in Fabric and Fabric data agents: where prompts, results and history are processed and stored for a UAE and a Saudi capacity, and what each tenant setting changes | research | D3 and S2 of D-A6-01 |
-| Which preview or announced-only capabilities are in use in Fabric and Synapse at the M5 entry, and what production-readiness policy applies? The policy is a draft proposal | F4, owner | D6 of D-A6-01 |
+| Which preview or announced-only capabilities are in use in Fabric and Synapse at the M5 entry, and what production-readiness policy applies? The policy is read from F5 D-F5-02 (OD19); until F5 holds one, preview is not accepted | F5, owner | D6 of D-A6-01 |
 | The line between A6, A3 and S5 for Data Factory and Fabric pipelines: D-A3-02 offers both and S5 has the same overlap, while D-A6-01 chooses the platform and runs earlier in S3 than A3. Should D-A3-02 read D-A6-01? | owner | D-A6-01 Fabric scope, D-A3-02 option set |
 | D-A6-03 lists three options. When D-A6-01 keeps an existing platform and the client holds no Power BI, none of the three fits and D2 of D-A6-03 escalates. Does the catalogue need to change for that case? The skill adds no option until the catalogue does | owner | D2 of D-A6-03 |
 | Which UAE and KSA regulator or sector rules, if any, restrict cloud analytics copies or require in-country analytics and catalogue metadata? No such rule is stated here; C1, C2 and the sector overlays supply it | C1, C2 owner | the requirement inputs for every D1 rule |

@@ -14,4 +14,5 @@ Budget: about 7,000,000 tokens (OD17), raised by the owner to about 13,000,000 (
 | 2 compare and apply | Opus comparison of X1, A9, F2, A8, S5, F1 (365k); apply to six tracked specs (1,044k) | 1,044k | 365k | 10,234k | 79% |
 | 4 regenerate | Regenerate F4, S1, S2, S4, S6, A4, A7 (7 Sonnet agents) | 2,172k | 0 | 12,406k | 95% |
 | 4 compare and apply | Opus comparison of the seven (136k); apply to seven tracked specs (1,256k) | 1,256k | 136k | 13,798k | 106% |
+| OD19 | Opus review of the bundled-decision candidates (not regeneration work; counted here for the M2 total) | 0 | 211k | 14,009k | 108% |
 The percentage column is against 7M up to and including batch 3 and against 13M (OD18) after it. Notice to the owner given at 100% of 7M (batch 3). The 13M notice applies from batch 4 compare and apply (106%); the stop-and-re-plan line is 16.25M. Work paused before comparing and applying batches 2 and 3 and before regenerating batch 4. Projection to finish: batch 4 regeneration (7 specs) about 1.7M; three comparisons about 0.9M; three apply runs about 3M; total about 12.9M (184%). The 125% stop line is 8,750,000.
