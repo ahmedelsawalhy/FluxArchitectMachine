@@ -95,3 +95,59 @@ Ceiling 108,220 to 110,320 (D-F7-06 adds its own 420). Steps 4 and 7 keep 350 to
 Recommended: split D-P2-05, D-P4-03, D-F4-03 and D-P5-05; keep the other seven as labelled parts.
 Total effect: +5 decisions (124 to 129; 130 with D-F7-06), S3 rows 106 to 111, run ceiling 108,220 to 110,320, eight decisions in the labelled-parts format.
 Owner to decide: approval of the list; whether D-P2-05 splits in three or in two (search out, retention and capacity kept as parts, which keeps step 4 at 7,230); whether D-P6-02 and D-P6-03 from open-questions row 3 are reviewed too.
+
+## Addendum: D-P6-02 and D-P6-03 (OD20)
+
+Status: proposal for the owner, 2026-12-10, same test and format as above. Nothing is applied.
+
+**Placement.** Both sit in S3 step 1d (`spec/s3-flow.md` line 19, after D-P6-05), inside the flow, so the 8,000-token step cap applies; step 1d is light (load 3,450). The policy-gap loop-back (lines 96 and 97) re-opens either one when a later step adds a connector or AI feature.
+
+### Verdicts
+
+**D-P6-02 Data policies: SPLIT** (tenant isolation out; A rule model and allow list, B endpoint filtering stay). B names endpoints for connectors that A allows, so it reads A; tenant isolation asks whether connections may reach other tenants, reads other inputs (named cross-tenant integrations, D-P6-05, D-F7-03), has one rule (D4) that reads no other chain, and carries a residency question (the cross-tenant path) that the catalogue line, about where each connector's service processes data, does not cover. Keeping it leaves a cross-border path with no residency line and no record of its own for a D-F7-03 exception to cite.
+
+Consumers stay shared (P4, P5, A4, A8). The D-P6-05 link is inference: with a tenant per country, cross-country traffic crosses tenants.
+
+**D-P6-03 AI and cross-geography settings: STAY** (A move data across regions, B web search, C Copilot data sharing and manual review, D activity data storage and model provider). One question (which AI features may process or store data outside the country, per environment), one input set (D-F7-01, D-F7-02, AI features used, D-F7-03), one settings table read by P5, P1 and F7; B's select rule and D7 read A's state, D9 ties D to A, and D1, D3 and D6 span all four. Splitting makes B's select rule read another record and re-opens several records per AI policy gap. C is the weakest fit (own rule D8; United States tenants only, so R1 for any UAE or KSA tenant) but sits under the same residency line. Chains M, B, R, A become parts A to D.
+
+### Proposed new decision
+
+| New ID | Title | Owner | S3 step and place | Key inputs | Feeds | Residency depends on |
+|---|---|---|---|---|---|---|
+| D-P6-06 | Choose the tenant isolation setting: on, on with named tenants allowed, or off | P6 | 1d, after D-P6-02, before D-P6-03 | D-P6-05, D-F7-01, D-F7-02, cross-tenant integrations in the requirements record | P4, P5, A4, A8 | Where data goes on each allowed cross-tenant path, per country |
+
+D-F7-03 stays read through the exception route. D-P6-02 keeps its ID for the connector policy (catalogue line 191; key inputs of D-P5-05, D-A4-04).
+
+### Effect
+
+**Count.** +1: 129 to 130 (131 with D-F7-06); Power Platform 37 to 38; S3 rows 111 to 112 (113). No earlier split is at step 1d; step 7 keeps its 350 tokens.
+
+**References** (Grep: 68 D-P6-02 hits in 23 files):
+
+| File group | Change |
+|---|---|
+| Catalogue | 4 hits: line 92 drops tenant isolation; 89, 119, 191 stay. Add 1 row; count line 9 |
+| P6 spec | 11 hits: line 13 loses chain C and D4; lines 155 and 182 split; 8 stay, including seed 2. Add decision, feeds and reference rows; facts rows 97 and 116 cite D-P6-06 |
+| Other specs | 38 hits in 14 specs: A4 line 33 and A8 line 35 add D-P6-06; 36 stay |
+| s3-flow | 3 hits: row 1d gains D-P6-06; lines 96 and 97 should name D-P6-06 for a cross-tenant connection |
+| Tests | `test_catalogue.py` (2) and `test_l09.py` to 130; `test_s3flow.py` to (112, 2, 16); `catalogue.py` comment |
+| matrix.yml, scenarios | no D-P6 IDs |
+| Digest, docs | spec-digest lines 19 and 39; `m2-pilot.md` line 59; `spec/test-method.md` line 153; open-questions row 3 |
+
+**Budget.** Row 1d: 5 to 6 decisions, load 3,450 to 3,870 (4,130 under the cap), step total 5,850 to 6,270. Records in stay at 8 if D-P6-05, earlier in the row, is not counted as handed in (+300 if it is). Ceiling 110,320 to 110,740 (111,160 with D-F7-06). Section 2a: per run 159,620 to 160,340; S3 test runs about 1,154k Sonnet (stop about 1,443k); A-10's 111 records become 112.
+
+**T0 cost.** On the D-F7-06 pattern (`m2-pilot.md` lines 147 and 160), about 30k Sonnet and 15k Opus (assumption), outside the approved T0 line, which was sized for the earlier list. Labelled parts for both are assumed to fit the existing format work.
+
+### Summary
+
+| Candidate | Verdict | New IDs | Owner | Step | Count delta | Files touched |
+|---|---|---|---|---|---|---|
+| D-P6-02 | Split | D-P6-06 | P6 | 1d | +1 | catalogue, s3-flow, budget, P6, A4, A8, digest, tests |
+| D-P6-03 | Stay | - | P6 | 1d | 0 | P6 |
+
+Combined with the earlier list: +6 decisions (124 to 130; 131 with D-F7-06), S3 rows 106 to 112 (113), run ceiling 108,220 to 110,740 (111,160), ten decisions in the labelled-parts format.
+
+Owner to decide:
+1. Approve the D-P6-02 split. Keeping isolation as part C with a wider catalogue residency line fails the test on inputs and rules.
+2. Whether part C of D-P6-03 stays, given it can only be R1 outside the United States.
+3. Who owns the Copilot in Fabric setting and the Microsoft 365 web search policy (P6 open question, line 176): P6 would add parts to D-P6-03; A6 or a Microsoft 365 admin would take them outside it.
