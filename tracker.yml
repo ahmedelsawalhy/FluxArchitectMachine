@@ -101,11 +101,11 @@ milestones:
     scope: [F5, F7, P5, A3, S3]
     gates:
       D: {status: not-started, verdict: null, date: null}
-      P: {status: not-started, verdict: null, date: null}
+      P: {status: done, verdict: approve-with-changes, date: "2026-12-10", changes_applied: true, note: "round 1 changes-requested (1 blocker: budget by consuming tier; 16 majors; 5 minors), round 2 approve-with-changes (L12 per-skill with per-decision cap as owner decision 7, gate I before T7, minors); plan v3 in docs/plans/m2-pilot.md awaits the owner approval and owner decisions 1 to 7"}
       I: {status: not-started, verdict: null, date: null}
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
-    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: 0, sonnet: 0, opus: 193000, basis: "plan gate rounds 1 and 2 (sub-agent totals, lower bound); main thread excluded"}
     token_actual: {haiku: null, sonnet: null, opus: null}
     open_findings: []
     note: "Includes M2.5a (KB-side bridge code, owner approval per change), M2.6 (bridge end to end), M2.7 (measure re-check cost and accuracy); measured figures replace the planning figures."
@@ -267,6 +267,7 @@ open_findings:
   - {id: F-019, milestone: M2, gate: P, source: "M1 coherence review", summary: "Service card lists disagree: A3's spec loads seven cards (limit three per decision, rule L12), A5 and A7 also exceed it, card names differ between specs and inventory/matrix, and several services have no card. Keep one card list, cite it from the specs, add a per-decision loading rule, and decide whether A3's cards are built at M2.", severity: major, status: not-started, owner: "library maintainer", evidence: ""}
   - {id: F-020, milestone: M2, gate: D, source: "M1 coherence review and docs/m1/open-questions.md section 2", summary: "Decision feeds that point to earlier skills, inputs read before they are decided, and gaps (data-flow mapping, support-access facet). Define Feeds as informs plus loop-back, fix the real order breaches, and give each gap an owner at the entry of the milestone that drafts the skill.", severity: major, status: not-started, owner: "library maintainer", evidence: "docs/m1/open-questions.md section 2"}
   - {id: F-021, milestone: M2, gate: I, source: "M1 gate I and gate R minors", summary: "Tooling and baseline minors: confirm_facts leaves no second-check trace and skips the excerpt length rule; merge trusts the batch check block; missing rollback tests; support sheet shows first excerpt occurrence only; support verdicts carry no reviewer field; baseline writes `open` where the vocabulary says `unknown`; specs.py hard-codes the facet list; SP07 forbids a fact ID on a seed so seed traps are not traceable.", severity: minor, status: not-started, owner: "library maintainer", evidence: "docs/m1/open-questions.md section 5"}
+  - {id: F-022, milestone: M8, gate: I, source: "M2 plan gate round 2", summary: "The M2 trigger test is a batched proxy on the 31-entry catalogue (no skill tool in the Read-only runner), so it tests how selectable a description is, not real harness loading. Run the real-harness trigger test at plugin packaging; test-method section 5 changes at the M2 plan gate to say so.", severity: minor, status: not-started, owner: "library maintainer", evidence: "docs/plans/m2-pilot.md T5"}
 
 # Risks carried by the plan (ROADMAP 4.3). Item shape: {id, summary, measured_in, trigger, response, status}.
 
