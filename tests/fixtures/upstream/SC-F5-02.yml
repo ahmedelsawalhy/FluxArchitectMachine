@@ -1,0 +1,21 @@
+fixture: true
+records:
+  - decision: D-A9-01
+    chosen: "Application Insights and Azure Monitor with one Log Analytics workspace per country: UAE North for the UAE and Saudi Arabia East for the Saudi entity, no replication to a secondary region. Assumes Azure Monitor Logs is available in Saudi Arabia East, so Saudi logs and telemetry stay in the Kingdom."
+    rejected:
+      - option: one shared workspace in UAE North for both countries
+        reason: "not selected: a Saudi workload in a UAE region would leave the country"
+      - option: workspace replication to a secondary region
+        reason: "not selected: the client wants no secondary copy outside the country"
+    rule_fired: default
+    benefit: "M: one in-country telemetry view per country"
+    effort: S (assumption)
+    time: "2 to 3 weeks (assumption): workspace and access set-up"
+    run_cost: {uae: unknown (OQ-11), ksa: unknown (OQ-11)}
+    licence_cost: {uae: unknown (OQ-12), ksa: unknown (OQ-12)}
+    risk: "L: known monitoring pattern"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}
+      ksa: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}
+    depends_on: [D-F4-01, D-A8-03]
+    open_questions: [OQ-11, OQ-12]

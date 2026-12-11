@@ -1,0 +1,29 @@
+positive:
+  - "Client wants an HR assistant built in Copilot Studio that answers from our SharePoint policy sites. One agent, or split it into child agents per topic?"
+  - "We're about to build a customer chat agent for the public website in Copilot Studio. Which harness should it run on?"
+  - "For the agent we're building, should the three order APIs reach it as MCP tools or be wrapped in flows? Finance has capped the monthly credits."
+  - "Need to publish a custom agent inside Microsoft 365 Copilot. Is a declarative agent with an API plugin the right route, or should we publish a Copilot Studio agent there?"
+  - "Who should be allowed to share and edit our Copilot Studio agent, and should it require Entra sign-in or run unauthenticated?"
+  - "For one Copilot Studio agent, how do we restrict answers to our named knowledge sources and keep web search off?"
+  - "For our Copilot Studio agent, should we ground it on SharePoint libraries or on Dataverse tables as knowledge, and will it still respect each user's permissions?"
+  - "The client in Riyadh wants a phone voice agent built in Copilot Studio. Is voice even a workable channel for Saudi Arabia, and what do we tell them?"
+  - "Which tools can our Copilot Studio agent call in the UAE and KSA, and how should each one authenticate?"
+  - "Put together the design for a staff Teams agent in Copilot Studio: knowledge, tools, channels and controls, with a processing position per country."
+negative:
+  - prompt: "Should the nightly invoice approval run as a cloud flow or a desktop flow, and whose identity should the connection run under?"
+    near_miss_of: P4
+  - prompt: "Set the data policies for the new production environments and decide whether cross-geography data movement stays off across the tenant."
+    near_miss_of: P6
+  - prompt: "The claims triage use case isn't tied to any platform yet. Do we build it as a Copilot Studio agent or on Foundry with custom code?"
+    near_miss_of: P1
+  - prompt: "What will 5,000 Microsoft 365 Copilot licences plus a Copilot Credits pack cost us a year, and is pay-as-you-go cheaper at our volume?"
+    near_miss_of: F2
+  - prompt: "What residency requirements should we set for chat transcripts and knowledge content in Saudi Arabia, and which exceptions can the client accept?"
+    near_miss_of: F7
+  - prompt: "How do we put API Management in front of our REST APIs and expose them as an MCP server, with rate limits and token quotas per consumer?"
+    near_miss_of: A4
+  - prompt: "Which identity provider and sign-in method do we use for citizens, with national digital identity federation for external users?"
+    near_miss_of: A2
+  - prompt: "Please proofread this paragraph for British English spelling and tighten it."
+  - prompt: "Why does my Python script raise a KeyError when it reads this JSON file?"
+  - prompt: "Turn these meeting notes into five bullet points for the steering group."

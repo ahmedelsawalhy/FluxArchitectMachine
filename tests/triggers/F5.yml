@@ -1,0 +1,29 @@
+positive:
+  - "The sponsor says delivery date first, then data location fit, then cost. We have three shortlisted designs. How do we compare them and who comes out on top?"
+  - "Client's tender sheet scores price, time and quality with no residency line. Can we just use it to pick between our two integration options, or do we need to do something first?"
+  - "We have 14 risks and open questions from the design reviews. For each one, should we accept, mitigate, transfer or avoid it, and who owns it?"
+  - "The delivery lead wants to accept the Saudi logging risk and move on. Can he, and what do we write down?"
+  - "Which of these twelve design decisions need a proper ADR and which can stay as a line in the log?"
+  - "We have an accepted ADR for the UAE set-up and a Saudi entity is now joining. Do I edit the old one or write a new one, and what status does each get?"
+  - "Design authority wants a ranked shortlist on file, but the owner only gave us priorities, no weights. How do we produce one without making up numbers?"
+  - "Our register has about 40 items. Do the medium and low ones each need their own entry with an owner, or is one line apiece enough?"
+  - "Option A is one effort size bigger than B and their delivery ranges overlap by two weeks. Is that a real difference, or do we treat them as equal when comparing?"
+  - "Can we mark an ADR as accepted if it depends on a preview agent feature in production and the client hasn't signed anything?"
+negative:
+  - prompt: "Availability, response time and cost targets are pulling against each other on this project. Which should win, and what recovery time and recovery point should we set?"
+    near_miss_of: F4
+  - prompt: "With these cost and benefit numbers, should the sponsor go ahead with the programme, cut the scope, or stop it? I need a view by Friday."
+    near_miss_of: F1
+  - prompt: "What should the client's data-location requirement say for confidential call recordings in Saudi Arabia, and which parts of it does their legal team need to sign off?"
+    near_miss_of: F7
+  - prompt: "Do the Dataverse and Copilot features in the UAE region meet the client's rule that data stays in the country, and what exception would we need to document?"
+    near_miss_of: F7
+  - prompt: "Pull the step results together and tell me whether the design is ready for build, with the open questions listed for each country."
+    near_miss_of: S3
+  - prompt: "Tender just arrived from a UAE public body. Should we bid, and which assumptions and exclusions go into the proposed solution outline?"
+    near_miss_of: S1
+  - prompt: "The integration step just found that no messaging option meets the Saudi requirement. Which earlier steps do we re-open and re-run?"
+    near_miss_of: S3
+  - prompt: "Convert this CSV of monthly invoices into JSON with a short Python script."
+  - prompt: "Write a PowerShell script that renames every file in a folder to include its creation date."
+  - prompt: "Draft a short note to staff about the office move on 1 March and the new desk booking process."

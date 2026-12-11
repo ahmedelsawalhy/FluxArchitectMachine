@@ -1,0 +1,89 @@
+fixture: true
+records:
+  - decision: D-P1-03
+    chosen: Copilot Studio for the purchase-order exceptions agent
+    rejected:
+      - option: Foundry agent
+        reason: "not selected: the maker team is Power Platform based and the agent needs no custom code"
+      - option: custom code
+        reason: "not selected: no requirement a platform agent cannot meet"
+    rule_fired: default
+    benefit: "M: fits the team's skills and the Power Platform estate"
+    effort: S (assumption)
+    time: "3 to 6 weeks (assumption): pilot build"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "M: contract prices not held by the team"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-1]
+  - decision: D-F7-01
+    chosen: "Purchase-order, supplier and invoice data (Confidential): stored and processed in the UAE. Logs, backups and support access: no requirement stated."
+    rejected:
+      - option: stored-only requirement
+        reason: "not selected: the client wants processing in the UAE too"
+    rule_fired: default
+    benefit: "M: gives later residency verdicts a requirement to test against"
+    effort: XS (assumption)
+    time: "1 week (assumption): client confirmation"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "M: no rule for logs, backups or support access"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: []
+    open_questions: [OQ-2]
+  - decision: D-F7-02
+    chosen: "The agent's Power Platform environment is created in the United Arab Emirates region; the Microsoft 365 tenant is the company's existing UAE tenant"
+    rejected:
+      - option: an environment in another country's region
+        reason: "not selected: the client requires UAE storage and processing"
+    rule_fired: default
+    benefit: "M: puts the environment where the requirement applies"
+    effort: XS (assumption)
+    time: "1 week (assumption): environment creation"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "L: region chosen at creation"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-2]
+  - decision: D-P6-03
+    chosen: "Move data across regions off for the agent's environment; no other AI or cross-geography setting enabled"
+    rejected:
+      - option: Move data across regions on
+        reason: "not selected: the client requires processing in the UAE and the setting allows processing outside it"
+    rule_fired: default
+    benefit: "M: keeps generative features inside the geography where they work"
+    effort: XS (assumption)
+    time: "1 week (assumption): admin change"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "M: some features may not work with the setting off"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01, D-F7-02]
+    open_questions: [OQ-3]
+  - decision: D-P6-02
+    chosen: "Data policy: the connectors the agent needs for the order, receipt and invoice records are approved; nothing else is added for this agent"
+    rejected:
+      - option: open connector use for makers
+        reason: "not selected: the client wants controlled connector use"
+    rule_fired: default
+    benefit: "M: limits the agent to the records it needs"
+    effort: S (assumption)
+    time: "1 to 2 weeks (assumption): admin approval"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "L: known connectors"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-2]

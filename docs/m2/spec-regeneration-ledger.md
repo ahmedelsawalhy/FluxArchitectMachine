@@ -40,6 +40,8 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | T1 scenario-score, trigger-sheet, trigger-score | 0 | 239k | one Opus agent |
 | T1 size_waiver, L19 (K9), L12 tests, F-021, false-positive log | 0 | 256k | one Opus agent |
 | T1 load-token calibration (ten Sonnet runs; reported totals include about 54k of fixed context each) | 656k | 0 | docs/m2/load-token-calibration.md |
-| **Total known** | **1,976k** | **2,326k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
+| T2 F5 and P5: scenarios, fixtures, trigger prompts (two Sonnet writers, with one fix round each plus a second) | 488k | 0 | tests/scenarios, tests/fixtures/upstream, tests/triggers |
+| T2 F5 and P5: two independent Opus reviews (leakage, discrimination, gradeability) | 0 | 418k | read-only |
+| **Total known** | **2,464k** | **2,744k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
 
 Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is now about double and Opus about five times, mainly because of the OD22 batches (the acceptance sweep, the independent review, the recompute and the L15 parts work were not in the T0 estimate). The figures are estimates, not limits (OD22), and are reported to the owner; the T0 work is complete; the figures are re-baselined in the report to the owner.

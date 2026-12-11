@@ -1,0 +1,53 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: "Confidential content: stored and processed in the country of the owning company (UAE for the UAE company, Saudi Arabia for the Saudi subsidiary). Internal content: no requirement stated. Logs, backups and support access: no requirement stated."
+    rejected:
+      - option: one group-wide requirement for both countries
+        reason: "not selected: the two companies gave different owners and different legal advice"
+    rule_fired: default
+    benefit: "M: gives every later residency verdict a requirement to be tested against"
+    effort: XS (assumption)
+    time: "1 to 2 weeks (assumption): client legal review"
+    run_cost: {uae: unknown (OQ-2), ksa: unknown (OQ-2)}
+    licence_cost: {uae: unknown (OQ-2), ksa: unknown (OQ-2)}
+    risk: "M: no rule for Internal content, logs, backups or support access"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+    depends_on: []
+    open_questions: [OQ-1]
+  - decision: D-F6-03
+    chosen: "Limited risk: internal policy assistant, answers carry a notice and cite the source document, no automated decisions about people"
+    rejected:
+      - option: high risk with human handover on every answer
+        reason: "not selected: answers are advisory and cite the source document"
+    rule_fired: default
+    benefit: "M: proportionate controls"
+    effort: XS (assumption)
+    time: "1 week (assumption): risk workshop"
+    run_cost: {uae: unknown (OQ-2), ksa: unknown (OQ-2)}
+    licence_cost: {uae: unknown (OQ-2), ksa: unknown (OQ-2)}
+    risk: "L: read-only use"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+    depends_on: [D-F7-01]
+    open_questions: [OQ-1]
+  - decision: D-F2-01
+    chosen: "Microsoft 365 Copilot add-on licence for the pilot group (150 UAE, 80 Saudi Arabia); wider rollout not decided"
+    rejected:
+      - option: licences for all staff now
+        reason: "not selected: wider rollout is undecided"
+    rule_fired: default
+    benefit: "M: pilot users can use the assistant from Microsoft 365 Copilot"
+    effort: XS (assumption)
+    time: "1 week (assumption): licence assignment"
+    run_cost: {uae: unknown (OQ-2), ksa: unknown (OQ-2)}
+    licence_cost: {uae: unknown (OQ-2), ksa: unknown (OQ-2)}
+    risk: "M: contract prices not held by the team"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+    depends_on: [D-F7-01]
+    open_questions: [OQ-2]

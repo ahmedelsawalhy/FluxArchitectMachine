@@ -1,0 +1,70 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: "Order, customer and refund data (Confidential): stored and processed in the UAE. Logs, backups and support access: no requirement stated."
+    rejected:
+      - option: stored-only requirement
+        reason: "not selected: the client wants processing in the UAE too"
+    rule_fired: default
+    benefit: "M: gives later residency verdicts a requirement to test against"
+    effort: XS (assumption)
+    time: "1 week (assumption): client confirmation"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "M: no rule for logs, backups or support access"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: []
+    open_questions: [OQ-1]
+  - decision: D-F7-02
+    chosen: "The agent's Power Platform environment is created in the United Arab Emirates region; the three APIs stay in their existing UAE Azure region"
+    rejected:
+      - option: an environment in another country's region
+        reason: "not selected: the client requires UAE storage and processing"
+    rule_fired: default
+    benefit: "M: puts the environment where the requirement applies"
+    effort: XS (assumption)
+    time: "1 week (assumption): environment creation"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "L: region chosen at creation"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-1]
+  - decision: D-P6-02
+    chosen: "Allowlist data policy: all connectors blocked by default; additions approved by the platform admin team"
+    rejected:
+      - option: classic Business, Non-Business and Blocked groups
+        reason: "not selected: the client wants deny by default"
+    rule_fired: default
+    benefit: "H: no connector is usable until approved"
+    effort: S (assumption)
+    time: "2 to 3 weeks (assumption): per added connector, as the admin team states"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "M: approval lead time for each added connector"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-2]
+  - decision: D-P6-03
+    chosen: "Move data across regions off for the agent's environment; no other AI or cross-geography setting enabled"
+    rejected:
+      - option: Move data across regions on
+        reason: "not selected: the client requires processing in the UAE and the setting allows processing outside it"
+    rule_fired: default
+    benefit: "M: keeps generative features inside the geography where they work"
+    effort: XS (assumption)
+    time: "1 week (assumption): admin change"
+    run_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    licence_cost: {uae: unknown (OQ-1), ksa: not-in-scope}
+    risk: "M: some features may not work with the setting off"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01, D-F7-02]
+    open_questions: [OQ-3]
