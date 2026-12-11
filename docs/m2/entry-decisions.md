@@ -8,6 +8,8 @@ This is the T0 deliverable of the M2 plan (`docs/plans/m2-pilot.md`, section "T0
 
 **Update after the OD22 recompute (2026-12-10).** The A8 and A9 key-input reads (OC-7) are applied to the catalogue and to the A8 and A9 Inputs tables (section 3.3a), the run ceiling and per-step loads are recomputed with the real tools (section 4.2a: ceiling 112,060 to **114,160**, per run 164,060, covered rows 43,260 of 110,160), and the scenario-seed limit text is two to four (OD22 item 2). The figures in sections 3.3 and 4.2 and in the paragraphs that quote 112,060, 112,960 or 113,860 are the T0 figures and stay as the history of that gate; section 4.2a holds the current ones. All are estimates, re-measured at the first checkpoint (F5 and P5).
 
+**Update after OD23 (2026-12-11).** Notes only; no spec logic changes here. F7, A3 and S3 carry on after the first checkpoint (CP1, F5 and P5), and a figure more than 25% off its estimate is flagged in the report, not a stop (OD23 item (e)). The budget basis waits for the first checkpoint (OD23 item (g)): the one-fifth basis of the M2 S3 test-run cell (section 4.2, OC-6) and the 1,350-token common-file load assumption (A-12; the sensitivity in section 4.2a) are re-measured then, and no figure in this document is changed before it. The small owner choice in section 3.3a (further key inputs) is settled by the OD23 default: none are added, and D-F6-03 stays a key input of D-A8-01 (R1). The OD23 answers are rows 22 to 28 of `docs/m2/open-questions.md`.
+
 ## 2. Decisions this document settles
 
 | Item | Decision | Source |
@@ -138,7 +140,7 @@ Not added, and why:
 
 - D-F2-04 (read by A9): it runs at step 12, after A9 at step 10, so it stays a loop-back feed. Its Feeds cell already lists A9, so the catalogue records it; the A9 Inputs row says so.
 - D-P1-03 (AI use cases, read by D-A8-01), D-P1-01 (read by D-A8-04, "assume and label, re-open when it differs"), D-P6-02, D-P6-03 and D-P6-05 (read by D-A8-04 and decided after it in the same step): later steps or later in the same step, so loop-back reads recorded in the A8 Inputs table. D-A2-02, D-A1-04, D-A5-05 and D-P3-03 as mitigation owners of D-A8-01: they run after it, so they are re-open targets, not inputs.
-- Spec reads that are not in the A9 open-question list and stay read-through inputs through the step records (adding them costs no tokens, because step 10 is already at the cap of 10 records, and L09 would pass): D-F6-01, D-F7-05, D-P1-01, D-A1-01, D-A1-02, D-A8-04, D-A8-01 (S4 of D-A9-03), D-A5-02, D-A5-04, D-P2-05, D-P2-09, D-S2-02. **Owner choice (small):** add any of them as key inputs.
+- Spec reads that are not in the A9 open-question list and stay read-through inputs through the step records (adding them costs no tokens, because step 10 is already at the cap of 10 records, and L09 would pass): D-F6-01, D-F7-05, D-P1-01, D-A1-01, D-A1-02, D-A8-04, D-A8-01 (S4 of D-A9-03), D-A5-02, D-A5-04, D-P2-05, D-P2-09, D-S2-02. **Owner choice (small):** add any of them as key inputs. **Settled by the OD23 default (2026-12-11):** no further key inputs are added; D-F6-03 stays a key input of D-A8-01 (R1).
 
 Spec edits made with the reads: the A8 Inputs table marks each key input and gains the D-P4-05 row (with its missing-input handling: ask, else assume owner connections and label); the A9 Inputs table marks each key input and says D-F2-04 is a loop-back feed; the open-question row of A9 on the catalogue is answered; the A8 seed row now says the template allows four seeds.
 

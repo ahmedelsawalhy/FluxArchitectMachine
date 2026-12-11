@@ -107,10 +107,13 @@ recommendation record adds the appraisal template's ADR fields.
 
 An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named person at the customer
 can accept it, in writing, for that country, stating the date and exactly what is accepted; more generally, only a named
-person at the customer, in writing, can accept a risk, an unconfirmed residency fact or a preview feature, or waive or
-override a criterion or rule, and the solution architect, the build team, the vendor and the delivery lead never can
-(owning or treating a risk is not the same as accepting it). An acceptance covers only the facts it names, and is
-re-checked when Microsoft confirms or changes a named fact or its re-check date passes.
+person at the customer, in writing, can accept a risk, an assumption kept as a labelled assumption, an unconfirmed
+residency fact or a preview feature, or waive or override a criterion or rule, and the solution architect, the build team,
+the vendor and the delivery lead never can (owning or treating a risk is not the same as accepting it); the solution
+architect may accept an ADR itself (status accepted), but a risk, an unconfirmed residency fact, a preview feature, a waiver
+or an override that the ADR records still needs a named person at the customer to accept it in writing. An acceptance
+covers only the facts it names, and is re-checked when Microsoft confirms or changes a named fact or its re-check date
+passes.
 
 Where two first-party pages give different values for one fact, the value stays unknown and both pages are shown.
 

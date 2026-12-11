@@ -95,8 +95,11 @@ subsection or per-decision reference (`spec/s3-flow.md`). Lint rule L17 checks t
 
 The word limits of the common file and of this file are advisory (OD22): lint L01 and the self-check warn above them and do
 not fail, the size is measured and reported, and nothing is shortened to fit. The other limits below are guides too
-(OD14): an over-size skill is reported to the owner with the reason and is never trimmed to fit; L01's 10% rule
-applies to them as `spec/lint-rules.md` states. The limit of two other skills per stage stays an error.
+(OD14): an over-size skill is reported to the owner with the reason and is never trimmed to fit. The skill body, reference
+and per-decision reference limits are advisory as well (OD23 item (f)): L01 warns above them at any size, with the measured
+count and the guide, and never fails. All size limits in the table are advisory, except the service card range, where L01's
+10% rule still applies as `spec/lint-rules.md` states, and the 40-word catalogue line, which lint L02 enforces; neither was
+named by OD22 or OD23. The limit of two other skills per stage stays an error.
 
 A word is a whitespace-separated token; frontmatter and HTML comments are excluded, and table syntax counts. The body budget is measured on the rendered body, so a drafter aims at
 about 1,100 source words to leave room for the markers' expansion.

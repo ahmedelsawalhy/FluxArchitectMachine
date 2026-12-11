@@ -120,7 +120,12 @@ class Cli(CliBase):
         warn = self.run_cli("lint", "--today", "2026-12-09", "--rule", "L01")
         self.assertEqual(warn.returncode, 0, warn.stdout)
         self.assertIn("WARN", warn.stdout)
-        self.pad_body_to(1400)
+        self.pad_body_to(1400)  # beyond the old 10% band: still only a warning (OD23 item (f))
+        advisory = self.run_cli("lint", "--today", "2026-12-09", "--rule", "L01")
+        self.assertEqual(advisory.returncode, 0, advisory.stdout)
+        self.assertIn("WARN", advisory.stdout)
+        self.assertNotIn("ERROR", advisory.stdout)
+        self.edit_skill(lambda s: s.replace("## Capability switch", "## Something else"))  # a structural error still fails
         self.assertEqual(self.run_cli("lint", "--today", "2026-12-09", "--rule", "L01").returncode, 1)
         self.assertEqual(self.run_cli("lint", "--today", "not-a-date").returncode, 2)
 

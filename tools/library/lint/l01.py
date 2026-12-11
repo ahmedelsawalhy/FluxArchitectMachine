@@ -1,6 +1,8 @@
-"""L01 Structure and size: body sections in order; size budgets with a 10% warn band. The common file (about 900 words) and
-`spec/skill-format.md` (about 1,500 words) are advisory (owner decision OD22): above their limit they warn at any size, with
-the measured count, and never fail; nothing is shortened to fit."""
+"""L01 Structure and size: body sections in order; size budgets. The common file (about 900 words) and `spec/skill-format.md`
+(about 1,500 words) are advisory (owner decision OD22), and so are the skill body (about 1,200 words), a reference (about
+1,500) and a per-decision reference (about 450) (owner decision OD23 item (f)): above their guide they warn at any size, with
+the measured count and the guide, and never fail; nothing is shortened to fit. The service card range (150 to 250 words) keeps
+its 10% warn band and fails beyond it."""
 from __future__ import annotations
 
 import re
@@ -17,10 +19,11 @@ SECTIONS = ["Inputs", "Decisions", "Residency check", "Appraisal", "Output", "Do
 DECISION_REF = re.compile(r"^D-[A-Z0-9]+-[0-9]{2}\.md$")
 COMMON_WORDS = 900               # advisory (OD22)
 SKILL_FORMAT_REL, SKILL_FORMAT_WORDS = "spec/skill-format.md", 1500     # advisory (OD22)
+BODY_WORDS, REFERENCE_WORDS, DECISION_REF_WORDS = 1200, 1500, 450      # advisory (OD23 item (f))
 
 
 def _advisory(f: Finding | None) -> Finding | None:
-    """A shared-file size finding is a warning at any size: measured and reported, never a reason to cut text."""
+    """An advisory size finding is a warning at any size: measured and reported, never a reason to cut text."""
     return f and Finding(f.rule, f.file, f.line, WARN, f.message)
 
 
@@ -54,14 +57,14 @@ def check(ctx) -> Result:
         for name, text in _section_bodies(sk.body).items():
             if name in SECTIONS and not text:
                 res.findings.append(Finding(ID, rel, 0, ERROR, f"section '{name}' is empty: give a line pointing to the common file"))
-        f = size_finding(ID, rel, rendered_words(ctx, sk.body, rel), "skill body", 1200)
+        f = _advisory(size_finding(ID, rel, rendered_words(ctx, sk.body, rel), "skill body", BODY_WORDS))
         if f:
             res.findings.append(f)
         for ref in sk.reference_files:
             rrel = ctx.rel(ref)
             res.checked += 1
-            budget = 450 if DECISION_REF.match(ref.name) else 1500
-            f = size_finding(ID, rrel, rendered_words(ctx, ctx.read(ref), rrel), "reference", budget)
+            budget = DECISION_REF_WORDS if DECISION_REF.match(ref.name) else REFERENCE_WORDS
+            f = _advisory(size_finding(ID, rrel, rendered_words(ctx, ctx.read(ref), rrel), "reference", budget))
             if f:
                 res.findings.append(f)
     common = ctx.common_path()
@@ -83,9 +86,9 @@ def check(ctx) -> Result:
         if "azure-services" in ref.parts:
             f = size_finding(ID, rrel, words, "service card", 250, low=150)
         elif DECISION_REF.match(ref.name):
-            f = size_finding(ID, rrel, words, "per-decision reference", 450)
+            f = _advisory(size_finding(ID, rrel, words, "per-decision reference", DECISION_REF_WORDS))
         else:
-            f = size_finding(ID, rrel, words, "reference", 1500)
+            f = _advisory(size_finding(ID, rrel, words, "reference", REFERENCE_WORDS))
         if f:
             res.findings.append(f)
     return res

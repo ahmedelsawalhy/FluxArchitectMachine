@@ -33,6 +33,9 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | Fresh Opus review of the OD22 changes | 0 | 291k | read only; three blockers found and fixed |
 | OD22 review fixes (blockers and should-fix) | 154k | 0 | one agent |
 | OD22 L15 part-scope gaps (tests first) | 0 | 110k | one Opus agent |
-| **Total known** | **1,178k** | **1,151k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
+| OD23 batch (acceptance of assumptions and ADRs, F4 D12 waiver, size limits to warnings) | 0 | 227k | one Opus agent |
+| Licensing documents refresh (web work, folder, SOURCES.md) | 142k | 0 | one Sonnet agent; outside the repository |
+| Licensing sources in the specs | 0 | 187k | one Opus agent |
+| **Total known** | **1,320k** | **1,565k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
 
 Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is now about double and Opus about five times, mainly because of the OD22 batches (the acceptance sweep, the independent review, the recompute and the L15 parts work were not in the T0 estimate). The figures are estimates, not limits (OD22), and are reported to the owner; the T0 work is complete; the figures are re-baselined in the report to the owner.

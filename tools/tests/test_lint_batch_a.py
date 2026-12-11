@@ -38,12 +38,16 @@ class L01(Both, SkeletonCase):
         self.edit_skill(lambda s: re.sub(r"## Appraisal\n.*?\n## Output", "## Appraisal\n\n## Output", s, flags=re.S))
         self.assertTrue(any("empty" in m for m in messages(self.lint("L01"), "L01", "error")))
 
-    def test_body_size_boundaries(self):
-        for words, errors, warns in ((1200, 0, 0), (1201, 0, 1), (1320, 0, 1), (1321, 1, 0)):
+    def test_body_size_limit_is_advisory(self):
+        # OD23 item (f): over about 1,200 words the body warns at any size (1,321 words and beyond included), never fails, and
+        # the warning reports the measured count and the guide.
+        for words, errors, warns in ((1200, 0, 0), (1201, 0, 1), (1320, 0, 1), (1321, 0, 1), (3000, 0, 1)):
             with self.subTest(words=words):
                 self.setUp()
                 self.pad_body_to(words)
                 self.assert_same("L01", errors, warns)
+                if warns:
+                    self.assertIn(f"skill body has {words} words, over the 1200", messages(self.lint("L01"), "L01", "warn")[0])
 
     def test_common_file_limit_is_advisory(self):
         # OD22 item 1: over 900 words warns at any size, never fails, and the warning reports the measured count.
@@ -74,14 +78,27 @@ class L01(Both, SkeletonCase):
                 self.put("references/azure-services/x.md", " ".join(["w"] * words) + "\n")
                 self.assert_same("L01", errors, warns)
 
-    def test_reference_and_per_decision_reference_limits(self):
-        self.put(f"skills/{SKELETON_SLUG}/references/messaging-comparison.md", " ".join(["w"] * 1500) + "\n")
-        self.assert_same("L01", 0)
-        self.put(f"skills/{SKELETON_SLUG}/references/messaging-comparison.md", " ".join(["w"] * 1651) + "\n")
-        self.assert_same("L01", 1)
-        self.put(f"skills/{SKELETON_SLUG}/references/messaging-comparison.md", "ok\n")
-        self.put("references/x/D-A3-01.md", " ".join(["w"] * 496) + "\n")
-        self.assert_same("L01", 1)
+    def assert_advisory_size(self, rel, label, guide, cases):
+        """Each (words, warns) case: no error at any size; a warning above the guide that gives the measured count."""
+        for words, warns in cases:
+            with self.subTest(file=rel, words=words):
+                self.put(rel, " ".join(["w"] * words) + "\n")
+                self.assert_same("L01", 0, warns)
+                if warns:
+                    self.assertIn(f"{label} has {words} words, over the {guide}", messages(self.lint("L01"), "L01", "warn")[0])
+        self.put(rel, "ok\n")
+
+    def test_reference_limit_is_advisory(self):
+        # OD23 item (f): a reference over about 1,500 words (1,651 and beyond included) warns and never fails.
+        cases = ((1500, 0), (1501, 1), (1650, 1), (1651, 1), (4000, 1))
+        self.assert_advisory_size(f"skills/{SKELETON_SLUG}/references/messaging-comparison.md", "reference", 1500, cases)
+        self.assert_advisory_size("references/x/shared-guide.md", "reference", 1500, cases)
+
+    def test_per_decision_reference_limit_is_advisory(self):
+        # OD23 item (f): a per-decision reference over about 450 words (496 and beyond included) warns and never fails.
+        cases = ((450, 0), (451, 1), (495, 1), (496, 1), (2000, 1))
+        self.assert_advisory_size("references/x/D-A3-01.md", "per-decision reference", 450, cases)
+        self.assert_advisory_size(f"skills/{SKELETON_SLUG}/references/D-A3-02.md", "reference", 450, cases)
 
 
 class L02(Both, SkeletonCase):
