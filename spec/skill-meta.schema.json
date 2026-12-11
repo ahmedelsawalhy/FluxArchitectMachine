@@ -3,7 +3,7 @@
   "$id": "spec/skill-meta.schema.json",
   "title": "Skill sidecar metadata",
   "description": "skill.meta.yml, the sidecar next to a skill's SKILL.md (ROADMAP 2.2). It holds every field except name and description. The linter reads it; it is never shipped in dist/.",
-  "$comment": "Vocabulary links (spec/vocabulary.yml), checked by the linter rather than by $ref: id and the SKILL.md name must be one skills[] entry (id and slug as a pair); fact_ids follow fact_ids.pattern; load_tier is one of load_tiers[].tier; references obey load_limits.max_references. A source sidecar must not carry rendered; only the rendered sidecar the build writes outside dist/ does.",
+  "$comment": "Vocabulary links (spec/vocabulary.yml), checked by the linter rather than by $ref: id and the SKILL.md name must be one skills[] entry (id and slug as a pair); fact_ids follow fact_ids.pattern; load_tier is one of load_tiers[].tier; references above load_limits.max_references warn (L12, advisory). A source sidecar must not carry rendered; only the rendered sidecar the build writes outside dist/ does.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -112,9 +112,8 @@
       ]
     },
     "references": {
-      "description": "Reference or card files the body may load, written exactly as the body names them: <name>.md for the skill's own references folder, azure-services/<service>.md for a shared card. At most three (load_limits.max_references).",
+      "description": "Reference or card files the body may load, written exactly as the body names them: <name>.md for the skill's own references folder, azure-services/<service>.md for a shared card. About three (load_limits.max_references): the limit is advisory (owner decision OD15), so lint L12 warns above it and the schema sets no maximum.",
       "type": "array",
-      "maxItems": 3,
       "uniqueItems": true,
       "items": {
         "type": "string",
@@ -176,6 +175,44 @@
           "description": "Render time, ISO 8601 date-time with offset.",
           "type": "string",
           "format": "date-time"
+        }
+      }
+    },
+    "size_waiver": {
+      "description": "Optional, set only by an owner decision (plan T1; OD14, OD15 decision 5): the service cards whose size error lint L01 downgrades to a warning that gives this reason. After OD22 and OD23 item (f) every other L01 size limit only warns, so the service card range (150 to 250 words, beyond its 10% band) is the only error a waiver changes. The owner decision must be recorded in tracker.yml owner_decisions; otherwise the waiver changes nothing. The lint summary lists the waivers used.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "files",
+        "reason",
+        "owner_decision"
+      ],
+      "properties": {
+        "rule": {
+          "description": "The lint rule whose size error is waived.",
+          "const": "L01"
+        },
+        "files": {
+          "description": "The service cards covered, written as the references field names them (azure-services/<service>.md).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^azure-services/[a-z0-9]+(-[a-z0-9]+)*\\.md$"
+          }
+        },
+        "reason": {
+          "description": "One line: why the card keeps its size. Shown in the L01 warning.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]*\\S[^\\n]*$"
+        },
+        "owner_decision": {
+          "description": "The owner decision that set the waiver: an owner_decisions ID in tracker.yml.",
+          "type": "string",
+          "pattern": "^OD[0-9]+$"
         }
       }
     },

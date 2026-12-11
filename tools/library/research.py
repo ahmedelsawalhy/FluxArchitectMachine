@@ -238,7 +238,9 @@ def verify_records(records: list[dict], cache_dir: Path | None, today: str, open
 
 
 def _context(rec: dict, pages: dict, cache_dir: Path | None, today: str, opener, width: int) -> str:
-    """The page text around the excerpt: `width` characters either side, the excerpt in [[double brackets]]. Empty when the page or the excerpt cannot be found."""
+    """The page text around the excerpt: `width` characters either side, the excerpt in [[double brackets]]. An excerpt found more
+    than once is shown at every place, each numbered "(n of m)", so the checker can judge every reading. Empty when the page or
+    the excerpt cannot be found."""
     url = str((rec.get("source") or {}).get("url", ""))
     if url not in pages:
         try:
@@ -247,12 +249,15 @@ def _context(rec: dict, pages: dict, cache_dir: Path | None, today: str, opener,
             pages[url] = None
     page = pages[url]
     needle = normalise(str(rec["excerpt"]))
+    places: list[int] = []
     at = page.text.find(needle) if page and needle else -1
-    if at < 0:
-        return ""
-    before = page.text[max(0, at - width):at]
-    after = page.text[at + len(needle):at + len(needle) + width]
-    return f"{before}[[{needle}]]{after}"
+    while at >= 0:
+        places.append(at)
+        at = page.text.find(needle, at + len(needle))
+    shown = [f"{page.text[max(0, at - width):at]}[[{needle}]]{page.text[at + len(needle):at + len(needle) + width]}" for at in places]
+    if len(shown) == 1:
+        return shown[0]
+    return " ".join(f"({n} of {len(shown)}) {text}" for n, text in enumerate(shown, 1))
 
 
 def support_sheet(records: list[dict], context: int = 0, cache_dir: Path | None = None, today: str = "", opener=None) -> str:
@@ -279,6 +284,54 @@ class MergeResult:
     files: list[str]
     verified: int
     unverified: int
+
+
+def support_entries(support: dict) -> dict[str, tuple[str, str | None]]:
+    """Each key of a support file with its (verdict, reviewer). An entry is a verdict (`supports`, `does-not-support` or
+    `unclear`), or a mapping `{verdict: ..., reviewer: ...}` that records who made the verdict (F-021); a mapping needs both
+    fields and nothing else. Raises MergeError on the first entry that is not valid, before anything is written."""
+    out: dict[str, tuple[str, str | None]] = {}
+    for key, entry in support.items():
+        reviewer = None
+        if isinstance(entry, dict):
+            extra = sorted(str(k) for k in set(entry) - {"verdict", "reviewer"})
+            if extra:
+                raise MergeError(f"support entry {key}: unknown field {extra[0]!r} (the fields are verdict and reviewer)")
+            reviewer = entry.get("reviewer")
+            if not isinstance(reviewer, str) or not reviewer.strip():
+                raise MergeError(f"support entry {key}: a verdict given as a mapping needs a reviewer")
+            reviewer = " ".join(reviewer.split())
+            verdict = entry.get("verdict")
+        elif isinstance(entry, str):
+            verdict = entry
+        else:
+            raise MergeError(f"support entry {key}: give a verdict, or a mapping of verdict and reviewer")
+        if verdict not in SUPPORT_VERDICTS:
+            raise MergeError(f"support verdict {verdict!r} is not one of {', '.join(SUPPORT_VERDICTS)}")
+        out[key] = (verdict, reviewer)
+    return out
+
+
+def _read_check(check, today: str) -> tuple[bool, str | None, str | None]:
+    """(excerpt found, fetch date, why not) from a batch record's check block. The block is not trusted: only `excerpt_found: true`
+    with a fetch date that is a date and not after today counts as found (F-021)."""
+    if not check:
+        return False, None, "the excerpt was not checked against the page"
+    if not isinstance(check, dict):
+        return False, None, "the batch check block is not valid (not a mapping)"
+    found = check.get("excerpt_found")
+    if found is False:
+        return False, None, check.get("reason") or "the excerpt was not checked against the page"
+    if found is not True:
+        return False, None, "the batch check block is not valid (excerpt_found is not true or false)"
+    fetched = str(check.get("fetched", ""))
+    try:
+        when = date.fromisoformat(fetched)
+    except ValueError:
+        return False, None, "the batch check block is not valid (fetched is not a date)"
+    if when > date.fromisoformat(today):
+        return False, None, "the batch check block is not valid (fetched is after today)"
+    return True, fetched, None
 
 
 def _key(rec: dict) -> tuple[str, str]:
@@ -312,14 +365,17 @@ def _next_numbers(root: Path, areas: set[str]) -> dict[str, int]:
     return {a: n + 1 for a, n in highest.items()}
 
 
-def merge_records(root: Path, records: list[dict], support: dict[str, str], today: str) -> MergeResult:
-    """Validate, assign IDs, decide the status and append to the register; all or nothing. Raises MergeError."""
+def merge_records(root: Path, records: list[dict], support: dict, today: str, recheck: bool = False,
+                  cache_dir: Path | None = None, opener=None) -> MergeResult:
+    """Validate, assign IDs, decide the status and append to the register; all or nothing. Raises MergeError.
+
+    A record is verified only when its excerpt passes the 5 to 25 word rule, the excerpt was found, and the support verdict says
+    `supports`. The batch's check block is read strictly (`_read_check`); with `recheck` the pages are read again (through the
+    per-day cache) and the batch's check blocks are ignored."""
     vocab = load_vocabulary(root)
     areas = list(vocab["fact_ids"]["areas"])
     periods = {c["class"]: c["recheck_days"] for c in vocab["volatility_classes"]["classes"]}
-    bad = sorted({v for v in support.values() if v not in SUPPORT_VERDICTS})
-    if bad:
-        raise MergeError(f"support verdict {bad[0]!r} is not one of {', '.join(SUPPORT_VERDICTS)}")
+    verdicts = {key: verdict for key, (verdict, _) in support_entries(support).items()}
     local_ids: list[str] = []
     for n, rec in enumerate(records, 1):
         label = f"record {n}"
@@ -351,29 +407,34 @@ def merge_records(root: Path, records: list[dict], support: dict[str, str], toda
         ids[rec["local_id"]] = f"F-{area}-{numbers[area]:03d}"
         numbers[area] += 1
 
+    rechecked = {r["local_id"]: r["check"] for r in verify_records(records, cache_dir, today, opener)} if recheck else {}
     new_by_area: dict[str, list[dict]] = {}
     verified = 0
     for rec in records:
         local = rec["local_id"]
         body = copy.deepcopy(rec)
-        check = body.pop("check", None) or {}
+        check = body.pop("check", None)
+        if recheck:
+            check = rechecked[local]
         body.pop("local_id")
         area = body.pop("area")
         _rewrite_links(body, ids, f"record {local}")
-        found = bool(check.get("excerpt_found"))
+        found, fetched, why = _read_check(check, today)
+        excerpt = body.get("excerpt")
+        length = excerpt_problem(excerpt) if isinstance(excerpt, str) else "the excerpt is missing"
+        if found and length:
+            found, why = False, length
         if body.get("status") == "assumption":
             if not body.get("note"):
                 raise MergeError(f"record {local}: an assumption needs a note saying what is assumed and why")
-        elif found and support.get(local) == "supports":
+        elif found and verdicts.get(local) == "supports":
             body["status"] = "verified"
-            body["accessed"] = check.get("fetched", today)
+            body["accessed"] = fetched
             verified += 1
         else:
             body["status"] = "unverified"
-            if not found:
-                why = check.get("reason") or "the excerpt was not checked against the page"
-            else:
-                why = f"the support check says {support.get(local, 'nothing: it was not run')}"
+            if found:
+                why = f"the support check says {verdicts.get(local, 'nothing: it was not run')}"
             body["note"] = (body["note"] + " " if body.get("note") else "") + f"Not verified: {why}."
         if not body.get("accessed"):
             raise MergeError(f"record {local}: no accessed date")
@@ -421,14 +482,13 @@ class ConfirmResult:
     skipped: dict[str, str]          # fact ID -> why it stayed as it was
 
 
-def confirm_facts(root: Path, support: dict[str, str], cache_dir: Path | None, today: str, opener=None) -> ConfirmResult:
-    """Make `unverified` facts `verified` when a later support check (with page context) says `supports` and the excerpt is
-    still on the page today. All or nothing: the register is restored if it fails its own checks. Raises MergeError."""
+def confirm_facts(root: Path, support: dict, cache_dir: Path | None, today: str, opener=None) -> ConfirmResult:
+    """Make `unverified` facts `verified` when a later support check (with page context) says `supports`, the excerpt passes the
+    5 to 25 word rule and it is still on the page today. The note keeps a trace of the second check: its date and, when the
+    verdict names one, the reviewer (F-021). All or nothing: the register is restored if it fails its own checks. Raises MergeError."""
     vocab = load_vocabulary(root)
     periods = {c["class"]: c["recheck_days"] for c in vocab["volatility_classes"]["classes"]}
-    bad = sorted({v for v in support.values() if v not in SUPPORT_VERDICTS})
-    if bad:
-        raise MergeError(f"support verdict {bad[0]!r} is not one of {', '.join(SUPPORT_VERDICTS)}")
+    entries = support_entries(support)
     files = [f for f in read_fact_files(root) if not f.example and isinstance(f.records, list)]
     index = {item["id"]: (f, item) for f in files for item in f.records if isinstance(item, dict) and isinstance(item.get("id"), str)}
     unknown = sorted(set(support) - set(index))
@@ -438,13 +498,17 @@ def confirm_facts(root: Path, support: dict[str, str], cache_dir: Path | None, t
     skipped: dict[str, str] = {}
     pages: dict[str, Page | None] = {}
     touched: dict[str, object] = {}
-    for fact_id, verdict in support.items():
+    for fact_id, (verdict, reviewer) in entries.items():
         fact_file, rec = index[fact_id]
         if rec.get("status") != "unverified":
             skipped[fact_id] = f"status is {rec.get('status')}, not unverified"
             continue
         if verdict != "supports":
             skipped[fact_id] = f"the support check says {verdict}"
+            continue
+        length = excerpt_problem(str(rec.get("excerpt", "")))
+        if length:
+            skipped[fact_id] = length
             continue
         url = str((rec.get("source") or {}).get("url", ""))
         if url not in pages:
@@ -460,10 +524,8 @@ def confirm_facts(root: Path, support: dict[str, str], cache_dir: Path | None, t
         rec["accessed"] = page.fetched
         rec["recheck_by"] = (date.fromisoformat(page.fetched) + timedelta(days=periods[rec["volatility"]])).isoformat()
         note = _NOT_VERIFIED.sub("", str(rec.get("note", ""))).strip()
-        if note:
-            rec["note"] = note
-        else:
-            rec.pop("note", None)
+        trace = f"Verified on a second check on {page.fetched}" + (f" (support verdict by {reviewer})" if reviewer else "") + "."
+        rec["note"] = f"{note} {trace}" if note else trace
         confirmed.append(fact_id)
         touched.setdefault(fact_file.rel, fact_file)
     originals = {root / rel: (root / rel).read_text(encoding="utf-8") for rel in touched}

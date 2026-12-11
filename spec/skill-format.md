@@ -99,7 +99,7 @@ not fail, the size is measured and reported, and nothing is shortened to fit. Th
 and per-decision reference limits are advisory as well (OD23 item (f)): L01 warns above them at any size, with the measured
 count and the guide, and never fails. All size limits in the table are advisory, except the service card range, where L01's
 10% rule still applies as `spec/lint-rules.md` states, and the 40-word catalogue line, which lint L02 enforces; neither was
-named by OD22 or OD23. The limit of two other skills per stage stays an error.
+named by OD22 or OD23. The limit of two other skills per stage stays an error. The one size error left, the service card range, can be waived: a skill's sidecar may carry `size_waiver {rule: L01, files, reason, owner_decision}`, set only by an owner decision recorded in `tracker.yml`; lint then turns that card's error into a warning that carries the reason and lists the waivers used in its summary line. A skill's `references` list above three warns and has no schema maximum.
 
 A word is a whitespace-separated token; frontmatter and HTML comments are excluded, and table syntax counts. The body budget is measured on the rendered body, so a drafter aims at
 about 1,100 source words to leave room for the markers' expansion.

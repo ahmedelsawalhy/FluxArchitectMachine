@@ -13,6 +13,10 @@
     python -m tools.library.cli confirm-facts SUPPORT.yml                    make unverified register facts verified from a later support check (fact ID: verdict)
     (research commands also take --root, --today YYYY-MM-DD and --cache DIR)
 
+    Scenario and trigger commands live in tools/library/commands (one module each; the CLI registers every module there that defines register(sub)):
+    python -m tools.library.cli scenario-prep | scenario-collect | scenario-grade-sheet   assemble, store and blind scenario runs (tools/library/scenarios.py)
+    python -m tools.library.cli scenario-score | trigger-sheet | trigger-score            score graded runs, build and score the trigger test (tools/library/scoring.py)
+
 `paths` (lint and check) limits the report to findings in those files or folders, given relative to the root; the rules still
 read the whole library, because most of them compare files with each other.
 
@@ -27,6 +31,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
+from . import commands
 from .findings import describe_error, exit_code
 from .loaders import git
 
@@ -145,8 +150,7 @@ def cmd_lint(args) -> int:
     report = run_lint(root, release=args.release, today=today, only=only)
     findings = [f for f in report.findings if _in_scope(f.file, prefixes)]
     _print_findings(findings)
-    summary = ", ".join(f"{k}:{v}" for k, v in sorted(report.checked.items()))
-    print(f"checked {summary}" + (f"; not run in daily mode: {' '.join(report.skipped)}" if report.skipped else ""))
+    print(report.summary())
     for line in report.errors:
         print(f"lint: {line}", file=sys.stderr)
     return 2 if report.errors else exit_code(findings)
@@ -280,14 +284,15 @@ def cmd_baseline(args) -> int:
 def cmd_merge_facts(args) -> int:
     from .loaders import load_yaml_text, read_text
     from .research import merge_records
-    root, today, _ = _research_args(args)
+    root, today, cache = _research_args(args)
     records = _read_batch(args.batch)
     support = {}
     if args.support:
         support = load_yaml_text(read_text(Path(args.support)))
         if not isinstance(support, dict):
             raise UsageError("--support must be a YAML mapping of local ID to supports, does-not-support or unclear")
-    result = merge_records(root, records, {str(k): v for k, v in support.items()}, today)
+    result = merge_records(root, records, {str(k): v for k, v in support.items()}, today,
+                           recheck=True, cache_dir=cache, opener=args.opener)
     for local, fact_id in result.ids.items():
         print(f"{local} -> {fact_id}")
     print(f"merged {len(result.ids)} facts into {', '.join(result.files)}: {result.verified} verified, {result.unverified} unverified")
@@ -339,6 +344,11 @@ def main(argv: list[str] | None = None, opener=None) -> int:
         if name == "merge-facts":
             sp.add_argument("--support")
         sp.set_defaults(fn=fn)
+    try:
+        commands.register_all(sub)
+    except SystemError as exc:
+        print(f"library: {exc}", file=sys.stderr)
+        return 2
     args = p.parse_args(argv)
     args.opener = opener
     for stream in (sys.stdout, sys.stderr):          # page text is UTF-8; a console code page must not stop a command

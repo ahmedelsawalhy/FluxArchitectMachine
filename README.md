@@ -15,7 +15,7 @@ verified unless a file says so).
 | `spec/` | Specifications: skill format, facts register, decision catalogue, S3 flow, test method, lint rules, budget, KB bridge design |
 | `spec/skeleton/` | A specimen skill that shows the format |
 | `common/`, `skills/`, `references/`, `facts/` | Library source (shared rules, skills, service cards, the facts register) |
-| `tools/library/` | The render build (`render.py`), the linter (`lint/`, one module per rule L01 to L18), the research commands (`research.py`), the residency baseline generator (`baseline.py`) and the spec checker (`specs.py`) |
+| `tools/library/` | The render build (`render.py`), the linter (`lint/`, one module per rule L01 to L19), the research commands (`research.py`), the residency baseline generator (`baseline.py`) and the spec checker (`specs.py`) |
 | `inventory/` | Names inventory (`names.yml`) and the baseline items (`baseline-items.yml`) |
 | `docs/m1/` | M1 outputs: taxonomy lock, baseline findings, open questions for the owner, spec digest |
 | `tools/tests/` | Unit and integration tests |

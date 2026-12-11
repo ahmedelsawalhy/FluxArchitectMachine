@@ -1,4 +1,4 @@
-"""The residency baseline generator: cells come from verified residency records, open cells say `open`, and the committed file matches the register."""
+"""The residency baseline generator: cells come from verified residency records, cells the register cannot fill say `unknown`, and the committed file matches the register."""
 import io
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -70,17 +70,28 @@ class Cells(BaselineCase):
         row = self.rows()["B-01"]
         self.assertEqual(row[6], "F-AZ-010 (in-country)")                       # UAE stored
         self.assertEqual(row[7], "F-AZ-010 (in-country-with-exceptions)")       # UAE processed
-        self.assertEqual(row[8:11], ["open", "open", "open"])                   # UAE logged, backup, support
-        self.assertEqual(row[11:16], ["open"] * 5)                              # KSA
+        self.assertEqual(row[8:11], ["unknown", "unknown", "unknown"])                   # UAE logged, backup, support
+        self.assertEqual(row[11:16], ["unknown"] * 5)                              # KSA
 
-    def test_an_item_with_no_fact_is_all_open_and_its_subject_is_listed(self):
+    def test_an_item_with_no_fact_is_all_unknown_and_its_subject_is_listed(self):
         row = self.rows()["B-02"]
-        self.assertEqual(row[4:], ["open"] * 12)
+        self.assertEqual(row[4:], ["unknown"] * 12)
         self.assertIn("- B-02: Azure Event Grid", baseline.build(self.src))
+
+    def test_an_empty_cell_is_the_vocabulary_value_for_not_established(self):
+        # F-021: the baseline wrote `open`, which the vocabulary defines only for meets_requirement; a facet the register cannot
+        # fill is `unknown` (spec/vocabulary.yml residency.values), and so is an availability cell with no fact.
+        from tools.library.loaders import load_vocabulary
+        values = [v["value"] for v in load_vocabulary(self.src)["residency"]["values"]]
+        self.assertIn("unknown", values)
+        cells = [c for row in self.rows().values() for c in row[4:]]
+        self.assertNotIn("open", cells)
+        self.assertIn("unknown", cells)
+        self.assertIn("A cell the register cannot fill says `unknown`", baseline.build(self.src))
 
     def test_an_unverified_residency_fact_does_not_fill_a_cell(self):
         self.put("facts/az.yml", RESIDENCY.replace("STATUS", "unverified"))
-        self.assertEqual(self.rows()["B-01"][4:], ["open"] * 12)
+        self.assertEqual(self.rows()["B-01"][4:], ["unknown"] * 12)
 
     def test_subject_matching_ignores_case_and_spacing(self):
         self.put("inventory/baseline-items.yml", ITEMS.replace("[Azure Service Bus]", "[azure   service bus]"))
@@ -107,7 +118,7 @@ class Coverage(BaselineCase):
     def test_availability_cites_verified_facts_and_a_missing_or_unverified_one_cannot_run(self):
         self.put("inventory/baseline-items.yml", ITEMS.replace("    subjects: [Azure Service Bus]", "    subjects: [Azure Service Bus]"+chr(10)+"    availability: {uae: [F-AZ-010]}"))
         row = self.rows()["B-01"]
-        self.assertEqual(row[4:6], ["F-AZ-010", "open"])
+        self.assertEqual(row[4:6], ["F-AZ-010", "unknown"])
         self.put("facts/az.yml", RESIDENCY.replace("STATUS", "unverified"))
         with self.assertRaises(CouldNotRun):
             baseline.build(self.src)
@@ -133,8 +144,8 @@ class Totals(BaselineCase):
         text = baseline.build(self.src)
         self.assertIn("- Items: 2.", text)
         self.assertIn("- Verified residency records matched to an item: 1 (", text)
-        self.assertIn("- UAE: 2 of 10 facet cells have a verified value; 8 are open.", text)
-        self.assertIn("- KSA: 0 of 10 facet cells have a verified value; 10 are open.", text)
+        self.assertIn("- UAE: 2 of 10 facet cells have a verified value; 8 are unknown.", text)
+        self.assertIn("- KSA: 0 of 10 facet cells have a verified value; 10 are unknown.", text)
         self.assertIn("need 1 page fetches", text)
         self.assertIn("Earliest `recheck_by`: 2027-02-07.", text)
 

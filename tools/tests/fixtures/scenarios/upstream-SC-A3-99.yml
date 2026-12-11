@@ -1,0 +1,8 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: stored and processed in scope in both countries for confidential invoices
+    rule_fired: default
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}

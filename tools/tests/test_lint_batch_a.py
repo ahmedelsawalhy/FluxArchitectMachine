@@ -242,6 +242,34 @@ class L12(Both, SkeletonCase):
         self.assertTrue(any("4 references" in m for m in messages(rep, "L12", "warn")))
         self.assertEqual(messages(rep, "L12", "error"), [])
 
+    FOURTH = "  - azure-services/logic-apps.md\n  - azure-services/event-grid.md\n"
+
+    def lint_sidecar_rules(self, release):
+        """L03 (schema) and L12 together, as a real run applies them to the references list."""
+        from datetime import date
+        from tools.library.lint import run
+        return run(self.src, release=release, today=date(2026, 12, 9), only={"L03", "L12"})
+
+    def test_exactly_three_references_is_clean(self):
+        # OD15 decision 6: the limit is three; the skeleton lists exactly three (one reference and two cards).
+        import yaml
+        self.assertEqual(len(yaml.safe_load(self.read(self.src, f"skills/{SKELETON_SLUG}/skill.meta.yml"))["references"]), 3)
+        for release in (False, True):
+            rep = self.lint_sidecar_rules(release)
+            self.assertEqual(rep.findings, [], release)
+
+    def test_four_references_warn_and_never_error_in_either_mode(self):
+        # OD15 decision 6: above three references is advisory. Neither L12 nor the sidecar schema (L03) may fail it, at release too.
+        self.edit_meta(lambda s: s.replace("  - azure-services/logic-apps.md\n", self.FOURTH))
+        for release in (False, True):
+            with self.subTest(release=release):
+                rep = self.lint_sidecar_rules(release)
+                self.assertEqual([f.text() for f in rep.findings if f.severity == "error"], [])
+                warns = messages(rep, "L12", "warn")
+                self.assertEqual(len(warns), 1, rep.findings)
+                self.assertIn("4 references listed", warns[0])
+                self.assertIn("advisory limit of 3", warns[0])
+
     def test_body_names_a_file_the_sidecar_does_not_list(self):
         self.edit_skill(lambda s: s + "\nAlso read `azure-services/event-grid.md` when events are in scope.\n")
         self.assertTrue(any("event-grid.md" in m for m in messages(self.lint("L12"), "L12")))

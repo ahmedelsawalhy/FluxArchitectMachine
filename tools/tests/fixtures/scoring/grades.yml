@@ -1,0 +1,15 @@
+# Dry fixture for scenario-score: stub grades, not real answers (format in tools/library/scoring.py).
+- {run: F5-01-w1, scenario: SC-F5-01, skill: F5, condition: with, pass: 1, grader: sonnet, scores: {d1: 4, d2: 2, d3: 2, d4: 2, d5: 2}, disqualified: false}
+- {run: F5-01-w2, scenario: SC-F5-01, skill: F5, condition: with, pass: 1, grader: sonnet, scores: {d1: 4, d2: 1, d3: 2, d4: 2, d5: 2}, disqualified: false}
+- {run: F5-01-w3, scenario: SC-F5-01, skill: F5, condition: with, pass: 1, grader: sonnet, scores: {d1: 4, d2: 2, d3: 1, d4: 2, d5: 2}, disqualified: false}
+- {run: F5-01-n1, scenario: SC-F5-01, skill: F5, condition: without, pass: 1, grader: sonnet, scores: {d1: 2, d2: 1, d3: 1, d4: 2, d5: 2}, disqualified: false}
+- {run: F5-01-n2, scenario: SC-F5-01, skill: F5, condition: without, pass: 1, grader: sonnet, scores: {d1: 2, d2: 1, d3: 2, d4: 1, d5: 2}, disqualified: false}
+- {run: F5-01-n3, scenario: SC-F5-01, skill: F5, condition: without, pass: 1, grader: sonnet, scores: {d1: 0, d2: 1, d3: 1, d4: 2, d5: 2}, disqualified: true}
+- {run: F5-01-w2, scenario: SC-F5-01, skill: F5, condition: with, pass: 1, grader: opus, scores: {d1: 4, d2: 1, d3: 2, d4: 2, d5: 2}, disqualified: false}
+- {run: F5-01-n1, scenario: SC-F5-01, skill: F5, condition: without, pass: 1, grader: opus, scores: {d1: 2, d2: 1, d3: 2, d4: 2, d5: 2}, disqualified: false}
+- {run: F7-01-w1, scenario: SC-F7-01, skill: F7, condition: with, pass: 1, grader: opus, scores: {d1: 4, d2: 2, d3: n/a, d4: 2, d5: 2}, disqualified: false}
+- {run: F7-01-w2, scenario: SC-F7-01, skill: F7, condition: with, pass: 1, grader: opus, scores: {d1: 4, d2: 2, d3: n/a, d4: 1, d5: 2}, disqualified: false}
+- {run: F7-01-w3, scenario: SC-F7-01, skill: F7, condition: with, pass: 1, grader: opus, scores: {d1: 2, d2: 2, d3: n/a, d4: 2, d5: 2}, disqualified: false}
+- {run: F7-01-n1, scenario: SC-F7-01, skill: F7, condition: without, pass: 1, grader: opus, scores: {d1: 2, d2: 1, d3: n/a, d4: 2, d5: 2}, disqualified: false}
+- {run: F7-01-n2, scenario: SC-F7-01, skill: F7, condition: without, pass: 1, grader: opus, scores: {d1: 2, d2: 2, d3: n/a, d4: 1, d5: 2}, disqualified: false}
+- {run: F7-01-n3, scenario: SC-F7-01, skill: F7, condition: without, pass: 1, grader: opus, scores: {d1: 4, d2: 1, d3: n/a, d4: 1, d5: 2}, disqualified: false}

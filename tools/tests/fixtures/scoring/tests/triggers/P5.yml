@@ -1,0 +1,23 @@
+# Dry fixture for trigger-sheet: stub prompts (layout in spec/test-method.md section 5).
+positive:
+  - "Stub positive prompt 1 about a Copilot Studio agent."
+  - "Stub positive prompt 2 about a Copilot Studio agent."
+  - "Stub positive prompt 3 about a Copilot Studio agent."
+  - "Stub positive prompt 4 about a Copilot Studio agent."
+  - "Stub positive prompt 5 about a Copilot Studio agent."
+  - "Stub positive prompt 6 about a Copilot Studio agent."
+  - "Stub positive prompt 7 about a Copilot Studio agent."
+  - "Stub positive prompt 8 about a Copilot Studio agent."
+  - "Stub positive prompt 9 about a Copilot Studio agent."
+  - "Stub positive prompt 10 about a Copilot Studio agent."
+negative:
+  - {prompt: "Stub near-miss prompt 1 for a neighbouring skill.", near_miss_of: F5}
+  - {prompt: "Stub near-miss prompt 2 for a neighbouring skill.", near_miss_of: F5}
+  - {prompt: "Stub near-miss prompt 3 for a neighbouring skill.", near_miss_of: F5}
+  - {prompt: "Stub near-miss prompt 4 for a neighbouring skill.", near_miss_of: F5}
+  - {prompt: "Stub near-miss prompt 5 for a neighbouring skill.", near_miss_of: F5}
+  - {prompt: "Stub near-miss prompt 6 for a neighbouring skill.", near_miss_of: F5}
+  - "Stub unrelated prompt 7."
+  - "Stub unrelated prompt 8."
+  - "Stub unrelated prompt 9."
+  - "Stub unrelated prompt 10."

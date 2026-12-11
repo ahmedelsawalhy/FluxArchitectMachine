@@ -17,7 +17,7 @@ from tools.library.words import count_words
 from tools.tests.helpers import REPO, SkeletonCase
 
 TODAY = date(2026, 12, 9)
-ALL_RULES = [f"L{n:02d}" for n in range(1, 19)]
+ALL_RULES = [f"L{n:02d}" for n in range(1, 20)]
 HYGIENE = "L14"
 
 
@@ -31,7 +31,7 @@ needs_term_list = unittest.skipUnless(term_list_present(), "the local term list 
 
 
 class RealRepository(unittest.TestCase):
-    def test_all_eighteen_rules_exist(self):
+    def test_all_nineteen_rules_exist(self):
         self.assertEqual([m.ID for m in rule_modules()], ALL_RULES)
 
     def test_repository_has_no_lint_errors_daily_apart_from_the_hygiene_rule(self):

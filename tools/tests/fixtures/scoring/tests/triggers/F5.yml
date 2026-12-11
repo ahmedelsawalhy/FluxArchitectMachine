@@ -1,0 +1,23 @@
+# Dry fixture for trigger-sheet: stub prompts (layout in spec/test-method.md section 5).
+positive:
+  - "Stub positive prompt 1 about an architecture decision record."
+  - "Stub positive prompt 2 about an architecture decision record."
+  - "Stub positive prompt 3 about an architecture decision record."
+  - "Stub positive prompt 4 about an architecture decision record."
+  - "Stub positive prompt 5 about an architecture decision record."
+  - "Stub positive prompt 6 about an architecture decision record."
+  - "Stub positive prompt 7 about an architecture decision record."
+  - "Stub positive prompt 8 about an architecture decision record."
+  - "Stub positive prompt 9 about an architecture decision record."
+  - "Stub positive prompt 10 about an architecture decision record."
+negative:
+  - {prompt: "Stub near-miss prompt 1 for a neighbouring skill.", near_miss_of: P5}
+  - {prompt: "Stub near-miss prompt 2 for a neighbouring skill.", near_miss_of: P5}
+  - {prompt: "Stub near-miss prompt 3 for a neighbouring skill.", near_miss_of: P5}
+  - {prompt: "Stub near-miss prompt 4 for a neighbouring skill.", near_miss_of: P5}
+  - {prompt: "Stub near-miss prompt 5 for a neighbouring skill.", near_miss_of: P5}
+  - {prompt: "Stub near-miss prompt 6 for a neighbouring skill.", near_miss_of: P5}
+  - "Stub unrelated prompt 7."
+  - "Stub unrelated prompt 8."
+  - "Stub unrelated prompt 9."
+  - "Stub unrelated prompt 10."

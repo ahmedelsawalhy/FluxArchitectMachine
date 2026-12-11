@@ -277,12 +277,49 @@ class ConfirmTests(TreeCase):
         self.assertEqual(result.confirmed, ["F-AZ-010"])
         self.assertEqual((fact["status"], fact["accessed"]), ("verified", TODAY))
         self.assertEqual(fact["recheck_by"], "2027-06-07")                    # accessed plus 180 days (semi-stable)
-        self.assertEqual(fact["note"], "Reviewer remark.")                    # only the automatic sentence is removed
+        # the automatic sentence is replaced by the trace of the second check (F-021); other text is kept
+        self.assertEqual(fact["note"], f"Reviewer remark. Verified on a second check on {TODAY}.")
 
-    def test_the_automatic_note_is_dropped_when_it_was_the_only_text(self):
+    def test_the_automatic_note_is_replaced_by_the_trace_when_it_was_the_only_text(self):
         self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace("Reviewer remark. ", ""))
         self.confirm({"F-AZ-010": "supports"})
-        self.assertNotIn("note", self.facts()["F-AZ-010"])
+        self.assertEqual(self.facts()["F-AZ-010"]["note"], f"Verified on a second check on {TODAY}.")
+
+    def test_the_trace_names_the_reviewer_when_the_verdict_gives_one(self):
+        result = self.confirm({"F-AZ-010": {"verdict": "supports", "reviewer": "support-check-agent"}})
+        self.assertEqual(result.confirmed, ["F-AZ-010"])
+        self.assertEqual(self.facts()["F-AZ-010"]["note"],
+                         f"Reviewer remark. Verified on a second check on {TODAY} (support verdict by support-check-agent).")
+
+    def test_a_verdict_entry_with_a_missing_or_unknown_field_is_refused_before_anything_changes(self):
+        before = self.read(self.src, "facts/az.yml")
+        for bad in ({"verdict": "supports"}, {"verdict": "supports", "reviewer": ""}, {"reviewer": "x"},
+                    {"verdict": "supports", "reviewer": "x", "when": "today"}, {"verdict": "maybe", "reviewer": "x"}, ["supports"]):
+            with self.subTest(entry=bad):
+                with self.assertRaises(research.MergeError):
+                    self.confirm({"F-AZ-010": bad})
+        self.assertEqual(self.read(self.src, "facts/az.yml"), before)
+
+    def test_the_excerpt_length_rule_is_applied_again(self):
+        # F-021: confirm_facts re-applies the 5 to 25 word rule; an excerpt outside it proves nothing even when it is on the page.
+        # (An excerpt over 25 words already fails the fact schema, so the register cannot hold one.)
+        for excerpt, why in (("in UAE North", "at least 5"),):
+            with self.subTest(excerpt=excerpt):
+                self.setUp()
+                self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace(record()["excerpt"], excerpt))
+                result = self.confirm({"F-AZ-010": "supports"})
+                self.assertEqual(result.confirmed, [])
+                self.assertIn(why, result.skipped["F-AZ-010"])
+                self.assertEqual(self.facts()["F-AZ-010"]["status"], "unverified")
+
+    def test_a_register_that_fails_its_checks_after_the_change_is_restored(self):
+        # F-021 missing test: rollback after a failed post-write register check.
+        self.put("facts/pp.yml", "- id: F-PP-001\n  kind: not-a-kind\n")
+        before = self.read(self.src, "facts/az.yml")
+        with self.assertRaises(research.MergeError) as cm:
+            self.confirm({"F-AZ-010": "supports"})
+        self.assertIn("fails its own checks", str(cm.exception))
+        self.assertEqual(self.read(self.src, "facts/az.yml"), before)
 
     def test_other_verdicts_leave_the_fact_alone(self):
         result = self.confirm({"F-AZ-010": "unclear"})
@@ -332,7 +369,8 @@ class SupportSheetContextTests(TreeCase):
         claim, excerpt, context = sheet.strip().split(" | ")[1:]
         self.assertIn("[[It is available in UAE North.]]", context)
         self.assertTrue(context.index("[[") > 0, "text before the excerpt is included")
-        self.assertLessEqual(len(context), 60 + 60 + len("[[It is available in UAE North.]]") + 80)
+        per_place = 60 + 60 + len("[[It is available in UAE North.]]") + len("(1 of 6) ")
+        self.assertLessEqual(len(context), context.count("[[") * per_place)     # each place shows `width` characters either side
 
     def test_the_page_is_fetched_once_for_many_records(self):
         net = good_net()
@@ -345,6 +383,20 @@ class SupportSheetContextTests(TreeCase):
         rec = checked("a", source={"type": "microsoft", "url": URL, "publisher": "Microsoft"})
         sheet = research.support_sheet([rec], context=40, cache_dir=self.cache, today=TODAY, opener=FakeNet(error=OSError("down")))
         self.assertTrue(sheet.rstrip("\n").endswith(" | "))
+
+    def test_every_occurrence_of_the_excerpt_is_shown_with_its_own_context(self):
+        # F-021: an excerpt found two or more times on its page is shown at each place, numbered, so the checker sees every reading.
+        rec = checked("a", excerpt="It is available in UAE North.", source={"type": "microsoft", "url": URL, "publisher": "Microsoft"})
+        context = research.support_sheet([rec], context=20, cache_dir=self.cache, today=TODAY, opener=good_net()).strip().split(" | ")[3]
+        self.assertEqual(context.count("[[It is available in UAE North.]]"), 6)       # LONG_TEXT repeats it six times
+        self.assertTrue(context.startswith("(1 of 6) "), context)
+        self.assertIn(" (6 of 6) ", context)
+
+    def test_a_single_occurrence_is_not_numbered(self):
+        rec = checked("a", excerpt="It’s “available” – generally.", source={"type": "microsoft", "url": URL, "publisher": "Microsoft"})
+        context = research.support_sheet([rec], context=20, cache_dir=self.cache, today=TODAY, opener=good_net()).strip().split(" | ")[3]
+        self.assertEqual(context.count("[["), 1)
+        self.assertNotIn("(1 of", context)
 
     def test_without_context_the_sheet_has_three_columns(self):
         self.assertEqual(len(research.support_sheet([checked("a")]).strip().split(" | ")), 3)
@@ -458,6 +510,61 @@ class MergeTests(TreeCase):
         with self.assertRaises(research.MergeError) as cm:
             self.merge([checked("a"), checked("b", claim="Second claim.", kind="not-a-kind")], {"a": "supports", "b": "supports"})
         self.assertIn("schema", str(cm.exception))
+        self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
+
+    def test_a_check_block_that_is_not_a_plain_true_does_not_verify(self):
+        # F-021: merge does not trust the batch's check block: only excerpt_found: true with a fetch date not after today counts.
+        for name, check in (("string", {"excerpt_found": "no", "fetched": TODAY}), ("number", {"excerpt_found": 1, "fetched": TODAY}),
+                            ("no date", {"excerpt_found": True}), ("bad date", {"excerpt_found": True, "fetched": "yesterday"}),
+                            ("future date", {"excerpt_found": True, "fetched": "2026-12-10"})):
+            with self.subTest(case=name):
+                self.setUp()
+                rec = record("a")
+                rec["check"] = check
+                self.merge([rec], {"a": "supports"})
+                fact = self.az()[-1]
+                self.assertEqual(fact["status"], "unverified")
+                self.assertIn("Not verified: the batch check block is not valid", fact["note"])
+
+    def test_the_excerpt_length_rule_is_applied_again_at_merge(self):
+        self.merge([checked("a", excerpt="in UAE North")], {"a": "supports"})
+        fact = self.az()[-1]
+        self.assertEqual(fact["status"], "unverified")
+        self.assertIn("at least 5", fact["note"])
+
+    def test_with_recheck_the_page_is_read_again_and_the_batch_check_is_ignored(self):
+        cache = self.tmp / "cache"
+        missing = "This sentence is not on the page at all, honestly"
+        res = research.merge_records(self.src, [checked("a", excerpt=missing), checked("b", found=False, claim="Second claim.")],
+                                     {"a": "supports", "b": "supports"}, TODAY, recheck=True, cache_dir=cache, opener=good_net())
+        facts = {f["id"]: f for f in self.az()}
+        self.assertEqual(facts[res.ids["a"]]["status"], "unverified")      # the batch said found; the page says otherwise
+        self.assertIn("excerpt not found in the page text", facts[res.ids["a"]]["note"])
+        self.assertEqual(facts[res.ids["b"]]["status"], "verified")        # the batch said not found; the page has it today
+        self.assertEqual(res.verified, 1)
+
+    def test_a_verdict_with_a_reviewer_is_accepted_and_an_incomplete_one_refused(self):
+        self.merge([checked("a")], {"a": {"verdict": "supports", "reviewer": "support-check-agent"}})
+        self.assertEqual(self.az()[-1]["status"], "verified")
+        before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("b", claim="Second claim.")], {"b": {"verdict": "supports"}})
+        self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
+
+    def test_a_failure_rolls_back_two_existing_area_files(self):
+        # F-021 missing test: merge rollback across two area files.
+        self.put("facts/pp.yml", "[]\n")
+        before = {n: (self.src / "facts" / n).read_text(encoding="utf-8") for n in ("az.yml", "pp.yml")}
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("a"), checked("b", area="PP", claim="Second claim.", kind="not-a-kind")], {"a": "supports", "b": "supports"})
+        self.assertEqual({n: (self.src / "facts" / n).read_text(encoding="utf-8") for n in before}, before)
+
+    def test_a_failure_removes_an_area_file_the_merge_created(self):
+        # F-021 missing test: merge rollback of a newly created file.
+        before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
+        with self.assertRaises(research.MergeError):
+            self.merge([checked("a"), checked("b", area="PP", claim="Second claim.", kind="not-a-kind")], {"a": "supports", "b": "supports"})
+        self.assertFalse((self.src / "facts" / "pp.yml").exists())
         self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
 
     def test_the_register_still_passes_the_linter_check_after_a_merge(self):
