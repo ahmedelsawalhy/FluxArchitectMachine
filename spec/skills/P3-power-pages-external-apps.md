@@ -61,7 +61,8 @@ description: Use when designing a Power Pages portal or other external-facing ap
 |Calling an Azure back-end from a site: authentication patterns and cross-origin settings|to find|microsoft|D-P3-04 O4, D5|
 |Power Pages data storage, files and attachments, and how a site uses Dataverse|to find|microsoft|residency table, stored facet, D-P3-02|
 |Power Pages site monitoring, diagnostics and audit logs|to find|microsoft|residency table, logged facet|
-|Power Pages licensing, capacity and pricing|to find|microsoft|cost fields, F2 D-F2-01 and D-F2-02|
+|Power Pages licensing, capacity and pricing|to find; licensing: see the Power Platform Licensing Guide row below|microsoft|cost fields, F2 D-F2-01 and D-F2-02|
+|Power Platform Licensing Guide, December 2026 edition; publisher Microsoft; retrieved 2026-12-11; as of December 2026, re-check before use (SR2)|https://go.microsoft.com/fwlink/?linkid=2085130 (linked from https://www.microsoft.com/en-us/licensing/product-licensing/power-platform)|microsoft|Power Pages licensing and capacity for signed-in and anonymous users, and external-user requirements (Power Pages section and the external users section); F2 owns the licence decision and prices|
 |Power Pages AI features and Copilot in Power Pages|to find|microsoft|processed facet, D-P6-03 coupling|
 |Power Pages language, multilingual and right-to-left support|to find|microsoft|D11 of D-P3-01, D-P1-07 record|
 |Power Pages accessibility|to find|microsoft|D-F4-01 accessibility target|

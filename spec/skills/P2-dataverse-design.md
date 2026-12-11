@@ -68,6 +68,7 @@ description: Use when designing Dataverse for a UAE or KSA solution: data model,
 |Dataverse custom APIs|https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api|microsoft|custom API capabilities, background operations preview|
 |Power Fx overview|https://learn.microsoft.com/en-us/power-platform/power-fx/overview|microsoft|formulas and the low-code plug-in route (a Power Fx low-code plug-ins page is to find)|
 |Dataverse capacity storage|https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage|microsoft|capacity categories, entitlements, storage policy preview (F2 owns prices)|
+|Power Platform Licensing Guide, December 2026 edition; publisher Microsoft; retrieved 2026-12-11; as of December 2026, re-check before use (SR2)|https://go.microsoft.com/fwlink/?linkid=2085130 (linked from https://www.microsoft.com/en-us/licensing/product-licensing/power-platform)|microsoft|Dataverse capacity entitlements behind S6, S7 and the capacity default of D-P2-05 (Dataverse section; F2 owns capacity purchases and prices)|
 |Image column data|https://learn.microsoft.com/en-us/power-apps/developer/data-platform/image-column-data|microsoft|image column behaviour and limits|
 |File column data|https://learn.microsoft.com/en-us/power-apps/developer/data-platform/file-column-data|microsoft|file column behaviour and limits, content store|
 |SharePoint in Microsoft 365|https://learn.microsoft.com/en-us/sharepoint/introduction|microsoft|document store option, limits|

@@ -240,6 +240,7 @@ Proves format, facts pipeline, tests and the KB bridge on representative skills.
 
 ### M3 Foundations and context packs: F1 to F4, F6, C1, C2 and sector overlays (size L)
 C1 and C2 items are labelled "not legal advice; confirm with the client or legal" and use `official-issuer` sources.
+Licensing source folder (OD23, 2026-12-11): ready for F2 and the licence-dependent decisions. It holds the Dynamics 365, Power Platform, Copilot Studio and Copilot Credits guides and the Dynamics 365 and Power Platform decks, all printed December 2026, a Finance and Operations security-role FAQ (March 2026), a How to buy sheet, and the Microsoft 365 Enterprise guide (February 2024, no newer PDF found); the April 2026 guides are kept as superseded. Every licence fact states its edition date (standing rule SR2); a newer edition found at M3 is added and the old one kept. The Dynamics 365 licence option in D-F2-01 is added at M3 (OD22 item 7).
 ### M4 Power Platform: P1 to P4, P6 (size L)
 ### M5 Azure: A1, A2, A4 to A9 and all service cards (size L; extra exit check: each named service has a card and at least one rule that selects it)
 ### M6 Delivery and ALM: X1, S1, S2, S4, S5, S6, final S3 flow (size L)
