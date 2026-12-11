@@ -1,0 +1,78 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: "Claim and policyholder data (Confidential): stored and processed in the UAE. Logs, backups and support access: no requirement stated."
+    rejected:
+      - option: all five facets in the UAE
+        reason: "D6: no source requires logs, backups or support access in the country"
+    rule_fired: S2
+    benefit: "M: gives later residency verdicts a requirement to test against"
+    effort: XS (assumption)
+    time: "1 week (assumption): client confirmation"
+    run_cost: {uae: "n/a: a requirement record has nothing to price", ksa: not-in-scope}
+    licence_cost: {uae: "n/a: a requirement record has nothing to price", ksa: not-in-scope}
+    risk: "M: no rule for logs or support access"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: []
+    open_questions: [OQ-4]
+    open_question_details:
+      - {id: OQ-4, question: "Does the client want logs, backups or support access held in the UAE?", answer_from: "client", blocks: "residency verdicts for those facets", needed_by: "design review"}
+  - decision: D-F7-02
+    chosen: "Azure region for the integration: UAE Central, where the landing zone already sits"
+    rejected:
+      - option: a region in another country
+        reason: "D1: leaves the country for stored and processed"
+    rule_fired: S2
+    benefit: "M: puts the resources where the landing zone is"
+    effort: XS (assumption)
+    time: "1 week (assumption): region confirmation"
+    run_cost: {uae: "n/a: a region choice has nothing to price", ksa: not-in-scope}
+    licence_cost: {uae: "n/a: a region choice has nothing to price", ksa: not-in-scope}
+    risk: "M: availability zones in the region not checked against the availability target"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-3]
+    open_question_details:
+      - {id: OQ-3, question: "Does UAE Central meet the availability target for the integration?", answer_from: "client and Microsoft documentation", blocks: "region confirmation", needed_by: "design review"}
+  - decision: D-A1-03
+    chosen: "Private link from the Azure landing zone to the on-premises finance site; no integration component accepts public internet traffic"
+    rejected:
+      - option: public endpoint with IP rules
+        reason: "D2: the client's network team requires private access only"
+    rule_fired: S2
+    benefit: "H: no public exposure of the finance path"
+    effort: M (assumption)
+    time: "4 to 6 weeks (assumption): carrier and network team"
+    run_cost: {uae: "unknown (OQ-1)", ksa: not-in-scope}
+    licence_cost: {uae: "unknown (OQ-1)", ksa: not-in-scope}
+    risk: "M: the link is a dependency for every call"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01, D-F7-02]
+    open_questions: [OQ-1]
+    open_question_details:
+      - {id: OQ-1, question: "What do the link and its carrier cost per month?", answer_from: "network team and carrier", blocks: "run cost", needed_by: "design review"}
+  - decision: D-A3-01
+    chosen: "Messaging between the claims app and the finance system"
+    rejected:
+      - option: synchronous API
+        reason: "D2: the finance system is down for planned maintenance most nights while staff keep working"
+    rule_fired: S2
+    benefit: "H: claims are accepted while the finance system is down"
+    effort: M (assumption)
+    time: "2 to 4 weeks (assumption)"
+    run_cost: {uae: "unknown (OQ-2)", ksa: not-in-scope}
+    licence_cost: {uae: "unknown (OQ-2)", ksa: not-in-scope}
+    risk: "M: a second system to run"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-2]
+    open_question_details:
+      - {id: OQ-2, question: "What will the chosen messaging service cost per month in the UAE region?", answer_from: "pricing source and the client's contract desk", blocks: "run cost", needed_by: "design review"}

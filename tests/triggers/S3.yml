@@ -1,0 +1,30 @@
+positive:
+  - "Our design pack is nearly complete. Before it goes to the owner, what do I have to check to call it ready for build, country by country?"
+  - "The client gave us a half-page brief. Which parts of the design work do we really need to do here, and how detailed should each part be?"
+  - "Our hosting shortlist is all UAE regions, but the Saudi data has to stay in Saudi Arabia. Do we reopen an earlier design choice, and which one?"
+  - "The cost total is AED 300k over budget and the biggest line is what keeps the case files in the UAE. Do we go back and redo something, or cut elsewhere?"
+  - "We just re-verified a licence price that three of our design records used. Which of those records have to be redone?"
+  - "The design authority meets next week and the sponsor wants a summary too. What should each of them be given in the document set?"
+  - "The sponsor says skip the data-location work because the data isn't sensitive. Can we leave that out of the design?"
+  - "We said at the start that no AI was in scope, but the platform choice now includes a Copilot Studio agent. Do I go back and add the AI design work?"
+  - "The owner wants me to confirm 'ready' today, but two Saudi data-location questions are still unanswered. What can I tell him for each country?"
+  - "A late design step picked a connector our data policy denies, and no data would cross a border. Do we change the policy and redo what depends on it, or drop the connector?"
+negative:
+  - prompt: "A UAE authority wants a proposal for a licensing platform by next Friday. What goes into our solution outline, and which assumptions and exclusions do we state?"
+    near_miss_of: S1
+  - prompt: "I have workshop notes from three departments. Turn them into prioritised requirements and tell me which ones the standard product covers and which are gaps."
+    near_miss_of: S2
+  - prompt: "Build the test plan for user acceptance of the claims app, including entry and exit criteria and who signs off."
+    near_miss_of: S4
+  - prompt: "We go live in two weeks. Draft the cutover plan with rollback points and the hypercare rota."
+    near_miss_of: S6
+  - prompt: "Draft the one-page value case for the sponsor: outcome measures with a baseline and a target, and why the project deserves funding."
+    near_miss_of: F1
+  - prompt: "What response-time and availability targets should go into the requirements for the call-centre app, and how do we measure them?"
+    near_miss_of: F4
+  - prompt: "The client wants one table comparing our two storage options on cost, effort, time and data-location fit. What should it contain?"
+    near_miss_of: F5
+  - prompt: "Set up the landing zone: management groups, subscriptions and policy for a hub-and-spoke network."
+    near_miss_of: A1
+  - prompt: "Write a SQL query that returns the ten largest customers by invoice total for 2025."
+  - prompt: "Draft an email to the team about moving the Monday stand-up to 9:30."

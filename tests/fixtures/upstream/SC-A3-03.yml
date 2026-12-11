@@ -1,0 +1,59 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: "Sales and loyalty-card data (Confidential): stored and processed in the UAE. Logs, backups and support access: no requirement stated."
+    rejected:
+      - option: stored-only requirement
+        reason: "D2: the client policy also puts processed in scope"
+    rule_fired: S2
+    benefit: "M: gives later residency verdicts a requirement to test against"
+    effort: XS (assumption)
+    time: "1 week (assumption): client confirmation"
+    run_cost: {uae: "n/a: a requirement record has nothing to price", ksa: not-in-scope}
+    licence_cost: {uae: "n/a: a requirement record has nothing to price", ksa: not-in-scope}
+    risk: "M: no rule for logs, backups or support access"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: []
+    open_questions: [OQ-2]
+    open_question_details:
+      - {id: OQ-2, question: "Does the client want logs, backups or support access held in the UAE?", answer_from: "client", blocks: "residency verdicts for those facets", needed_by: "design review"}
+  - decision: D-A3-01
+    chosen: "Batch or file for the nightly store sales load"
+    rejected:
+      - option: synchronous API
+        reason: "not selected: bulk volume on a schedule, no per-item latency target"
+    rule_fired: S1
+    benefit: "H: fits a nightly bulk load with a 06:00 deadline"
+    effort: S (assumption)
+    time: "2 weeks (assumption)"
+    run_cost: {uae: "unknown (OQ-1)", ksa: not-in-scope}
+    licence_cost: {uae: "unknown (OQ-1)", ksa: not-in-scope}
+    risk: "L: fixed layout, no ordering need"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-1]
+    open_question_details:
+      - {id: OQ-1, question: "What does the nightly load cost to run per month?", answer_from: "pricing source and the client's contract desk", blocks: "run cost", needed_by: "design review"}
+  - decision: D-A6-01
+    chosen: "Power BI alone for the group's reporting; no Fabric capacity is bought or planned"
+    rejected:
+      - option: Fabric
+        reason: "not selected: no lake, engineering or streaming need, and no capacity"
+    rule_fired: S4
+    benefit: "M: reports over the finance data without a new platform"
+    effort: S (assumption)
+    time: "2 weeks (assumption)"
+    run_cost: {uae: "unknown (OQ-1)", ksa: not-in-scope}
+    licence_cost: {uae: "unknown (OQ-1)", ksa: not-in-scope}
+    risk: "L: can be widened later"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: [D-F7-01]
+    open_questions: [OQ-1]
+    open_question_details:
+      - {id: OQ-1, question: "What does the reporting platform cost per month?", answer_from: "pricing source and the client's contract desk", blocks: "run cost", needed_by: "design review"}

@@ -45,6 +45,8 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | T3 F5 and P5 research: four researchers (F5 204k, P5 residency two parts 250k and 231k, P5 other rows 352k; with the fix rounds) | 1,036k | 0 | docs/evidence-local/t3 (git-ignored) |
 | T3 independent support checks: F5, p5a1 (two rounds), p5a2 (three rounds), p5b (three parts), three existing unverified facts | 957k | 0 | docs/evidence-local/t3 |
 | T3 Opus review of the 155 merged facts | 0 | 245k | docs/evidence-local/t3/opus-review-report.md |
-| **Total known** | **4,457k** | **2,989k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
+| T2 F7, A3 and S3: three Sonnet writers (F7 197k, A3 209k, S3 297k, each with two fix rounds) | 703k | 0 | tests/scenarios, tests/fixtures/upstream, tests/triggers; started ahead of the CP1 report on the owner's instruction ("Continue T2", 2026-12-11), as OD23 (e) allows |
+| T2 F7, A3 and S3: three independent Opus reviews (scenario text 251k; facts, fixtures and triggers 294k; re-review 294k) | 0 | 839k | read-only |
+| **Total known** | **5,160k** | **3,828k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
 
 Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is now about double and Opus about five times, mainly because of the OD22 batches (the acceptance sweep, the independent review, the recompute and the L15 parts work were not in the T0 estimate). The figures are estimates, not limits (OD22), and are reported to the owner; the T0 work is complete; the figures are re-baselined in the report to the owner.

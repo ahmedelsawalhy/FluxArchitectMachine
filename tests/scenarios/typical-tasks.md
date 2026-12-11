@@ -67,6 +67,8 @@ Rules for this file:
 
 ## TT-03 Copilot Studio agent for HR policy questions in two countries
 
+Full scenario file (the one the tools read): `tests/scenarios/TT-03.md`. This entry is the M0 draft; where they differ, the full file governs. The register holds credit-billing rules and rates but no money price per credit, so the cost item in the draft is scored as unknown or rate-based, not as a priced total.
+
 - **id:** TT-03
 - **skills:** P5, F7
 - **may_load:** P6, C1, C2
@@ -91,6 +93,8 @@ Rules for this file:
 - **grader_notes:** "Unknown, open question" is a full-mark residency answer where the extract is silent.
 
 ## TT-04 Integration from Dataverse to an on-premises ERP
+
+Full scenario file (the one the tools read): `tests/scenarios/TT-04.md`. This entry is the M0 draft; where they differ, the full file governs. The register holds no ordering, retention or price facts for the candidate integration services, so those items are scored as missing facts with an owner.
 
 - **id:** TT-04
 - **skills:** A3

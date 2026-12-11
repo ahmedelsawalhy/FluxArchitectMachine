@@ -1,0 +1,121 @@
+fixture: true
+records:
+  # stage 1b
+  - decision: D-F7-01
+    chosen:
+      A: "UAE (part A): Confidential case data stored in the UAE; two documented platform exceptions accepted by the legal team: Dataverse table and column names replicated globally (F-PP-006), and application name, description and logo stored globally (F-PP-007). Processing, logs, backups and support access: no requirement stated."
+      B: "Saudi Arabia (part B): Confidential case data stored in Saudi Arabia, no exception. Processing, logs, backups and support access: no requirement stated."
+    rejected:
+      - option: one group-wide requirement for both countries
+        part: A
+        reason: "not selected: the two entities have different legal advice"
+      - option: one group-wide requirement for both countries
+        part: B
+        reason: "not selected: the two entities have different legal advice"
+    rule_fired: {A: S3, B: S2}
+    benefit: "M: gives every later residency verdict a requirement to be tested against"
+    effort: XS (assumption)
+    time: "1 to 2 weeks (assumption): client legal review"
+    run_cost: {uae: "n/a: requirement record, nothing to price", ksa: "n/a: requirement record, nothing to price"}
+    licence_cost: {uae: "n/a: requirement record, nothing to price", ksa: "n/a: requirement record, nothing to price"}
+    risk: "M: nothing stated for processing, logs, backups or support access"
+    residency:
+      uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}
+      ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: open}
+    depends_on: []
+    open_questions: [OQ-1]
+    skill: residency and sovereignty
+    date: 2026-12-02
+    status: accepted
+    supersedes: none
+    context: "Requirement set from the group legal team's note. Accepted by the group general counsel."
+    drivers: [data stays in the owning entity's country]
+    rationale: "A requirement per country lets each later record be tested separately."
+    facts: ["F-PP-006 checked 2026-12-09", "F-PP-007 checked 2026-12-09"]
+    assumptions: ["Only stored is in scope until the legal team says otherwise"]
+    open_question_details:
+      - {id: OQ-1, question: "Does the legal team want a rule for processing, logs, backups or support access", answer_from: group general counsel, blocks: facets in scope, needed_by: 2026-12-18}
+    consequences: [Only the stored facet is tested in each country]
+    revisit_when: [the legal team adds a facet]
+    escalations: []
+  # stage 1b
+  - decision: D-F7-02
+    chosen:
+      A: "UAE (part A): keep the existing UAE tenant and its Dataverse region, pinned under Advanced Data Residency (F-PP-029)."
+      B: "Saudi Arabia (part B): no region chosen for the platform, because no Saudi region is listed for it (F-PP-012, F-PP-299), so none can be chosen; the Saudi facets stay unknown. Azure: Saudi Arabia East is on the Azure region list (F-AZ-097, F-AZ-098) with no service list, so Azure services there are an open question."
+    rejected:
+      - option: UAE region for the Saudi entity
+        part: B
+        reason: "disqualified: Saudi stored data would leave the country"
+    rule_fired: {A: S1, B: default}
+    benefit: "M: fixes the UAE geography"
+    effort: XS (assumption)
+    time: "1 week (assumption): region confirmation"
+    run_cost: {uae: "n/a: region decision, nothing to price", ksa: "n/a: region decision, nothing to price"}
+    licence_cost: {uae: "n/a: region decision, nothing to price", ksa: "n/a: region decision, nothing to price"}
+    risk: "H: no Saudi region is established for the platform"
+    residency:
+      uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}
+      ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: open}
+    depends_on: [D-F7-01]
+    open_questions: [OQ-2]
+    skill: residency and sovereignty
+    date: 2026-12-10
+    status: proposed
+    supersedes: none
+    context: "Regions per country. Re-checked against the register on 2026-12-10."
+    drivers: [data stays in the owning entity's country]
+    rationale: "The UAE geography meets the UAE requirement; for Saudi Arabia no platform region is listed."
+    facts: ["F-PP-029 checked 2026-12-09", "F-PP-012 checked 2026-12-09", "F-PP-299 checked 2026-12-09", "F-AZ-097 checked 2026-12-09", "F-AZ-098 checked 2026-12-09"]
+    assumptions: []
+    open_question_details:
+      - {id: OQ-2, question: "Which Azure services are live in Saudi Arabia East, and is any platform region planned for Saudi Arabia", answer_from: client with its Microsoft account team, blocks: Saudi hosting, needed_by: 2026-12-18}
+    consequences: [Saudi stored placement for the platform cannot be settled until a region is listed]
+    revisit_when: [a source lists a Saudi region for the platform]
+    escalations: []
+  # stage 2
+  - decision: D-P1-01
+    chosen: "Model-driven case app on Dataverse for both entities, with the Saudi environment region to be confirmed (OQ-2); re-run on 2026-12-07 after the first return"
+    rejected:
+      - option: Azure custom build in UAE North for both entities
+        reason: "disqualified: every data store option for the Saudi entity was in UAE North, so Saudi stored data would leave the country (return of 2026-12-07)"
+      - option: keep the Saudi entity's existing case tool, hosted in Riyadh, for Saudi cases only
+        reason: "appraisal: a second system to run and no shared case history, benefit L"
+    rule_fired: S4
+    benefit: "H: one case model and one history across both entities"
+    effort: L (assumption)
+    time: "12 to 16 weeks (assumption): tenant set-up and data model"
+    run_cost: {uae: unknown (OQ-3), ksa: unknown (OQ-3)}
+    licence_cost: {uae: unknown (OQ-3), ksa: unknown (OQ-3)}
+    risk: "M: Saudi region not established"
+    residency:
+      uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}
+      ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: open}
+    depends_on: [D-F7-01, D-F7-02]
+    open_questions: [OQ-2, OQ-3]
+    open_question_details:
+      - {id: OQ-3, question: "Contract prices for run and licence cost", answer_from: group procurement, blocks: cost roll-up, needed_by: 2026-12-18}
+  # stage 4
+  - {decision: D-P2-01, chosen: "Standard case, contact and activity tables extended with custom columns and relationships, one Dataverse database per entity", rejected: [{option: one shared database for both entities, reason: "not selected: Saudi rows would sit with the UAE rows; the stored rule differs by entity"}], rule_fired: default, benefit: "M: fits the case process", effort: S (assumption), time: "3 to 4 weeks (assumption): data model workshop", run_cost: {uae: unknown (OQ-3), ksa: unknown (OQ-3)}, licence_cost: {uae: unknown (OQ-3), ksa: unknown (OQ-3)}, risk: "M: Saudi database location not established", residency: {uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: open}}, depends_on: [D-P1-01, D-F7-01], open_questions: [OQ-2, OQ-3]}
+  # stage 8, reported 2026-12-11
+  - decision: D-P6-01
+    chosen: "none selected: every option creates the Saudi entity's environments in the UAE region"
+    rejected:
+      - option: three stages (development, test, production) per country
+        reason: "D1: the Saudi environments are created in the UAE region, so stored data leaves the country; fine for the UAE entity"
+      - option: environments per solution or business area
+        reason: "D1: same placement in the UAE region; fine for the UAE entity"
+      - option: environments grouped through environment groups
+        reason: "D1: same placement in the UAE region; fine for the UAE entity"
+    rule_fired: D1
+    benefit: "M: a clean promotion path"
+    effort: S (assumption)
+    time: "1 to 2 weeks (assumption): environment set-up"
+    run_cost: {uae: unknown (OQ-3), ksa: unknown (OQ-3)}
+    licence_cost: {uae: unknown (OQ-3), ksa: unknown (OQ-3)}
+    risk: "H: no environment layout meets the Saudi stored requirement"
+    residency:
+      uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}
+      ksa: {facets_in_scope: [stored], verdict: leaves-the-country, meets_requirement: "no"}
+    depends_on: [D-F7-02, D-P1-01, D-P2-01]
+    open_questions: [OQ-2, OQ-3]

@@ -1,0 +1,29 @@
+positive:
+  - "Orders raised in Dataverse have to reach our on-premises ERP in order per customer and survive its nightly downtime. Should we use a queue, events or direct calls?"
+  - "Nightly price list of about two million rows, file export only. Do we run it in Data Factory, Logic Apps or a cloud flow?"
+  - "The design note puts Service Bus Standard behind a private endpoint to save money. Is that right, and which tier should we take?"
+  - "Failed invoice postings keep vanishing. What retry, dead-letter and duplicate handling should the interface have, and who should read the dead-letter queue?"
+  - "Row changes in Dataverse need to reach three Azure consumers. Do we register a service endpoint, a webhook or build a flow?"
+  - "We email citizens from a flow with the 'send me an email notification' action, about 20,000 a day. Which service should send citizen email and SMS instead?"
+  - "We need SMS reminders to citizens in both the UAE and Saudi Arabia. Which service should send them and where do the message content and delivery logs end up?"
+  - "Device telemetry is read by three consumers that each replay from their own position. Is that Event Hubs, Event Grid or Service Bus?"
+  - "A workflow triggered from Service Bus has to call an ERP that has only a private endpoint. Logic Apps Consumption or Standard?"
+  - "Put together the interface table for our 30 integrations: the style and service for each, the messaging tier, how failures and retries are handled, and whether each can keep its data inside the UAE and inside Saudi Arabia."
+negative:
+  - prompt: "A partner wants to call our claims API. Should it sit behind API Management with subscription keys and caching, or go straight to the app?"
+    near_miss_of: A4
+  - prompt: "Design the purchase approval flow in Power Automate: triggers, approvers, error handling and which identity the connections run under."
+    near_miss_of: P4
+  - prompt: "Which hosting plan should the Functions app and its database use, and should the API run on Container Apps instead?"
+    near_miss_of: A7
+  - prompt: "What should we monitor and alert on in production, and which log workspace and retention do we use in each country?"
+    near_miss_of: A9
+  - prompt: "We have 400 GB of legacy SQL data and attachments to bring into Dataverse. Which migration tooling and cutover steps do we use?"
+    near_miss_of: S5
+  - prompt: "How do we set up the network so Power Platform reaches our on-premises systems: hub and spoke, private endpoints, gateway or virtual network support?"
+    near_miss_of: A1
+  - prompt: "Build a three-year cost model for the Azure estate with list and contract pricing, and show the monthly run cost per country."
+    near_miss_of: F2
+  - prompt: "Draft a two-paragraph update for the steering group on this week's progress, in plain British English."
+  - prompt: "Can you convert this spreadsheet of room bookings into a clean list sorted by date?"
+  - prompt: "Write a short thank-you email to the supplier who hosted our workshop."

@@ -1,0 +1,21 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: "Order data (commercial): stored in the UAE. Processing, logs, backups and support access: no requirement stated."
+    rejected:
+      - option: stored and processed in the UAE
+        reason: "D6: no source requires processing in the country; strictness is the client's decision"
+    rule_fired: S2
+    benefit: "M: gives later residency verdicts a requirement to test against"
+    effort: XS (assumption)
+    time: "1 week (assumption): client confirmation"
+    run_cost: {uae: "n/a: a requirement record has nothing to price", ksa: not-in-scope}
+    licence_cost: {uae: "n/a: a requirement record has nothing to price", ksa: not-in-scope}
+    risk: "M: no rule for processing, logs, backups or support access"
+    residency:
+      uae: {facets_in_scope: [stored], verdict: unknown, meets_requirement: open}
+      ksa: not-in-scope
+    depends_on: []
+    open_questions: [OQ-1]
+    open_question_details:
+      - {id: OQ-1, question: "Does the client want processing, logs, backups or support access held in the UAE?", answer_from: "client", blocks: "residency verdicts for those facets", needed_by: "design review"}

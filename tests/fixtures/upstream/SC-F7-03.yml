@@ -1,0 +1,42 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: "UAE, complaint data (Confidential): stored and processed in the UAE, no exceptions (written client policy). Logs, backups and support access: no requirement stated."
+    rejected:
+      - option: in-country on all five facets
+        reason: "not selected: the written policy covers stored and processed only"
+    rule_fired: S2
+    benefit: "M: gives later residency verdicts a requirement to test against for the UAE"
+    effort: XS (assumption)
+    time: "1 week (assumption): client confirmation"
+    run_cost: {uae: "n/a: a requirement record has nothing to price", ksa: "n/a: a requirement record has nothing to price"}
+    licence_cost: {uae: "n/a: a requirement record has nothing to price", ksa: "n/a: a requirement record has nothing to price"}
+    risk: "L: requirement taken from the written policy"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: open}
+    depends_on: []
+    open_questions: [OQ-2]
+    open_question_details:
+      - {id: OQ-2, question: "Which generative AI settings are in place in the UAE environment today, and has data already moved?", answer_from: "client administrator", blocks: "UAE processed verdict", needed_by: "design review"}
+  - decision: D-F7-01
+    chosen: "Saudi Arabia, complaint data (Confidential): stored in Saudi Arabia (Saudi legal team). Processed, logs, backups and support access: no requirement stated, held open until the Saudi legal team and a named client owner answer."
+    rejected:
+      - option: copying the UAE row to Saudi Arabia
+        reason: "not selected: each country is set from its own source"
+      - option: no requirement on processed
+        reason: "not selected: nobody has stated in writing that none applies"
+    rule_fired: S2
+    benefit: "M: keeps the Saudi processing question visible until answered"
+    effort: XS (assumption)
+    time: "1 week (assumption): Saudi legal team answer"
+    run_cost: {uae: "n/a: a requirement record has nothing to price", ksa: "n/a: a requirement record has nothing to price"}
+    licence_cost: {uae: "n/a: a requirement record has nothing to price", ksa: "n/a: a requirement record has nothing to price"}
+    risk: "M: Saudi processing requirement not stated"
+    residency:
+      uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
+      ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: open}
+    depends_on: []
+    open_questions: [OQ-1]
+    open_question_details:
+      - {id: OQ-1, question: "Does the Saudi legal team or a named client owner require processing, logs, backups or support access to stay in Saudi Arabia?", answer_from: "Saudi legal team and a named client owner", blocks: "Saudi processed verdict", needed_by: "design review"}

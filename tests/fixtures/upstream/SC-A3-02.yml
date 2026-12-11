@@ -1,0 +1,21 @@
+fixture: true
+records:
+  - decision: D-F7-01
+    chosen: "Citizen message content (name, appointment time, service booked) and delivery logs: stored, processed and logged in the country of the sending business unit (UAE for the UAE unit, Saudi Arabia for the Saudi unit). Backups and support access: no requirement stated."
+    rejected:
+      - option: one group-wide requirement for both countries
+        reason: "D4: the two units have different owners and different legal advice, and each country's row needs its own source"
+    rule_fired: S2
+    benefit: "M: gives every later residency verdict a requirement to be tested against"
+    effort: XS (assumption)
+    time: "1 to 2 weeks (assumption): client legal review"
+    run_cost: {uae: "n/a: a requirement record has nothing to price", ksa: "n/a: a requirement record has nothing to price"}
+    licence_cost: {uae: "n/a: a requirement record has nothing to price", ksa: "n/a: a requirement record has nothing to price"}
+    risk: "M: no rule for backups or support access"
+    residency:
+      uae: {facets_in_scope: [stored, processed, logged], verdict: unknown, meets_requirement: open}
+      ksa: {facets_in_scope: [stored, processed, logged], verdict: unknown, meets_requirement: open}
+    depends_on: []
+    open_questions: [OQ-1]
+    open_question_details:
+      - {id: OQ-1, question: "Does the client want backups or support access held in the country?", answer_from: "client legal teams", blocks: "residency verdicts for those facets", needed_by: "design review"}

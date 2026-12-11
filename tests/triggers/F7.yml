@@ -1,0 +1,30 @@
+positive:
+  - "The UAE client says personal data must stay in the country. What should the requirement cover (storage, processing, logs, backups, support access), and which exceptions can they accept?"
+  - "Where should production sit for the Saudi workload, and is there even a region we can use there?"
+  - "We plan one environment in a UAE region to serve both the UAE and Saudi users. Does one region serving two countries pass on data location, or does each country need its own?"
+  - "Does the KSA entity need a sovereign or partner-operated cloud, or can we stay on a normal public cloud region?"
+  - "A Copilot feature in the UAE environment needs the cross-region data setting on. Can we accept that as an exception, and who has to sign it?"
+  - "For a UAE-only workload, which region do we pick for each layer (Dataverse, Azure, Microsoft 365), and what must the tenant have in place before we can pin it?"
+  - "Map the data flows for the claims system: each system, the country it sits in and every hop between them."
+  - "The client's security lead wants our residency position before sign-off. What do we give them, and how do we show what we don't know?"
+  - "Does Advanced Data Residency pin our Dataverse region to the UAE? What happens to stored data if it isn't on every seat?"
+  - "Microsoft announced local Copilot processing for the UAE. Can we treat it as available in our data-location position yet?"
+negative:
+  - prompt: "Write the connector data policy for the production environments and decide who may create trial and developer environments."
+    near_miss_of: P6
+  - prompt: "Draft the build backlog for the Teams HR agent in Copilot Studio: topics, knowledge uploads, test cases and who reviews them."
+    near_miss_of: P5
+  - prompt: "Should the summarisation workload use a global, data-zone or regional Azure OpenAI deployment, and which model?"
+    near_miss_of: A5
+  - prompt: "Set up Application Insights and alerts for the Azure app, and write the failover runbook with the steps and owners."
+    near_miss_of: A9
+  - prompt: "Classify the data in this solution, set labels for each class and decide how long we keep case records."
+    near_miss_of: F6
+  - prompt: "Lay out the Azure landing zone for the UAE workload: subscriptions, hub network, ExpressRoute and who owns each piece."
+    near_miss_of: A1
+  - prompt: "How should we promote solutions from dev to test to production, and what pipeline and branching setup do we use?"
+    near_miss_of: X1
+  - prompt: "What will an extra Dataverse environment and 500 more Power Apps licences cost us per month?"
+    near_miss_of: F2
+  - prompt: "Write a regular expression that checks UAE mobile numbers in a form field."
+  - prompt: "Turn this call transcript into a list of action items with owners."

@@ -1,0 +1,143 @@
+fixture: true
+records:
+  # stage 1a
+  - {decision: D-F1-03, chosen: "Budget AED 1,100,000 for year-one run and licence cost across both entities, stated as a limit; UAE first in the first quarter, Saudi second wave with no date; must-have: claim intake, assessment workflow, payment, document classification; later: dashboards", rejected: [{option: no stated envelope, reason: "not selected: the sponsor gave a figure"}], rule_fired: S4, benefit: "M: a limit for the roll-up", effort: XS (assumption), time: "1 week (assumption): sponsor confirmation", run_cost: {uae: "n/a: decision record, nothing to price", ksa: "n/a: decision record, nothing to price"}, licence_cost: {uae: "n/a: decision record, nothing to price", ksa: "n/a: decision record, nothing to price"}, risk: "M: set before costing", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [], open_questions: [OQ-4]}
+  # stage 1b
+  - decision: D-F7-01
+    chosen:
+      A: "UAE (part A): case data stored in the UAE; text sent for classification stored and processed in the UAE; two documented platform exceptions accepted: Dataverse table and column names replicated globally (F-PP-006), and application name, description and logo stored globally (F-PP-007), as listed in ADR-002. Components that hold no case data carry no requirement. Logs, backups and support access: no requirement stated."
+      B: "Saudi Arabia (part B): case data stored in Saudi Arabia; text sent for classification stored and processed in Saudi Arabia; no exception. Logs, backups and support access: no requirement stated."
+    rejected:
+      - {option: one group-wide requirement, part: A, reason: "not selected: the two entities have separate legal advice"}
+      - {option: one group-wide requirement, part: B, reason: "not selected: the two entities have separate legal advice"}
+    rule_fired: {A: S3, B: S2}
+    benefit: "M: a requirement for each later verdict"
+    effort: XS (assumption)
+    time: "1 to 2 weeks (assumption): legal review"
+    run_cost: {uae: "n/a: requirement record, nothing to price", ksa: "n/a: requirement record, nothing to price"}
+    licence_cost: {uae: "n/a: requirement record, nothing to price", ksa: "n/a: requirement record, nothing to price"}
+    risk: "M: nothing stated for logs, backups or support access"
+    residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}
+    depends_on: []
+    open_questions: [OQ-4]
+  # stage 1b
+  - decision: D-F7-02
+    chosen:
+      A: "UAE (part A): keep the existing UAE tenant and its Dataverse region, pinned under Advanced Data Residency (F-PP-029); Azure resources in UAE North."
+      B: "Saudi Arabia (part B): no region chosen for the platform, because none is listed for it (F-PP-012, F-PP-299), so none can be chosen."
+    rejected:
+      - {option: UAE region for the Saudi entity, part: B, reason: "disqualified: Saudi stored data would leave the country"}
+    rule_fired: {A: S1, B: default}
+    benefit: "M: fixes the UAE geography"
+    effort: XS (assumption)
+    time: "1 week (assumption): region confirmation"
+    run_cost: {uae: "n/a: region decision, nothing to price", ksa: "n/a: region decision, nothing to price"}
+    licence_cost: {uae: "n/a: region decision, nothing to price", ksa: "n/a: region decision, nothing to price"}
+    risk: "H: no Saudi region established"
+    residency: {uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: "open"}}
+    depends_on: [D-F7-01]
+    open_questions: [OQ-1]
+    open_question_details: [{id: OQ-1, question: "Is any Saudi region listed for the platform, and from what date", answer_from: client with its Microsoft account team, blocks: Saudi build, needed_by: 2026-12-18}]
+  # stage 1c
+  - {decision: D-F3-03, chosen: "Hybrid: the group's service desk as first line, partner-run second line (year-one contract OC-5)", rejected: [{option: group-only support, reason: "not selected: no spare team in year one"}], rule_fired: default, benefit: "M: support from go-live", effort: S (assumption), time: "2 to 3 weeks (assumption): support agreement", run_cost: {uae: "owner-contract: OC-5", ksa: unknown (OQ-1)}, licence_cost: {uae: "n/a: no licence in this option", ksa: "n/a: no licence in this option"}, risk: "L: standard arrangement", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-F7-01], open_questions: [OQ-4]}
+  # stage 1d
+  - {decision: D-P6-03, chosen: "Move data across regions cleared for the UAE production environment; no Copilot or generative feature is used in this design, so nothing is processed by one", rejected: [{option: tick the box to allow Copilot features, reason: "not selected: the design uses none; with it ticked prompts may be processed in the US (F-PP-030); with it cleared no data is sent outside the region (F-PP-391)"}], rule_fired: S1, benefit: "M: no data leaves the region through this setting", effort: XS (assumption), time: "1 week (assumption): setting change and test", run_cost: {uae: "n/a: a setting, no charge", ksa: "n/a: a setting, no charge"}, licence_cost: {uae: "n/a: a setting, no charge", ksa: "n/a: a setting, no charge"}, risk: "L: setting checked each release", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-F7-01, D-F7-02], open_questions: [OQ-4]}
+  # stage 2
+  - {decision: D-P1-01, chosen: "Model-driven claims app on Dataverse for both entities; Saudi environment region to be confirmed (OQ-1)", rejected: [{option: Azure custom build, reason: "not selected: about twice the effort for no extra benefit"}], rule_fired: S4, benefit: "H: one claim model across both entities", effort: L (assumption), time: "12 to 16 weeks (assumption): tenant set-up and data model", run_cost: {uae: "owner-contract: OC-1", ksa: unknown (OQ-1)}, licence_cost: {uae: "owner-contract: OC-2", ksa: unknown (OQ-1)}, risk: "M: Saudi region not established", residency: {uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-F7-01, D-F7-02], open_questions: [OQ-1]}
+  # stage 3
+  - {decision: D-A2-01, chosen: "Workforce Entra ID tenant shared by both countries; holds no case data", rejected: [{option: workforce tenant per country, reason: "not selected: more to run, no benefit"}], rule_fired: S2, benefit: "M: one sign-in", effort: S (assumption), time: "2 to 3 weeks (assumption): group design", run_cost: {uae: "n/a: no separate charge", ksa: "n/a: no separate charge"}, licence_cost: {uae: "owner-contract: OC-3", ksa: unknown (OQ-1)}, risk: "L: standard pattern", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-P1-01], open_questions: [OQ-4], open_question_details: [{id: OQ-4, question: "Where the components that serve the Saudi entity other than the platform (sign-in, integration, keys, pipelines, backups) store and process data; no Saudi value is on file", answer_from: client with its Microsoft account team, blocks: Saudi build, needed_by: 2026-12-18}]}
+  # stage 4
+  - {decision: D-P2-01, chosen: "Standard claim, contact and activity tables extended with custom columns and relationships, one database per entity", rejected: [{option: one shared database, reason: "not selected: the stored rule differs by entity"}], rule_fired: default, benefit: "M: fits the claim process", effort: S (assumption), time: "3 to 4 weeks (assumption): data model workshop", run_cost: {uae: "n/a: within OC-1", ksa: "n/a: within OC-1"}, licence_cost: {uae: "n/a: within OC-2", ksa: "n/a: within OC-2"}, risk: "M: Saudi database location not established", residency: {uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-P1-01, D-F7-01], open_questions: [OQ-1]}
+  # stage 5
+  - {decision: D-A1-03, chosen: "On-premises data gateway to the group's policy administration system, which sits in a UAE data centre and is read for the UAE entity only", rejected: [{option: private link, reason: "not selected: the caller is a Power Platform component, not an Azure-hosted one"}], rule_fired: S1, benefit: "M: policy look-up in the claims app", effort: S (assumption), time: "2 to 3 weeks (assumption): gateway host and firewall", run_cost: {uae: "n/a: no separate charge", ksa: "n/a: no separate charge"}, licence_cost: {uae: "n/a: no licence in this option", ksa: "n/a: no licence in this option"}, risk: "L: standard pattern", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-P1-01], open_questions: [OQ-4]}
+  # stage 6
+  - {decision: D-A3-01, chosen: "Messaging: a durable queue between the claims app and the payment provider; messages carry a payment reference only, no case data", rejected: [{option: synchronous API, reason: "not selected: the provider may be down while claims continue"}], rule_fired: S2, benefit: "M: payments are not lost", effort: S (assumption), time: "3 to 4 weeks (assumption): build and test", run_cost: {uae: "owner-contract: OC-4", ksa: unknown (OQ-1)}, licence_cost: {uae: "n/a: no licence in this option", ksa: "n/a: no licence in this option"}, risk: "L: known pattern", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-P1-01], open_questions: [OQ-4]}
+  # stage 7
+  - {decision: D-A5-01, chosen: "Azure Language custom classification for claim documents, instance in UAE North for UAE claims (stored and processed in region: F-AZ-270)", rejected: [{option: Foundry model with prompts, reason: "not selected: fixed categories need no prompt-based model"}], rule_fired: S2, benefit: "M: faster routing", effort: S (assumption), time: "3 to 4 weeks (assumption): labelled examples", run_cost: {uae: "owner-contract: OC-6", ksa: unknown (OQ-1)}, licence_cost: {uae: "n/a: no separate licence", ksa: "n/a: no separate licence"}, risk: "M: no Saudi value for the service", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-F7-01, D-P1-01], open_questions: [OQ-2], open_question_details: [{id: OQ-2, question: "Where Azure Language would store and process Saudi classification text", answer_from: client with its Microsoft account team, blocks: Saudi classification, needed_by: 2026-12-18}]}
+  # stage 8
+  - {decision: D-P6-01, chosen: "Three stages (development, test, production) per country; UAE environments in the UAE region; Saudi environments to be created once a region is listed (OQ-1); Managed Environments on production and test", rejected: [{option: per business area, reason: "not selected: one product area only"}], rule_fired: S1, benefit: "M: clean promotion path", effort: S (assumption), time: "1 to 2 weeks (assumption): environment set-up", run_cost: {uae: "n/a: within OC-1", ksa: "n/a: within OC-1"}, licence_cost: {uae: "n/a: no licence in this option", ksa: "n/a: no licence in this option"}, risk: "M: Saudi environments pending", residency: {uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-F7-02, D-P1-01], open_questions: [OQ-1]}
+  # stage 9
+  - {decision: D-A8-02, chosen: "Key Vault standard tier, Microsoft-managed keys for Dataverse; holds keys, not case data", rejected: [{option: customer-managed keys, reason: "not selected: no sector rule requires them"}], rule_fired: default, benefit: "M: baseline key control", effort: S (assumption), time: "2 weeks (assumption): vault set-up", run_cost: {uae: "n/a: no separate charge", ksa: "n/a: no separate charge"}, licence_cost: {uae: "n/a: no licence in this option", ksa: "n/a: no licence in this option"}, risk: "L: standard pattern", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-P1-01], open_questions: [OQ-4]}
+  # stage 10
+  - {decision: D-A9-02, chosen: "Default Dataverse backups, restore in the primary region within the agreed 24-hour recovery time; backup location is not a client requirement (backup-or-dr is not in scope), so no verdict is given on it", rejected: [{option: self-service disaster recovery, reason: "not selected: a 24-hour recovery time is met without it, and it adds cost"}], rule_fired: S3, benefit: "M: meets the agreed recovery time", effort: S (assumption), time: "1 to 2 weeks (assumption): recovery test plan", run_cost: {uae: "n/a: within OC-1", ksa: "n/a: within OC-1"}, licence_cost: {uae: "n/a: no licence in this option", ksa: "n/a: no licence in this option"}, risk: "L: matches the agreed target", residency: {uae: {facets_in_scope: [stored], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-P1-01], open_questions: [OQ-3, OQ-1], open_question_details: [{id: OQ-3, question: "Run the recovery test before UAE go-live", answer_from: partner build lead, blocks: UAE go-live, needed_by: 2027-01-29}]}
+  # stage 11
+  - {decision: D-X1-01, chosen: "Azure DevOps pipelines for solutions and Azure resources, per entity; holds no case data", rejected: [{option: pipelines inside Power Platform only, reason: "not selected: the design has Azure resources as well"}], rule_fired: default, benefit: "M: repeatable releases", effort: M (assumption), time: "3 to 4 weeks (assumption): pipeline set-up", run_cost: {uae: "owner-contract: OC-7", ksa: unknown (OQ-1)}, licence_cost: {uae: "n/a: no licence in this option", ksa: "n/a: no licence in this option"}, risk: "L: standard pattern", residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}, depends_on: [D-P6-01], open_questions: [OQ-4]}
+  # stage 12
+  - decision: D-F1-04
+    chosen:
+      A: "UAE (part A): proceed"
+      B: "Saudi Arabia (part B): re-scope, holding the Saudi scope as later until the Saudi open questions are answered or accepted in writing"
+    rejected:
+      - {option: stop, part: A, reason: "not selected: benefit H"}
+      - {option: proceed, part: B, reason: "not selected: Saudi verdicts are unknown and no total can be given"}
+    rule_fired: {A: S7, B: S4}
+    benefit: "H: claims in one model"
+    effort: M (assumption)
+    time: "14 to 18 weeks (assumption): longest chain: tenant, data model, build"
+    run_cost: {uae: "n/a: decision record, nothing to price", ksa: "n/a: decision record, nothing to price"}
+    licence_cost: {uae: "n/a: decision record, nothing to price", ksa: "n/a: decision record, nothing to price"}
+    risk: "M: Saudi scope held"
+    residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}
+    depends_on: [D-P1-01, D-A5-01, D-P6-01]
+    open_questions: [OQ-1, OQ-2]
+  # stage 13
+  - decision: D-F4-04
+    chosen: "pass with conditions"
+    rejected:
+      - option: pass
+        reason: "not selected: conditions remain open (see rationale)"
+      - option: blocked
+        reason: "not selected: no finding stops the UAE build"
+    rule_fired: S2
+    benefit: "M: independent view of the design against the quality targets"
+    effort: S (assumption)
+    time: "1 week (assumption): review workshop"
+    run_cost: {uae: "n/a: review, nothing to price", ksa: "n/a: review, nothing to price"}
+    licence_cost: {uae: "n/a: review, nothing to price", ksa: "n/a: review, nothing to price"}
+    risk: "M: conditions to close"
+    residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}
+    depends_on: [D-P1-01, D-A9-02, D-P6-01]
+    open_questions: [OQ-1, OQ-3]
+    skill: quality attributes and Well-Architected review
+    date: 2026-12-09
+    status: accepted
+    supersedes: none
+    context: "Review of the integrated design against the agreed quality targets, run as a workshop with the build lead."
+    drivers: [availability target met, cost within the envelope]
+    rationale: "No finding blocks build. Conditions: run the recovery test before UAE go-live (OQ-3, owner: partner build lead, by 2027-01-29); confirm a Saudi region before the Saudi build starts (OQ-1)."
+    facts: []
+    assumptions: []
+    open_question_details: []
+    consequences: [UAE build can plan to the review conditions]
+    revisit_when: [OQ-1 is answered, the recovery target changes]
+    escalations: []
+  - decision: D-F5-03
+    chosen:
+      A: "UAE (part A): five ADRs (platform choice ADR-001, regions and exceptions ADR-002, data model, classification service, environments), accepted by the UAE claims director on 2026-12-10, including the two documented platform exceptions listed in ADR-002"
+      B: "Saudi Arabia (part B): the Saudi parts of each ADR carry status proposed; no Saudi client person has accepted anything"
+    rejected:
+      - {option: ADRs for every decision, part: A, reason: "not selected: only decisions that move data or cost need one"}
+      - {option: ADRs for every decision, part: B, reason: "not selected: only decisions that move data or cost need one"}
+    rule_fired: {A: S2, B: default}
+    benefit: "M: reasons kept for sign-off"
+    effort: S (assumption)
+    time: "1 week (assumption): drafting and review"
+    run_cost: {uae: "n/a: log, nothing to price", ksa: "n/a: log, nothing to price"}
+    licence_cost: {uae: "n/a: log, nothing to price", ksa: "n/a: log, nothing to price"}
+    risk: "M: Saudi parts stay proposed"
+    residency: {uae: {facets_in_scope: [stored, processed], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: "open"}}
+    depends_on: [D-P1-01, D-F7-02, D-P2-01, D-A5-01, D-P6-01]
+    open_questions: [OQ-1, OQ-2]
+    skill: decisions, risks and options appraisal
+    date: 2026-12-10
+    status: accepted
+    supersedes: none
+    context: "ADR log for the claims design; each ADR keeps the per-country verdict."
+    drivers: [reasons on file for each country]
+    rationale: "UAE and Saudi verdicts are kept apart in every ADR."
+    facts: ["F-PP-006 checked 2026-12-09", "F-PP-007 checked 2026-12-09"]
+    assumptions: []
+    open_question_details: []
+    consequences: [Saudi ADR parts wait for OQ-1 and OQ-2]
+    revisit_when: [a Saudi region is listed]
+    escalations: []
