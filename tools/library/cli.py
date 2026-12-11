@@ -10,7 +10,7 @@
     python -m tools.library.cli verify-excerpts BATCH.yml                    prove each excerpt is on its page; writes `check` into the batch
     python -m tools.library.cli support-sheet BATCH.yml [--context N]        claim and excerpt lines for the support checker (N characters of page text around each excerpt)
     python -m tools.library.cli merge-facts BATCH.yml [--support FILE.yml]   assign IDs and append to the register (all or nothing)
-    python -m tools.library.cli confirm-facts SUPPORT.yml                    make unverified register facts verified from a later support check (fact ID: verdict)
+    python -m tools.library.cli confirm-facts SUPPORT.yml                    make unverified register facts verified from a later support check (fact ID: {verdict, reviewer})
     (research commands also take --root, --today YYYY-MM-DD and --cache DIR)
 
     Scenario and trigger commands live in tools/library/commands (one module each; the CLI registers every module there that defines register(sub)):
@@ -246,7 +246,7 @@ def cmd_confirm_facts(args) -> int:
         raise UsageError(f"support file {path.name!r} does not exist")
     support = load_yaml_text(read_text(path))
     if not isinstance(support, dict):
-        raise UsageError("the support file must be a YAML mapping of fact ID to supports, does-not-support or unclear")
+        raise UsageError("the support file must be a YAML mapping of fact ID to {verdict: supports, does-not-support or unclear; reviewer: who made the check}")
     result = confirm_facts(root, {str(k): v for k, v in support.items()}, cache, today, args.opener)
     for fact_id in result.confirmed:
         print(f"{fact_id} verified")
@@ -290,7 +290,7 @@ def cmd_merge_facts(args) -> int:
     if args.support:
         support = load_yaml_text(read_text(Path(args.support)))
         if not isinstance(support, dict):
-            raise UsageError("--support must be a YAML mapping of local ID to supports, does-not-support or unclear")
+            raise UsageError("--support must be a YAML mapping of local ID to {verdict: supports, does-not-support or unclear; reviewer: who made the check}")
     result = merge_records(root, records, {str(k): v for k, v in support.items()}, today,
                            recheck=True, cache_dir=cache, opener=args.opener)
     for local, fact_id in result.ids.items():

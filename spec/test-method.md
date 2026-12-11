@@ -106,7 +106,11 @@ Scenario score = mean of three runs. A skill **wins** when:
 
 M = max(10, 2 × SE), where SE is the standard error of the difference between two three-run means, from run-to-run variance
 and grader variance. Grader variance is estimated from the Sonnet and Opus scores on the sample (half the mean squared
-difference between them, *assumption*). **Starting value M = 10** (*assumption*): one rubric point is about 8, so a
+difference between them, *assumption*). SE adds the two variances (scenario SE² = (run variance + grader variance) × (1/n with +
+1/n without), the tool `scenario-score` as built). This may count grader noise twice, since run-to-run variance already
+holds part of the grader's noise, and it gives a wider margin than the M0b.4 trial (M of 20.4 against 18.8 on that trial's
+figures). That is the owner's deliberate choice (OD24 item 3, a recorded test-method change of 2026-12-11: it states how SE is
+built and changes no number in force). **Starting value M = 10** (*assumption*): one rubric point is about 8, so a
 win needs more than one point on average, which one grader disagreement cannot supply. M0b.4 gives a first variance
 estimate; M2 fixes M, which then holds until M8 unless a coherence review changes it.
 

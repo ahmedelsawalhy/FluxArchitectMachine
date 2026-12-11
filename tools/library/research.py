@@ -286,29 +286,27 @@ class MergeResult:
     unverified: int
 
 
-def support_entries(support: dict) -> dict[str, tuple[str, str | None]]:
-    """Each key of a support file with its (verdict, reviewer). An entry is a verdict (`supports`, `does-not-support` or
-    `unclear`), or a mapping `{verdict: ..., reviewer: ...}` that records who made the verdict (F-021); a mapping needs both
-    fields and nothing else. Raises MergeError on the first entry that is not valid, before anything is written."""
-    out: dict[str, tuple[str, str | None]] = {}
+def support_entries(support: dict) -> dict[str, tuple[str, str]]:
+    """Each key of a support file with its (verdict, reviewer). Every entry is a mapping `{verdict: ..., reviewer: ...}` with
+    a verdict of `supports`, `does-not-support` or `unclear` and a non-empty reviewer, and nothing else (F-021; owner decision
+    OD24 item 5c: a bare verdict string is no longer accepted). Raises MergeError, one line, on the first entry that is not valid,
+    before anything is written."""
+    out: dict[str, tuple[str, str]] = {}
     for key, entry in support.items():
-        reviewer = None
-        if isinstance(entry, dict):
-            extra = sorted(str(k) for k in set(entry) - {"verdict", "reviewer"})
-            if extra:
-                raise MergeError(f"support entry {key}: unknown field {extra[0]!r} (the fields are verdict and reviewer)")
-            reviewer = entry.get("reviewer")
-            if not isinstance(reviewer, str) or not reviewer.strip():
-                raise MergeError(f"support entry {key}: a verdict given as a mapping needs a reviewer")
-            reviewer = " ".join(reviewer.split())
-            verdict = entry.get("verdict")
-        elif isinstance(entry, str):
-            verdict = entry
-        else:
-            raise MergeError(f"support entry {key}: give a verdict, or a mapping of verdict and reviewer")
+        if isinstance(entry, str):
+            raise MergeError(f"support entry {key}: a bare verdict is not accepted; give {{verdict: ..., reviewer: ...}}, naming who made the check")
+        if not isinstance(entry, dict):
+            raise MergeError(f"support entry {key}: give a mapping of verdict and reviewer")
+        extra = sorted(str(k) for k in set(entry) - {"verdict", "reviewer"})
+        if extra:
+            raise MergeError(f"support entry {key}: unknown field {extra[0]!r} (the fields are verdict and reviewer)")
+        reviewer = entry.get("reviewer")
+        if not isinstance(reviewer, str) or not reviewer.strip():
+            raise MergeError(f"support entry {key}: a verdict needs a reviewer (who made the check)")
+        verdict = entry.get("verdict")
         if verdict not in SUPPORT_VERDICTS:
-            raise MergeError(f"support verdict {verdict!r} is not one of {', '.join(SUPPORT_VERDICTS)}")
-        out[key] = (verdict, reviewer)
+            raise MergeError(f"support entry {key}: verdict {verdict!r} is not one of {', '.join(SUPPORT_VERDICTS)}")
+        out[key] = (verdict, " ".join(reviewer.split()))
     return out
 
 
@@ -484,8 +482,8 @@ class ConfirmResult:
 
 def confirm_facts(root: Path, support: dict, cache_dir: Path | None, today: str, opener=None) -> ConfirmResult:
     """Make `unverified` facts `verified` when a later support check (with page context) says `supports`, the excerpt passes the
-    5 to 25 word rule and it is still on the page today. The note keeps a trace of the second check: its date and, when the
-    verdict names one, the reviewer (F-021). All or nothing: the register is restored if it fails its own checks. Raises MergeError."""
+    5 to 25 word rule and it is still on the page today. The note keeps a trace of the second check: its date and the reviewer
+    (F-021). All or nothing: the register is restored if it fails its own checks. Raises MergeError."""
     vocab = load_vocabulary(root)
     periods = {c["class"]: c["recheck_days"] for c in vocab["volatility_classes"]["classes"]}
     entries = support_entries(support)
@@ -524,7 +522,7 @@ def confirm_facts(root: Path, support: dict, cache_dir: Path | None, today: str,
         rec["accessed"] = page.fetched
         rec["recheck_by"] = (date.fromisoformat(page.fetched) + timedelta(days=periods[rec["volatility"]])).isoformat()
         note = _NOT_VERIFIED.sub("", str(rec.get("note", ""))).strip()
-        trace = f"Verified on a second check on {page.fetched}" + (f" (support verdict by {reviewer})" if reviewer else "") + "."
+        trace = f"Verified on a second check on {page.fetched}" + f" (support verdict by {reviewer})" + "."
         rec["note"] = f"{note} {trace}" if note else trace
         confirmed.append(fact_id)
         touched.setdefault(fact_file.rel, fact_file)

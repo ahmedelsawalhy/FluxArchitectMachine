@@ -43,7 +43,6 @@ class Skill:
 class Result:
     findings: list[Finding] = field(default_factory=list)
     checked: int = 0
-    waivers: dict[str, list[str]] = field(default_factory=dict)    # skill slug -> files whose error a sidecar size_waiver downgraded (L01)
 
 
 class Context:
@@ -141,15 +140,12 @@ class Report:
     checked: dict[str, int]
     skipped: list[str]
     errors: list[str] = field(default_factory=list)    # one line per rule or step that could not run; any entry means exit code 2
-    waivers: dict[str, list[str]] = field(default_factory=dict)   # skill slug -> files whose size error its size_waiver downgraded
 
     def summary(self) -> str:
-        """The one-line lint summary: files checked per rule, the rules not run in daily mode, and the size waivers used."""
+        """The one-line lint summary: files checked per rule, and the rules not run in daily mode."""
         line = "checked " + ", ".join(f"{k}:{v}" for k, v in sorted(self.checked.items()))
         if self.skipped:
             line += f"; not run in daily mode: {' '.join(self.skipped)}"
-        if self.waivers:
-            line += f"; size waivers used: {len(self.waivers)} ({', '.join(sorted(self.waivers))})"
         return line
 
 
@@ -162,7 +158,6 @@ def run(root: Path, release: bool = False, today: date | None = None, only: set[
     checked: dict[str, int] = {}
     skipped: list[str] = []
     errors: list[str] = []
-    waivers: dict[str, list[str]] = {}
     for mod in rule_modules():
         if only and mod.ID not in only:
             continue
@@ -176,8 +171,6 @@ def run(root: Path, release: bool = False, today: date | None = None, only: set[
             continue
         findings += res.findings
         checked[mod.ID] = res.checked
-        for slug, files in res.waivers.items():
-            waivers.setdefault(slug, []).extend(files)
     if release and not ctx.skills:      # every skill rule would have checked nothing and passed: a release of nothing is not a release
         findings.append(Finding("RELEASE", "skills", 0, ERROR, "the library has no skill, so there is nothing to release"))
-    return Report(sorted(findings), checked, skipped, errors, waivers)
+    return Report(sorted(findings), checked, skipped, errors)

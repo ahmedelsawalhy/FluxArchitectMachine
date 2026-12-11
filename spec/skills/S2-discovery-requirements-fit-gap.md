@@ -184,7 +184,7 @@ description: Use when turning scattered notes, documents or interviews into a pr
 | Acceptance statements: S4 reads D-S2-01 for D-S4-02. Must each Must requirement carry a testable acceptance statement or an open question? | Owner (S4 spec) | The requirement register fields |
 | Are ask, assume and stop the options of D-S2-01 per gap, or the rule that picks them? Drafted here as the options per gap with a route chain of select rules, and priority as a second chain | M2 draft | D-S2-01 rules |
 | Is the draft definition of a gating gap right (D-S2-01 scope line), and who sets the needed-by date of a question? | Owner | D8, S1 and S2 of D-S2-01 |
-| D-S2-02 and D-S2-03 are placed per-decision and D-S2-01 carries 15 disqualify rules and two select chains, so the body may exceed the 1,200-word guide. Owner decisions OD14 and OD15 make size advisory and allow a size_waiver with the reason recorded: is a waiver acceptable, or should S2 be split at M6? | Owner | Placement and reference sizes |
+| D-S2-02 and D-S2-03 are placed per-decision and D-S2-01 carries 15 disqualify rules and two select chains, so the body may exceed the 1,200-word guide. Owner decisions OD14, OD15, OD22, OD23 and OD24 make every size limit advisory and remove the size waiver: should S2 be split at M6? | Owner | Placement and reference sizes |
 | The three retired packs (business analysis, requirements, tender reading and process documentation): which content moves into S2, which into S1 (tender reading), and which is dropped? | M6 draft | The disposition row |
 | Trigger test for the description: the near misses are S1 (tender reading), S3 (design) and F1 (scope); which prompts does the test set carry? | M6 draft | tests/triggers for S2 |
 

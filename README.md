@@ -59,7 +59,7 @@ python -m tools.library.cli specs [--complete]   # check the level-2 specs in sp
 ```
 
 A fact is `verified` only when the excerpt was found in the raw page text and a separate reviewer said the excerpt supports the claim; anything else is
-merged as `unverified` with the reason in its note. Batches and the page cache are local files that Git ignores.
+merged as `unverified` with the reason in its note. Every entry of a support file is `{verdict, reviewer}` (the reviewer names who made the check); a bare verdict is refused (owner decision OD24). Batches and the page cache are local files that Git ignores.
 
 Exit codes: 0 clean or warnings only, 1 at least one error, 2 the check could not run (a one-line reason on stderr).
 

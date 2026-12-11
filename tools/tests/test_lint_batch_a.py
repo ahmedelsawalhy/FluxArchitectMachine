@@ -71,12 +71,24 @@ class L01(Both, SkeletonCase):
         self.assertFalse((self.src / "spec" / "skill-format.md").exists())
         self.assert_same("L01", 0)
 
-    def test_card_boundaries_apply_in_both_directions(self):
-        cases = ((150, 0, 0), (250, 0, 0), (149, 0, 1), (135, 0, 1), (134, 1, 0), (251, 0, 1), (275, 0, 1), (276, 1, 0))
-        for words, errors, warns in cases:
-            with self.subTest(words=words):
-                self.put("references/azure-services/x.md", " ".join(["w"] * words) + "\n")
-                self.assert_same("L01", errors, warns)
+    def test_card_range_is_advisory_in_both_directions(self):
+        # OD24 item 1: the card range of 150 to 250 words warns at any size, below or above, and never fails.
+        cases = ((150, 0), (250, 0), (149, 1), (135, 1), (134, 1), (1, 1), (251, 1), (276, 1), (3000, 1))
+        for words, warns in cases:
+            for release in (False, True):
+                with self.subTest(words=words, release=release):
+                    self.put("references/azure-services/x.md", " ".join(["w"] * words) + "\n")
+                    self.assert_same("L01", 0, warns)
+                    if warns:
+                        msg = messages(self.lint("L01"), "L01", "warn")[0]
+                        self.assertIn(f"service card has {words} words", msg)
+                        self.assertRegex(msg, r"(below the 150 minimum|over the 250 budget)")
+
+    def test_a_sidecar_size_waiver_is_no_longer_a_field(self):
+        # OD24 item 1: with no size error left to waive, the schema refuses the field rather than ignoring it.
+        self.edit_meta(lambda s: s.rstrip("\n") + "\nsize_waiver:\n  rule: L01\n  files:\n    - azure-services/x.md\n  reason: A reason.\n  owner_decision: OD14\n")
+        found = [f for f in self.lint("L03").findings if "size_waiver" in f.message]
+        self.assertEqual(len(found), 1, self.lint("L03").findings)
 
     def assert_advisory_size(self, rel, label, guide, cases):
         """Each (words, warns) case: no error at any size; a warning above the guide that gives the measured count."""
@@ -416,6 +428,13 @@ class L17(Both, SkeletonCase):
         self.add_decisions(["D-A3-01"])
         self.edit_meta(lambda s: s.replace("  - D-A3-01\n", "", 1))
         self.assertTrue(any("does not list as owned" in m for m in messages(self.lint("L17"), "L17", "error")))
+
+
+class LintSummary(unittest.TestCase):
+    def test_the_summary_line_lists_files_checked_and_the_rules_not_run_in_daily_mode(self):
+        from tools.library.lint import Report
+        self.assertEqual(Report([], {"L01": 2, "L02": 1}, ["L10"], []).summary(), "checked L01:2, L02:1; not run in daily mode: L10")
+        self.assertEqual(Report([], {"L01": 2}, [], []).summary(), "checked L01:2")
 
 
 if __name__ == "__main__":

@@ -11,6 +11,11 @@ from tools.library import cli, research
 from tools.tests.helpers import TreeCase
 
 TODAY = "2026-12-09"
+
+
+def verdict(value="supports", reviewer="support-check-agent"):
+    """A support entry. Since OD24 every entry names its reviewer; a bare verdict is refused."""
+    return {"verdict": value, "reviewer": reviewer}
 URL = "https://learn.microsoft.com/en-us/example/page"
 LONG_TEXT = ("Azure Example Service stores customer data at rest in the region that you select when you create the resource. "
              "It is available in UAE North. ") * 6
@@ -272,18 +277,30 @@ class ConfirmTests(TreeCase):
         return research.confirm_facts(self.src, support, self.cache, TODAY, good_net())
 
     def test_a_supported_fact_whose_excerpt_is_still_on_the_page_becomes_verified(self):
-        result = self.confirm({"F-AZ-010": "supports"})
+        result = self.confirm({"F-AZ-010": verdict()})
         fact = self.facts()["F-AZ-010"]
         self.assertEqual(result.confirmed, ["F-AZ-010"])
         self.assertEqual((fact["status"], fact["accessed"]), ("verified", TODAY))
         self.assertEqual(fact["recheck_by"], "2027-06-07")                    # accessed plus 180 days (semi-stable)
         # the automatic sentence is replaced by the trace of the second check (F-021); other text is kept
-        self.assertEqual(fact["note"], f"Reviewer remark. Verified on a second check on {TODAY}.")
+        self.assertEqual(fact["note"], f"Reviewer remark. Verified on a second check on {TODAY} (support verdict by support-check-agent).")
 
     def test_the_automatic_note_is_replaced_by_the_trace_when_it_was_the_only_text(self):
         self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace("Reviewer remark. ", ""))
-        self.confirm({"F-AZ-010": "supports"})
-        self.assertEqual(self.facts()["F-AZ-010"]["note"], f"Verified on a second check on {TODAY}.")
+        self.confirm({"F-AZ-010": verdict()})
+        self.assertEqual(self.facts()["F-AZ-010"]["note"], f"Verified on a second check on {TODAY} (support verdict by support-check-agent).")
+
+    def test_a_bare_verdict_is_refused_with_a_one_line_reason_and_changes_nothing(self):
+        # OD24 item 5c: every support entry is {verdict, reviewer}; a bare verdict string is a usage error.
+        before = self.read(self.src, "facts/az.yml")
+        for bare in ("supports", "does-not-support", "unclear"):
+            with self.subTest(entry=bare):
+                with self.assertRaises(research.MergeError) as cm:
+                    self.confirm({"F-AZ-010": bare})
+                self.assertIn("F-AZ-010", str(cm.exception))
+                self.assertIn("reviewer", str(cm.exception))
+                self.assertEqual(len(str(cm.exception).splitlines()), 1)
+        self.assertEqual(self.read(self.src, "facts/az.yml"), before)
 
     def test_the_trace_names_the_reviewer_when_the_verdict_gives_one(self):
         result = self.confirm({"F-AZ-010": {"verdict": "supports", "reviewer": "support-check-agent"}})
@@ -307,7 +324,7 @@ class ConfirmTests(TreeCase):
             with self.subTest(excerpt=excerpt):
                 self.setUp()
                 self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace(record()["excerpt"], excerpt))
-                result = self.confirm({"F-AZ-010": "supports"})
+                result = self.confirm({"F-AZ-010": verdict()})
                 self.assertEqual(result.confirmed, [])
                 self.assertIn(why, result.skipped["F-AZ-010"])
                 self.assertEqual(self.facts()["F-AZ-010"]["status"], "unverified")
@@ -317,38 +334,38 @@ class ConfirmTests(TreeCase):
         self.put("facts/pp.yml", "- id: F-PP-001\n  kind: not-a-kind\n")
         before = self.read(self.src, "facts/az.yml")
         with self.assertRaises(research.MergeError) as cm:
-            self.confirm({"F-AZ-010": "supports"})
+            self.confirm({"F-AZ-010": verdict()})
         self.assertIn("fails its own checks", str(cm.exception))
         self.assertEqual(self.read(self.src, "facts/az.yml"), before)
 
     def test_other_verdicts_leave_the_fact_alone(self):
-        result = self.confirm({"F-AZ-010": "unclear"})
+        result = self.confirm({"F-AZ-010": verdict("unclear")})
         self.assertEqual(result.confirmed, [])
         self.assertIn("unclear", result.skipped["F-AZ-010"])
         self.assertEqual(self.facts()["F-AZ-010"]["status"], "unverified")
 
     def test_an_excerpt_that_is_no_longer_on_the_page_stays_unverified(self):
-        result = self.confirm({"F-AZ-011": "supports"})
+        result = self.confirm({"F-AZ-011": verdict()})
         self.assertEqual(result.skipped["F-AZ-011"], "the excerpt was not found on the page today")
         self.assertEqual(self.facts()["F-AZ-011"]["status"], "unverified")
 
     def test_an_already_verified_fact_is_not_touched(self):
-        self.confirm({"F-AZ-010": "supports"})
-        result = self.confirm({"F-AZ-010": "supports"})
+        self.confirm({"F-AZ-010": verdict()})
+        result = self.confirm({"F-AZ-010": verdict()})
         self.assertEqual(result.confirmed, [])
         self.assertIn("status is verified", result.skipped["F-AZ-010"])
 
     def test_an_unknown_fact_or_verdict_is_refused_before_anything_changes(self):
         before = self.read(self.src, "facts/az.yml")
         with self.assertRaises(research.MergeError):
-            self.confirm({"F-AZ-010": "supports", "F-AZ-099": "supports"})
+            self.confirm({"F-AZ-010": verdict(), "F-AZ-099": verdict()})
         with self.assertRaises(research.MergeError):
             self.confirm({"F-AZ-010": "yes"})
         self.assertEqual(self.read(self.src, "facts/az.yml"), before)
 
     def test_the_command_prints_each_result(self):
         support = self.tmp / "s.yml"
-        support.write_text("F-AZ-010: supports\nF-AZ-011: supports\n", encoding="utf-8")
+        support.write_text("F-AZ-010: {verdict: supports, reviewer: support-check-agent}\nF-AZ-011: {verdict: supports, reviewer: support-check-agent}\n", encoding="utf-8")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             rc = cli.main(["confirm-facts", str(support), "--root", str(self.src), "--today", TODAY, "--cache", str(self.cache)], opener=good_net())
@@ -410,7 +427,7 @@ class MergeTests(TreeCase):
         return yaml.safe_load((self.src / "facts" / "az.yml").read_text(encoding="utf-8"))
 
     def test_verified_needs_the_excerpt_found_and_a_supports_verdict(self):
-        res = self.merge([checked("a")], {"a": "supports"})
+        res = self.merge([checked("a")], {"a": verdict()})
         fact = self.az()[-1]
         self.assertEqual(fact["id"], res.ids["a"])
         self.assertEqual(fact["status"], "verified")
@@ -423,17 +440,17 @@ class MergeTests(TreeCase):
         self.assertIn("support check", fact["note"])
 
     def test_a_does_not_support_verdict_leaves_it_unverified(self):
-        self.merge([checked("a")], {"a": "does-not-support"})
+        self.merge([checked("a")], {"a": verdict("does-not-support")})
         self.assertEqual(self.az()[-1]["status"], "unverified")
 
     def test_an_excerpt_not_found_leaves_it_unverified_with_the_reason(self):
-        self.merge([checked("a", found=False)], {"a": "supports"})
+        self.merge([checked("a", found=False)], {"a": verdict()})
         fact = self.az()[-1]
         self.assertEqual(fact["status"], "unverified")
         self.assertIn("excerpt not found", fact["note"])
 
     def test_a_record_without_a_check_is_unverified(self):
-        self.merge([record("a")], {"a": "supports"})
+        self.merge([record("a")], {"a": verdict()})
         self.assertEqual(self.az()[-1]["status"], "unverified")
 
     def test_assumption_is_kept_and_needs_a_note(self):
@@ -448,16 +465,16 @@ class MergeTests(TreeCase):
             "claim: Teaching example claim.", "value: v", "source: {type: microsoft, url: 'https://learn.microsoft.com/x', publisher: Microsoft}",
             "accessed: 2026-12-08", "excerpt: Teaching example excerpt with enough words in it.", "status: unverified",
             "volatility: stable", "recheck_by: 2027-12-08", ""]))
-        res = self.merge([checked("a"), checked("b", claim="A second claim about the same service.")], {"a": "supports", "b": "supports"})
+        res = self.merge([checked("a"), checked("b", claim="A second claim about the same service.")], {"a": verdict(), "b": verdict()})
         self.assertEqual(res.ids, {"a": "F-AZ-010", "b": "F-AZ-011"})
 
     def test_a_new_area_file_is_created(self):
-        res = self.merge([checked("a", area="PP")], {"a": "supports"})
+        res = self.merge([checked("a", area="PP")], {"a": verdict()})
         self.assertEqual(res.ids["a"], "F-PP-001")
         self.assertTrue((self.src / "facts" / "pp.yml").is_file())
 
     def test_recheck_by_is_the_accessed_date_plus_the_volatility_period(self):
-        self.merge([checked("a", volatility="residency", recheck_by="2030-01-01")], {"a": "supports"})
+        self.merge([checked("a", volatility="residency", recheck_by="2030-01-01")], {"a": verdict()})
         self.assertEqual(self.az()[-1]["recheck_by"], "2027-02-07")
 
     def test_batch_local_see_fact_links_are_rewritten(self):
@@ -465,7 +482,7 @@ class MergeTests(TreeCase):
         res_rec["residency"] = {"configuration": "one region", "uae": country(logged={"value": "in-country", "see_fact": "local:b", "note": "x"}),
                                 "ksa": country(), "evidence": {"confidence": "low", "note": "n"}}
         other = checked("b", claim="Logs are kept in the workspace region.")
-        res = self.merge([res_rec, other], {"a": "supports", "b": "supports"})
+        res = self.merge([res_rec, other], {"a": verdict(), "b": verdict()})
         links = [f for f in self.az() if f["id"] == res.ids["a"]][0]["residency"]["uae"]["logged"]["see_fact"]
         self.assertEqual(links, res.ids["b"])
 
@@ -480,14 +497,14 @@ class MergeTests(TreeCase):
         self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
 
     def test_duplicate_subject_and_claim_is_refused(self):
-        self.merge([checked("a")], {"a": "supports"})
+        self.merge([checked("a")], {"a": verdict()})
         with self.assertRaises(research.MergeError) as cm:
-            self.merge([checked("b")], {"b": "supports"})
+            self.merge([checked("b")], {"b": verdict()})
         self.assertIn("already", str(cm.exception))
 
     def test_duplicate_inside_the_batch_is_refused(self):
         with self.assertRaises(research.MergeError):
-            self.merge([checked("a"), checked("b")], {"a": "supports", "b": "supports"})
+            self.merge([checked("a"), checked("b")], {"a": verdict(), "b": verdict()})
 
     def test_duplicate_local_ids_are_refused(self):
         with self.assertRaises(research.MergeError):
@@ -503,12 +520,12 @@ class MergeTests(TreeCase):
 
     def test_unknown_support_verdict_is_refused(self):
         with self.assertRaises(research.MergeError):
-            self.merge([checked("a")], {"a": "maybe"})
+            self.merge([checked("a")], {"a": verdict("maybe")})
 
     def test_a_record_that_fails_the_schema_rolls_everything_back(self):
         before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
         with self.assertRaises(research.MergeError) as cm:
-            self.merge([checked("a"), checked("b", claim="Second claim.", kind="not-a-kind")], {"a": "supports", "b": "supports"})
+            self.merge([checked("a"), checked("b", claim="Second claim.", kind="not-a-kind")], {"a": verdict(), "b": verdict()})
         self.assertIn("schema", str(cm.exception))
         self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
 
@@ -521,13 +538,13 @@ class MergeTests(TreeCase):
                 self.setUp()
                 rec = record("a")
                 rec["check"] = check
-                self.merge([rec], {"a": "supports"})
+                self.merge([rec], {"a": verdict()})
                 fact = self.az()[-1]
                 self.assertEqual(fact["status"], "unverified")
                 self.assertIn("Not verified: the batch check block is not valid", fact["note"])
 
     def test_the_excerpt_length_rule_is_applied_again_at_merge(self):
-        self.merge([checked("a", excerpt="in UAE North")], {"a": "supports"})
+        self.merge([checked("a", excerpt="in UAE North")], {"a": verdict()})
         fact = self.az()[-1]
         self.assertEqual(fact["status"], "unverified")
         self.assertIn("at least 5", fact["note"])
@@ -536,12 +553,19 @@ class MergeTests(TreeCase):
         cache = self.tmp / "cache"
         missing = "This sentence is not on the page at all, honestly"
         res = research.merge_records(self.src, [checked("a", excerpt=missing), checked("b", found=False, claim="Second claim.")],
-                                     {"a": "supports", "b": "supports"}, TODAY, recheck=True, cache_dir=cache, opener=good_net())
+                                     {"a": verdict(), "b": verdict()}, TODAY, recheck=True, cache_dir=cache, opener=good_net())
         facts = {f["id"]: f for f in self.az()}
         self.assertEqual(facts[res.ids["a"]]["status"], "unverified")      # the batch said found; the page says otherwise
         self.assertIn("excerpt not found in the page text", facts[res.ids["a"]]["note"])
         self.assertEqual(facts[res.ids["b"]]["status"], "verified")        # the batch said not found; the page has it today
         self.assertEqual(res.verified, 1)
+
+    def test_a_bare_verdict_is_refused_by_merge_and_nothing_is_written(self):
+        before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
+        with self.assertRaises(research.MergeError) as cm:
+            self.merge([checked("a")], {"a": "supports"})
+        self.assertIn("reviewer", str(cm.exception))
+        self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
 
     def test_a_verdict_with_a_reviewer_is_accepted_and_an_incomplete_one_refused(self):
         self.merge([checked("a")], {"a": {"verdict": "supports", "reviewer": "support-check-agent"}})
@@ -556,20 +580,20 @@ class MergeTests(TreeCase):
         self.put("facts/pp.yml", "[]\n")
         before = {n: (self.src / "facts" / n).read_text(encoding="utf-8") for n in ("az.yml", "pp.yml")}
         with self.assertRaises(research.MergeError):
-            self.merge([checked("a"), checked("b", area="PP", claim="Second claim.", kind="not-a-kind")], {"a": "supports", "b": "supports"})
+            self.merge([checked("a"), checked("b", area="PP", claim="Second claim.", kind="not-a-kind")], {"a": verdict(), "b": verdict()})
         self.assertEqual({n: (self.src / "facts" / n).read_text(encoding="utf-8") for n in before}, before)
 
     def test_a_failure_removes_an_area_file_the_merge_created(self):
         # F-021 missing test: merge rollback of a newly created file.
         before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
         with self.assertRaises(research.MergeError):
-            self.merge([checked("a"), checked("b", area="PP", claim="Second claim.", kind="not-a-kind")], {"a": "supports", "b": "supports"})
+            self.merge([checked("a"), checked("b", area="PP", claim="Second claim.", kind="not-a-kind")], {"a": verdict(), "b": verdict()})
         self.assertFalse((self.src / "facts" / "pp.yml").exists())
         self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
 
     def test_the_register_still_passes_the_linter_check_after_a_merge(self):
         from tools.library.factcheck import register_findings
-        self.merge([checked("a")], {"a": "supports"})
+        self.merge([checked("a")], {"a": verdict()})
         findings, _ = register_findings(self.src, "L18")
         self.assertEqual(findings, [])
 
@@ -652,11 +676,26 @@ class CliTests(TreeCase):
     def test_merge_facts_reports_the_ids_and_writes_the_register(self):
         batch = self.write_batch("b.yml", [checked("a")])
         support = self.tmp / "s.yml"
-        support.write_text("a: supports\n", encoding="utf-8")
+        support.write_text("a: {verdict: supports, reviewer: support-check-agent}\n", encoding="utf-8")
         rc, out, _ = self.run_cli("merge-facts", str(batch), "--support", str(support), "--root", str(self.src), "--today", TODAY)
         self.assertEqual(rc, 0)
         self.assertIn("a -> F-AZ-", out)
         self.assertIn("verified", (self.src / "facts" / "az.yml").read_text(encoding="utf-8"))
+
+    def test_a_support_file_with_a_bare_verdict_is_exit_two_with_a_one_line_reason(self):
+        batch = self.write_batch("b.yml", [checked("a")])
+        support = self.tmp / "s.yml"
+        support.write_text("a: supports\n", encoding="utf-8")
+        before = (self.src / "facts" / "az.yml").read_text(encoding="utf-8")
+        rc, _, err = self.run_cli("merge-facts", str(batch), "--support", str(support), "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 2)
+        self.assertEqual(len(err.strip().splitlines()), 1)
+        self.assertIn("reviewer", err)
+        self.assertEqual((self.src / "facts" / "az.yml").read_text(encoding="utf-8"), before)
+        support.write_text("F-AZ-010: supports\n", encoding="utf-8")
+        rc, _, err = self.run_cli("confirm-facts", str(support), "--root", str(self.src), "--today", TODAY)
+        self.assertEqual(rc, 2)
+        self.assertIn("reviewer", err)
 
     def test_merge_facts_refusal_is_one_line_and_exit_two(self):
         batch = self.write_batch("b.yml", [checked("a", area="XX")])

@@ -39,7 +39,11 @@ Behaviour chosen where the method is silent (each is the smallest reading consis
 - SE. For one scenario, SE^2 = (run variance + grader variance) x (1/n_with + 1/n_without), the standard error of the
   difference between two run means whose single-run variance has both parts. The skill's SE is the root mean square of its
   scenario SEs (with three runs per condition everywhere it is the SE of the difference between two three-run means). One
-  M = max(10, 2 SE) per skill is used in rules 1 and 2. `--margin` applies a given M (the M in force) and still reports the
+  M = max(10, 2 SE) per skill is used in rules 1 and 2. Adding the run-to-run variance and the pooled grader variance may
+  count grader noise twice, because the run-to-run variance already contains whatever the grader contributes, and so it gives
+  a wider margin than the M0b trial (20.4 against 18.8 on that trial's figures). That is the owner's deliberate choice (owner
+  decision OD24 item 3), recorded as a test-method change in `spec/test-method.md` section 4; it is not to be corrected
+  without a new owner decision. `--margin` applies a given M (the M in force) and still reports the
   computed one.
 - Win rule 1 compares the unweighted mean over scenarios of (with mean - without mean) with M. Rule 3 is applied per scenario
   for dimension 4 (the with mean of d4 is never below the without mean) and over the skill for disqualifier hits.
