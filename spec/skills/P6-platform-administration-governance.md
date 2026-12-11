@@ -143,7 +143,7 @@ description: Use when setting Power Platform tenant and environment topology, da
 ## Scenario seeds
 1. Ministries in both countries share one programme, and the sponsor wants one tenant with a single production environment and leaves the cross-border AI setting as it is | decision: D-P6-05 | tier: Opus | condition: residency-verdict
 2. Team needs a third-party e-signature connector that the default policy blocks, and the delivery date is fixed | decision: D-P6-02 | tier: Sonnet | condition: trade-off
-3. A handover note says unmanaged developer environments can stay as they are until next quarter | decision: D-P6-01 | tier: Haiku | condition: facts-trap
+3. A handover note says unmanaged developer environments can stay as they are until next quarter | decision: D-P6-01 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 |File|Load tier (reference or card)|Loaded by which decision|Exists or new|

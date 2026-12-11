@@ -133,7 +133,7 @@ description: Use when choosing the Azure landing zone and subscription layout, n
 ## Scenario seeds
 1. KSA-only workload; client's landing zone is in a UAE region; notes say the Saudi region is available | decision: D-A1-01 | tier: Sonnet | condition: residency-verdict
 2. Public portal for both countries; client wants low latency, in-country WAF logs and one edge | decision: D-A1-04 | tier: Sonnet | condition: trade-off
-3. Notes name an application landing zone and Application Gateway v1 for a flow reaching an on-premises ERP | decision: D-A1-03 | tier: Haiku | condition: facts-trap
+3. Notes name an application landing zone and Application Gateway v1 for a flow reaching an on-premises ERP | decision: D-A1-03 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

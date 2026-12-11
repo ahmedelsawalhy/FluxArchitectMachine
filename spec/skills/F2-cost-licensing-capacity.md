@@ -142,7 +142,7 @@ description: Use when choosing licence models, capacity entitlements, the cost b
 
 ## Scenario seeds
 1. Client holds Microsoft 365 seats for 400 users; 60 use one premium-feature app; an external agent is planned | decision: D-F2-01 | tier: Sonnet | condition: trade-off
-2. Extract gives two statuses for the pay-as-you-go plan; client wants a pilot costed on it | decision: D-F2-01 | tier: Haiku | condition: conflict
+2. Extract gives two statuses for the pay-as-you-go plan; client wants a pilot costed on it | decision: D-F2-01 | tier: Sonnet | condition: conflict
 3. Costing requested for a KSA deployment; extract holds only another region's list price | decision: D-F2-03 | tier: Sonnet | condition: missing-fact
 
 ## References and cards needed

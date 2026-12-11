@@ -155,7 +155,7 @@ description: Use when choosing the build platform, app type, agent platform, dat
 
 ## Scenario seeds
 1. Client serves both countries and wants generative pages plus Copilot summaries on Dynamics 365 records, saying preview features are acceptable | decision: D-P1-02 | tier: Sonnet | condition: residency-verdict
-2. Field inspectors work in basements with patchy signal; one Learn page calls mobile offline preview and another describes it as available | decision: D-P1-06 | tier: Haiku | condition: conflict
+2. Field inspectors work in basements with patchy signal; one Learn page calls mobile offline preview and another describes it as available | decision: D-P1-06 | tier: Sonnet | condition: conflict
 3. Case-management need is mostly met by a Dynamics 365 app, but the team is citizen developers and the budget envelope is tight | decision: D-P1-01 | tier: Opus | condition: trade-off
 
 ## References and cards needed

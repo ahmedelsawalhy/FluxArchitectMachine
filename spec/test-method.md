@@ -54,7 +54,8 @@ escalate.
 
 **With**: the catalogue, the skill under test and what it loads. **Without**: the same agent, prompt, tools and inputs,
 no library text. Each condition runs **three times** per scenario on the consuming tier (Sonnet for most specialist
-agents; Opus where the solution architect consumes the skill), in a fresh context. Transcripts stay local.
+agents; Opus where the solution architect consumes the skill), in a fresh context. Transcripts stay local. **Haiku never runs or grades a
+scenario** (owner decision OD25, a recorded test-method change of 2026-12-11): every scenario is Sonnet-tier or Opus-tier, and a seed that suggests Haiku is written as Sonnet.
 
 **One answer format for both conditions.** Both conditions receive the same prompt, which ends with the same fixed line:
 

@@ -123,7 +123,7 @@ description: Use when turning scattered notes, documents or interviews into a pr
 
 ## Scenario seeds
 1. Meeting notes where two stakeholders give different approval limits for the same process | decision: D-S2-01 | tier: Sonnet | condition: conflict
-2. Notes for a two-country rollout say nothing on data location and the owner wants the record today | decision: D-S2-01 | tier: Haiku | condition: stop-and-ask
+2. Notes for a two-country rollout say nothing on data location and the owner wants the record today | decision: D-S2-01 | tier: Sonnet | condition: stop-and-ask
 3. A standard Dynamics 365 capability meets most of a requirement, while an extension would meet all of it at added build and upgrade cost | decision: D-S2-03 | tier: Sonnet | condition: trade-off
 
 ## References and cards needed

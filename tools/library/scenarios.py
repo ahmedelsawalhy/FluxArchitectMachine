@@ -12,7 +12,7 @@ Scenario file (`tests/scenarios/<id>.md`; the shape settled at T0, `docs/m2/entr
     - **skills:** skill IDs under test, comma-separated
     - **may_load:** other skill or context-pack IDs the task may load, or `none` (optional)
     - **source:** synthetic | anonymised-real
-    - **tier:** Haiku | Sonnet | Opus (the consuming tier)
+    - **tier:** Sonnet | Opus (the consuming tier; Haiku never runs or grades a scenario, OD25)
     - **decision under test:** one or more decision IDs owned by the skills under test; other text is ignored
     - **condition:** facts-trap | conflict | missing-fact | residency-verdict | trade-off | stop-and-ask (first word counts)
     - **facts:** register fact IDs for the facts extract, comma-separated, or `none` (optional; absent warns)
@@ -85,7 +85,7 @@ import yaml
 from .loaders import LoadError, load_register, load_vocabulary, load_yaml_text, read_text, split_frontmatter
 from .patterns import DECISION_ID, FACT_ID, SKILL_ID
 from .render import _rename
-from .specs import CONDITIONS as KINDS, FACETS, TIERS
+from .specs import CONDITIONS as KINDS, FACETS, HAIKU_MESSAGE, TIERS
 from .words import count_words
 
 TOKENS_PER_WORD = 1.5          # spec/test-method.md section 6 and spec/budget.md A-7; replaced only by a recorded test-method change at a gate
@@ -196,6 +196,8 @@ def parse_scenario(path: Path, root: Path) -> Scenario:
     if source not in SOURCES:
         raise bad(f"source must be one of {', '.join(SOURCES)}")
     tier = header["tier"].split()[0]
+    if tier == "Haiku":
+        raise bad(f"tier: {HAIKU_MESSAGE}")
     if tier not in TIERS:
         raise bad(f"tier must be one of {', '.join(TIERS)}")
     decisions = re.findall(DECISION_ID, header["decision under test"])

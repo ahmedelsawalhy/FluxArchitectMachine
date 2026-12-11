@@ -16,7 +16,7 @@ F1_PATH = "spec/skills/F1-framing-vision-business-case.md"
 
 SEEDS_A3 = """1. Two integrations need one broker and the team proposes three | decision: D-A3-03 | tier: Sonnet | condition: trade-off
 2. An integration touches citizen records in two countries | decision: D-A3-02 | tier: Opus | condition: residency-verdict
-3. The tier limit in the facts extract is older than the page | decision: D-A3-03 | tier: Haiku | condition: facts-trap"""
+3. The tier limit in the facts extract is older than the page | decision: D-A3-03 | tier: Sonnet | condition: facts-trap"""
 
 
 def decision_table(ids, placements=None):
@@ -350,11 +350,18 @@ class Seeds(SpecCase):
         self.assertIn("1 scenario seeds; write two to four", [f.message for f in self.findings() if f.rule == "SP06"])
 
     def test_a_seed_in_the_wrong_form_is_an_error(self):
-        self.spec(seeds=SEEDS_A3.replace(" | tier: Haiku", ""))
+        self.spec(seeds=SEEDS_A3.replace(" | tier: Sonnet | condition: facts-trap", " | condition: facts-trap"))
         self.assertEqual(self.rules(), [("SP06", "error")])
 
+    def test_a_haiku_tier_seed_is_an_error_because_haiku_never_runs_a_scenario(self):
+        # OD25 item 3: every scenario is Sonnet-tier or Opus-tier.
+        self.spec(seeds=SEEDS_A3.replace("tier: Opus", "tier: Haiku"))
+        found = [f for f in self.findings() if f.rule == "SP06"]
+        self.assertEqual([f.severity for f in found], ["error"])
+        self.assertIn("Haiku never runs or grades a scenario", found[0].message)
+
     def test_an_unknown_tier_or_condition_is_an_error(self):
-        self.spec(seeds=SEEDS_A3.replace("tier: Haiku", "tier: Gemini").replace("condition: facts-trap", "condition: easy"))
+        self.spec(seeds=SEEDS_A3.replace("tier: Sonnet | condition: facts-trap", "tier: Gemini | condition: facts-trap").replace("condition: facts-trap", "condition: easy"))
         self.assertEqual(self.rules(), [("SP06", "error")] * 2)
 
     def test_a_seed_decision_the_skill_does_not_own_is_an_error(self):

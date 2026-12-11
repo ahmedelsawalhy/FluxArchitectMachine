@@ -134,7 +134,7 @@ description: Use when choosing ALM tooling, solution structure, source control, 
 ## Scenario seeds
 1. One Azure DevOps organisation is proposed to deploy to UAE and KSA environments; repository data location is not in the extract | decision: D-X1-01 | tier: Sonnet | condition: residency-verdict
 2. Citizen makers lead delivery; a partner adds code plug-ins; solution layout is undecided | decision: D-X1-02 | tier: Sonnet | condition: trade-off
-3. Request to use Dataverse Git integration in test and production environments | decision: D-X1-03 | tier: Haiku | condition: facts-trap
+3. Request to use Dataverse Git integration in test and production environments | decision: D-X1-03 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

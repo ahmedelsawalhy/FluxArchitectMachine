@@ -218,7 +218,7 @@ KSA, support-access.
 ## Scenario seeds
 1. A KSA workload needs a secondary region; notes use the UAE pair for DR | decision: D-A9-02 | tier: Sonnet | condition: residency-verdict
 2. Dataverse and Azure SQL data need one backup design; the client weighs cost against a tight RPO | decision: D-A9-03 | tier: Sonnet | condition: trade-off
-3. The brief gives no RTO or RPO; notes assume a high availability figure | decision: D-A9-02 | tier: Haiku | condition: missing-fact
+3. The brief gives no RTO or RPO; notes assume a high availability figure | decision: D-A9-02 | tier: Sonnet | condition: missing-fact
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

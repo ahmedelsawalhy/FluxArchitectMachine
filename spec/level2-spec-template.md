@@ -101,7 +101,7 @@ description: <catalogue line, one sentence, at most 40 words>
 | ksa | | | | | | |
 
 ## Scenario seeds
-1. <situation> | decision: <decision ID> | tier: <Haiku|Sonnet|Opus> | condition: <facts-trap|conflict|missing-fact|residency-verdict|trade-off|stop-and-ask>
+1. <situation> | decision: <decision ID> | tier: <Sonnet|Opus> | condition: <facts-trap|conflict|missing-fact|residency-verdict|trade-off|stop-and-ask>
 2.
 3.
 

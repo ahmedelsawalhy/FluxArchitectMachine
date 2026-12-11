@@ -164,7 +164,7 @@ description: Use when choosing integration style and service per interface, mess
 ## Scenario seeds
 1. Ordered, reliable messages from Dataverse to an ERP over private networking; the notes plan Service Bus Standard tier with a private endpoint to save cost | decision: D-A3-03 | tier: Sonnet | condition: trade-off
 2. SMS and email to citizens in both countries; content and logs stay in country; notes assume national number reach | decision: D-A3-06 | tier: Sonnet | condition: residency-verdict
-3. Notes replace Azure Data Factory as retired, for a nightly file interface | decision: D-A3-02 | tier: Haiku | condition: facts-trap
+3. Notes replace Azure Data Factory as retired, for a nightly file interface | decision: D-A3-02 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

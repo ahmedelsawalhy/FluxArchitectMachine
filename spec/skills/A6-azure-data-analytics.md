@@ -120,7 +120,7 @@ description: Use when choosing the analytics platform, how Dataverse data reache
 ## Scenario seeds
 1. Operational reports on Dataverse data; the team holds Power BI licences; notes want every table copied to a lakehouse | decision: D-A6-02 | tier: Sonnet | condition: trade-off
 2. One tenant serves both countries; notes assume the tenant home region equals the deployment country; the register words the home-region rule two ways | decision: D-A6-01 | tier: Opus | condition: residency-verdict
-3. Notes name Purview Data Map and Synapse Link as an older pack does | decision: D-A6-04 | tier: Haiku | condition: facts-trap
+3. Notes name Purview Data Map and Synapse Link as an older pack does | decision: D-A6-04 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

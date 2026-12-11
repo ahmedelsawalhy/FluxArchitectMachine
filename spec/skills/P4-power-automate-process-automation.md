@@ -168,7 +168,7 @@ description: Use when designing automation that stays in Power Platform for a UA
 ## Scenario seeds
 1. Invoice intake flows for both countries read documents with AI Builder, and the Saudi team asks whether a called Azure AI service is needed instead | decision: D-P4-04 | tier: Sonnet | condition: residency-verdict
 2. A legacy finance system has no API; one team wants a desktop flow on a shared machine, another wants an agent to use the computer, at about 300 runs a day | decision: D-P4-02 | tier: Opus | condition: trade-off
-3. An approval flow loops over 20,000 records and is throttled; the notes quote a fixed per-user request ceiling from an old forum post | decision: D-P4-03 | tier: Haiku | condition: facts-trap
+3. An approval flow loops over 20,000 records and is throttled; the notes quote a fixed per-user request ceiling from an old forum post | decision: D-P4-03 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 |File|Load tier (reference or card)|Loaded by which decision|Exists or new|

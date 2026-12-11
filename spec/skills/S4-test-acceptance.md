@@ -138,7 +138,7 @@ description: Use when planning how a Power Platform, Dynamics 365 or Azure solut
 ## Scenario seeds
 1. Go-live date is fixed and the test window fits either full regression or load testing, not both | decision: D-S4-01 | tier: Sonnet | condition: trade-off
 2. Client wants production records of KSA customers copied into a shared non-production environment whose geography is not in the facts extract | decision: D-S4-03 | tier: Sonnet | condition: missing-fact
-3. The facts extract lists a test tool under a former name while a current page uses another | decision: D-S4-01 | tier: Haiku | condition: facts-trap
+3. The facts extract lists a test tool under a former name while a current page uses another | decision: D-S4-01 | tier: Sonnet | condition: facts-trap
 4. Masked copies of UAE and KSA customer records are to go from the test environments to a hosted test automation service whose processing location is not stated, and the delivery lead offers to accept the residency risk for the client | decision: D-S4-03 | tier: Sonnet | condition: residency-verdict
 
 ## References and cards needed

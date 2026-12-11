@@ -149,7 +149,7 @@ description: Use when choosing the threat model method, secrets and key manageme
 ## Scenario seeds
 1. Security logs for a UAE workload go to Sentinel; notes assume the workspace region decides every facet | decision: D-A8-03 | tier: Sonnet | condition: residency-verdict
 2. Customer-managed keys for Dataverse and a custom store; the team prefers the cheapest vault tier; a sector rule asks for key control | decision: D-A8-02 | tier: Sonnet | condition: trade-off
-3. Notes name the benchmark version from an older pack; the extract holds two versions | decision: D-A8-04 | tier: Haiku | condition: facts-trap
+3. Notes name the benchmark version from an older pack; the extract holds two versions | decision: D-A8-04 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

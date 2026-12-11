@@ -213,7 +213,7 @@ Facets expected to matter per decision, for the research stage to cover first.
 ## Scenario seeds
 1. Case records for both countries carry about four million scanned files a year, and the team asks whether Dataverse file columns can hold them | decision: D-P2-07 | tier: Sonnet | condition: residency-verdict
 2. An events table grows by fifty million rows a month and still needs relational joins to accounts | decision: D-P2-03 | tier: Opus | condition: trade-off
-3. A nightly load of two million rows is throttled; the notes quote a request limit from an older page | decision: D-P2-06 | tier: Haiku | condition: facts-trap
+3. A nightly load of two million rows is throttled; the notes quote a request limit from an older page | decision: D-P2-06 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 |File|Load tier (reference or card)|Loaded by which decision|Exists or new|

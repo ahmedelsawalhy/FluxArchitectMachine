@@ -240,6 +240,7 @@ class PrepErrors(ScenarioCase):
             "no title": (lambda s: s.split("\n", 1)[1], "title"),
             "missing section": (lambda s: s.replace("## Grader notes", "## Notes"), "Grader notes"),
             "bad tier": (lambda s: s.replace("**tier:** Sonnet", "**tier:** Large"), "tier"),
+            "haiku tier": (lambda s: s.replace("**tier:** Sonnet", "**tier:** Haiku"), "Haiku never runs or grades a scenario"),
             "bad kind": (lambda s: s.replace("**condition:** trade-off", "**condition:** tricky"), "condition"),
             "bad id": (lambda s: s.replace("**id:** SC-A3-99", "**id:** SCENARIO-1"), "id"),
             "unknown skill": (lambda s: s.replace("**skills:** A3", "**skills:** Q9"), "Q9"),

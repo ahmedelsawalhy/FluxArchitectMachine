@@ -156,7 +156,7 @@ description: Use when deciding whether and how to front APIs with Azure API Mana
 ## Scenario seeds
 1. One gateway fronts model deployments for both countries; prompt logs and semantic cache must stay in each country | decision: D-A4-02 | tier: Sonnet | condition: residency-verdict
 2. Internal REST API used by Power Platform and an agent; gateway tier cost against governance and reuse | decision: D-A4-04 | tier: Sonnet | condition: trade-off
-3. Notes call the MCP feature and the unified model API production-ready | decision: D-A4-03 | tier: Haiku | condition: facts-trap
+3. Notes call the MCP feature and the unified model API production-ready | decision: D-A4-03 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |

@@ -105,7 +105,7 @@ Basis labels used in the rule cells: catalogue means the decision catalogue's st
 
 ## Scenario seeds
 1. Two pro developers and 30 citizen makers; partner offers to build and run; sponsor wants speed and lasting in-house skill | decision: D-F3-02 | tier: Sonnet | condition: trade-off
-2. Sponsor calls the CoE Starter Kit the standard governance toolkit; the facts extract carries a maintenance status for it | decision: D-F3-01 | tier: Haiku | condition: facts-trap
+2. Sponsor calls the CoE Starter Kit the standard governance toolkit; the facts extract carries a maintenance status for it | decision: D-F3-01 | tier: Sonnet | condition: facts-trap
 3. Vendor-run support proposed from outside the client's country; no support-access requirement is known | decision: D-F3-03 | tier: Opus | condition: stop-and-ask
 
 ## References and cards needed

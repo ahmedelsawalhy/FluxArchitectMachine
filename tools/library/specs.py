@@ -22,7 +22,8 @@ MAX_WORDS = 900
 MAX_DESCRIPTION_WORDS = 40
 MAX_BODY_PLACEMENTS = 3
 MIN_SEEDS, MAX_SEEDS = 2, 4         # SP06: two to four seeds (OD22 item 2)
-TIERS = ("Haiku", "Sonnet", "Opus")
+TIERS = ("Sonnet", "Opus")           # the consuming tier of a scenario; Haiku never runs or grades one (OD25 item 3)
+HAIKU_MESSAGE = "Haiku never runs or grades a scenario: use Sonnet or Opus"
 CONDITIONS = ("facts-trap", "conflict", "missing-fact", "residency-verdict", "trade-off", "stop-and-ask")
 FACETS = ("stored", "processed", "logged", "backup-or-dr", "support-access")
 EXPECTED_ANSWER_WORDS = re.compile(r"\b(?:expected|must state|should recommend|correct answer|right answer|good answer)\b", re.I)
@@ -284,7 +285,9 @@ class Checker:
             if len(parts) != 4 or not parts[0] or set(fields) != {"decision", "tier", "condition"}:
                 self.add(s.rel, number, ERROR, "SP06", "a seed reads '<situation> | decision: <ID> | tier: <tier> | condition: <kind>'")
                 continue
-            if fields["tier"] not in TIERS:
+            if fields["tier"] == "Haiku":
+                self.add(s.rel, number, ERROR, "SP06", HAIKU_MESSAGE)
+            elif fields["tier"] not in TIERS:
                 self.add(s.rel, number, ERROR, "SP06", f"tier must be one of {', '.join(TIERS)}")
             if fields["condition"] not in CONDITIONS:
                 self.add(s.rel, number, ERROR, "SP06", f"condition must be one of {', '.join(CONDITIONS)}")

@@ -144,7 +144,7 @@ description: Use when choosing the compute host for a custom Azure component, th
 ## Scenario seeds
 1. Spiky traffic to a custom API called from Dataverse plug-ins; notes pick the cheapest Functions plan | decision: D-A7-01 | tier: Sonnet | condition: trade-off
 2. One design serves both countries; notes copy the UAE zone and replica set-up to the KSA workload | decision: D-A7-02 | tier: Sonnet | condition: residency-verdict
-3. Notes ask for a confidential-compute container profile in both countries; the extract's region list is flattened text | decision: D-A7-03 | tier: Haiku | condition: facts-trap
+3. Notes ask for a confidential-compute container profile in both countries; the extract's region list is flattened text | decision: D-A7-03 | tier: Sonnet | condition: facts-trap
 
 ## References and cards needed
 | File | Load tier (reference or card) | Loaded by which decision | Exists or new |
