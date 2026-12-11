@@ -838,7 +838,7 @@
   subject:
     name: Microsoft Copilot harness
     type: feature
-  claim: The standard harness licensing page still refers to agents powered by the GitHub Copilot harness, while the harness overview page calls it the Microsoft Copilot harness.
+  claim: The standard harness licensing page refers to agents powered by the GitHub Copilot harness, while the harness overview page calls it the Microsoft Copilot harness.
   value: Two names in use on two Learn pages
   source:
     type: microsoft
@@ -6825,3 +6825,3300 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
+- id: F-PP-377
+  kind: residency
+  subject:
+    name: Customer Conversation harness (Copilot Studio)
+    type: service
+  claim: The Customer Conversation harness is offered only in the listed geographies, with UAE North as the only Azure region for the United Arab Emirates and no Saudi Arabia row.
+  value: 'UAE: harness offered in UAE North (Dubai) only; storage and processing facets not stated on the harness page. KSA: Saudi Arabia not listed, so the harness is not offered there.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/data-location-customer-conversation
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: United Arab Emirates UAE North Dubai United Kingdom UK South, UK West London, Cardiff, Durham
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Agent on the Customer Conversation harness, environment in the United Arab Emirates Dataverse region. The page links to the general Copilot Studio data-location policy for storage but that policy page says it covers the Microsoft Copilot and standard harnesses.
+    uae:
+      regions_available:
+      - UAE North
+      stored:
+        value: unknown
+        note: 'Open question: does the Copilot Studio data-location policy (data stays in the chosen geography with exceptions) apply to the Customer Conversation harness? The harness page points to it as the general policy, but the policy page says it describes the Microsoft Copilot harness and the standard harness.'
+        see_fact: F-PP-031
+      processed:
+        value: unknown
+        note: 'Open question: where are model calls and voice or chat processing done for a UAE environment on this harness? The page does not say.'
+      logged:
+        value: unknown
+        note: 'Open question: where are conversation logs and transcripts for this harness held? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backups held for this harness? The page does not say.'
+      support-access:
+        value: unknown
+        note: 'Open question: from where can Microsoft support reach data on this harness? The page does not say.'
+      cross_border_exceptions: []
+      controlling_setting: Environment (Dataverse) region
+    ksa:
+      regions_available: []
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia tenant store and process Customer Conversation harness data? The page says the harness is available only in the listed geographies and Saudi Arabia is not listed.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt is the UAE table row. The KSA empty region list rests on the page sentence that the harness is available only in the geographies listed, which does not name Saudi Arabia. Every facet is unknown because the page gives no residency statement of its own.
+- id: F-PP-378
+  kind: residency
+  subject:
+    name: Uploaded documents as a Copilot Studio knowledge source
+    type: feature
+  claim: Documents uploaded as a Copilot Studio knowledge source are stored in Dataverse.
+  value: 'UAE: copy held in Dataverse (environment region, with the Copilot Studio exceptions); grounding-query location unknown. KSA: unknown.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Uploaded documents are stored securely in Dataverse.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent with a local file upload as knowledge, Dataverse search turned on, environment in the UAE Dataverse region.
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: in-country-with-exceptions
+        note: The page says the files are stored in Dataverse. The Dataverse location follows the environment region and the Copilot Studio data-location policy gives the exceptions; both rest on the see_fact record, not on this page.
+        see_fact: F-PP-031
+      processed:
+        value: unknown
+        note: 'Open question: where do the grounding query and the index lookup run for a UAE environment? The page says the files are processed and indexed in Dataverse but gives no location; the generative step is a model call (see the model-call records).'
+      logged:
+        value: unknown
+        note: 'Open question: where are query logs for uploaded-document grounding held? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+        see_fact: F-PP-019
+      cross_border_exceptions:
+      - facet: stored
+        what: Data transferred to provide customer support, troubleshoot problems or comply with legal requirements (Copilot Studio data-location policy)
+        destination: Not stated
+        controlling_setting: none
+      - facet: stored
+        what: Application name, description and logo, and services that operate globally (Microsoft Entra ID, multifactor authentication, Microsoft 365 admin center onboarding data, email marketing)
+        destination: Global; no destination stated
+        controlling_setting: none
+      controlling_setting: Environment (Dataverse) region
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia environment hold uploaded knowledge documents? No page names a Saudi Arabia Dataverse region for Copilot Studio.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt supports that the copy is in Dataverse. The stored value and the exceptions come from the Copilot Studio data-location record (see_fact); it is an inference that the environment region is the UAE one. Other facets unknown.
+- id: F-PP-379
+  kind: residency
+  subject:
+    name: OneDrive files as a Copilot Studio knowledge source (copied into Dataverse)
+    type: feature
+  claim: When OneDrive files are added as a Copilot Studio knowledge source, they are stored in Dataverse, where they are processed and indexed.
+  value: 'UAE: OneDrive files copied into Dataverse and indexed there (environment region, with the Copilot Studio exceptions); query location unknown. KSA: unknown.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-unstructured-data
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: When you use OneDrive as a knowledge source, your files are stored in Dataverse, where they're processed and indexed for use.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent; OneDrive files and folders added through the Upload files option; environment in the UAE Dataverse region.
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: in-country-with-exceptions
+        note: The page says the files stay in Dataverse and consume Dataverse storage. The Dataverse location and exceptions rest on the see_fact record.
+        see_fact: F-PP-031
+      processed:
+        value: unknown
+        note: 'Open question: where do the grounding query and the index lookup run for a UAE environment? The page says the files are processed and indexed in Dataverse but gives no location; the generative step is a model call (see the model-call records).'
+      logged:
+        value: unknown
+        note: 'Open question: where are indexing and query logs held? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+        see_fact: F-PP-019
+      cross_border_exceptions:
+      - facet: stored
+        what: Data transferred to provide customer support, troubleshoot problems or comply with legal requirements (Copilot Studio data-location policy)
+        destination: Not stated
+        controlling_setting: none
+      - facet: stored
+        what: Application name, description and logo, and services that operate globally (Microsoft Entra ID, multifactor authentication, Microsoft 365 admin center onboarding data, email marketing)
+        destination: Global; no destination stated
+        controlling_setting: none
+      controlling_setting: Environment (Dataverse) region
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia environment hold the Dataverse copy of OneDrive knowledge? No page names a Saudi Arabia Dataverse region for Copilot Studio.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt names Dataverse as the place where the files are stored, processed and indexed. The Dataverse region and the exceptions rest on the see_fact record; the environment being in the UAE is the configuration, not a page statement.
+- id: F-PP-380
+  kind: residency
+  subject:
+    name: SharePoint site or folder URL as a Copilot Studio knowledge source
+    type: feature
+  claim: A SharePoint URL knowledge source is described as a connection that uses GraphSearch to return results.
+  value: 'UAE and KSA: query-time search over SharePoint through GraphSearch; where the search and any index run is not stated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Connects to a SharePoint URL, uses GraphSearch to return results
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent with a SharePoint site or folder URL as knowledge and the Authenticate with Microsoft option; tenant in the UAE.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: does Copilot Studio keep any copy or index of SharePoint URL content outside SharePoint? The summary page says it connects and uses GraphSearch; the source content stays in SharePoint Online (UAE Geo per the see_fact record).'
+        see_fact: F-PP-032
+      processed:
+        value: unknown
+        note: 'Open question: where does GraphSearch run for a UAE tenant, and where is the answer generated? The page does not say.'
+      logged:
+        value: unknown
+        note: 'Open question: where are knowledge query logs held? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is SharePoint content and its search for a Saudi Arabia tenant held? Saudi Arabia is not named in the Product Terms, Advanced Data Residency or Multi-Geo lists (see the Microsoft 365 record).'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt describes the mechanism only. Every facet is unknown; the see_fact on stored points to where SharePoint site content is held for a UAE tenant, not to the grounding query.
+- id: F-PP-381
+  kind: residency
+  subject:
+    name: Dataverse tables as a Copilot Studio knowledge source
+    type: feature
+  claim: A Dataverse knowledge source connects to the configured Dataverse environment and uses a retrieval-augmented generative technique in Dataverse.
+  value: 'UAE: retrieval runs in the environment Dataverse (region per the Copilot Studio record); search index location not stated. KSA: unknown.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Connects to the configured Dataverse environment and uses a retrieval-augmented generative technique in Dataverse to return results
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent with Dataverse tables as knowledge, Dataverse search turned on, Authenticate with Microsoft, environment in the UAE Dataverse region.
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: in-country-with-exceptions
+        note: The tables are in the configured Dataverse environment. The environment region and the exceptions rest on the see_fact record. The Dataverse knowledge page says creating a search index consumes Dataverse capacity but gives no index location.
+        see_fact: F-PP-031
+      processed:
+        value: unknown
+        note: 'Open question: where do the retrieval step and the answer generation run for a UAE environment? The page says retrieval is done in Dataverse and gives no location; generative features in a UAE-hosted environment use Azure OpenAI in the United States when data movement is allowed (see the generative AI record).'
+        see_fact: F-PP-301
+      logged:
+        value: unknown
+        note: 'Open question: where are query logs held? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+        see_fact: F-PP-019
+      cross_border_exceptions:
+      - facet: stored
+        what: Data transferred to provide customer support, troubleshoot problems or comply with legal requirements (Copilot Studio data-location policy)
+        destination: Not stated
+        controlling_setting: none
+      - facet: stored
+        what: Application name, description and logo, and services that operate globally (Microsoft Entra ID, multifactor authentication, Microsoft 365 admin center onboarding data, email marketing)
+        destination: Global; no destination stated
+        controlling_setting: none
+      controlling_setting: Environment (Dataverse) region; Move data across regions for the generative step
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia environment run Dataverse knowledge retrieval? No page names a Saudi Arabia Dataverse region for Copilot Studio.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt supports that retrieval runs in Dataverse. Stored rests on the see_fact record and the configuration. Processed stays unknown because the answer step is a model call.
+- id: F-PP-382
+  kind: residency
+  subject:
+    name: Public website knowledge source (Grounding with Bing Search) in Copilot Studio
+    type: feature
+  claim: A public website knowledge source uses Grounding with Bing Search to return information from the web.
+  value: Web grounding goes through Bing search; where the query is processed and stored for a UAE or KSA environment is not stated on this page.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: When you specify a URL, the knowledge source uses Grounding with Bing Search to return information from the web.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent with a public website knowledge source, Bing search checkbox and Move data across regions selected, environment hosted in the UAE.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Bing search data stored for a UAE-hosted environment? The generative AI data-movement table maps a UAE-hosted environment to the United States for Bing search; whether this knowledge source uses that same service is not stated on this page.'
+        see_fact: F-PP-030
+      processed:
+        value: unknown
+        note: 'Open question: where is the Bing grounding query processed for a UAE-hosted environment? As for stored; see the generative AI record.'
+        see_fact: F-PP-301
+      logged:
+        value: unknown
+        note: 'Open question: where does Bing log the search requests? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Bing search checkbox (needs Move data across regions selected); remove the public website source
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia environment send Bing grounding queries? Saudi Arabia is not in the Power Platform data-movement table.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: 'The excerpt supports that the source uses Grounding with Bing Search. Inference, not recorded as a facet value: the generative AI table puts Bing in the United States for a UAE-hosted environment, and this source may use that service.'
+- id: F-PP-383
+  kind: residency
+  subject:
+    name: Power Platform real-time connectors as Copilot Studio knowledge (preview)
+    type: feature
+  claim: For real-time knowledge connectors, Microsoft indexes only metadata and each request is processed at runtime against the target system.
+  value: 'UAE and KSA: metadata index only (preview); data is read at runtime from the target system, whose location the page does not state.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-real-time-connectors
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Microsoft only indexes metadata, such as table names and column names, and there's no data movement between systems.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent with a real-time Power Platform connector knowledge source (prerelease documentation); tenant in the UAE.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is the metadata index (table and column names) held? The page says only metadata is indexed and gives no location.'
+      processed:
+        value: unknown
+        note: 'Open question: where does the runtime request run, and where is the target system hosted? The page says each request is processed at runtime against the target system, with no location.'
+      logged:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Data policies govern the connection (same Power Platform connection)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: as for the UAE: the page gives no location for the index or the runtime call for any country.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The page describes behaviour (metadata only, runtime query, no data movement between systems) and no location. All facets unknown.
+- id: F-PP-384
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot connectors (synced and federated) as Copilot Studio knowledge
+    type: feature
+  claim: Synced Copilot connector content is indexed in Microsoft Graph, while federated connector data stays in the source system and is fetched in real time.
+  value: 'UAE and KSA: synced content sits in a Microsoft Graph index and federated data stays at the source; the pages give no country or region for either.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Synced connectors: Data flows from the source, is indexed in Microsoft Graph, and becomes available in search and Copilot.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Copilot Studio standard harness agent using the Enterprise data using connectors knowledge source (connectors where organisation data is indexed by Microsoft Search); synced and federated models both described.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: in which geography is the Microsoft Graph index of synced connector content held for a UAE tenant? The page says it is stored securely in the tenant and gives no region. For federated connectors, where is the source system hosted?'
+      processed:
+        value: unknown
+        note: 'Open question: where are synced connector items processed for semantic indexing, and where do federated MCP calls run? The pages do not say.'
+      logged:
+        value: unknown
+        note: 'Open question: not addressed on these pages.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on these pages.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on these pages.'
+      cross_border_exceptions: []
+      controlling_setting: 'Connector model choice: synced (indexed in Microsoft Graph) or federated (no indexing)'
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: as for the UAE: the pages give no region for the index or the federated call for any country.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports the synced mechanism. The federated statement (data remains in the source system, fetched in real time) is in the same page. No location facet is given.
+- id: F-PP-385
+  kind: residency
+  subject:
+    name: Azure AI Search (customer-owned search index) as a Copilot Studio knowledge source
+    type: feature
+  claim: Copilot Studio supports Azure AI Search as a knowledge source that the customer creates and configures in their own Azure account.
+  value: 'UAE and KSA: Copilot Studio can use an Azure AI Search index the customer sets up in an Azure account; the page names no region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-azure-ai-search
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Copilot Studio supports adding Azure AI Search as a knowledge source.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent connected to an Azure AI Search service with a vector index, created by the customer in their own Azure account.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: in which Azure region is the customer search service? The page tells the customer to follow the Azure setup articles; the Azure AI Search region page lists UAE North (see the see_fact record).'
+        see_fact: F-AZ-239
+      processed:
+        value: unknown
+        note: 'Open question: where are the runtime query and the prompt vectorisation done, and where is the answer generated? The page says the same embedding model vectorises the prompt at runtime; no location is given.'
+      logged:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: none stated on this page (the customer sets up the Azure AI Search service)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: which Azure region would hold a Saudi Arabia customer search index? The Azure AI Search region page does not list Saudi Arabia East (see F-AZ-239).'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports the knowledge source type. Location is not stated on the Copilot Studio page.
+- id: F-PP-386
+  kind: residency
+  subject:
+    name: Power Automate flows and agent flows used as Copilot Studio tools
+    type: feature
+  claim: Power Automate flows are deployed in the data center region that hosts the Power Platform environment.
+  value: Flows are deployed in the data center region that hosts the Power Platform environment; the processing, storage and region facets for a UAE or KSA environment are not stated.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/regions-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: your flows are deployed in the data center region that hosts your Microsoft Power Platform environment.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Flow created in a Power Platform environment whose region is United Arab Emirates, called by a Copilot Studio agent. Actions that call connectors or external endpoints are outside this record.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where are flow definitions, run history and run inputs and outputs held? The page covers where the flow is deployed and says the region matches where the environment is stored, but does not list flow data.'
+      processed:
+        value: unknown
+        note: 'Open question: does the flow engine process data in the UAE for a UAE environment? The page says flows are deployed in the data center region that hosts the environment, not that processing stays in the country.'
+      logged:
+        value: unknown
+        note: 'Open question: where are flow run logs held? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Environment region (a support case is needed to change it)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: which Power Platform region would host flows for a Saudi Arabia environment? The page does not name one.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: 'The excerpt supports only that flows are deployed in the environment region. Inference, not recorded: processing for a UAE environment is therefore in the UAE; the UAE region row of the gateway mapping table was not visible in the cached text.'
+- id: F-PP-387
+  kind: capability
+  subject:
+    name: Power Platform connectors used by Copilot Studio agents
+    type: feature
+  claim: For connectors that reach non-Microsoft systems, responsibility for the data-residency measures belongs to the agent maker; for connectors inside the Microsoft cloud, Microsoft handles them.
+  value: 'Connector to a non-Microsoft system (for example Salesforce): the agent maker is responsible. Connector inside the Microsoft cloud: Microsoft handles it. No country or region is stated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/geo-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: For connectors that send and retrieve data from external, non-Microsoft systems (such as Salesforce), the responsibility belongs to the agent maker.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  note: 'Not a residency record: the page gives a responsibility split and no location, so no facet value exists. Covers prebuilt and custom connectors by description only; the page says connectors are proxies or wrappers around APIs.'
+- id: F-PP-388
+  kind: residency
+  subject:
+    name: Copilot Studio external services and channel integrations (multichannel, Teams, Customer Service hand-off)
+    type: feature
+  claim: Copilot Studio says customers can configure external services, including multichannel integrations such as Facebook and Microsoft Teams, that might transfer data outside the selected geographic location.
+  value: 'UAE: agent data stays in the chosen geography except where a configured channel or hand-off service transfers it; destination not stated. KSA: unknown.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Multichannel configurations: Integrations with platforms like Facebook and Microsoft Teams.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Agent built on the Microsoft Copilot harness or standard harness, environment in the UAE Dataverse region, with a channel or hand-off service configured by the maker. The Customer Conversation harness has its own page.
+    uae:
+      regions_available:
+      - UAE North
+      - UAE Central
+      stored:
+        value: in-country-with-exceptions
+        note: The page says customer data stays in the chosen Azure geographic location with exceptions, and lists configured external services as one exception.
+        see_fact: F-PP-031
+      processed:
+        value: unknown
+        note: 'Open question: where do the channel services (Teams, Facebook and other platforms) process agent messages? The page lists the integrations as external services without a location.'
+      logged:
+        value: unknown
+        note: 'Open question: where are channel-side logs held? The page does not say.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: the page says support and compliance transfers might move data, with no destination.'
+        see_fact: F-PP-019
+      cross_border_exceptions:
+      - facet: stored
+        what: 'Data sent to external services the maker configures: Customer Service hand-off to human representatives, and multichannel integrations such as Facebook and Microsoft Teams'
+        destination: Not stated; outside the selected geographic location is possible
+        controlling_setting: Maker choice to configure the external service or channel
+      - facet: stored
+        what: Data held by Microsoft 365-powered features, including historical agent activity data stored in the region of the end user Exchange mailbox
+        destination: Region of the end user Exchange mailbox
+        controlling_setting: Power Platform admin center setting that turns off storing activity data in Microsoft 365
+      controlling_setting: Environment region; whether the external service or channel is configured
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia environment store data and where would its channels transfer it? Saudi Arabia is not in the Copilot Studio data-locations table.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: The excerpt names the multichannel case; the surrounding page text gives the geography rule and the exception list. The UAE regions listed come from the data-location table (F-PP-031). Destinations are not stated. Channel-by-channel locations (Teams, website, voice, social) are not given on this page.
+- id: F-PP-389
+  kind: residency
+  subject:
+    name: Copilot Studio standard harness primary AI models (cross-geo tag)
+    type: model
+  claim: In the Copilot Studio model availability tables, cross-geo indicates that data might be processed outside your region.
+  value: Models tagged cross-geo might process data outside the region; which model and country combinations carry the tag is not shown by the excerpt.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: GA means generally available, and cross-geo indicates that data might be processed outside your region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Standard harness agent, primary model chosen from the model table (GPT Chat Latest, GPT-6 Luna, GPT-4.1, GPT-5 family, Claude Sonnet and Opus). The page does not state the deployment type (global, data-zone or regional).
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is prompt data held when a model is used? The page does not say.'
+      processed:
+        value: unknown
+        note: 'Open question: how does the model table treat a UAE environment? The table has no United Arab Emirates column; the generative AI data-movement table maps a UAE-hosted environment to Azure OpenAI in the United States.'
+        see_fact: F-PP-301
+      logged:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Move data across regions (the page says admins can turn data movement across regions on or off)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is prompt data stored in Saudi Arabia when a cross-geo model is used? The page defines cross-geo as might require processing and storage outside the organisation''s geographical boundaries.'
+      processed:
+        value: unknown
+        note: 'Open question: is model processing for a Saudi Arabia environment inside the country? The page says cross-geo data might be processed outside the region; which models carry the tag for Saudi Arabia is not shown by the excerpt.'
+      logged:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Move data across regions
+    evidence:
+      confidence: medium
+      note: 'The excerpt is the page definition of cross-geo. Inference, not recorded as a value: reading the standard harness table in the cached page, all 14 listed models carry the cross-geo flag in the Saudi Arabia column and the table has no UAE column. The Microsoft Copilot harness model table did not render and is not covered.'
+- id: F-PP-390
+  kind: residency
+  subject:
+    name: Experimental and preview models in Copilot Studio
+    type: model
+  claim: Copilot Studio says data processed within an experimental model might be processed and stored outside the organisation geographical boundaries.
+  value: 'Generic page warning, no country named: experimental model data might be processed and stored outside the organisation geographical boundaries; the models need Move data across regions on and are not for production.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Data processed within an experimental model might be processed and stored outside of your organization's geographical boundaries.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Experimental or preview model selected for a standard harness agent. The page says Move data across regions must be on to make experimental models available and the Preview and experimental AI models setting must be on. The page names no countries.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is experimental-model data stored outside the UAE? The page says it might be processed and stored outside the geographical boundaries, generically, and names no country or destination.'
+      processed:
+        value: unknown
+        note: 'Open question: is experimental-model data processed outside the UAE? As for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Preview and experimental AI models setting and Move data across regions (both must be on to use experimental models)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is experimental-model data stored or processed outside Saudi Arabia? The page gives a generic warning that it might be processed and stored outside the geographical boundaries and names no country.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: 'The page makes a generic warning for experimental models and names no country. Inference, not recorded as a value: it could apply to both countries. Preview model data handling is not covered by the excerpt.'
+- id: F-PP-391
+  kind: residency
+  subject:
+    name: Move data across regions setting for Copilot Studio generative AI features
+    type: feature
+  claim: With the Move data across regions checkbox cleared, no data is sent outside of the region, and some dependent features may not work.
+  value: 'Checkbox cleared: no data sent outside the region for dependent generative AI features (some then do not work). Country-specific processing locations are not stated on this excerpt.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: When you don't select the Move data across regions checkbox, no data is sent outside of the region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Power Platform environment hosted in the UAE with the Move data across regions checkbox cleared in the Generative AI features card; Bing search and Microsoft 365 services checkboxes can only be selected when it is selected, where it is shown. The checkbox is not shown for environments with full in-region capacity.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where are prompts and outputs stored? The page says Microsoft does not log, store or retain input or output during the movement, and that Product Terms commitments for data at rest in Core Online Services are unaffected.'
+      processed:
+        value: unknown
+        note: 'Open question: does clearing the checkbox keep all processing for a UAE environment inside the UAE? The page says only that no data is sent outside of the region, does not equate the region with the country, and says some models and features are not governed by the setting.'
+      logged:
+        value: unknown
+        note: 'Open question: not addressed beyond the statement that input and output are not logged during movement.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Move data across regions checkbox per environment (Generative AI settings environment rule at scale); Bing search and Microsoft 365 services checkboxes
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: which setting state and which processing location apply to a Saudi Arabia environment? Saudi Arabia is not in the data-movement table on this page.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: 'The excerpt supports the cleared-checkbox behaviour. Inference, not recorded: elsewhere on the same page some models and alternate-service features are not governed by the setting, and the UAE row of the region table shows Azure OpenAI and Bing in the United States when the checkbox is selected (F-PP-017, F-PP-301). The page does not list which models or features ignore the setting.'
+- id: F-PP-392
+  kind: residency
+  subject:
+    name: Copilot Studio historical agent activity data and conversation logs (Microsoft 365-powered)
+    type: feature
+  claim: Copilot Studio stores all activity data in the geographic region of the end user Exchange mailbox, whatever geo the environment uses, and admins can turn the storage off.
+  value: 'UAE: stored in the region of the end user Exchange mailbox (the UAE only for users whose mailbox is in the UAE); admins can turn storage off. KSA: unknown.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/manage-activity-data-m365
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: All activity data is stored in the geographic region of the end user's Exchange mailbox, regardless of the geographic location (geo)
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Agent with generative mode on and storage of activity data in Microsoft 365 not turned off; maker needs an Exchange licence. Activity data is governed by Microsoft 365 terms and data residency commitments, not Azure compliance. Turning the storage off stops future storage; existing data is deleted or purged per the Microsoft 365 retention policy.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is the Exchange mailbox of a UAE user in the UAE? The page names no country; activity data follows the mailbox region, so it is in the UAE only if the mailbox is.'
+      processed:
+        value: unknown
+        note: 'Open question: where is activity data processed for the visual map and analytics? The page says only where it is stored.'
+      logged:
+        value: unknown
+        note: 'Open question: is the Exchange mailbox of a UAE user in the UAE? The data-location page calls this activity data, including conversation logs, and the same mailbox-region rule applies.'
+        see_fact: F-PP-206
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      cross_border_exceptions: []
+      controlling_setting: Power Platform admin center toggle for storing activity data in Microsoft 365 (global and Power Platform administrators)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is an Exchange mailbox region for a Saudi Arabia tenant, and so where would activity data be stored? Saudi Arabia is not named in the Microsoft 365 Product Terms, Advanced Data Residency or Multi-Geo lists.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: 'The excerpt gives the mailbox-region rule. Inference, not recorded: if a UAE user mailbox sits in the UAE, the data is in the UAE; that is a tenant fact, not a page statement. Retention for the Microsoft 365 copy follows the Microsoft 365 retention policy; no number is given.'
+- id: F-PP-393
+  kind: residency
+  subject:
+    name: Copilot Studio conversation transcripts (Dataverse table and Copilot Studio storage)
+    type: feature
+  claim: Copilot Studio retains transcript data in Copilot Studio storage for up to 28 days and then deletes it automatically.
+  value: Transcript data kept in Copilot Studio storage for up to 28 days, then deleted; the location of that storage is not stated.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-transcripts-powerapps
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Transcript data is retained in Copilot Studio storage for up to 28 days to support proper agent functionality and is automatically deleted after this period.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Agent in a non-developer environment with transcript saving to Dataverse not blocked by an admin; environment in the UAE Dataverse region. Transcripts are not written for Dataverse for Teams environments or stored for agents in developer environments.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is the Copilot Studio storage that holds transcript data for up to 28 days? The Dataverse copy is a table in the environment, so it follows the environment region (see the see_fact record), but the page gives no location for the other store.'
+        see_fact: F-PP-031
+      processed:
+        value: unknown
+        note: 'Open question: where are transcripts processed for analytics? The page does not say.'
+      logged:
+        value: unknown
+        note: 'Open question: where are other conversation logs held? Historical activity data follows the end user mailbox region (see the activity data record).'
+        see_fact: F-PP-206
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: not addressed on this page.'
+      support-access:
+        value: unknown
+        note: 'Open question: the page says that if makers are blocked from transcripts, a support ticket is needed to obtain a copy; where support reads it from is not stated.'
+      cross_border_exceptions: []
+      controlling_setting: Admin control over saving transcripts to Dataverse; the Dataverse retention (bulk delete) job
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia environment hold transcripts? No page names a Saudi Arabia Dataverse region for Copilot Studio.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt gives the 28-day Copilot Studio storage retention. The Dataverse table and 30-day bulk delete job are on the same page and held by F-PP-210 and F-PP-211. Locations are not stated for the Copilot Studio storage.
+- id: F-PP-394
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: The standard harness licensing page, shown as last updated 2026-11-17, refers to agent skills for agents powered by the GitHub Copilot or Customer Conversation harness.
+  value: Licensing page (updated 2026-11-17) says "GitHub Copilot or Customer Conversation harness"
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: instruction-based skills that you add to agents powered by the GitHub Copilot or Customer Conversation harness
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Single-page claim that replaces the first half of F-PP-037. The same page also uses the name Microsoft Copilot harness (see F-PP-395).
+- id: F-PP-395
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: The standard harness licensing page, shown as last updated 2026-11-17, also uses the name Microsoft Copilot harness, in its Microsoft Copilot section.
+  value: Same licensing page also says "Microsoft Copilot harness"
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: A Microsoft 365 Copilot license lets you use Copilot Studio to build agents for the Microsoft Copilot harness.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-396
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: The harnesses overview page, shown as last updated 2026-11-13, uses the name Microsoft Copilot harness and does not use the name GitHub Copilot harness.
+  value: Overview page (updated 2026-11-13) says "Microsoft Copilot harness"
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: The Microsoft Copilot harness powers agents and workflows built for reasoning-heavy, multi-step work.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The absence of the name GitHub Copilot harness is read from the whole cached page text, not from the excerpt.
+- id: F-PP-397
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: A Microsoft Copilot Studio blog post dated 3 August 2026 (page updated 3 November 2026) carries an editors note saying the GitHub Copilot harness is now the Microsoft Copilot harness.
+  value: 'Tech Community post (3 Aug 2026, updated 3 Nov 2026): "The GitHub Copilot harness is now the Microsoft Copilot harness"'
+  source:
+    type: microsoft
+    url: https://techcommunity.microsoft.com/blog/copilot-studio-blog/more-powerful-agents-and-workflows-for-autonomous-business-processes-introducing/4542969
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Editors'' note: The GitHub Copilot harness is now the Microsoft Copilot harness.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The page shows the post date and an updated date but no separate date for the editors note.
+- id: F-PP-398
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: The same blog post of 3 August 2026 introduces the name GitHub Copilot harness in Copilot Studio and says the capability is generally available for production use.
+  value: Post of 3 Aug 2026 introduced the name "GitHub Copilot harness" and said generally available
+  source:
+    type: microsoft
+    url: https://techcommunity.microsoft.com/blog/copilot-studio-blog/more-powerful-agents-and-workflows-for-autonomous-business-processes-introducing/4542969
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'this capability is now generally available for production use and to introduce its new name: the GitHub Copilot harness in Copilot Studio.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-399
+  kind: status
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: A Microsoft Copilot blog post of 2 September (monthly update titled August 2026) carries an editors note saying the GitHub Copilot harness is now the Microsoft Copilot harness.
+  value: 'Copilot blog post (2 Sep, August 2026 update): "The GitHub Copilot harness is now the Microsoft Copilot harness"'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Editors'' note: The GitHub Copilot harness is now the Microsoft Copilot harness.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The page shows September 2 and the title What is new in Copilot Studio, August 2026; the year of the date line is not printed. The editors note has no date of its own.
+- id: F-PP-400
+  kind: status
+  subject:
+    name: Customer Conversation harness
+    type: feature
+  claim: The Customer Conversation harness overview page says an agent built on this harness is called a Customer Assist Agent.
+  value: Agent on this harness is called a "Customer Assist Agent"
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: An agent built on this harness is called a Customer Assist Agent.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-401
+  kind: status
+  subject:
+    name: Microsoft Copilot Chat
+    type: product
+  claim: The Microsoft 365 Copilot overview page says the Microsoft 365 Copilot Chat app is now called Microsoft Copilot Chat.
+  value: Microsoft 365 Copilot Chat app now called Microsoft Copilot Chat
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: The Microsoft 365 Copilot Chat app is now called Microsoft Copilot Chat.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Supports the alias-map question Microsoft Copilot against Microsoft 365 Copilot for the chat app only; it does not say the licence name changed.
+- id: F-PP-402
+  kind: status
+  subject:
+    name: Copilot Studio classic chatbots
+    type: feature
+  claim: The agent inventory page says agents created with V1 of Copilot Studio are also known as Classic bots or Power Virtual Agents.
+  value: V1 agents = Classic bots = Power Virtual Agents
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-agent-inventory
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: V1 of Copilot Studio (also known as Classic bots or Power Virtual Agents)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-403
+  kind: status
+  subject:
+    name: Connected agents
+    type: feature
+  claim: Connecting a Copilot Studio agent to agents built with Microsoft Foundry, Microsoft Fabric and the Microsoft 365 Agents SDK is documented as public preview.
+  value: 'Foundry, Fabric data and Microsoft 365 Agents SDK agent connections: public preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Connecting to agents built with Microsoft Foundry, Microsoft Fabric, and Microsoft 365 Agents SDK is currently available in public preview.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page last updated 2026-11-18. Child agents and connections to other Copilot Studio agents carry no preview label on this page (absence not recorded).
+- id: F-PP-404
+  kind: status
+  subject:
+    name: Computer use
+    type: feature
+  claim: Computer use is documented as generally available for the standard harness and in preview for the Microsoft Copilot harness.
+  value: 'Standard harness: generally available; Microsoft Copilot harness: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/computer-use-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: It's generally available for the standard harness and in preview for the Microsoft Copilot harness.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page last updated 2026-12-05. The page also says the feature is rolling out across supported regions and might not be available in a given region yet.
+- id: F-PP-405
+  kind: status
+  subject:
+    name: Agent access channels
+    type: feature
+  claim: The advanced connector policies page labels the Agent access channels setting, which governs the channels makers can publish agents to, as preview.
+  value: 'Agent access channels: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Agent access channels (preview) Replaces the Copilot Studio channel virtual connectors
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page also lists Authentication for agents (preview) and Knowledge sources for agents (preview) as dedicated agent settings; see F-PP-406 and F-PP-407.
+- id: F-PP-406
+  kind: status
+  subject:
+    name: Authentication for agents (admin setting)
+    type: feature
+  claim: The advanced connector policies page labels the Authentication for agents setting, which governs agents with no authentication, as preview.
+  value: 'Authentication for agents admin setting: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Authentication for agents (preview) Replaces the Chat without Microsoft Entra ID authentication in Copilot Studio virtual connector.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-407
+  kind: status
+  subject:
+    name: Knowledge sources for agents (admin setting)
+    type: feature
+  claim: The advanced connector policies page labels the Knowledge sources for agents setting, a dedicated agent setting separate from advanced connector policies, as preview.
+  value: 'Knowledge sources for agents admin setting: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Knowledge sources for agents (preview) Dedicated agent setting, separate from ACP.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-408
+  kind: status
+  subject:
+    name: Power Platform connectors as knowledge
+    type: feature
+  claim: Adding Power Platform real-time connectors as a Copilot Studio knowledge source is documented as preview.
+  value: 'Real-time Power Platform connectors as knowledge: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-real-time-connectors
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Add Power Platform connectors as knowledge (preview)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page last updated 2026-08-19 and carries the Copilot Studio preview documentation notice.
+- id: F-PP-409
+  kind: status
+  subject:
+    name: Upgrade agents to the Microsoft Copilot harness
+    type: feature
+  claim: The Microsoft Copilot harness overview page links the upgrade of agents from the standard harness as a preview feature.
+  value: 'Upgrade agents to the Microsoft Copilot harness: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Learn more in Harnesses in Copilot Studio and in Upgrade agents to the Microsoft Copilot harness (preview).
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-410
+  kind: status
+  subject:
+    name: Natural-language agent authoring
+    type: feature
+  claim: On the Microsoft Copilot harness, describing an agent in natural language so the system generates the configuration is labelled preview.
+  value: 'Natural-language authoring on the Microsoft Copilot harness: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: you describe your agent in natural language (preview) and the system generates the underlying configuration.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-411
+  kind: status
+  subject:
+    name: Connected agents
+    type: feature
+  claim: A Microsoft Copilot blog post of 2 September (August 2026 update) says connected agents for the harness it names GitHub Copilot harness are in preview.
+  value: 'Blog (2 Sep, August 2026 update): connected agents in preview on this harness'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: connected agents (in preview) let a primary agent delegate requests to specialized agents.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Dated blog statement. The Learn page on connected agents marks only the Foundry, Fabric data and Agents SDK connection types preview (F-PP-403).
+- id: F-PP-412
+  kind: status
+  subject:
+    name: MCP servers and workflows as tools
+    type: feature
+  claim: A Microsoft Copilot blog post of 2 September (August 2026 update) says adding workflows and MCP servers as tools is generally available for agents on the harness it names GitHub Copilot harness.
+  value: 'Blog (2 Sep, August 2026 update): workflows and MCP servers as tools generally available'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/microsoft-copilot/blog/copilot-studio/new-and-improved-github-copilot-harness-agent-skills-and-richer-context/
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Now in generally available, you can also add workflows and MCP servers as tools.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Dated blog statement, not a Learn page. The harness overview page carries no status label for MCP tools.
+- id: F-PP-413
+  kind: status
+  subject:
+    name: Dataverse for Teams environments
+    type: feature
+  claim: The Microsoft Copilot harness overview page says Dataverse for Teams environments do not support agents powered by the Microsoft Copilot harness.
+  value: 'Dataverse for Teams environments: Microsoft Copilot harness not supported'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Dataverse for Teams environments don't support agents powered by the Microsoft Copilot harness.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-414
+  kind: capability
+  subject:
+    name: Microsoft Copilot harness
+    type: feature
+  claim: Agents created with the Microsoft Copilot harness cannot be transferred to the standard harness, but Copilot Studio can create a Microsoft Copilot harness agent from a standard harness agent.
+  value: No transfer from Microsoft Copilot harness to standard harness; the reverse upgrade path exists (preview)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Agents created with the Microsoft Copilot harness can't be transferred to the standard harness.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-415
+  kind: status
+  subject:
+    name: Microsoft Agent 365 MCP registration
+    type: feature
+  claim: Registering an existing MCP server with Microsoft Agent 365 for use in Copilot Studio is documented as preview.
+  value: 'Registering an MCP server with Agent 365: preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Alternatively, you can register your existing MCP server with Microsoft Agent 365 (preview).
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-416
+  kind: capability
+  subject:
+    name: Dataverse business skills
+    type: feature
+  claim: The business skills overview page describes business skills as natural-language instructions that capture how an organisation gets work done, not as executable code.
+  value: Business skills are natural-language instructions (an instruction feature), not executable code
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-business-skill-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Business skills are natural-language instructions that capture how your organization gets work done.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page carries no preview label for business skills overall; only Skill learning is labelled preview (F-PP-418). F-PP-064 cites a different page that labels the feature preview.
+- id: F-PP-417
+  kind: capability
+  subject:
+    name: Dataverse business skills
+    type: feature
+  claim: The business skills overview page says agents connected directly to the Dataverse MCP server can discover and use business skills.
+  value: Agents use business skills through Business Applications in Work IQ or the Dataverse MCP server
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-business-skill-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Agents connected directly to the Dataverse MCP server can also discover and use business skills.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-418
+  kind: status
+  subject:
+    name: 'Dataverse business skills: Skill learning'
+    type: feature
+  claim: The business skills overview page labels the Skill learning feature (Learn from your system) as preview.
+  value: 'Skill learning (Learn from your system): preview'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-business-skill-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Skill learning (preview) Skill learning helps you reuse the business logic already defined in your environment.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-419
+  kind: limit
+  subject:
+    name: Dataverse business skills in Copilot Studio
+    type: feature
+  claim: When business skills are used with a Copilot Studio agent, only text-based resource files are supported and the agent reads only the first 20 KB of a resource file.
+  value: 'Copilot Studio: text-based resource files only; first 20 KB read'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-business-skills
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: The agent can only read the first 20 KB of data from a text-based resource file.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page last updated 2026-12-08.
+- id: F-PP-420
+  kind: status
+  subject:
+    name: Business skills in Dataverse for Sales agent
+    type: feature
+  claim: The Sales agent setup page for business skills is titled preview and calls it prerelease documentation.
+  value: 'Sales agent business skills setup page: preview, prerelease documentation'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-sales-copilot/business-skills-dataverse
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Enable business skills in Dataverse for Sales agent (preview)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Same page as F-PP-064, which is already verified; listed here only to show the two pages differ on the preview label.
+- id: F-PP-421
+  kind: capability
+  subject:
+    name: Copilot Credits billing rates (standard harness)
+    type: feature
+  claim: The billing rates page gives the example of a tenant graph grounded agent using 12 Copilot Credits for one complex prompt, from 10 for tenant graph grounding and 2 for generative answers.
+  value: 'Example: 10 (tenant graph grounding) + 2 (generative answer) = 12 credits for one prompt'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: agent grounded in a tenant graph could use 12 Copilot Credits (10 Copilot Credits for tenant graph grounding, and 2 Copilot Credits for generative answers)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The rate table cells are flattened in the cached text, so the individual per-feature rates are recorded through their own sentences where a sentence exists. Page last updated 2026-11-24. The page says it describes the standard harness.
+- id: F-PP-422
+  kind: capability
+  subject:
+    name: Copilot Credits billing rates (standard harness)
+    type: feature
+  claim: Classic voice with classic orchestration is billed at 10 Copilot Credits per minute, GenAI Voice at 35 and Premium GenAI Voice at 75, with core agent activity included.
+  value: 'Voice per minute: Classic 10, GenAI 35, Premium GenAI 75 Copilot Credits'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Classic Voice - Classic orchestration 10 Copilot Credit Included GenAI Voice 35 Copilot Credits Included Premium GenAI Voice 75 Copilot Credits Included
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Rate table is for agents billed through pay-as-you-go or credit packs on the standard harness.
+- id: F-PP-423
+  kind: capability
+  subject:
+    name: Copilot Credits billing rates (standard harness)
+    type: feature
+  claim: A reasoning model is billed at the feature rate plus the Text and generative AI tools (premium) meter of 10 Copilot Credits per 1,000 tokens.
+  value: 'Reasoning model: feature rate + 10 credits per 1,000 billed tokens'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: It's billed as Text and generative AI tools (premium) per 1000 tokens, at 10 Copilot Credits.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-424
+  kind: capability
+  subject:
+    name: Copilot Credits billing rates (standard harness)
+    type: feature
+  claim: Computer-Using Agents are billed at the agent action rate.
+  value: Computer use billed at the agent action rate
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: In addition, Computer-Using Agents are also billed at the agent action rate.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The agent action rate itself (5 Copilot Credits) is in a flattened table cell and is not recorded as a separate sentence here.
+- id: F-PP-425
+  kind: capability
+  subject:
+    name: Copilot Credits billing rates (standard harness)
+    type: feature
+  claim: Each agent flow trigger execution is billed at the same rate as one agent flow action, including failed polling-trigger evaluations that do not start a run.
+  value: Agent flow trigger run = one agent flow action, even for failed polling evaluations
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Each agent-flow trigger execution is billed at the same rate as one agent flow action, including failed polling-trigger evaluations that don't start a flow run.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-426
+  kind: capability
+  subject:
+    name: Copilot Credits for Microsoft 365 Copilot licensed users
+    type: feature
+  claim: Agent usage by a user with a Microsoft 365 Copilot licence in Copilot Chat, Teams or SharePoint is not billed for classic answers, generative answers or tenant graph grounding when the agent runs with that user identity.
+  value: No charge for Microsoft 365 Copilot licensed users in Copilot Chat, Teams, SharePoint when the agent runs with their identity; not for Microsoft Copilot harness agents; fair usage limits apply
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Rates page footnote 1 adds that the no-charge inclusion does not apply to agents powered by the Microsoft Copilot harness, and that usage is limited to fair usage limits.
+- id: F-PP-427
+  kind: capability
+  subject:
+    name: Copilot Credits for the Teams channel
+    type: feature
+  claim: Agents built in standalone Copilot Studio and deployed to the Teams channel consume Copilot Credits, but usage by end users with a Microsoft 365 Copilot licence is not billed.
+  value: 'Teams channel (standalone Copilot Studio): credits consumed; not billed for M365 Copilot licensed users'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/faq-billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Agents you create in the standalone Copilot Studio and deploy to the Teams channel do consume Copilot Credits.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-428
+  kind: capability
+  subject:
+    name: Copilot Credits for Copilot Studio for Teams
+    type: feature
+  claim: Agents created with Copilot Studio for Teams in a Teams environment do not consume Copilot Credits, whoever uses them.
+  value: 'Copilot Studio for Teams agents: no Copilot Credits consumed'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/faq-billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Agents created within a Teams environment by using Copilot Studio for Teams don't consume Copilot Credits, regardless of who uses them.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-429
+  kind: capability
+  subject:
+    name: Copilot Credits for preview features
+    type: feature
+  claim: Copilot Studio preview features are charged the rates in the Copilot Credits billing rates table and count against purchased capacity.
+  value: Preview features are billed at the normal rates and use purchased capacity
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/faq-billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Copilot Studio features that are in preview charge the rate described in the Copilot Credits billing rates table, and count against your purchased capacity.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-430
+  kind: capability
+  subject:
+    name: Copilot Credits for test chat
+    type: feature
+  claim: A Copilot Studio FAQ says the agent's own activity in the embedded test chat (classic answers, generative answers, agent actions, tenant graph grounding) does not consume Copilot Credits; agent flows and prompts run during a test are covered on other pages; no harness is named.
+  value: 'Test chat: the agent''s own answers, actions and tenant graph grounding consume no credits; agent flows and prompts not covered by this statement (Microsoft Copilot harness differs, F-PP-431)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/faq-billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: doesn't consume Copilot Credits and isn't included in Copilot Credit consumption reports.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: 'The Microsoft Copilot harness differs: the usage-based billing page says previewing, testing and evaluating consume credits (F-PP-431).'
+- id: F-PP-431
+  kind: capability
+  subject:
+    name: Copilot Credits for the Microsoft Copilot harness
+    type: feature
+  claim: For the Microsoft Copilot harness, building with natural language, previewing and testing an agent, and creating evaluations all consume Copilot Credits.
+  value: 'Microsoft Copilot harness: authoring, preview, testing and evaluation consume credits'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: creating an automated solution with natural language, previewing and testing an agent, and generating and creating agent evaluations all consume credits.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page last updated 2026-12-05. It gives the Microsoft Copilot harness and Customer Conversation harness credit ranges only in diagrams, so no per-feature rate is recorded.
+- id: F-PP-432
+  kind: limit
+  subject:
+    name: Copilot Credits enforcement
+    type: feature
+  claim: Capacity enforcement for prepaid Copilot Credits is triggered when a tenant reaches 125% of its prepaid capacity.
+  value: Enforcement at 125% of prepaid capacity
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Enforcement is triggered when a tenant reaches 125% of their prepaid capacity.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-433
+  kind: limit
+  subject:
+    name: Copilot Studio knowledge sources
+    type: feature
+  claim: A Copilot Studio web app agent can have up to 500 knowledge sources across all types.
+  value: 500 knowledge sources per agent (all types)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Knowledge sources per agent 500 across all types
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Standard harness quotas page; last updated date not checked on the cached text.
+- id: F-PP-434
+  kind: limit
+  subject:
+    name: Copilot Studio file upload
+    type: feature
+  claim: The Copilot Studio web app limits an uploaded file to 512 MB.
+  value: 512 MB per uploaded file
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: File upload (size) 512 MB
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-435
+  kind: limit
+  subject:
+    name: Copilot Studio SharePoint knowledge source
+    type: feature
+  claim: An agent using generative orchestration can have a maximum of 25 SharePoint site URLs as knowledge.
+  value: 25 SharePoint site URLs per agent (generative orchestration)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Each agent can have a maximum of 25 SharePoint site URLs when the agent is using generative orchestration.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-436
+  kind: limit
+  subject:
+    name: Copilot Studio Dataverse knowledge source
+    type: feature
+  claim: The quotas page lists up to two Dataverse sources per agent, each with up to 15 tables.
+  value: 'Quotas page: 2 Dataverse sources per agent, 15 tables each (the knowledge-sources page gives a different count by orchestration mode)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Up to two Dataverse sources per agent. Up to 15 Dataverse tables per knowledge source.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The knowledge-sources page says Dataverse sources are unlimited under generative orchestration and two under classic orchestration; the quotas page gives no qualifier.
+- id: F-PP-437
+  kind: limit
+  subject:
+    name: Copilot Studio public website knowledge source
+    type: feature
+  claim: Public website knowledge allows 25 websites with generative orchestration and four public URLs with classic orchestration.
+  value: 25 websites (generative) or 4 public URLs (classic)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Generative orchestration: 25 websites Classic orchestration: Four public URLs (for example, microsoft.com)'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-438
+  kind: limit
+  subject:
+    name: Copilot Studio message quota
+    type: feature
+  claim: The paid-plan quota is 8,000 requests per minute for messages to a single agent per Dataverse environment.
+  value: 8,000 RPM of messages to an agent (paid plan, per Dataverse environment)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 8,000 RPM Messages to an agent (Includes any message from a user or integrations, such as Azure Bot Service skills, to a single agent.)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-439
+  kind: limit
+  subject:
+    name: Copilot Studio agent flow as tool
+    type: feature
+  claim: A flow added to an agent as a tool must respond to the agent within the 100-second action limit.
+  value: 100-second action limit for an agent flow used as a tool
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Respond to the agent within the 100-second action limit.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-440
+  kind: limit
+  subject:
+    name: Copilot Studio connector payload
+    type: feature
+  claim: The 5 MB connector payload limit applies only to public cloud plans; Government Community Cloud plans have a 450 KB limit.
+  value: 5 MB connector payload (public cloud); 450 KB in GCC
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: The 5 MB limit for connector payload applies only to public cloud plans.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The 450 KB GCC figure is in the same footnote but outside the excerpt.
+- id: F-PP-441
+  kind: limit
+  subject:
+    name: Connected agents
+    type: feature
+  claim: An agent that has connected agents cannot also be used as a connected agent for a second main agent.
+  value: 'No nesting: an agent with connected agents cannot itself be connected to another main agent'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: you can't also use the same agent as a connected agent for a second main agent.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: 'Answers the connected-agent depth question: one level.'
+- id: F-PP-442
+  kind: limit
+  subject:
+    name: Agent tool and topic count guidance
+    type: guidance
+  claim: Microsoft says tool selection can degrade when a main agent has more than 30 to 40 choices of action (tools, topics and other agents).
+  value: 'Guidance: degradation possible above 30 to 40 choices of action'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: this degradation in performance can happen when your main agent has more than 30 to 40 choices of action (tools, topics, and other agents).
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: A rule of thumb on the page, not a hard limit. No documented tools-per-agent limit was found.
+- id: F-PP-443
+  kind: capability
+  subject:
+    name: Copilot Studio agent authentication options
+    type: feature
+  claim: 'Copilot Studio offers three agent authentication options: No authentication, Authenticate with Microsoft and Authenticate manually.'
+  value: No authentication; Authenticate with Microsoft; Authenticate manually
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'The following authentication options are available: No authentication Authenticate with Microsoft Authenticate manually'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-444
+  kind: capability
+  subject:
+    name: Copilot Studio manual authentication providers
+    type: feature
+  claim: Authenticate manually supports Microsoft Entra ID V2 with federated credentials, certificates or client secrets.
+  value: 'Entra ID V2: federated credentials, certificates, client secrets'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Microsoft Entra ID V2 with federated credentials Microsoft Entra ID V2 with certificates Microsoft Entra ID V2 with client secrets
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-445
+  kind: capability
+  subject:
+    name: Copilot Studio manual authentication providers
+    type: feature
+  claim: Authenticate manually also supports Generic OAuth 2, meaning any identity provider that complies with the OAuth 2.0 standard.
+  value: Generic OAuth 2 (any OAuth 2.0 compliant provider)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Generic OAuth 2: Any identity provider that complies with the OAuth 2.0 standard'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-446
+  kind: capability
+  subject:
+    name: Copilot Studio Authenticate with Microsoft
+    type: feature
+  claim: Authenticate with Microsoft automatically sets up Microsoft Entra ID authentication for Teams, SharePoint, Power Apps and Microsoft Copilot without manual configuration.
+  value: Entra ID sign-in for Teams, SharePoint, Power Apps and Microsoft Copilot, no setup
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-end-user-authentication
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: This configuration automatically sets up Microsoft Entra ID authentication for Teams, SharePoint, Power Apps, and Microsoft Copilot without manual configuration.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-447
+  kind: capability
+  subject:
+    name: Copilot Studio No authentication option
+    type: feature
+  claim: If No authentication is selected, the agent cannot use tools with user credentials.
+  value: 'No authentication: tools with user credentials unavailable'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: If you select No authentication, your agent can't use tools with user credentials.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-448
+  kind: capability
+  subject:
+    name: Copilot Studio agent sharing
+    type: feature
+  claim: A Copilot Studio agent can be shared for chat with individual users, a security group or everyone in the organisation.
+  value: Share with individuals, a security group, or the whole organisation
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Share your agent with individual users. Share your agent with a security group. Share your agent with everyone in your organization.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-449
+  kind: capability
+  subject:
+    name: Copilot Studio agent sharing
+    type: feature
+  claim: Controlling who can chat through sharing requires Authenticate manually with Microsoft Entra ID as the provider and Require users to sign in turned on.
+  value: Sharing control needs manual authentication with Entra ID and required sign-in
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: User authentication for the agent is configured to Authenticate manually, with Microsoft Entra ID as the provider.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The authentication page adds that with Generic OAuth 2 you cannot control who chats by sharing, and that with No authentication anyone with the link can chat.
+- id: F-PP-450
+  kind: limit
+  subject:
+    name: Copilot Studio agent sharing
+    type: feature
+  claim: An agent can only be shared with users who have a Microsoft Copilot Studio per user licence.
+  value: Sharing for chat requires a Copilot Studio per user licence
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: You can only share an agent with users who have a Microsoft Copilot Studio per user license.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-451
+  kind: capability
+  subject:
+    name: Copilot Studio tool authentication
+    type: feature
+  claim: A Copilot Studio tool runs with the end user credentials by default, or with the maker credentials when Maker-provided is chosen.
+  value: 'Tool credentials: End user (default) or Maker-provided'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Runs the tool with the user's credentials (End user, the default) or the maker's credentials (Maker-provided).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-452
+  kind: capability
+  subject:
+    name: Copilot Studio tool authentication
+    type: feature
+  claim: Maker-provided credentials use the maker identity and are meant for shared resources or users who need no access of their own.
+  value: 'Maker-provided credentials: shared resources, users without own access'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Maker-provided credentials: The tool uses your credentials. Use this method for shared resources, or when users shouldn''t need their own access.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-453
+  kind: capability
+  subject:
+    name: Copilot Studio MCP server authentication
+    type: feature
+  claim: 'The MCP onboarding wizard offers three authentication types for an MCP server: None, API key and OAuth 2.0.'
+  value: 'MCP server auth: None, API key, OAuth 2.0'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'You have three options: None API key: Configure API key authentication OAuth 2.0: Configure OAuth 2.0 authentication'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-454
+  kind: capability
+  subject:
+    name: Copilot Studio MCP server authentication
+    type: feature
+  claim: For MCP API key authentication, the user of the agent provides the API key and the agent includes it in requests to the MCP server.
+  value: 'MCP API key: supplied by the agent user'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: The user of the agent provides the API key, and the agent includes it in the requests to the MCP server.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-455
+  kind: capability
+  subject:
+    name: Copilot Studio MCP server authentication
+    type: feature
+  claim: MCP OAuth 2.0 lets individual users authenticate with the server and grant permissions to the agent without sharing their credentials.
+  value: 'MCP OAuth 2.0: per-user sign-in and consent'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: OAuth 2.0 lets individual users authenticate with the server and grant permissions to your application (agent) without sharing their credentials.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-456
+  kind: capability
+  subject:
+    name: Copilot Studio connections
+    type: feature
+  claim: Connections to external services from a Copilot Studio agent are tied to the identity of each individual agent user, with a service principal or environment-level connections named as alternatives.
+  value: 'Connections are per user; alternatives: service principal, environment-level connection'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: connections are tied to the identity of each individual agent user
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Same page lists Use a service principal for authentication, if supported and Configure environment-level connections so the agent runs using a shared, non user-specific identity.
+- id: F-PP-457
+  kind: limit
+  subject:
+    name: Connected agents
+    type: feature
+  claim: A connected agent that requires user sign-in cannot be called from a main agent that uses Generic OAuth 2.0 (token passthrough) authentication.
+  value: 'Blocked: connected agent needing sign-in called from a Generic OAuth 2.0 main agent'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: You can't call a connected agent that requires user sign-in from a main agent that uses Generic OAuth 2.0 (token passthrough) authentication.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-458
+  kind: capability
+  subject:
+    name: Copilot Studio connector authentication
+    type: feature
+  claim: The Copilot Studio and Agent 365 identity page says most connectors use on-behalf-of authentication, where the agent acts with the user permissions.
+  value: 'Most connectors: on-behalf-of, agent acts with the user permissions'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-agent-365/builder/identity
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Most connectors use on-behalf-of (OBO) authentication, where the agent acts with the user's permissions.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Page last updated 2026-05-19.
+- id: F-PP-459
+  kind: capability
+  subject:
+    name: Copilot Studio maker access
+    type: feature
+  claim: Copilot Studio authoring access can be limited to a security group by assigning it to the Copilot Studio authors setting in the Power Platform admin center; the setting does not revoke access given by another licence.
+  value: 'Maker control: Copilot Studio authors security group'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: In Power Platform admin center, assign the security group to the Copilot Studio author setting.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The same page says the setting does not revoke access given by another licence, for example a Microsoft 365 Copilot licence.
+- id: F-PP-460
+  kind: capability
+  subject:
+    name: Copilot Studio language support
+    type: feature
+  claim: Arabic is listed for generative answers, generative orchestration and user language, with no preview marker on the page.
+  value: Arabic listed (no preview marker) for generative answers, orchestration and user language
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-language-support
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: User language is the language a user can type in a chat with an agent to ask questions. Arabic Basque (eu-ES)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The page lists Arabic without locale variants and does not mention right-to-left layout. Languages with a marker show (preview), for example Estonian; the page does not say that an unmarked language is generally available beyond its stages note.
+- id: F-PP-461
+  kind: capability
+  subject:
+    name: Copilot Studio language support
+    type: feature
+  claim: Arabic is listed under voice support, with no preview marker on the page.
+  value: Arabic listed (no preview marker) for voice support
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-language-support
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Voice support Agents that support interactive voice responses. Arabic Chinese (Simplified) (zh-CN)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The page is not harness-specific; a per-harness or per-model language list was not found (Customer Conversation language page returned 404).
+- id: F-PP-462
+  kind: capability
+  subject:
+    name: Copilot Studio language support
+    type: feature
+  claim: Copilot Studio says a feature in a preview language can be used in production, without Microsoft customer service support.
+  value: Preview languages may be used in production; no customer service support for preview
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-language-support
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: You can use features in a preview language in production.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-463
+  kind: capability
+  subject:
+    name: Copilot Studio primary language
+    type: feature
+  claim: The primary language of a Copilot Studio agent cannot be changed after creation, though its region can be.
+  value: Primary language fixed at creation; region editable
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-language-support
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: You can't change the primary language after creation, but you can change the region for the agent's primary language
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-464
+  kind: status
+  subject:
+    name: GPT-5 Chat on the Microsoft Copilot harness
+    type: model
+  claim: The Microsoft Copilot harness model availability page says GPT-5 Chat retired on 12 November 2026 and agents that used it now run on GPT-6 Luna.
+  value: 'Microsoft Copilot harness: GPT-5 Chat retired 2026-11-12, replacement GPT-6 Luna; the page lists exceptions (FedRAMP until further notice; Australia, India, Singapore, UK for a limited time)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: GPT-5 Chat retired on November 12, 2026, and agents that used it now run on GPT-6 Luna.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The same page still says GPT-5 Chat is currently the only model with in-country capacity (F-PP-217) and that it stays available for a limited time in some countries (F-PP-218). The standard harness page gives other replacements.
+- id: F-PP-465
+  kind: status
+  subject:
+    name: Claude Sonnet 4.6 on the Microsoft Copilot harness
+    type: model
+  claim: The Microsoft Copilot harness model availability page lists Claude Sonnet 4.6 as retiring on 1 February 2027, replaced by Claude Sonnet 5.5.
+  value: 'Microsoft Copilot harness: Claude Sonnet 4.6 retiring 2027-02-01; replacement Claude Sonnet 5.5'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Claude Sonnet 4.6 Anthropic Retiring soon February 1, 2027 Claude Sonnet 5.5
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-466
+  kind: status
+  subject:
+    name: Claude Opus 4.8, Claude Opus 5, Claude Sonnet 5 and GPT-6 Sol on the Microsoft Copilot harness
+    type: model
+  claim: The Microsoft Copilot harness model availability page lists Claude Opus 4.8, Claude Opus 5, Claude Sonnet 5 and GPT-6 Sol as retiring on 15 February 2027.
+  value: 'Microsoft Copilot harness: Four models retiring 2027-02-15'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Claude Opus 4.8 Anthropic Retiring soon February 15, 2027 Claude Opus 5.5 Claude Opus 5 Anthropic Retiring soon February 15, 2027
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: 'The Claude Sonnet 5 and GPT-6 Sol rows with the same date are in the next table cells and are not in the excerpt. Replacements: Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.2 Sol.'
+- id: F-PP-467
+  kind: capability
+  subject:
+    name: Copilot Studio model providers
+    type: feature
+  claim: SpaceXAI and Mistral models operate as independent processors under their own terms, which an admin must accept before their models are available.
+  value: 'SpaceXAI and Mistral: independent processors, admin must accept terms, off by default'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Independent processors, such as SpaceXAI and Mistral, operate under their own terms, which an admin must accept before their models are available.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-468
+  kind: capability
+  subject:
+    name: Copilot Studio OpenAI subprocessor setting
+    type: feature
+  claim: GPT models operated by OpenAI can be used only when the OpenAI subprocessor setting is turned on; GPT models operated by Microsoft are not affected.
+  value: 'OpenAI subprocessor setting on (default): OpenAI-operated GPT models; Microsoft-operated GPT unaffected'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'GPT models operated by OpenAI: You can use these models only when the OpenAI subprocessor setting is turned on.'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-469
+  kind: capability
+  subject:
+    name: Copilot Studio model access
+    type: feature
+  claim: Turning on a provider setting in the Microsoft 365 admin center does not make its models available in Copilot Studio; a Power Platform admin must also allow the provider models in each environment or environment group.
+  value: 'Two admin steps: provider setting (M365 admin center) and environment allow (Power Platform admin center)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: A Power Platform admin must also allow the provider's models in each environment or environment group in the Power Platform admin center.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-475
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot licence and Copilot Studio agents
+    type: product
+  claim: The Copilot Studio licensing guide page says agents built on Copilot Studio for Teams, SharePoint and Microsoft 365 Copilot are included with the Microsoft 365 Copilot user licence at no additional charge.
+  value: 'Licensing guide: included with the Microsoft 365 Copilot user licence (authenticated licensed user, fair usage); Learn rates page excludes Microsoft Copilot harness agents (F-PP-426)'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/guidance/Microsoft-Copilot-Studio
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Agents built on Copilot Studio, for Teams, SharePoint and Microsoft 365 Copilot, are included with the Microsoft 365 Copilot user license at no additional charge.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Footnote 6 on the same page limits employee-facing inclusion to the authenticated licensed user and to fair usage limits.
+- id: F-PP-476
+  kind: capability
+  subject:
+    name: Declarative agents and Copilot Chat licensing
+    type: feature
+  claim: Declarative agents grounded in instructions and public websites are included with Copilot Chat, and access to custom or other agents is pay-as-you-go only.
+  value: 'Declarative agents on instructions and public web: included with Copilot Chat; other agents: pay-as-you-go'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Declarative agents that are grounded in instructions and public websites are included with Copilot Chat. Access to custom or other agents is pay-as-you-go only.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: No page read states a licence entitlement specific to API or MCP plugins or Copilot connectors. The overview page uses tier names Basic and Premium licence for the add-on.
+- id: F-PP-477
+  kind: capability
+  subject:
+    name: Microsoft Copilot harness access
+    type: feature
+  claim: An individually assigned Copilot Studio user licence is not needed to access the Microsoft Copilot harness experience.
+  value: No individual Copilot Studio user licence needed to access the Microsoft Copilot harness experience
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: You don't need an individually assigned Copilot Studio user license to access the Microsoft Copilot harness experience.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-478
+  kind: capability
+  subject:
+    name: Copilot Studio data policies
+    type: feature
+  claim: Copilot Studio connectors in a data policy are classified under the Business, Non-business or Blocked data group.
+  value: 'Classic data policies: Business, Non-business, Blocked'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'you can classify Copilot Studio connectors within a data policy under the following data groups: Business Non-business Blocked'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Re-check candidate F-PP-091 cites a different page for the same three groups.
+- id: F-PP-479
+  kind: capability
+  subject:
+    name: Copilot Studio data policies
+    type: feature
+  claim: Blocking Power Platform connectors in a data policy also blocks access to tools in connected MCP servers, which rely on Power Platform connectors for connectivity.
+  value: Blocking Power Platform connectors also blocks tools in connected MCP servers
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Blocking Power Platform connectors also blocks access to tools in connected MCP servers, which rely on Power Platform connectors for connectivity.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-480
+  kind: capability
+  subject:
+    name: Copilot Studio MCP servers and data policies
+    type: feature
+  claim: Access to MCP servers in Copilot Studio relies on Power Platform connectors, so a data policy that regulates connectors also regulates the MCP server and its tools.
+  value: MCP servers governed by the same data policy as Power Platform connectors
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: if a data policy regulates Power Platform connectors, it also regulates access to the MCP server and its tools for your agent.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-481
+  kind: capability
+  subject:
+    name: Advanced connector policies
+    type: feature
+  claim: Advanced connector policies support MCP connectors, with blocking of an entire MCP server available.
+  value: ACP supports MCP server-level blocking
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: MCP connectors Supported MCP server-level blocking is available.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-482
+  kind: limit
+  subject:
+    name: Advanced connector policies
+    type: feature
+  claim: Advanced connector policies cannot control individual tools within an MCP server; only the whole server can be blocked.
+  value: No per-tool control inside an MCP server; whole-server block only
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: granular control over individual MCP tools (endpoints and actions) within an MCP server isn't available.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Page wording is As of now, so volatile in practice.
+- id: F-PP-483
+  kind: limit
+  subject:
+    name: Advanced connector policies
+    type: feature
+  claim: Advanced connector policies apply to certified connectors only; custom connectors and HTTP connectors are not yet supported and stay under classic data policies.
+  value: 'ACP: certified connectors only; custom and HTTP connectors stay on classic data policies'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Advanced connector policies currently apply to certified connectors only. Custom connectors and HTTP connectors aren't yet supported.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-484
+  kind: capability
+  subject:
+    name: Advanced connector policies
+    type: feature
+  claim: Advanced connector policies and classic data policies can run together in mixed mode, where the most restrictive settings from both are enforced.
+  value: 'Mixed mode (default): most restrictive of ACP and classic data policies'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Mixed mode (default): ACP runs alongside classic data policies, and the most restrictive settings from both are enforced.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-485
+  kind: capability
+  subject:
+    name: Advanced connector policies
+    type: feature
+  claim: Per the advanced connector policies page, MCP servers are governed by advanced connector policies, and a whole MCP server can be blocked.
+  value: 'Control for MCP servers: advanced connector policies'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/advanced-connector-policies
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: MCP servers Advanced connector policies You can block an entire MCP server.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-486
+  kind: capability
+  subject:
+    name: Copilot Studio data policies
+    type: feature
+  claim: Data policy enforcement applies to all tenants since early 2025, and the agent data policy enforcement exemption is no longer supported.
+  value: Enforcement for all tenants since early 2025; no exemption
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Agent data policy enforcement exemption is no longer supported.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-487
+  kind: capability
+  subject:
+    name: Copilot Studio agent inventory
+    type: feature
+  claim: The Copilot Studio agent inventory gives admins a centralised view of all agents created with Copilot Studio or Agent Builder in the tenant.
+  value: 'Agent inventory: all Copilot Studio and Agent Builder agents in the tenant, draft and published'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-agent-inventory
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: centralized view of all agents created using Copilot Studio or Agent Builder in the tenant.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page last updated 2026-06-04 and carries the Copilot Studio preview documentation notice, although its property table marks core properties Generally available (F-PP-488).
+- id: F-PP-488
+  kind: status
+  subject:
+    name: Copilot Studio agent inventory
+    type: feature
+  claim: The agent inventory page carries the Copilot Studio preview documentation notice.
+  value: 'Agent inventory page: preview documentation notice'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-agent-inventory
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: This article contains Microsoft Copilot Studio preview documentation and is subject to change.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-489
+  kind: capability
+  subject:
+    name: Microsoft Entra Agent ID in Copilot Studio
+    type: feature
+  claim: Copilot Studio automatically creates a Microsoft Entra Agent ID for each new agent.
+  value: Entra Agent ID created automatically for each new Copilot Studio agent
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-use-entra-agent-identities
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Copilot Studio automatically creates a Microsoft Entra Agent ID for each new agent you create.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-490
+  kind: status
+  subject:
+    name: Microsoft Entra Agent ID in Copilot Studio
+    type: feature
+  claim: Before May 2026 Copilot Studio provisioned an Azure app registration for each agent; existing agents are to be migrated to Entra Agent IDs by Microsoft in a future update.
+  value: 'Before May 2026: app registration per agent; after: Entra Agent ID; older agents migrate later'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-use-entra-agent-identities
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Before May 2026, Copilot Studio automatically provisioned an Azure app registration in your tenant for each agent you created.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-491
+  kind: capability
+  subject:
+    name: Microsoft Agent 365 agent registry
+    type: feature
+  claim: Copilot Studio agents appear in the Agent 365 agent registry automatically when they are created.
+  value: Agent 365 registry entry created at agent creation, updated and removed automatically
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-agent-365/builder/agent-registry
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Microsoft Copilot Studio agents automatically appear in the agent registry when you create them
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: Page last updated 2026-05-01. The registry is reached in the Microsoft 365 admin center under Agent 365.
+- id: F-PP-492
+  kind: capability
+  subject:
+    name: Copilot Studio agent identity timing
+    type: feature
+  claim: A Copilot Studio agent receives its Agent ID at creation time, not at publish.
+  value: Agent ID created at agent creation, not at publish
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-agent-365/builder/identity
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Identity provisioning happens at agent creation time, not during publish.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-493
+  kind: capability
+  subject:
+    name: Copilot Studio agent identity blueprint
+    type: feature
+  claim: All Copilot Studio app-based agents in a tenant share a single agent blueprint, with an Agent ID created per agent.
+  value: One shared blueprint per tenant; one Agent ID per agent
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-agent-365/builder/identity
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Blueprint: Shared across all Copilot Studio app-based agents in your tenant Agent ID: Created per agent with unique configuration'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+- id: F-PP-494
+  kind: capability
+  subject:
+    name: MCP and API plugins for declarative agents
+    type: feature
+  claim: MCP and API plugins provide actions within declarative agents and are not standalone installable plugin packages.
+  value: Plugins are actions inside a declarative agent, not standalone packages
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: MCP and API plugins provide actions within declarative agents. They're not standalone installable plugin packages
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-495
+  kind: capability
+  subject:
+    name: MCP plugins for declarative agents
+    type: feature
+  claim: For MCP-based plugins, Microsoft 365 Copilot resolves the tools dynamically at runtime by default, directly from the MCP server.
+  value: MCP plugin tools resolved dynamically at runtime by default
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/overview-api-plugins
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Copilot resolves the plugin's tools dynamically at runtime by default, directly from the MCP server.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-PP-496
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot connectors
+    type: feature
+  claim: The Copilot connectors overview says connectors are knowledge sources for custom agents built with Copilot Studio or the Microsoft 365 Agents Toolkit.
+  value: Copilot connectors can serve as knowledge for Copilot Studio agents
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Connectors are essential knowledge sources for custom agents built with Copilot Studio or the Microsoft 365 Agents Toolkit.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Page last updated 2026-10-06. Answers the open question whether Copilot connectors can be knowledge sources.
+- id: F-PP-497
+  kind: date
+  subject:
+    name: Microsoft 365 Copilot connectors write actions
+    type: feature
+  claim: The Copilot connectors overview says write actions will be available starting early October 2026; Copilot Chat is read-only by default.
+  value: 'Write actions: from early October 2026 (stated in a page last updated 2026-10-06)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Note Write actions will be available starting early October 2026.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  note: The page does not say whether write actions are now live; check the page again.
+- id: F-PP-498
+  kind: capability
+  subject:
+    name: Microsoft 365 Copilot federated connectors
+    type: feature
+  claim: Federated connectors fetch data in real time through the Model Context Protocol without indexing content into Microsoft 365.
+  value: 'Federated connectors: MCP, live fetch, no indexing'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Federated connectors: Use a Model Context Protocol (MCP) model to fetch data in real time, without indexing content into Microsoft 365.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Close to F-PP-155 (Graph page); this one is on the Copilot connectors overview page.
+- id: F-PP-499
+  kind: capability
+  subject:
+    name: Customer Conversation harness
+    type: feature
+  claim: Copilot Studio is available in other geographies, but the Customer Conversation harness is available only in the geographies in its data locations table.
+  value: 'Customer Conversation harness: only the listed geographies (UAE listed with UAE North; Saudi Arabia not listed)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/data-location-customer-conversation
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Copilot Studio is available in other geographies, but the Customer Conversation harness is available only in the geographies listed here.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Availability statement for D2 of D-P5-01. The table itself is held in F-PP-207. The page is about data locations, so it is also a residency-adjacent page; no residency record is written here.
+- id: F-PP-500
+  kind: capability
+  subject:
+    name: Microsoft Copilot
+    type: product
+  claim: The Microsoft 365 Copilot overview says Microsoft Copilot is available in many regions but might not be accessible in certain markets, with some organisations gaining access through an account support escalation subject to approval.
+  value: Available in many regions; some markets not accessible; no UAE or KSA statement on the page
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Microsoft Copilot is available in many regions worldwide. However, it might not be accessible in certain markets.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The page names neither the UAE nor Saudi Arabia, and points to an International availability page that was not read.
+- id: F-PP-501
+  kind: residency
+  subject:
+    name: MCP servers connected to Copilot Studio agents (third-party or customer-hosted)
+    type: feature
+  claim: The Entra Agent Registry page says the customer is responsible for managing whether data passed to third-party tools in an MCP client flows outside its compliance and geographic boundaries; the page gives no location for an MCP server.
+  value: 'UAE and KSA: MCP server location is not stated by Microsoft and depends on who hosts the server; the customer manages whether data leaves its compliance and geographic boundaries. No facet has a value.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/publish-agents-to-registry
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: It's your responsibility to manage whether your data flows outside of your organization's compliance and geographic boundaries and any related implications.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: An agent that calls an MCP server (Copilot Studio MCP tool or an MCP-based action) hosted by the customer, a partner or another vendor. The server host decides where data goes.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does the MCP server that receives tool inputs (prompts, authentication data) run and store data for a UAE customer? Microsoft documents no location; it depends on the server host.'
+      processed:
+        value: unknown
+        note: 'Open question: where does the MCP server process the tool inputs?'
+      logged:
+        value: unknown
+        note: 'Open question: where does the MCP server host log requests?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where does the MCP server host back up or fail over data?'
+      support-access:
+        value: unknown
+        note: 'Open question: from where can the MCP server operator or its provider reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does an MCP server used by a Saudi Arabia customer store data? No Microsoft page gives a location and none names Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt is Microsoft guidance that location is the customer's responsibility; every facet is unknown because the page gives no location. The sentence sits in the Agent Registry page notice on third-party tools and MCP clients; the Copilot Studio MCP page makes the same responsibility point without a location.
+- id: F-PP-502
+  kind: residency
+  subject:
+    name: Computer use tool in Copilot Studio (hosted browser, Cloud PC pool, own machine)
+    type: feature
+  claim: The computer use hosted browser runs in a Microsoft-managed environment; the page gives no region for it, and the other two options run on machines the customer sets up.
+  value: 'UAE and KSA: hosted browser location not stated (Microsoft-managed environment, preview); Cloud PC pool and own machine run where the customer sets them up. No facet has a value.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-where-computer-use-runs
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: The hosted browser runs in a Microsoft-managed environment.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: 'Standard-harness computer use. Three run locations: hosted browser (preview, powered by Windows 365 for Agents), Cloud PC pool (preview), and a bring-your-own Windows machine registered in Power Automate.'
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: in which country does the Microsoft-managed hosted browser run, and where are its session data and screenshots held? The page gives no region; Cloud PC pool and own machine are located by the customer.'
+      processed:
+        value: unknown
+        note: 'Open question: where is page content processed? The agent model that receives it is covered by the model-availability records.'
+      logged:
+        value: unknown
+        note: 'Open question: where are computer use run logs and screenshots held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does computer use run for a Saudi Arabia customer? The page gives no region and does not name Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports only that the hosted browser is Microsoft-managed. No page read gives a hosted-browser region, a UAE or Saudi Arabia value, or a data location.
+- id: F-PP-503
+  kind: residency
+  subject:
+    name: Copilot Studio multichannel publishing integrations (Teams, Facebook and others)
+    type: feature
+  claim: Copilot Studio lists multichannel integrations such as Facebook and Microsoft Teams as external services that might transfer data outside the selected geographic location; the page names no per-channel location.
+  value: 'UAE: the page says channel integrations such as Facebook and Teams might transfer data outside the selected geography; no per-channel location is given and this page documents no setting for it. KSA: not named.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Multichannel configurations: Integrations with platforms like Facebook and Microsoft Teams.'
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Agent published to a channel integration with a platform such as Facebook or Microsoft Teams (the two the page names). The page names no other channel.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does each channel service store the messages exchanged with an agent for a UAE environment? The page says channel integrations are external services and gives no location per channel.'
+      processed:
+        value: unknown
+        note: 'Open question: where does each channel service process messages? The page says these integrations might transfer data outside the selected geography without naming a facet.'
+      logged:
+        value: unknown
+        note: 'Open question: where do channel services log conversations?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does a channel service store messages for a Saudi Arabia customer? No page names Saudi Arabia for channels.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports the exception category for channel integrations. Whether an admin setting can turn a channel off is on the publishing channels page and is not part of this record. No exception entry is recorded because the page names no facet or destination. Teams chat message storage under Product Terms is a separate Microsoft 365 record (F-PP-032).
+- id: F-PP-504
+  kind: residency
+  subject:
+    name: Copilot Studio voice agents on the Teams Phone Agent channel (standard harness)
+    type: feature
+  claim: The Teams Phone Agent integration page lists the United Arab Emirates among the Copilot Studio regions supported for voice agents and does not list Saudi Arabia.
+  value: 'UAE: listed as a supported Copilot Studio region for voice agents; where speech and call audio are processed is not stated. KSA: not listed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-teams-phone-agent
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Norway Sweden Switzerland US United Kingdom United Arab Emirates (UAE) To minimize latency, choose the region closest to you.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Environment created in a supported region; voice agent published to the Teams Phone Agent channel (basic voice agents only on this page). The voice overview says a phone number comes from Azure Communication Services.
+    uae:
+      regions_available:
+      - United Arab Emirates (UAE)
+      stored:
+        value: unknown
+        note: 'Open question: where are call transcripts and voice session data stored for a UAE environment? The page lists supported environment regions but states no data location.'
+      processed:
+        value: unknown
+        note: 'Open question: which speech-to-text, text-to-speech or real-time voice service processes call audio for a UAE environment, and in which country? Azure Speech UAE North has its own record (F-AZ-268); whether a Copilot Studio voice channel uses it is not stated.'
+        see_fact: F-AZ-268
+      logged:
+        value: unknown
+        note: 'Open question: where are call logs held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: can a Saudi Arabia customer use Copilot Studio voice agents, and where is call data stored? The supported region list does not include Saudi Arabia and the unsupported list does not name it.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt gives only the supported-region list (the UAE is in it; Saudi Arabia is not). Region names here are Copilot Studio geographies, not Azure regions. No page read states speech or telephony processing location. Which UAE or KSA phone numbers are available was not established.
+- id: F-PP-505
+  kind: residency
+  subject:
+    name: Copilot Studio agents saved in Dataverse (disaster recovery behaviour)
+    type: feature
+  claim: During self-service disaster recovery failover, custom agents fail over and fail back because they are saved in Dataverse, while Copilot Studio conversation runtime requests fail until the primary region is restored.
+  value: 'UAE: agents saved in Dataverse fail over with the environment when self-service disaster recovery is on (UAE has it but is capacity-constrained); the runtime does not fail over; secondary region country not stated. KSA: not named.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Custom agents successfully fail over and fail back since they're saved on Dataverse.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Copilot Studio agent in a Dataverse environment with self-service disaster recovery turned on. Without it, Dataverse backups stay in the primary region (F-PP-254).
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where are agent definitions held in a UAE environment? Dataverse storage is covered by the Dataverse record (F-PP-029).'
+        see_fact: F-PP-029
+      processed:
+        value: unknown
+        note: 'Open question: where does the Copilot Studio conversation runtime process requests in a UAE environment? The page says runtime requests fail during a regional outage; it gives no location.'
+      logged:
+        value: unknown
+        note: 'Open question: where are conversation logs held? Activity data follows the end user mailbox region (F-PP-206).'
+        see_fact: F-PP-206
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: in which country is the secondary (paired) region for a UAE environment under self-service disaster recovery? The page names no country for it; UAE self-service disaster recovery is capacity-constrained (F-PP-238).'
+        see_fact: F-PP-254
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: how are agents in a Saudi Arabia customer environment recovered? The page does not name Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports the fail-over behaviour of agents saved in Dataverse. The backup location facet is not given by this page and rests on the Dataverse backup record (F-PP-254). No page read gives a Copilot Studio-specific backup or restore location.
+- id: F-PP-506
+  kind: residency
+  subject:
+    name: Copilot Studio support access and Customer Lockbox
+    type: feature
+  claim: The Customer Lockbox page lists Microsoft Copilot Studio among the services where lockbox policy is enforced, excluding data sent for Agent 365 security audit logging; it does not say from which country support staff access data.
+  value: Customer Lockbox policy is enforced for Copilot Studio, except data sent for Agent 365 security audit logging and features powered by Azure OpenAI Service; support staff country not stated for UAE or KSA.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Microsoft Copilot Studio (the configured lockbox doesn't cover data sent from Copilot Studio as part of the Agent 365 security audit logging)
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: 'Customer Lockbox enabled. Exclusions: data sent for Agent 365 security audit logging; features powered by Azure OpenAI Service unless the feature documentation says lockbox applies.'
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Copilot Studio agent data stored for a UAE environment? See the Copilot Studio data location record (F-PP-031).'
+        see_fact: F-PP-031
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which country can Microsoft support engineers access Copilot Studio agent data for a UAE environment? Lockbox gives approval control, not a location; Microsoft does not limit where customers or their users reach the data (F-PP-205), and support transfers have no stated destination (F-PP-019).'
+        see_fact: F-PP-019
+      cross_border_exceptions: []
+      controlling_setting: Customer Lockbox
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is Customer Lockbox available for a Saudi Arabia customer and from where do support staff access data? The page names no country.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt shows Customer Lockbox covers Copilot Studio. The support-access facet is unknown because the page gives approval control and not a location. The exclusions (Agent 365 security audit logging data, Azure OpenAI-powered features) come from the same page; they are not cross-border transfers, so no exception entry is recorded.
+- id: F-PP-507
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot prompt processing (model calls) for tenants outside the EU
+    type: feature
+  claim: Microsoft says customers outside the EU may have Copilot queries processed in the US, EU or other regions; the page names no country.
+  value: 'UAE: processing location not established (page gives only a general non-EU statement); stored content in the UAE Geo per Product Terms; in-country processing announced, see F-PP-166 and F-PP-167. KSA: not named.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Customers outside the EU may have their queries processed in the US, EU, or other regions.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Microsoft 365 Copilot for a tenant provisioned in the UAE, without the in-country processing option (not confirmed available). The page statement is general for non-EU customers and names no country.
+    uae:
+      regions_available: unknown
+      stored:
+        value: in-country
+        note: 'Product Terms: stored Copilot interaction content for a UAE-provisioned tenant is held at rest only within the UAE Geo.'
+        see_fact: F-PP-032
+      processed:
+        value: unknown
+        note: 'Open question: where are Copilot prompts processed for a UAE tenant today? The page says customers outside the EU may have queries processed in the US, EU or other regions and names no country; local inferencing for the UAE is announced and not confirmed live.'
+        see_fact: F-PP-167
+      logged:
+        value: unknown
+        note: 'Open question: where are Copilot interaction logs and audit records held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are Copilot interaction backups held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from where can Microsoft support reach Copilot interaction content?'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where are Microsoft 365 Copilot interaction contents stored for a Saudi Arabia tenant? Saudi Arabia is not in the Product Terms list (F-PP-138).'
+        see_fact: F-PP-138
+      processed:
+        value: unknown
+        note: 'Open question: where are Copilot prompts processed for a Saudi Arabia tenant? The page statement names no country, so no Saudi Arabia value is recorded.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: 'Processed for the UAE is unknown. Inference only: the UAE is outside the EU, so the general non-EU statement suggests processing may be outside the country; stored rests on F-PP-032; announcement status on F-PP-166 and F-PP-167.  The KSA processed value is left unknown because no page names Saudi Arabia.'
+- id: F-PP-508
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot connectors, synced (index in Microsoft Graph)
+    type: feature
+  claim: Synced Copilot connectors ingest and index external content into Microsoft Graph; the page gives no storage geography for that index.
+  value: 'UAE and KSA: a synced connector creates a copy of external content in a Microsoft Graph index; the location of that index for UAE or KSA tenants is not stated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/graph/connecting-external-content-connectors-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Synced connectors ingest and index external content into Microsoft Graph.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Synced connector (Microsoft or partner built, or custom) configured in the Microsoft 365 admin center. The Copilot offerings page says the Copilot semantic index is stored in the tenant Local Region Geography; it does not say that covers connector items.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: in which country is the Microsoft Graph index of synced connector items held for a UAE tenant? The page says content is ingested into Microsoft Graph and names no location; the Copilot offerings page covers the Copilot semantic index (F-PP-140) and does not mention connectors.'
+        see_fact: F-PP-140
+      processed:
+        value: unknown
+        note: 'Open question: where does the connector service that crawls the source and builds the index process the data?'
+      logged:
+        value: unknown
+        note: 'Open question: where are crawl logs held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is the Microsoft Graph index of synced connector items held for a Saudi Arabia tenant? No page names Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports that synced connectors copy content into Microsoft Graph. No page read gives the index location for UAE or Saudi Arabia tenants.
+- id: F-PP-509
+  kind: residency
+  subject:
+    name: Microsoft 365 Copilot connectors, federated (query-time, MCP)
+    type: feature
+  claim: Federated Copilot connectors retrieve content from the external service at query time and nothing is synced or stored in Microsoft Graph; the page gives no location for the MCP server.
+  value: 'UAE and KSA: no copy in Microsoft Graph; the external MCP server and its data stay where the owner hosts them, and its location is not stated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/graph/connecting-external-content-connectors-overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: No content is synced or stored in Microsoft Graph.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Federated connector that calls a remote MCP server at query time. Where that server runs is set by whoever hosts it.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does the external MCP server behind a federated connector store data for a UAE customer? Microsoft stores no copy in Microsoft Graph; the server location is not documented.'
+      processed:
+        value: unknown
+        note: 'Open question: where is the query and returned content processed? The MCP server host is outside Microsoft documentation.'
+      logged:
+        value: unknown
+        note: 'Open question: where are queries logged?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does the MCP server behind a federated connector run for a Saudi Arabia customer? No page names Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports the absence of a Microsoft Graph copy only. Server location is unknown for both countries.
+- id: F-PP-510
+  kind: residency
+  subject:
+    name: API plugins and MCP tools for Microsoft 365 Copilot (declarative agent actions)
+    type: feature
+  claim: Microsoft tells plugin builders to review the data and prompts sent to external services, APIs, connectors and MCP servers; the page gives no endpoint location.
+  value: 'UAE and KSA: the page lists reviewing data and prompts sent to external services, APIs, connectors and MCP servers, and says externally hosted services stay responsible for their own identity, permission, privacy and compliance requirements; it gives no endpoint location.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/data-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Data and prompts sent to external services, APIs, connectors, and MCP servers.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Declarative agent or plugin calling an API plugin (OpenAPI REST endpoint) or a remote MCP server. Processing of the declarative agent itself when opened from Teams is covered by another record.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does the REST API or MCP server behind a plugin run and store data for a UAE customer? The page lists reviewing data and prompts sent to external services and gives no location.'
+      processed:
+        value: unknown
+        note: 'Open question: where does the endpoint process prompts and tool inputs?'
+      logged:
+        value: unknown
+        note: 'Open question: where does the endpoint log requests?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where does a plugin endpoint run for a Saudi Arabia customer? No page names Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt is a planning checklist item to review data and prompts sent to external services; every facet is unknown because Microsoft publishes no endpoint location for customer-built plugins.

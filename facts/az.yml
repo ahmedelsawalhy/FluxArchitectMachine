@@ -6186,3 +6186,150 @@
   volatility: semi-stable
   recheck_by: '2027-06-07'
   note: The Private Link availability page says "All public regions" and does not name the UAE or Saudi Arabia regions.
+- id: F-AZ-359
+  kind: list-price
+  subject:
+    name: Azure Monitor Logs
+    type: service
+  claim: The Azure Retail Prices API lists Azure Monitor Basic Logs data ingestion in UAE North (AE North) at 0.66 USD per GB.
+  value: 0.66 USD per 1 GB, Basic Logs data ingestion, UAE North (uaenorth), as of 2026-12-11 (Azure Monitor list price).
+  source:
+    type: microsoft
+    url: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Azure%20Monitor%27%20and%20armRegionName%20eq%20%27uaenorth%27%20and%20priceType%20eq%20%27Consumption%27
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: '"retailPrice":0.66,"unitPrice":0.66,"armRegionName":"uaenorth","location":"AE North","effectiveStartDate":"2022-10-01T00:00:00Z","meterId":"d337ffa5-b20f-57f6-9e9c-f869df39309d","meterName":"Basic Logs Data Ingestion"'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-11'
+  price:
+    amount: 0.66
+    currency: USD
+    unit: per 1 GB, Basic Logs data ingestion
+    region: UAE North (uaenorth)
+    as_of: '2026-12-11'
+  note: 'Source is the public Azure Retail Prices REST API (JSON), not an azure.microsoft.com pricing page: the pricing page for Azure Monitor shows "$-" for prices in its static text. Meter effective start 2022-10-01; retail (pay-as-you-go list) price, consumption type; the unit is "1 GB" in the unitOfMeasure field of the same item.'
+- id: F-AZ-360
+  kind: residency
+  subject:
+    name: Azure Communication Services (chat and resource data)
+    type: service
+  claim: Azure Communication Services retains chat and resource data at rest in the geography chosen at resource creation, which can be United Arab Emirates, and says data may transit or be processed in other geographies.
+  value: 'UAE geography selectable: chat and resource data at rest stay in the chosen geography; the page says data may transit or be processed in other geographies; an Event Grid system topic is created in a global location. KSA: not established.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/privacy
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: All chat messages, and resource data stored by Communication Services at rest are retained in that geography
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Resource created with the United Arab Emirates data location. Scope of this record is chat messages and resource data; voice, SMS and email are not covered. Whether a Copilot Studio voice channel uses a UAE resource is not stated.
+    uae:
+      regions_available:
+      - United Arab Emirates
+      stored:
+        value: in-country-with-exceptions
+        note: 'Chat messages and resource data at rest are retained in the chosen geography (UAE selected). Not covered by this value: the page also says an Event Grid system topic configured with Communication Services is created in a global location, and that voice, SMS and email data are not described on this page.'
+      processed:
+        value: unknown
+        note: 'Open question: where is Communication Services data processed for a UAE resource? The page says data may transit or be processed in other geographies through global endpoints; it does not say which data or whether UAE resources are affected.'
+      logged:
+        value: unknown
+        note: 'Open question: where are Azure Monitor logs held? The customer defines the workspace.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backups or failover copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from where can Microsoft support reach the data?'
+      cross_border_exceptions:
+      - facet: stored
+        what: event data delivered to an Event Grid system topic configured with Communication Services
+        destination: any Microsoft data center (global location)
+        controlling_setting: whether an Event Grid system topic is configured
+      controlling_setting: Data location chosen at Communication Services resource creation
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: can a Saudi Arabia data location be chosen for Communication Services? The geography list on the page does not include Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: medium
+      note: 'The excerpt supports stored at rest for the chosen geography. Processed is unknown: the page says data may transit or be processed in other geographies (inference only: processing may leave the UAE). Regions: the page lists geographies, not Azure region names; the geography list is an inclusion list ("includes"), so KSA regions are unknown: absence from that list is not a statement that Saudi Arabia is excluded.'
+- id: F-AZ-361
+  kind: residency
+  subject:
+    name: Microsoft Entra Agent ID (agent identities for Copilot Studio agents)
+    type: service
+  claim: Each Copilot Studio agent gets an agent identity in the customer Microsoft Entra tenant when it is created, and its authentications are logged in Microsoft Entra ID; the page gives no data location for them.
+  value: Creating a Copilot Studio agent creates an agent identity in the Entra tenant; sign-ins are logged in Entra ID; the country holding them for UAE or KSA tenants is not stated (Entra tenant location maps to a geo-location such as Europe, Middle East and Africa).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/what-is-agent-id
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Each time an AI agent is created, the agent gets an agent identity in the Microsoft Entra tenant.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-09'
+  residency:
+    configuration: Agent built in Copilot Studio in a tenant that uses Microsoft Entra Agent ID. Agent identities are stored in the tenant directory; the Entra tenant location setting decides the geo-location.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: do the agent identities and sign-in records of a UAE tenant sit in a UAE datacenter? Entra maps tenant location to a geo-location, one option being the multi-country Europe, Middle East, and Africa (EMEA) geo-location, which would not be in the country (F-PP-131); no page says where a UAE tenant maps.'
+        see_fact: F-PP-131
+      processed:
+        value: unknown
+        note: 'Open question: where are token requests for agent identities processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are agent sign-in records held? The page says authentication by these agents is logged in Microsoft Entra ID as AI agents.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where are agent identities held for a Saudi Arabia tenant? No page names Saudi Arabia.'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports identity creation for Copilot Studio agents in the Entra tenant. No page read gives the storage country of agent identities or their sign-in records. Entra geo-location options come from the Entra data residency page (F-PP-131).

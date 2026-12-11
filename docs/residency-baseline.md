@@ -7,19 +7,19 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 | Item | Group | Title | Facts (verified / unverified) | UAE availability facts | KSA availability facts | UAE stored | UAE processed | UAE logged | UAE backup-or-dr | UAE support-access | KSA stored | KSA processed | KSA logged | KSA backup-or-dr | KSA support-access |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 61 / 1 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-02 | Power Platform and Dynamics 365 | Governance, environments strategy, ALM and licensing | 27 / 1 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 23 / 0 | F-PP-029 | F-PP-029 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-02 | Power Platform and Dynamics 365 | Governance, environments strategy, ALM and licensing | 44 / 1 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 28 / 0 | F-PP-029 | F-PP-029 | F-PP-381 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-04 | Power Platform and Dynamics 365 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) | 12 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-05 | Power Platform and Dynamics 365 | Power Pages | 6 / 1 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-06 | Power Platform and Dynamics 365 | Power Automate (cloud, desktop and agent flows) | 8 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-06 | Power Platform and Dynamics 365 | Power Automate (cloud, desktop and agent flows) | 9 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-07 | Power Platform and Dynamics 365 | AI Builder | 7 / 0 | F-PP-227<br>F-PP-228 | F-PP-227<br>F-PP-228 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 34 / 3 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 89 / 3 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions)<br>F-PP-388 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-09 | Power Platform and Dynamics 365 | Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing) | 10 / 0 | F-PP-030 | unknown | unknown | F-PP-030 (leaves-the-country)<br>F-PP-301 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-10 | Power Platform and Dynamics 365 | Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations, Human Resources) | 30 / 3 | F-PP-274<br>F-PP-276<br>F-PP-277<br>F-PP-278<br>F-PP-283<br>F-PP-298<br>F-PP-281 | F-PP-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-11 | Power Platform and Dynamics 365 | Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric) | 35 / 2 | F-PP-171<br>F-PP-190 | unknown | unknown | F-PP-190 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 19 / 1 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129 | F-PP-022<br>F-PP-024<br>F-PP-032 | F-PP-032 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 17 / 4 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-137 (in-country)<br>F-PP-141 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-14 | Microsoft 365 | Microsoft Copilot (Chat, web search, model routing, third-party models) | 20 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 19 / 1 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129 | F-PP-022<br>F-PP-024<br>F-PP-032 | F-PP-032 (in-country)<br>F-PP-379 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 23 / 4 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-137 (in-country)<br>F-PP-141 (in-country-with-exceptions)<br>F-PP-507 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-14 | Microsoft 365 | Microsoft Copilot (Chat, web search, model routing, third-party models) | 30 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-15 | Power Platform and Dynamics 365 | Backup, disaster recovery, support access and Customer Lockbox for Power Platform | 8 / 1 | F-PP-238 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-16 | Power Platform and Dynamics 365 | Dynamics 365 Finance, Supply Chain Management, Commerce and Business Central (regions, Lifecycle Services, e-invoicing) | 38 / 3 | F-PP-271<br>F-PP-272<br>F-PP-279<br>F-PP-285<br>F-PP-316<br>F-PP-321<br>F-PP-326<br>F-PP-273 | F-PP-327<br>F-PP-331<br>F-PP-336 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-20 | Azure platform | Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East) | 21 / 4 | F-AZ-095<br>F-AZ-096<br>F-AZ-101<br>F-AZ-170<br>F-AZ-171 | F-AZ-097<br>F-AZ-098<br>F-AZ-102<br>F-AZ-142<br>F-AZ-169 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
@@ -28,23 +28,23 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 | B-23 | Azure compute | Functions, App Service, Container Apps | 18 / 1 | F-AZ-305<br>F-AZ-296<br>F-AZ-297<br>F-AZ-298<br>F-AZ-299 | F-AZ-305<br>F-AZ-298<br>F-AZ-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-24 | Azure data | Azure Data Factory, Synapse Analytics and Microsoft Purview | 10 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-25 | Azure data | Storage, Cosmos DB and Azure SQL | 13 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-26 | Azure AI | Microsoft Foundry and Azure OpenAI (models, deployment types, data zones, agents, fine-tuning, abuse monitoring) | 100 / 9 | F-AZ-271<br>F-AZ-186<br>F-AZ-199<br>F-AZ-200<br>F-AZ-204<br>F-AZ-205<br>F-AZ-277<br>F-AZ-248 | F-AZ-271<br>F-AZ-277<br>F-AZ-230<br>F-AZ-205 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-26 | Azure AI | Microsoft Foundry and Azure OpenAI (models, deployment types, data zones, agents, fine-tuning, abuse monitoring) | 101 / 9 | F-AZ-271<br>F-AZ-186<br>F-AZ-199<br>F-AZ-200<br>F-AZ-204<br>F-AZ-205<br>F-AZ-277<br>F-AZ-248 | F-AZ-271<br>F-AZ-277<br>F-AZ-230<br>F-AZ-205 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-27 | Azure AI | Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator) | 22 / 3 | F-AZ-263<br>F-AZ-252<br>F-AZ-268<br>F-AZ-269 | F-AZ-263<br>F-AZ-268<br>F-AZ-269 | F-AZ-268 (in-country)<br>F-AZ-270 (in-country) | F-AZ-268 (in-country-with-exceptions)<br>F-AZ-269 (in-country-with-exceptions)<br>F-AZ-270 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-28 | Azure AI | Foundry IQ and Azure AI Search (agentic retrieval) | 9 / 2 | F-AZ-239<br>F-AZ-240<br>F-AZ-241<br>F-AZ-288 | F-AZ-239<br>F-AZ-241<br>F-AZ-288 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-29 | Azure security and identity | Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity) | 11 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-29 | Azure security and identity | Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity) | 13 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-30 | Azure security and identity | Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark | 14 / 3 | unknown | unknown | F-AZ-290 (in-country) | F-AZ-291 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-31 | Azure operations | Monitoring (Azure Monitor, Application Insights, Log Analytics) | 11 / 1 | F-AZ-292<br>F-AZ-293 | F-AZ-292 | F-AZ-293 (in-country-with-exceptions) | F-AZ-293 (in-country-with-exceptions) | unknown | F-AZ-293 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-31 | Azure operations | Monitoring (Azure Monitor, Application Insights, Log Analytics) | 12 / 1 | F-AZ-292<br>F-AZ-293 | F-AZ-292 | F-AZ-293 (in-country-with-exceptions) | F-AZ-293 (in-country-with-exceptions) | unknown | F-AZ-293 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-32 | Azure networking | Networking (Front Door, Application Gateway, WAF, Virtual Network, Private Link, ExpressRoute) | 19 / 0 | F-AZ-329<br>F-AZ-336<br>F-AZ-337<br>F-AZ-338<br>F-AZ-341 | F-AZ-329<br>F-AZ-339<br>F-AZ-340 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-33 | Azure platform | Support access, Customer Lockbox, sovereign cloud and Azure Local | 36 / 6 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-34 | Azure integration | Notifications (Azure Communication Services, Notification Hubs, Power Automate and Power Apps notifications) | 11 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-34 | Azure integration | Notifications (Azure Communication Services, Notification Hubs, Power Automate and Power Apps notifications) | 11 / 0 | unknown | unknown | F-AZ-360 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 
 ## Totals
 
 - Items: 31.
-- Verified residency records matched to an item: 16 (a record that gives no facet a value still appears in the list of records below).
-- UAE: 13 of 155 facet cells have a verified value; 142 are unknown.
+- Verified residency records matched to an item: 37 (a record that gives no facet a value still appears in the list of records below).
+- UAE: 15 of 155 facet cells have a verified value; 140 are unknown.
 - KSA: 0 of 155 facet cells have a verified value; 155 are unknown.
-- Re-check load: residency facts expire after 60 days; the 16 verified records here need 13 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
+- Re-check load: residency facts expire after 60 days; the 37 verified records here need 28 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
 
 ## Residency records used
 
@@ -58,6 +58,8 @@ A facet value holds only under the configuration its record states; the table sh
 | F-AZ-290 | Microsoft Sentinel | Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal (Defender portal onboarding changes where processed and configuration data go). |
 | F-AZ-291 | Microsoft Sentinel | Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal. |
 | F-AZ-293 | Azure Monitor Logs | Log Analytics workspace in UAE North or UAE Central with workspace replication to a secondary region in the Middle East region group. |
+| F-AZ-360 | Azure Communication Services (chat and resource data) | Resource created with the United Arab Emirates data location. Scope of this record is chat messages and resource data; voice, SMS and email are not covered. Whether a Copilot Studio voice channel uses a UAE resource is not stated. |
+| F-AZ-361 | Microsoft Entra Agent ID (agent identities for Copilot Studio agents) | Agent built in Copilot Studio in a tenant that uses Microsoft Entra Agent ID. Agent identities are stored in the tenant directory; the Entra tenant location setting decides the geo-location. |
 | F-PP-029 | Dynamics 365 and Power Platform (Dataverse) | Environment in a tenant with Advanced Data Residency on all Microsoft 365 seats and the UAE datacenter region selected. Without ADR the platform assigns a region within the macro region, which can be outside the UAE. |
 | F-PP-030 | Copilots and generative AI features in Power Platform and Dynamics 365 | Environment hosted in the UAE with the 'Move data across regions' checkbox selected (and, for Bing, the Bing search checkbox selected). Generally available Copilot and generative AI features are on by default. |
 | F-PP-031 | Copilot Studio | Agent built on the Microsoft Copilot harness or the standard harness in Copilot Studio, with the environment in the UAE Dataverse region. The Customer Conversation harness has different supported geographies. |
@@ -68,3 +70,46 @@ A facet value holds only under the configuration its record states; the table sh
 | F-PP-190 | Copilot in Fabric (Azure OpenAI default) | Copilot in Fabric on a UAE-region capacity, default Azure OpenAI, cross-geo setting on. |
 | F-PP-254 | Dataverse environment backups and self-service disaster recovery | Production Dataverse environment with self-service disaster recovery (SSDR) turned off, the default. SSDR is for production environments only and needs a managed environment. |
 | F-PP-301 | Copilots and generative AI features in Dynamics 365 and Power Platform | Power Platform or Dynamics 365 environment hosted in the United Arab Emirates, with the Move data across regions checkbox selected in the Generative AI features card. |
+| F-PP-377 | Customer Conversation harness (Copilot Studio) | Agent on the Customer Conversation harness, environment in the United Arab Emirates Dataverse region. The page links to the general Copilot Studio data-location policy for storage but that policy page says it covers the Microsoft Copilot and standard harnesses. |
+| F-PP-379 | OneDrive files as a Copilot Studio knowledge source (copied into Dataverse) | Standard harness agent; OneDrive files and folders added through the Upload files option; environment in the UAE Dataverse region. |
+| F-PP-380 | SharePoint site or folder URL as a Copilot Studio knowledge source | Standard harness agent with a SharePoint site or folder URL as knowledge and the Authenticate with Microsoft option; tenant in the UAE. |
+| F-PP-381 | Dataverse tables as a Copilot Studio knowledge source | Standard harness agent with Dataverse tables as knowledge, Dataverse search turned on, Authenticate with Microsoft, environment in the UAE Dataverse region. |
+| F-PP-384 | Microsoft 365 Copilot connectors (synced and federated) as Copilot Studio knowledge | Copilot Studio standard harness agent using the Enterprise data using connectors knowledge source (connectors where organisation data is indexed by Microsoft Search); synced and federated models both described. |
+| F-PP-386 | Power Automate flows and agent flows used as Copilot Studio tools | Flow created in a Power Platform environment whose region is United Arab Emirates, called by a Copilot Studio agent. Actions that call connectors or external endpoints are outside this record. |
+| F-PP-388 | Copilot Studio external services and channel integrations (multichannel, Teams, Customer Service hand-off) | Agent built on the Microsoft Copilot harness or standard harness, environment in the UAE Dataverse region, with a channel or hand-off service configured by the maker. The Customer Conversation harness has its own page. |
+| F-PP-389 | Copilot Studio standard harness primary AI models (cross-geo tag) | Standard harness agent, primary model chosen from the model table (GPT Chat Latest, GPT-6 Luna, GPT-4.1, GPT-5 family, Claude Sonnet and Opus). The page does not state the deployment type (global, data-zone or regional). |
+| F-PP-391 | Move data across regions setting for Copilot Studio generative AI features | Power Platform environment hosted in the UAE with the Move data across regions checkbox cleared in the Generative AI features card; Bing search and Microsoft 365 services checkboxes can only be selected when it is selected, where it is shown. The checkbox is not shown for environments with full in-region capacity. |
+| F-PP-392 | Copilot Studio historical agent activity data and conversation logs (Microsoft 365-powered) | Agent with generative mode on and storage of activity data in Microsoft 365 not turned off; maker needs an Exchange licence. Activity data is governed by Microsoft 365 terms and data residency commitments, not Azure compliance. Turning the storage off stops future storage; existing data is deleted or purged per the Microsoft 365 retention policy. |
+| F-PP-393 | Copilot Studio conversation transcripts (Dataverse table and Copilot Studio storage) | Agent in a non-developer environment with transcript saving to Dataverse not blocked by an admin; environment in the UAE Dataverse region. Transcripts are not written for Dataverse for Teams environments or stored for agents in developer environments. |
+| F-PP-502 | Computer use tool in Copilot Studio (hosted browser, Cloud PC pool, own machine) | Standard-harness computer use. Three run locations: hosted browser (preview, powered by Windows 365 for Agents), Cloud PC pool (preview), and a bring-your-own Windows machine registered in Power Automate. |
+| F-PP-503 | Copilot Studio multichannel publishing integrations (Teams, Facebook and others) | Agent published to a channel integration with a platform such as Facebook or Microsoft Teams (the two the page names). The page names no other channel. |
+| F-PP-504 | Copilot Studio voice agents on the Teams Phone Agent channel (standard harness) | Environment created in a supported region; voice agent published to the Teams Phone Agent channel (basic voice agents only on this page). The voice overview says a phone number comes from Azure Communication Services. |
+| F-PP-505 | Copilot Studio agents saved in Dataverse (disaster recovery behaviour) | Copilot Studio agent in a Dataverse environment with self-service disaster recovery turned on. Without it, Dataverse backups stay in the primary region (F-PP-254). |
+| F-PP-506 | Copilot Studio support access and Customer Lockbox | Customer Lockbox enabled. Exclusions: data sent for Agent 365 security audit logging; features powered by Azure OpenAI Service unless the feature documentation says lockbox applies. |
+| F-PP-507 | Microsoft 365 Copilot prompt processing (model calls) for tenants outside the EU | Microsoft 365 Copilot for a tenant provisioned in the UAE, without the in-country processing option (not confirmed available). The page statement is general for non-EU customers and names no country. |
+| F-PP-508 | Microsoft 365 Copilot connectors, synced (index in Microsoft Graph) | Synced connector (Microsoft or partner built, or custom) configured in the Microsoft 365 admin center. The Copilot offerings page says the Copilot semantic index is stored in the tenant Local Region Geography; it does not say that covers connector items. |
+| F-PP-509 | Microsoft 365 Copilot connectors, federated (query-time, MCP) | Federated connector that calls a remote MCP server at query time. Where that server runs is set by whoever hosts it. |
+
+## Register subjects that no item covers
+
+- API plugins and MCP tools for Microsoft 365 Copilot (declarative agent actions)
+- Agent access channels
+- Agent tool and topic count guidance
+- Authentication for agents (admin setting)
+- Azure AI Search (customer-owned search index) as a Copilot Studio knowledge source
+- Business skills in Dataverse for Sales agent
+- Claude Opus 4.8, Claude Opus 5, Claude Sonnet 5 and GPT-6 Sol on the Microsoft Copilot harness
+- Claude Sonnet 4.6 on the Microsoft Copilot harness
+- Experimental and preview models in Copilot Studio
+- MCP plugins for declarative agents
+- MCP servers and workflows as tools
+- MCP servers connected to Copilot Studio agents (third-party or customer-hosted)
+- Microsoft Agent 365 MCP registration
+- Microsoft Agent 365 agent registry
+- Natural-language agent authoring
+- Power Platform connectors as knowledge
+- Power Platform connectors used by Copilot Studio agents
+- Power Platform real-time connectors as Copilot Studio knowledge (preview)
+- Public website knowledge source (Grounding with Bing Search) in Copilot Studio
+- Upgrade agents to the Microsoft Copilot harness
+- Uploaded documents as a Copilot Studio knowledge source

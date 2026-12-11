@@ -1,0 +1,295 @@
+- id: F-FND-001
+  kind: capability
+  subject:
+    name: Azure Well-Architected Framework architecture decision record
+    type: guidance
+  claim: The Well-Architected ADR article says a record should include a problem statement with context, options considered, a decision outcome, trade-offs and a confidence level.
+  value: 'Record fields: problem statement with context; options considered; decision outcome; trade-offs; confidence level.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Problem statement with context Options considered Decision outcome Include important tradeoffs made with this decision Record the confidence level of the decision.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-002
+  kind: capability
+  subject:
+    name: Azure Well-Architected Framework architecture decision record
+    type: guidance
+  claim: The Well-Architected ADR article says accepted records are not edited and a changed decision gets a new record that supersedes the original, with the two linked.
+  value: 'Append-only: do not edit accepted records; write a new record that supersedes the original and link the two.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Don't go back and edit accepted records. If a decision changes, write a new record that supersedes the original and link the two together.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-003
+  kind: capability
+  subject:
+    name: Azure Well-Architected Framework architecture decision record
+    type: guidance
+  claim: The Well-Architected ADR article gives Proposed, Accepted and Superseded as example status values for a record.
+  value: 'Status values given as examples: Proposed, Accepted, Superseded.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Status, such as Proposed, Accepted, or Superseded.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: Worded "such as", so the page gives examples and does not fix a closed list.
+- id: F-FND-004
+  kind: capability
+  subject:
+    name: Azure Well-Architected Framework architecture decision record
+    type: guidance
+  claim: The Well-Architected ADR article says to include only choices that affect structure or key quality attributes, or that are difficult to reverse.
+  value: Include only choices that affect structure or key quality attributes, or are difficult to reverse.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Only include choices that affect the system's structure, key quality attributes, or are difficult to reverse.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-005
+  kind: capability
+  subject:
+    name: Azure Well-Architected Framework
+    type: guidance
+  claim: 'The Azure Well-Architected Framework is founded on five pillars: Reliability, Security, Cost Optimization, Operational Excellence and Performance Efficiency.'
+  value: 'Five pillars: Reliability; Security; Cost Optimization; Operational Excellence; Performance Efficiency.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'They are: Reliability, Security, Cost Optimization, Operational Excellence, and Performance Efficiency. Each pillar provides recommended practices, risk considerations, and tradeoffs.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-006
+  kind: capability
+  subject:
+    name: Azure Well-Architected Framework
+    type: guidance
+  claim: The Azure Well-Architected Framework says adopting a recommendation might require choices against the other pillars, and it highlights those trade-offs and risks.
+  value: 'Trade-off wording: adopting a recommendation might require choices against other pillars; the framework highlights tradeoffs and risks.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Understand tradeoffs and risks: The framework helps you understand that adopting the recommendations might require making choices against the other pillars.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-007
+  kind: capability
+  subject:
+    name: Power Platform Well-Architected
+    type: guidance
+  claim: The Power Platform Well-Architected pillars page lists Experience Optimization as a pillar, described as usability, relevance and composition.
+  value: Power Platform pillar set includes Experience Optimization (usability, relevance, composition).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/well-architected/pillars
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Experience Optimization Usability, relevance, composition Create seamless, intuitive, and meaningful experiences. Design principles Tradeoffs
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The pillars matrix on this page lists Reliability, Security, Operational Excellence, Performance Efficiency and Experience Optimization; the page text read for this record did not show a Cost Optimization row (not confirmed beyond the pillars named in the excerpt). Each row links to Design principles and Tradeoffs.
+- id: F-FND-008
+  kind: capability
+  subject:
+    name: Success by Design
+    type: guidance
+  claim: 'Success by Design reviews record findings of three types: assertions, risks and issues; a risk could negatively affect the implementation if not mitigated.'
+  value: 'Findings: assertions; risks (could affect the implementation negatively if not mitigated); issues (already affecting it).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Risks - Findings that could potentially influence the implementation negatively if not mitigated. Issues - Findings that are currently impacting implementation negatively
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-009
+  kind: capability
+  subject:
+    name: Dynamics 365 Implementation Guide project governance
+    type: guidance
+  claim: The Implementation Guide project governance introduction lists risk management and issue management among the classic governance structures it covers.
+  value: Project governance section covers risk management and issue management (classic structures).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/project-governance
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Classic structures: How to evaluate and improve the effectiveness of the most common governance processes such as change management, risk management, and issue management.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-010
+  kind: capability
+  subject:
+    name: Dynamics 365 Implementation Guide classic project governance structures
+    type: guidance
+  claim: The Implementation Guide classic governance structures article describes a risk register as a tool to identify, prioritise, monitor and mitigate project risks.
+  value: 'Risk register: identify, prioritise, monitor and mitigate project risks; keep it updated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/project-governance-classic-structures
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: A risk register is a tool that helps you identify, prioritize, monitor, and mitigate risks that could affect your project.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-011
+  kind: capability
+  subject:
+    name: Dynamics 365 Implementation Guide classic project governance structures
+    type: guidance
+  claim: The Implementation Guide classic governance structures article says to assign clear owners and actions for each risk.
+  value: Assign a clear owner and action for each risk.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/project-governance-classic-structures
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Communicate your risks clearly and concisely to the relevant stakeholders and assign clear owners and actions for each risk.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-012
+  kind: capability
+  subject:
+    name: Cloud Adoption Framework
+    type: guidance
+  claim: The Cloud Adoption Framework overview lists governance as one of the Azure foundation areas, with the key decision "How to govern usage of Azure?".
+  value: 'Governance is a foundation area: "How to govern usage of Azure?".'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/overview
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Governance How to govern usage of Azure? Security How to secure our estate on Azure? Management How to manage and grow with Azure?
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-013
+  kind: status
+  subject:
+    name: Cloud Adoption Framework
+    type: guidance
+  claim: The Cloud Adoption Framework what's-new page says the December 2026 reorganisation put governance, with strategy, planning, architecture, security and management, in a Foundation area.
+  value: 'December 2026 reorganisation: Foundation area covers strategy, planning, architecture, governance, security and management.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/whats-new
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: 'Foundation: The Foundation provides guidance that every organization adopting Azure should consider. It covers strategy, organizational planning, architecture, governance, security, and management.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+- id: F-FND-014
+  kind: capability
+  subject:
+    name: Cloud Adoption Framework governance
+    type: guidance
+  claim: The Cloud Adoption Framework governance article says the cloud governance team must oversee the identification and evaluation of cloud-related risks.
+  value: Governance team oversees identification and evaluation of cloud risks.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/
+    publisher: Microsoft
+  accessed: '2026-12-11'
+  excerpt: Assess cloud risks. The cloud governance team must oversee the identification and evaluation of cloud-related risks.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-09'
+  note: The page at this URL is headed "Build a cloud governance team" and lists "Assess cloud risks" as a bullet under the team's function. The URL of that next article was not found (govern/assess-risks, govern/risk-assessment, govern/cloud-risk and govern/risk-compliance all returned 404 on 2026-12-11). The URL govern/governance-disciplines returned the same page text.
+- id: F-FND-015
+  kind: capability
+  subject:
+    name: 'Orange Book: Management of Risk - Principles and Concepts'
+    type: guidance
+  claim: The Orange Book lists avoiding the risk, by deciding not to start or continue the activity, as a risk evaluation option.
+  value: 'Option: avoid the risk, where feasible, by not starting or continuing the activity.'
+  source:
+    type: official-issuer
+    url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
+    publisher: HM Treasury and Government Finance Function (UK)
+  accessed: '2026-12-11'
+  excerpt: avoiding the risk, if feasible, by deciding not to start or continue with the activity that gives rise to the risk
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-11'
+  note: 'HM Treasury guidance, not an ISO or NIST standard (ISO 31000 and NIST pages did not fetch). The Orange Book does not use the exact words accept, mitigate, transfer and avoid: it lists avoid, retain by informed decision, change likelihood or consequences, and share.'
+- id: F-FND-016
+  kind: capability
+  subject:
+    name: 'Orange Book: Management of Risk - Principles and Concepts'
+    type: guidance
+  claim: The Orange Book lists retaining the risk by informed decision, and changing the likelihood or the consequences, as risk evaluation options.
+  value: 'Options: retain the risk by informed decision; change the likelihood; change the consequences, including contingency planning.'
+  source:
+    type: official-issuer
+    url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
+    publisher: HM Treasury and Government Finance Function (UK)
+  accessed: '2026-12-11'
+  excerpt: retaining the risk by informed decision changing the likelihood, where possible changing the consequences, including planning contingency activities
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-11'
+  note: Closest Orange Book wording to accept (retain by informed decision) and mitigate (change likelihood or consequences). Mapping to the library words accept and mitigate is an inference.
+- id: F-FND-017
+  kind: capability
+  subject:
+    name: 'Orange Book: Management of Risk - Principles and Concepts'
+    type: guidance
+  claim: The Orange Book lists sharing the risk, for example through commercial contracts, as a risk evaluation option.
+  value: 'Option: share the risk, for example through commercial contracts.'
+  source:
+    type: official-issuer
+    url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
+    publisher: HM Treasury and Government Finance Function (UK)
+  accessed: '2026-12-11'
+  excerpt: sharing the risk (e.g. through commercial contracts[footnote 12])
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-11'
+  note: Closest Orange Book wording to transfer. The page does not use the word transfer. Whether a legal or regulatory obligation can be shared is not addressed.
+- id: F-FND-018
+  kind: capability
+  subject:
+    name: 'Orange Book: Management of Risk - Principles and Concepts'
+    type: guidance
+  claim: The Orange Book says risk analysis should use a common set of risk criteria to define the level of risk from the likelihood of the risk occurring and its consequences.
+  value: 'Rating practice: common risk criteria; level of risk from likelihood and consequences.'
+  source:
+    type: official-issuer
+    url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
+    publisher: HM Treasury and Government Finance Function (UK)
+  accessed: '2026-12-11'
+  excerpt: defining the level of risk, based on the assessment of the likelihood of the risk occurring and the consequences should the event happen
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-11'
+  note: The sentence points to Annex 5 for criteria; the Annex was not read for a grid.
