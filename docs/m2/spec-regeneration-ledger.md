@@ -50,6 +50,12 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | T3 F7, A3 and S3 research: eleven researcher runs (F7 a 192k, b 317k and 332k, c 180k and 190k, d 167k; A3 a 313k, 333k and 342k, b 299k and 321k, c 211k and 230k; S3 131k; with the fix rounds) | 3,558k | 0 | docs/evidence-local/t3 (git-ignored) |
 | T3 F7, A3 and S3 independent support checks: about 35 Sonnet runs over eight batches (one to nine rounds each), plus 19 existing unverified facts | about 3,500k | 0 | estimate: each run reported 70k to 155k and the runs were not summed one by one; docs/evidence-local/t3 |
 | T3 F7, A3 and S3 Opus review of the 454 merged facts (three sets: 295k, 261k, 282k) | 0 | 838k | read-only; reports opus-review-3b-A, -B1 and -B2 in docs/evidence-local/t3 |
-| **Total known** | **about 12,220k** | **4,666k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
+| OD26 likelihood assessments: seven Sonnet assessors over 960 unknown residency facets (about 100k to 115k each, estimated) | about 750k | 0 | docs/evidence-local/t3/lik (git-ignored) |
+| OD26 independent Opus review of the likelihood assessments (three sets: 246k, 205k, 252k) | 0 | 703k | read-only; reports rev1, rev2, rev3 in docs/evidence-local/t3/lik |
+| OD26 re-research of 65 unverified or concern records: five researchers (99k, 135k, 112k, 137k, 120k) | 603k | 0 | docs/evidence-local/t3 (git-ignored) |
+| OD26 independent support checks of the re-research and its fix rounds (ten Sonnet runs, 70k to 123k each) | about 950k | 0 | docs/evidence-local/t3 |
+| OD26 Opus review of the re-researched records (two sets: 222k, 224k) | 0 | 446k | read-only; reports rc1 and rc2 |
+| OD26 spec sweep and the S3 and F7 corrections | 0 | 292k | one Opus agent |
+| **Total known** | **about 14,520k** | **6,107k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
 
 Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is now about double and Opus about five times, mainly because of the OD22 batches (the acceptance sweep, the independent review, the recompute and the L15 parts work were not in the T0 estimate). The figures are estimates, not limits (OD22), and are reported to the owner; the T0 work is complete; the figures are re-baselined in the report to the owner.
