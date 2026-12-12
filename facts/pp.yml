@@ -455,7 +455,7 @@
     name: Dynamics 365 and Power Platform (Dataverse)
     type: service
   claim: For Dynamics 365 and Power Platform, the UAE is a region inside the 'Europe, UK, Middle East, Africa' macro region; Saudi Arabia is not named in any macro region.
-  value: 'UAE: a selectable datacenter region (ADR needed to pin it) inside macro region 5; at rest in the selected region with documented global exceptions; backup location unknown. KSA: not named.'
+  value: 'UAE: a selectable datacenter region inside macro region 5 (ADR on all Microsoft 365 seats needed to pin it); data at rest in the selected UAE region, with documented exceptions that include globally stored items (Dataverse table and column names; application name, description and logo); backup location unknown. KSA: not named.'
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
@@ -562,7 +562,7 @@
       controlling_setting: none
     evidence:
       confidence: medium
-      note: The excerpt shows the UAE in a macro region. The stored facet rests on see_fact pp-cap-03 (ADR region selection) and is conditional on ADR. Exceptions come from pp-cap-06 and pp-cap-07. All KSA facets are unknown because no page names Saudi Arabia for these services.
+      note: 'The excerpt shows the UAE in a macro region. The stored facet rests on F-PP-003 (ADR region selection: for customers who meet the ADR criteria, data is stored at rest within the selected datacenter region) and is conditional on ADR on all Microsoft 365 seats. The two stored exceptions come from F-PP-006 (table and column names) and F-PP-007 (application name, description and logo). All KSA facets are unknown because the macro-regions page and the region list do not name Saudi Arabia for these services.'
 - id: F-PP-030
   kind: residency
   subject:
@@ -5788,115 +5788,6 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-- id: F-PP-293
-  kind: residency
-  subject:
-    name: Dynamics 365 and Power Platform environment
-    type: service
-  claim: For customers who meet the Advanced Data Residency criteria, the page says Dynamics 365 and Power Platform data is stored at rest within the selected datacenter region.
-  value: 'ADR on all Microsoft 365 seats, UAE region selected: Dynamics 365 and Power Platform data stored at rest in the UAE region, except globally stored items (Dataverse table and column names; application name, description and logo; see F-PP-029). Other facets and KSA unknown.'
-  source:
-    type: microsoft
-    url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
-    publisher: Microsoft
-  accessed: '2026-12-12'
-  excerpt: If you're a customer who meets ADR criteria, your Dynamics 365 and Power Platform data is stored at rest within your selected datacenter region.
-  status: verified
-  volatility: residency
-  recheck_by: '2027-02-10'
-  residency:
-    configuration: Dynamics 365 and Power Platform environment in a tenant with Advanced data residency (ADR) on all Microsoft 365 seats, with the United Arab Emirates (UAE) datacenter region selected when the environment is created.
-    uae:
-      regions_available:
-      - United Arab Emirates (UAE)
-      stored:
-        value: in-country-with-exceptions
-        note: With ADR on all Microsoft 365 seats the page says data is stored at rest within the selected datacenter region (F-PP-003); the exceptions are the globally stored items listed for the same configuration in F-PP-029. UAE is a listed region of the Europe, UK, Middle East, Africa macro region (F-PP-013).
-        see_fact: F-PP-003
-      processed:
-        value: unknown
-        note: 'Open question: where do environments process Dynamics 365 and Power Platform data; this page covers data at rest only?'
-        likelihood:
-          level: none
-          basis: no evidence either way
-          judgement: true
-      logged:
-        value: unknown
-        note: 'Open question: where are service and diagnostic logs for the environment held?'
-        likelihood:
-          level: none
-          basis: no evidence either way
-          judgement: true
-      backup-or-dr:
-        value: unknown
-        note: 'Open question: where are environment backups and disaster-recovery copies held for a UAE environment?'
-        likelihood:
-          level: none
-          basis: no evidence either way
-          judgement: true
-      support-access:
-        value: unknown
-        note: 'Open question: from which countries can Microsoft support access a UAE environment?'
-        likelihood:
-          outcome: mixed
-          level: medium
-          basis: F-PP-006 says table and column names are replicated globally for support and troubleshooting, and F-PP-010 says the region can change for support, so support access is likely not confined to the UAE.
-          judgement: true
-      cross_border_exceptions:
-      - facet: stored
-        what: Dataverse table and column names (not table content)
-        destination: Replicated globally; no destination stated
-        controlling_setting: none
-      - facet: stored
-        what: Application name, application description and application logo
-        destination: Stored globally; no destination stated
-        controlling_setting: none
-      controlling_setting: ADR on all Microsoft 365 seats plus datacenter region selection at environment creation
-    ksa:
-      regions_available: unknown
-      stored:
-        value: unknown
-        note: 'Open question: which datacenter region and which stored-at-rest commitment apply to a Dynamics 365 and Power Platform environment for a Saudi Arabia tenant?'
-        likelihood:
-          outcome: leaves-the-country
-          level: medium
-          basis: F-PP-013 and F-PP-299 name no Saudi Arabia region for Dynamics 365 or Power Platform, so a Saudi tenant's environment data is likely stored in another country.
-          judgement: true
-      processed:
-        value: unknown
-        note: 'Open question: as for stored.'
-        likelihood:
-          outcome: leaves-the-country
-          level: medium
-          basis: With no Saudi Arabia datacenter region listed (F-PP-299, F-PP-013), environment processing for a Saudi tenant is likely done in a region outside the country.
-          judgement: true
-      logged:
-        value: unknown
-        note: 'Open question: as for stored.'
-        likelihood:
-          level: none
-          basis: no evidence either way
-          judgement: true
-      backup-or-dr:
-        value: unknown
-        note: 'Open question: as for stored.'
-        likelihood:
-          level: none
-          basis: no evidence either way
-          judgement: true
-      support-access:
-        value: unknown
-        note: 'Open question: as for stored.'
-        likelihood:
-          level: none
-          basis: no evidence either way
-          judgement: true
-      cross_border_exceptions: []
-      controlling_setting: unknown
-    evidence:
-      confidence: medium
-      note: The page states data at rest only, for tenants that meet the ADR criteria, in the selected datacenter region; the UAE entry comes from the macro-region table (F-PP-013). Other facets are not addressed. The two stored exceptions are taken from F-PP-029 (same configuration).
-  note: Verified on a second check on 2026-12-12 (support verdict by support-check agent r3 round 2 (Sonnet, independent of the researcher), 2026-12-12).
 - id: F-PP-294
   kind: limit
   subject:
@@ -9088,7 +8979,7 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-09'
-  note: Single-page claim that replaces the first half of F-PP-037. The same page also uses the name Microsoft Copilot harness (see F-PP-395).
+  note: Single-page claim. The same page also uses the name Microsoft Copilot harness (see F-PP-395).
 - id: F-PP-395
   kind: status
   subject:

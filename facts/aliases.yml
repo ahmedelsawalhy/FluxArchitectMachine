@@ -102,9 +102,9 @@ aliases:
 
   - current: Microsoft Copilot harness
     previous: [GitHub Copilot harness]
-    relation: unknown
+    relation: renamed
     changed: unknown
-    status: unverified
-    fact_id: null
+    status: verified
+    fact_id: F-PP-397
     seed: docs/research/landscape-powerplatform.md
-    note: "unverified; warn-only. Copilot Studio harness name. Learn pages disagree (a URL and a billing page use the other name), so neither the direction nor the existence of a rename is confirmed."
+    note: "Owner decision 2026-12-12 (OD27). A Copilot Studio blog post of 3 August 2026 (updated 3 November 2026) carries an editors note saying the GitHub Copilot harness is now the Microsoft Copilot harness (F-PP-397; a second post says the same, F-PP-399). The rename date is not established: the editors note carries no date of its own. The licensing page (shown as last updated 2026-11-17) used the previous name beside the current one when read on 2026-12-11 (F-PP-394, F-PP-395); its page date does not date the rename."

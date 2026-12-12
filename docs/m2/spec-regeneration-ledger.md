@@ -56,6 +56,8 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | OD26 independent support checks of the re-research and its fix rounds (ten Sonnet runs, 70k to 123k each) | about 950k | 0 | docs/evidence-local/t3 |
 | OD26 Opus review of the re-researched records (two sets: 222k, 224k) | 0 | 446k | read-only; reports rc1 and rc2 |
 | OD26 spec sweep and the S3 and F7 corrections | 0 | 292k | one Opus agent |
-| **Total known** | **about 14,520k** | **6,107k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
+| OD27 independent support check of the merged F-PP-029 (one Sonnet run, 80k) | 80k | 0 | docs/evidence-local/t3 |
+| OD27 Opus review of the alias rename and the F-PP-293 merge (163k) | 0 | 163k | read-only; report od27-review |
+| **Total known** | **about 14,600k** | **6,270k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
 
 Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is now about double and Opus about five times, mainly because of the OD22 batches (the acceptance sweep, the independent review, the recompute and the L15 parts work were not in the T0 estimate). The figures are estimates, not limits (OD22), and are reported to the owner; the T0 work is complete; the figures are re-baselined in the report to the owner.

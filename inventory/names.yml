@@ -1821,7 +1821,7 @@
   fact_id: F-PP-058
   match: phrase
   residency_required: true
-  note: Alias map entry; a licensing page uses the name GitHub Copilot harness
+  note: Alias map entry; renamed from the GitHub Copilot harness (editors note, F-PP-397); the licensing page still uses the previous name beside the current one
 - name: Microsoft Graph connectors
   kind: feature
   skill: P5

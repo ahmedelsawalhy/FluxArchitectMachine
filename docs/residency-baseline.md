@@ -6,7 +6,7 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 
 | Item | Group | Title | Facts (verified / unverified) | UAE availability facts | KSA availability facts | UAE stored | UAE processed | UAE logged | UAE backup-or-dr | UAE support-access | KSA stored | KSA processed | KSA logged | KSA backup-or-dr | KSA support-access |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 66 / 0 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions)<br>F-PP-293 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 66 / 0 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-02 | Power Platform and Dynamics 365 | Governance, environments strategy, ALM and licensing | 46 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 48 / 0 | F-PP-029 | F-PP-029 | F-PP-381 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-04 | Power Platform and Dynamics 365 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) | 16 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
@@ -41,10 +41,10 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 ## Totals
 
 - Items: 31.
-- Verified residency records matched to an item: 89 (a record that gives no facet a value still appears in the list of records below).
+- Verified residency records matched to an item: 88 (a record that gives no facet a value still appears in the list of records below).
 - UAE: 20 of 155 facet cells have a verified value; 135 are unknown.
 - KSA: 0 of 155 facet cells have a verified value; 155 are unknown.
-- Re-check load: residency facts expire after 60 days; the 89 verified records here need 63 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
+- Re-check load: residency facts expire after 60 days; the 88 verified records here need 63 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
 
 ## Likelihood assessments (unconfirmed, judgement only)
 
@@ -55,7 +55,7 @@ A likelihood is the assistant's judgement of how an unknown facet is likely to r
 
 | Item | UAE stored | UAE processed | UAE logged | UAE backup-or-dr | UAE support-access | KSA stored | KSA processed | KSA logged | KSA backup-or-dr | KSA support-access |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Geography, regions, data location and environments (B-01) | none | F-PP-391 mixed (medium) | none | F-PP-029 mixed (low) | F-PP-029 mixed (medium)<br>F-PP-293 mixed (medium) | F-PP-029 leaves-the-country (medium)<br>F-PP-293 leaves-the-country (medium) | F-PP-029 leaves-the-country (medium)<br>F-PP-293 leaves-the-country (medium)<br>F-PP-391 leaves-the-country (medium) | F-PP-029 leaves-the-country (medium) | F-PP-029 leaves-the-country (medium) | none |
+| Geography, regions, data location and environments (B-01) | none | F-PP-391 mixed (medium) | none | F-PP-029 mixed (low) | F-PP-029 mixed (medium) | F-PP-029 leaves-the-country (medium) | F-PP-029 leaves-the-country (medium)<br>F-PP-391 leaves-the-country (medium) | F-PP-029 leaves-the-country (medium) | F-PP-029 leaves-the-country (medium) | none |
 | Governance, environments strategy, ALM and licensing (B-02) | none | none | none | none | none | none | none | none | none | none |
 | Dataverse (storage, files, search, retention, extensibility) (B-03) | none | F-PP-381 mixed (medium) | none | F-PP-254 mixed (low) | none | F-PP-254 leaves-the-country (medium)<br>F-PP-381 leaves-the-country (high) | F-PP-254 leaves-the-country (medium)<br>F-PP-381 leaves-the-country (medium) | none | F-PP-254 leaves-the-country (medium) | none |
 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) (B-04) | none | none | none | none | none | none | none | none | none | none |
@@ -152,7 +152,6 @@ A facet value holds only under the configuration its record states; the table sh
 | F-PP-186 | Microsoft Fabric and Power BI (tenant home region and capacity region) | Fabric tenant whose home metadata platform cluster is in a UAE region, with workspaces on capacities in that region or on Multi-Geo capacities in another geography (whose compute and storage then sit in that other geography). Copilot in Fabric is covered by F-PP-190 and later records. |
 | F-PP-190 | Copilot in Fabric (Azure OpenAI default) | Copilot in Fabric on a UAE-region capacity, default Azure OpenAI, cross-geo setting on. |
 | F-PP-254 | Dataverse environment backups and self-service disaster recovery | Production Dataverse environment with self-service disaster recovery (SSDR) turned off, the default. SSDR is for production environments only and needs a managed environment. |
-| F-PP-293 | Dynamics 365 and Power Platform environment | Dynamics 365 and Power Platform environment in a tenant with Advanced data residency (ADR) on all Microsoft 365 seats, with the United Arab Emirates (UAE) datacenter region selected when the environment is created. |
 | F-PP-301 | Copilots and generative AI features in Dynamics 365 and Power Platform | Power Platform or Dynamics 365 environment hosted in the United Arab Emirates, with the Move data across regions checkbox selected in the Generative AI features card. |
 | F-PP-328 | Dynamics 365 Business Central online | Dynamics 365 Business Central online environment created with the UAE (AE) or Saudi Arabia (SA) environment country/region localization. |
 | F-PP-377 | Customer Conversation harness (Copilot Studio) | Agent on the Customer Conversation harness, environment in the United Arab Emirates Dataverse region. The page links to the general Copilot Studio data-location policy for storage but that policy page says it covers the Microsoft Copilot and standard harnesses. |
