@@ -224,10 +224,35 @@
         "see_fact": {
           "description": "Another fact whose excerpt supports this facet, when this record's own excerpt does not.",
           "$ref": "#/$defs/factRef"
-        }
+        },
+        "likelihood": { "$ref": "#/$defs/likelihood" }
       },
-      "if": { "properties": { "value": { "const": "unknown" } } },
-      "then": { "required": ["note"] }
+      "allOf": [
+        {
+          "if": { "properties": { "value": { "const": "unknown" } } },
+          "then": { "required": ["note"] }
+        },
+        {
+          "description": "A likelihood is an assessment of an open question, so a facet that has a value cannot carry one.",
+          "if": { "properties": { "value": { "enum": ["in-country", "in-country-with-exceptions", "leaves-the-country"] } } },
+          "then": { "not": { "required": ["likelihood"] } }
+        }
+      ]
+    },
+    "likelihood": {
+      "description": "The assistant's judgement of how an unknown facet is likely to resolve. Never a page statement, never changes the value, never a verified cell; skills render it as 'unconfirmed, likelihood only'. The basis names the page or register record it rests on.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "basis", "judgement"],
+      "properties": {
+        "outcome": { "type": "string", "enum": ["in-country", "leaves-the-country", "mixed"] },
+        "level": { "type": "string", "enum": ["high", "medium", "low", "none"] },
+        "basis": { "type": "string", "minLength": 1 },
+        "judgement": { "const": true }
+      },
+      "if": { "properties": { "level": { "const": "none" } } },
+      "then": { "not": { "required": ["outcome"] } },
+      "else": { "required": ["outcome"] }
     },
     "exception": {
       "description": "A documented case where data for one facet leaves the country.",

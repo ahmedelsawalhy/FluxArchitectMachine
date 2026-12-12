@@ -55,6 +55,12 @@ Each country block holds:
 - Five facets, `stored`, `processed`, `logged`, `backup-or-dr` and `support-access`, each with a `value` of `in-country`,
   `in-country-with-exceptions`, `leaves-the-country` or `unknown`. `unknown` needs a `note` phrased as the open question.
   `see_fact` points to another fact when this record's excerpt does not support the facet.
+- `likelihood` (optional, only on a facet whose value is `unknown`): the assistant's judgement of how the open question is likely to
+  resolve, `{outcome: in-country | leaves-the-country | mixed, level: high | medium | low | none, basis: <one sentence>, judgement: true}`.
+  It is never a page statement, never changes the `value`, and never counts as a verified cell in the baseline. `basis` is required and,
+  above `none`, names the page (by title or host) or register record it rests on; `level: none` (basis such as "no evidence either way") carries no
+  `outcome`. Skills render it as "unconfirmed, likelihood only" and never as an answer. Lint rule L18 checks the shape, that only
+  `unknown` facets carry one, and the basis. The baseline reports likelihoods in their own section, apart from the verified cells.
 - `model_deployment_type` (`global`, `data-zone`, `regional`): for model facts, the deployment type the record describes. One
   record per model, region and deployment type.
 - `cross_border_exceptions`: each with the facet, what crosses the border, the destination and the `controlling_setting`

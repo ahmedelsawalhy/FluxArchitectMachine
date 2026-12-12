@@ -42,6 +42,29 @@ def _schema(root: Path) -> dict:
         raise CouldNotRun(f"{SCHEMA} is not valid JSON ({exc.msg})") from exc
 
 
+BASIS_CITES = re.compile(r"F-[A-Z]+-\d{3,}|\b(page|pages|excerpt|record|FAQ|guide|article|table|overview|terms|documentation|announcement|blog|release|statement|tables|comparison|listing|matrix|FAQs|articles|guides)\b", re.IGNORECASE)
+FACETS = ("stored", "processed", "logged", "backup-or-dr", "support-access")
+
+
+def likelihood_basis_problems(record: dict) -> list[str]:
+    """A likelihood above `none` must name the page or register record it rests on (spec/facts-schema.md); the schema checks the shape."""
+    problems: list[str] = []
+    residency = record.get("residency")
+    if not isinstance(residency, dict):
+        return problems
+    for country in ("uae", "ksa"):
+        block = residency.get(country)
+        for facet in FACETS:
+            entry = block.get(facet) if isinstance(block, dict) else None
+            likelihood = entry.get("likelihood") if isinstance(entry, dict) else None
+            if not isinstance(likelihood, dict) or likelihood.get("level") in (None, "none"):
+                continue
+            basis = likelihood.get("basis")
+            if isinstance(basis, str) and basis.strip() and not BASIS_CITES.search(basis):
+                problems.append(f"residency.{country}.{facet}.likelihood.basis must name the page or the register record the judgement rests on")
+    return problems
+
+
 def register_findings(root: Path, rule: str) -> tuple[list[Finding], int]:
     """(findings, number of fact files examined). Raises LoadError for an unreadable file and CouldNotRun for a missing schema."""
     files: list[FactFile] = read_fact_files(root)
@@ -65,6 +88,8 @@ def register_findings(root: Path, rule: str) -> tuple[list[Finding], int]:
             for err in sorted(validator.iter_errors(item), key=lambda e: list(map(str, e.path))):
                 where = ".".join(str(p) for p in err.path) or "(record)"
                 add(f"record fails the schema at {where}: {err.message[:90]}")
+            for message in likelihood_basis_problems(item):
+                add(message)
             fact_id = item.get("id")
             if not isinstance(fact_id, str):
                 continue

@@ -217,6 +217,11 @@ residency:
       meaning: The data, or a copy of it, goes outside the named country for this facet and no recorded setting keeps it in. Any location outside the country, including the other country in scope or a multi-country geography or data zone, is this value.
     - value: unknown
       meaning: Not established from a source. Recorded as an open question; never filled by assumption.
+  # Optional likelihood on an unknown facet (OD26 item 5; spec/facts-schema.md). A judgement, never a value or a verified cell.
+  likelihood:
+    render_label: unconfirmed, likelihood only
+    outcomes: [in-country, leaves-the-country, mixed]
+    levels: [high, medium, low, none]
   # Model deployment types named in ROADMAP 2.3; the facts schema (T2) uses these values.
   model_deployment_types:
     - global

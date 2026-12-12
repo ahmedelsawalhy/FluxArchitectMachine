@@ -93,6 +93,20 @@ def _cell(facts, country: str, facet: str) -> str:
     return "<br>".join(entries) if entries else UNKNOWN
 
 
+LEVELS = ("high", "medium", "low")
+
+
+def _likelihood(facts, country: str, facet: str) -> list[tuple[str, str, str]]:
+    """(fact id, outcome, level) for each record whose unknown facet carries a likelihood above none. A judgement, never a verified cell."""
+    found = []
+    for fact in facts:
+        block = ((fact.data.get("residency") or {}).get(country) or {}).get(facet)
+        likelihood = block.get("likelihood") if isinstance(block, dict) and block.get("value") == "unknown" else None
+        if isinstance(likelihood, dict) and likelihood.get("level") in LEVELS:
+            found.append((fact.id, str(likelihood.get("outcome")), str(likelihood["level"])))
+    return found
+
+
 def _source_page(fact) -> str:
     return urldefrag(str((fact.data.get("source") or {}).get("url", "")))[0]
 
@@ -114,6 +128,8 @@ def build(root: Path) -> str:
     open_cells = {c: 0 for c in COUNTRIES}
     total_cells = {c: 0 for c in COUNTRIES}
     residency_verified: list = []
+    likely_rows: list[str] = []
+    likely_counts = {c: {level: 0 for level in LEVELS} for c in COUNTRIES}
     unmatched: list[str] = []
     for item in items:
         subjects = {_key(n) for n in item.subjects}
@@ -129,12 +145,18 @@ def build(root: Path) -> str:
         others = [f for f in matched if f.data.get("kind") != "residency"]
         verified = sum(1 for f in others if f.status == "verified")
         cells = []
+        likely_cells = []
         for country in COUNTRIES:
             for facet in FACETS:
                 cell = _cell(residency, country, facet)
                 total_cells[country] += 1
                 open_cells[country] += cell == UNKNOWN
                 cells.append(cell)
+                found = _likelihood(residency, country, facet) if cell == UNKNOWN else []
+                if found:
+                    likely_counts[country][min((f[2] for f in found), key=LEVELS.index)] += 1
+                likely_cells.append("<br>".join(f"{fid} {outcome} ({level})" for fid, outcome, level in found) if found else "none")
+        likely_rows.append(f"| {item.title} ({item.id}) | " + " | ".join(likely_cells) + " |")
         avail = []
         for country in COUNTRIES:
             ids = item.availability.get(country, [])
@@ -171,6 +193,11 @@ def build(root: Path) -> str:
         *[f"- {c.upper()}: {total_cells[c] - open_cells[c]} of {total_cells[c]} facet cells have a verified value; {open_cells[c]} are unknown." for c in COUNTRIES],
         f"- Re-check load: residency facts expire after 60 days; the {len(unique)} verified records here need {len(pages)} page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: {earliest}.",
     ]
+    likely_header = " | ".join(f"{c.upper()} {f}" for c in COUNTRIES for f in FACETS)
+    out += ["", "## Likelihood assessments (unconfirmed, judgement only)", "",
+            "A likelihood is the assistant's judgement of how an unknown facet is likely to resolve, with the page or record it rests on. It is not a source statement, it does not change the value and it is not counted in the verified cells above. Skills show it as \"unconfirmed, likelihood only\" and never as an answer. A cell shows the assessments above `none` on the verified records matched to the item; `none` means no assessment or no evidence either way.", "",
+            *[f"- {c.upper()}: {sum(likely_counts[c].values())} of {open_cells[c]} unknown facet cells carry a likelihood assessment above none (high {likely_counts[c]['high']}, medium {likely_counts[c]['medium']}, low {likely_counts[c]['low']})." for c in COUNTRIES],
+            "", f"| Item | {likely_header} |", "|---|" + "|".join("---" for _ in range(len(COUNTRIES) * len(FACETS))) + "|", *likely_rows]
     if unique:
         out += ["", "## Residency records used", "",
                 "A facet value holds only under the configuration its record states; the table shows the value, not the condition.", "",

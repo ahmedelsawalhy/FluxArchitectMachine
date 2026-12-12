@@ -28,6 +28,8 @@ Run it for every option still standing, before the appraisal, including for a on
 5. `in-country-with-exceptions`: in the country except for named exceptions, each with its controlling setting (for
    example a geo-replication target). An exception no recorded setting keeps in is `leaves-the-country`.
 6. An option with no residency fact is `unknown` on every facet, with one open question.
+   A register facet that is `unknown` may carry a `likelihood` (the assistant's judgement, with the page or record it rests on). Show it as
+   "unconfirmed, likelihood only" beside the open question. It never changes the value, the verdict or `meets_requirement`, and it is never an answer.
 7. **Verdict** per country is the worst value among the facets in scope, worst first: `leaves-the-country`, `unknown`,
    `in-country-with-exceptions`, `in-country`. Facets out of scope are recorded but do not count.
 8. **meets_requirement** per country is `yes`, `no` or `open` (with an open question), judged on the facets in scope only.
