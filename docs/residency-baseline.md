@@ -6,45 +6,45 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 
 | Item | Group | Title | Facts (verified / unverified) | UAE availability facts | KSA availability facts | UAE stored | UAE processed | UAE logged | UAE backup-or-dr | UAE support-access | KSA stored | KSA processed | KSA logged | KSA backup-or-dr | KSA support-access |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 61 / 1 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-01 | Power Platform and Dynamics 365 | Geography, regions, data location and environments | 64 / 1 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-012<br>F-PP-013<br>F-PP-029 | F-PP-029 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-02 | Power Platform and Dynamics 365 | Governance, environments strategy, ALM and licensing | 44 / 1 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 28 / 0 | F-PP-029 | F-PP-029 | F-PP-381 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-04 | Power Platform and Dynamics 365 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) | 12 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-05 | Power Platform and Dynamics 365 | Power Pages | 6 / 1 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-06 | Power Platform and Dynamics 365 | Power Automate (cloud, desktop and agent flows) | 9 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-03 | Power Platform and Dynamics 365 | Dataverse (storage, files, search, retention, extensibility) | 48 / 0 | F-PP-029 | F-PP-029 | F-PP-381 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-04 | Power Platform and Dynamics 365 | Power Apps (canvas, model-driven, Code Apps, generative pages, offline) | 13 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-05 | Power Platform and Dynamics 365 | Power Pages | 11 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-06 | Power Platform and Dynamics 365 | Power Automate (cloud, desktop and agent flows) | 26 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-07 | Power Platform and Dynamics 365 | AI Builder | 7 / 0 | F-PP-227<br>F-PP-228 | F-PP-227<br>F-PP-228 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 89 / 3 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions)<br>F-PP-388 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 90 / 3 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions)<br>F-PP-388 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-09 | Power Platform and Dynamics 365 | Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing) | 10 / 0 | F-PP-030 | unknown | unknown | F-PP-030 (leaves-the-country)<br>F-PP-301 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-10 | Power Platform and Dynamics 365 | Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations, Human Resources) | 30 / 3 | F-PP-274<br>F-PP-276<br>F-PP-277<br>F-PP-278<br>F-PP-283<br>F-PP-298<br>F-PP-281 | F-PP-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-11 | Power Platform and Dynamics 365 | Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric) | 35 / 2 | F-PP-171<br>F-PP-190 | unknown | unknown | F-PP-190 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 19 / 1 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129 | F-PP-022<br>F-PP-024<br>F-PP-032 | F-PP-032 (in-country)<br>F-PP-379 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 23 / 4 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-137 (in-country)<br>F-PP-141 (in-country-with-exceptions)<br>F-PP-507 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-10 | Power Platform and Dynamics 365 | Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations, Human Resources) | 36 / 3 | F-PP-274<br>F-PP-276<br>F-PP-277<br>F-PP-278<br>F-PP-283<br>F-PP-298<br>F-PP-281 | F-PP-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-11 | Power Platform and Dynamics 365 | Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric) | 38 / 1 | F-PP-171<br>F-PP-190 | unknown | unknown | F-PP-190 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 31 / 0 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129 | F-PP-022<br>F-PP-024<br>F-PP-032 | F-PP-032 (in-country)<br>F-PP-379 (in-country-with-exceptions)<br>F-PP-526 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 24 / 4 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-137 (in-country)<br>F-PP-141 (in-country-with-exceptions)<br>F-PP-507 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-14 | Microsoft 365 | Microsoft Copilot (Chat, web search, model routing, third-party models) | 30 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-15 | Power Platform and Dynamics 365 | Backup, disaster recovery, support access and Customer Lockbox for Power Platform | 8 / 1 | F-PP-238 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-16 | Power Platform and Dynamics 365 | Dynamics 365 Finance, Supply Chain Management, Commerce and Business Central (regions, Lifecycle Services, e-invoicing) | 38 / 3 | F-PP-271<br>F-PP-272<br>F-PP-279<br>F-PP-285<br>F-PP-316<br>F-PP-321<br>F-PP-326<br>F-PP-273 | F-PP-327<br>F-PP-331<br>F-PP-336 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-20 | Azure platform | Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East) | 21 / 4 | F-AZ-095<br>F-AZ-096<br>F-AZ-101<br>F-AZ-170<br>F-AZ-171 | F-AZ-097<br>F-AZ-098<br>F-AZ-102<br>F-AZ-142<br>F-AZ-169 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-21 | Azure integration | Service Bus, Event Grid, Event Hubs, Logic Apps | 16 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-16 | Power Platform and Dynamics 365 | Dynamics 365 Finance, Supply Chain Management, Commerce and Business Central (regions, Lifecycle Services, e-invoicing) | 39 / 3 | F-PP-271<br>F-PP-272<br>F-PP-279<br>F-PP-285<br>F-PP-316<br>F-PP-321<br>F-PP-326<br>F-PP-273 | F-PP-327<br>F-PP-331<br>F-PP-336 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-20 | Azure platform | Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East) | 22 / 4 | F-AZ-095<br>F-AZ-096<br>F-AZ-101<br>F-AZ-170<br>F-AZ-171 | F-AZ-097<br>F-AZ-098<br>F-AZ-102<br>F-AZ-142<br>F-AZ-169 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-21 | Azure integration | Service Bus, Event Grid, Event Hubs, Logic Apps | 188 / 0 | unknown | unknown | F-AZ-546 (in-country)<br>F-AZ-548 (in-country-with-exceptions)<br>F-AZ-549 (in-country-with-exceptions)<br>F-AZ-551 (in-country)<br>F-AZ-552 (in-country-with-exceptions)<br>F-AZ-553 (in-country-with-exceptions)<br>F-AZ-554 (in-country-with-exceptions)<br>F-AZ-557 (in-country)<br>F-AZ-617 (in-country) | F-AZ-551 (in-country)<br>F-AZ-617 (in-country) | unknown | F-AZ-548 (in-country-with-exceptions)<br>F-AZ-549 (in-country-with-exceptions)<br>F-AZ-552 (in-country-with-exceptions)<br>F-AZ-553 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-22 | Azure integration | API Management | 5 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-23 | Azure compute | Functions, App Service, Container Apps | 18 / 1 | F-AZ-305<br>F-AZ-296<br>F-AZ-297<br>F-AZ-298<br>F-AZ-299 | F-AZ-305<br>F-AZ-298<br>F-AZ-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-24 | Azure data | Azure Data Factory, Synapse Analytics and Microsoft Purview | 10 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-23 | Azure compute | Functions, App Service, Container Apps | 35 / 1 | F-AZ-305<br>F-AZ-296<br>F-AZ-297<br>F-AZ-298<br>F-AZ-299 | F-AZ-305<br>F-AZ-298<br>F-AZ-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-24 | Azure data | Azure Data Factory, Synapse Analytics and Microsoft Purview | 27 / 2 | unknown | unknown | F-AZ-614 (in-country) | F-AZ-614 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-25 | Azure data | Storage, Cosmos DB and Azure SQL | 13 / 2 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-26 | Azure AI | Microsoft Foundry and Azure OpenAI (models, deployment types, data zones, agents, fine-tuning, abuse monitoring) | 101 / 9 | F-AZ-271<br>F-AZ-186<br>F-AZ-199<br>F-AZ-200<br>F-AZ-204<br>F-AZ-205<br>F-AZ-277<br>F-AZ-248 | F-AZ-271<br>F-AZ-277<br>F-AZ-230<br>F-AZ-205 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-27 | Azure AI | Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator) | 22 / 3 | F-AZ-263<br>F-AZ-252<br>F-AZ-268<br>F-AZ-269 | F-AZ-263<br>F-AZ-268<br>F-AZ-269 | F-AZ-268 (in-country)<br>F-AZ-270 (in-country) | F-AZ-268 (in-country-with-exceptions)<br>F-AZ-269 (in-country-with-exceptions)<br>F-AZ-270 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-28 | Azure AI | Foundry IQ and Azure AI Search (agentic retrieval) | 9 / 2 | F-AZ-239<br>F-AZ-240<br>F-AZ-241<br>F-AZ-288 | F-AZ-239<br>F-AZ-241<br>F-AZ-288 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-29 | Azure security and identity | Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity) | 13 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-29 | Azure security and identity | Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity) | 15 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-30 | Azure security and identity | Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark | 14 / 3 | unknown | unknown | F-AZ-290 (in-country) | F-AZ-291 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-31 | Azure operations | Monitoring (Azure Monitor, Application Insights, Log Analytics) | 12 / 1 | F-AZ-292<br>F-AZ-293 | F-AZ-292 | F-AZ-293 (in-country-with-exceptions) | F-AZ-293 (in-country-with-exceptions) | unknown | F-AZ-293 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-32 | Azure networking | Networking (Front Door, Application Gateway, WAF, Virtual Network, Private Link, ExpressRoute) | 19 / 0 | F-AZ-329<br>F-AZ-336<br>F-AZ-337<br>F-AZ-338<br>F-AZ-341 | F-AZ-329<br>F-AZ-339<br>F-AZ-340 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-33 | Azure platform | Support access, Customer Lockbox, sovereign cloud and Azure Local | 36 / 6 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-34 | Azure integration | Notifications (Azure Communication Services, Notification Hubs, Power Automate and Power Apps notifications) | 11 / 0 | unknown | unknown | F-AZ-360 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-33 | Azure platform | Support access, Customer Lockbox, sovereign cloud and Azure Local | 53 / 6 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-34 | Azure integration | Notifications (Azure Communication Services, Notification Hubs, Power Automate and Power Apps notifications) | 47 / 0 | unknown | unknown | F-AZ-360 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 
 ## Totals
 
 - Items: 31.
-- Verified residency records matched to an item: 37 (a record that gives no facet a value still appears in the list of records below).
-- UAE: 15 of 155 facet cells have a verified value; 140 are unknown.
+- Verified residency records matched to an item: 81 (a record that gives no facet a value still appears in the list of records below).
+- UAE: 20 of 155 facet cells have a verified value; 135 are unknown.
 - KSA: 0 of 155 facet cells have a verified value; 155 are unknown.
-- Re-check load: residency facts expire after 60 days; the 37 verified records here need 28 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
+- Re-check load: residency facts expire after 60 days; the 81 verified records here need 58 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
 
 ## Residency records used
 
@@ -60,6 +60,42 @@ A facet value holds only under the configuration its record states; the table sh
 | F-AZ-293 | Azure Monitor Logs | Log Analytics workspace in UAE North or UAE Central with workspace replication to a secondary region in the Middle East region group. |
 | F-AZ-360 | Azure Communication Services (chat and resource data) | Resource created with the United Arab Emirates data location. Scope of this record is chat messages and resource data; voice, SMS and email are not covered. Whether a Copilot Studio voice channel uses a UAE resource is not stated. |
 | F-AZ-361 | Microsoft Entra Agent ID (agent identities for Copilot Studio agents) | Agent built in Copilot Studio in a tenant that uses Microsoft Entra Agent ID. Agent identities are stored in the tenant directory; the Entra tenant location setting decides the geo-location. |
+| F-AZ-367 | Azure Storage (GRS geo-redundancy) | Storage account in UAE North or UAE Central with geo-redundant storage (GRS). With LRS or ZRS there is no secondary region copy. |
+| F-AZ-368 | Azure SQL Database (automated backup storage redundancy) | Azure SQL Database in UAE North or UAE Central with the default geo-redundant backup storage redundancy. Choosing LRS or ZRS keeps backups in the region. |
+| F-AZ-369 | Azure SQL Database (active geo-replication and failover groups) | Azure SQL Database with active geo-replication or a failover group configured by the customer; the secondary region is chosen by the customer. |
+| F-AZ-370 | Azure Cosmos DB (multi-region accounts) | Azure Cosmos DB account with regions added by the customer. |
+| F-AZ-371 | Azure Key Vault (cross-region replication) | Key vault in UAE North or UAE Central, Microsoft-managed replication to the paired region. |
+| F-AZ-374 | Microsoft Entra ID (service log and usage data) | Microsoft Entra ID tenant created with a country or region selected at creation. Scope is the identity management and reporting services. |
+| F-AZ-375 | Microsoft Defender for Cloud (data collected from machines) | Defender for Cloud data collection from machines with a Log Analytics workspace and region chosen by the customer. |
+| F-AZ-376 | Microsoft Defender XDR | Microsoft Defender XDR provisioned in a tenant, with or without Defender for Endpoint. The tenant can ask Microsoft support to provision in a different data center location. |
+| F-AZ-392 | Azure Local (hyperconverged) supported Azure regions | Hyperconverged Azure Local deployment; azure Local cluster in the customer datacenter in the country, connected to one of the listed supported Azure public regions (no UAE or Saudi Arabia region is listed). |
+| F-AZ-393 | Microsoft 365 Local | Microsoft 365 Local (Exchange Server, SharePoint Server, Skype for Business Server) on customer-owned Azure Local, connected or disconnected. |
+| F-AZ-546 | Azure Service Bus | Service Bus Premium namespace created in a UAE or Saudi Arabia region chosen by the customer, with no geo-replication and no geo-disaster recovery configured. Deployment type: regional. |
+| F-AZ-547 | Azure Service Bus | Service Bus Standard tier namespace in a UAE or Saudi Arabia region. Deployment type: regional primary store with a backup copy in a different region. |
+| F-AZ-548 | Azure Service Bus | Service Bus Premium namespace with its primary in a UAE region (UAE block) or Saudi Arabia East (KSA block) and Geo-Replication to a customer-chosen secondary region. Deployment type: regional primary with a replica in another region. |
+| F-AZ-549 | Azure Service Bus | Service Bus Premium namespace with its primary in a UAE region (UAE block) or Saudi Arabia East (KSA block) paired for Geo-Disaster Recovery with a namespace in a customer-chosen region. Deployment type: regional, metadata copy. |
+| F-AZ-550 | Azure Service Bus | Service Bus namespace with a diagnostic setting. Deployment type: customer-chosen destination. |
+| F-AZ-551 | Azure Event Hubs | Event Hubs Standard, Premium or Dedicated namespace in a UAE or Saudi Arabia region, no geo features. Deployment type: regional. |
+| F-AZ-552 | Azure Event Hubs | Event Hubs Standard, Premium or Dedicated namespace with its primary in a UAE region (UAE block) or Saudi Arabia East (KSA block) paired for geo-disaster recovery. Deployment type: regional, metadata copy. |
+| F-AZ-553 | Azure Event Hubs | Event Hubs Premium or Dedicated namespace with its primary in a UAE region (UAE block) or Saudi Arabia East (KSA block) and geo-replication to customer-chosen secondary regions. Deployment type: regional primary with replica. |
+| F-AZ-554 | Azure Event Hubs | Event Hubs Standard, Premium or Dedicated event hub with Capture enabled to a storage account. Deployment type: customer-chosen storage region. |
+| F-AZ-555 | Azure Event Hubs | Event Hubs namespace with a diagnostic setting. Deployment type: customer-chosen destination. |
+| F-AZ-556 | Azure Event Grid | Event Grid custom topic or domain in a UAE or Saudi Arabia region with the default replication to a paired region. Deployment type: regional with a paired-region copy. |
+| F-AZ-557 | Azure Event Grid | Event Grid custom topic or domain in a UAE or Saudi Arabia region with the Regional option. Deployment type: regional, no replica. |
+| F-AZ-558 | Azure Event Grid | Event Grid system topic for a global event source. Deployment type: global. |
+| F-AZ-559 | Azure Event Grid | Event Grid system topic created for an event subscription at Azure subscription scope. Deployment type: regional (West US 2). |
+| F-AZ-560 | Azure Event Grid | Event Grid Standard tier namespace in UAE North or UAE Central (UAE block) or Saudi Arabia East (KSA block). Deployment type: regional, single region. |
+| F-AZ-561 | Azure Event Grid | Event Grid event subscription with a dead-letter storage account. Deployment type: customer-chosen storage account. |
+| F-AZ-562 | Azure Event Grid | Event Grid topic, domain or system topic with a diagnostic setting. Deployment type: customer-chosen destination. |
+| F-AZ-614 | Azure Data Factory (pipelines and integration runtime) | Azure Data Factory (v2, not Fabric) resource created in UAE North; Azure integration runtime on autoresolve unless a region is set. Self-hosted and Azure-SSIS runtimes and Fabric pipelines are outside this record. |
+| F-AZ-615 | Azure Logic Apps Consumption (workflows without agents) | Consumption logic app (multitenant) in UAE North; workflow has no agent actions. Managed connectors and diagnostic logs are outside this record. |
+| F-AZ-616 | Azure Logic Apps Consumption (workflows with agents) | Consumption logic app workflow that includes agent actions, in a UAE or Saudi Arabia East deployment. Workflows without agents are record F-AZ-615. |
+| F-AZ-617 | Azure Logic Apps Standard (single-tenant workflows) | Standard logic app in single-tenant Azure Logic Apps (Workflow Service Plan) deployed in UAE North, with its storage account in UAE North. Managed connector (API connection) runtime and diagnostic logs are not covered by the sentence. |
+| F-AZ-618 | Azure Functions (code and storage account dependency) | Function app on the Premium plan (or Consumption on Windows) in UAE North, linked storage account created in the portal. Flex Consumption and Dedicated plans, execution location and telemetry are outside this record. |
+| F-AZ-684 | Azure Communication Services Email | Resource created with the United Arab Emirates data location; regional resource (geography chosen at creation). Feature: ACS Email, which the retirement guide lists as retiring (not available after 2028-09-30). |
+| F-AZ-685 | Azure Communication Services SMS | ACS SMS. The retirement guide lists ACS SMS as retiring (not available after 2028-09-30). |
+| F-AZ-686 | Azure Communication Services PSTN voice and call recording | Resource created with the United Arab Emirates data location; ACS PSTN voice and Call Recording. The retirement guide lists number management as retiring and Call Recording as a breaking-change service. |
+| F-AZ-687 | Azure Notification Hubs registrations and metadata | Notification Hubs namespace in one chosen region with zone redundancy. |
 | F-PP-029 | Dynamics 365 and Power Platform (Dataverse) | Environment in a tenant with Advanced Data Residency on all Microsoft 365 seats and the UAE datacenter region selected. Without ADR the platform assigns a region within the macro region, which can be outside the UAE. |
 | F-PP-030 | Copilots and generative AI features in Power Platform and Dynamics 365 | Environment hosted in the UAE with the 'Move data across regions' checkbox selected (and, for Bing, the Bing search checkbox selected). Generally available Copilot and generative AI features are on by default. |
 | F-PP-031 | Copilot Studio | Agent built on the Microsoft Copilot harness or the standard harness in Copilot Studio, with the environment in the UAE Dataverse region. The Customer Conversation harness has different supported geographies. |
@@ -89,27 +125,85 @@ A facet value holds only under the configuration its record states; the table sh
 | F-PP-507 | Microsoft 365 Copilot prompt processing (model calls) for tenants outside the EU | Microsoft 365 Copilot for a tenant provisioned in the UAE, without the in-country processing option (not confirmed available). The page statement is general for non-EU customers and names no country. |
 | F-PP-508 | Microsoft 365 Copilot connectors, synced (index in Microsoft Graph) | Synced connector (Microsoft or partner built, or custom) configured in the Microsoft 365 admin center. The Copilot offerings page says the Copilot semantic index is stored in the tenant Local Region Geography; it does not say that covers connector items. |
 | F-PP-509 | Microsoft 365 Copilot connectors, federated (query-time, MCP) | Federated connector that calls a remote MCP server at query time. Where that server runs is set by whoever hosts it. |
+| F-PP-526 | Microsoft 365 core services backup and disaster recovery copies (Exchange Online, SharePoint, OneDrive, Teams, Copilot) | Tenant whose Default Geography is the United Arab Emirates (a Local Region Geography) with a Durable Commitment on Data Location. The UAE has the Product Terms commitment without an add-on; ADR and Multi-Geo add commitments. Scope is Microsoft 365 data at rest in the committed Geography, including replicated copies; the FAQ says no specific city is guaranteed. |
+| F-PP-538 | Dynamics 365 Human Resources | Dynamics 365 Human Resources. |
+| F-PP-539 | Dynamics 365 Commerce | Dynamics 365 Commerce with a Commerce Scale Unit. |
+| F-PP-540 | Dynamics 365 Finance electronic invoicing | Dynamics 365 Finance with the Electronic invoicing service. |
+| F-PP-542 | Dynamics 365 finance and operations apps with Lifecycle Services | Dynamics 365 finance and operations apps environment, with the Lifecycle Services project created on a chosen Lifecycle Services endpoint. |
+| F-PP-543 | Dynamics 365 Contact Center (telephony and messaging transcripts and recordings) | Dynamics 365 Contact Center using Azure Communication Services for telephony and messaging. The geographic locations on the Contact Center availability page refer to the Microsoft 365 tenant, not the Power Platform environment datacenter (F-PP-346). |
+| F-PP-552 | Microsoft Entra ID directory (Core Store) | Microsoft Entra ID tenant in the public cloud, location chosen at tenant creation (cannot be changed). Geo-locations listed: Australia, Asia/Pacific, Europe Middle East and Africa (EMEA), Japan, North America, Worldwide. |
+| F-PP-554 | Microsoft Intune tenant data | Intune tenant created with the Entra directory country/region set to the UAE or Saudi Arabia. A new tenant is hosted in the geography that best aligns with that value, which cannot be modified later. Major regions: North America, Europe, Asia Pacific. |
 
 ## Register subjects that no item covers
 
 - API plugins and MCP tools for Microsoft 365 Copilot (declarative agent actions)
 - Agent access channels
 - Agent tool and topic count guidance
+- Allow flex routing during periods of peak load checkbox
 - Authentication for agents (admin setting)
 - Azure AI Search (customer-owned search index) as a Copilot Studio knowledge source
+- Azure Abu Dhabi cloud region new Availability Zones
+- Azure Cloud Services
+- Azure Communication Email connector
+- Azure Data Explorer
+- Azure Databricks
+- Azure Machine Learning
+- Azure Multi-Factor Authentication on the data residency page for Dynamics 365 and Power Platform
+- Azure messaging services comparison (Event Grid, Event Hubs, Service Bus)
 - Business skills in Dataverse for Sales agent
 - Claude Opus 4.8, Claude Opus 5, Claude Sonnet 5 and GPT-6 Sol on the Microsoft Copilot harness
 - Claude Sonnet 4.6 on the Microsoft Copilot harness
+- ClickSend connector
+- Durable Commitment on Data Location
+- Dynamics 365 Core Services Product Terms location commitment
+- Dynamics 365 machine learning cognitive services features
 - Experimental and preview models in Copilot Studio
+- External Key Management
+- Fabric Data Factory
+- Fabric Data Factory pipelines
+- Fabric Data Factory pipelines (interval-based schedule)
+- Fabric Data Factory pipelines (run conditions)
+- Fabric and Power BI Multi-Geo data moves between regions
+- Fabric capacity region
+- Fabric region availability table (UAE rows)
+- Foundry Local on Azure Local
+- G42 in the UAE
 - MCP plugins for declarative agents
 - MCP servers and workflows as tools
 - MCP servers connected to Copilot Studio agents (third-party or customer-hosted)
+- Microsoft 365 ADR and Multi-Geo licence interaction
+- Microsoft 365 Customer Lockbox approver role
+- Microsoft 365 Customer Lockbox request expiry
+- Microsoft 365 Customer Lockbox scope
+- Microsoft 365 Preferred Data Location
+- Microsoft 365 admin center onboarding data on the data residency page for Dynamics 365 and Power Platform
+- Microsoft 365 commitments by Geography (All Other Geographies row)
+- Microsoft 365 commitments by Geography (United Arab Emirates row)
+- Microsoft 365 services checkbox in the Generative AI features card
+- Microsoft 365 services outside ADR and Multi-Geo (Loop, Clipchamp, voice and face enrollment)
 - Microsoft Agent 365 MCP registration
 - Microsoft Agent 365 agent registry
+- Microsoft Forms
+- Microsoft Product Terms and Data Protection Addendum precedence
+- Microsoft cloud regions in the UAE
 - Natural-language agent authoring
+- Office 365 Outlook connector
 - Power Platform connectors as knowledge
 - Power Platform connectors used by Copilot Studio agents
 - Power Platform real-time connectors as Copilot Studio knowledge (preview)
+- Power Platform virtual network support
+- Power Platform virtual network support (Azure-aware plug-ins)
+- Power Platform virtual network support (UAE)
+- Power Platform virtual network support (environment types)
+- Power Platform virtual network support (failover)
+- Power Platform virtual network support (subnet sizing)
+- Power Platform virtual network support (supported services)
+- Product Terms Core Online Services scope
 - Public website knowledge source (Grounding with Bing Search) in Copilot Studio
+- SMTP connector
+- Self-service disaster recovery environment types
+- Self-service disaster recovery managed environment requirement
+- Turning off self-service disaster recovery
+- Twilio connector
 - Upgrade agents to the Microsoft Copilot harness
 - Uploaded documents as a Copilot Studio knowledge source
