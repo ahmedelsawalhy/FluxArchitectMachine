@@ -362,12 +362,12 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/advanced-data-residency
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-12'
   excerpt: 'Local Region Geography commitment: Customer Data stored at rest within your specific country or region for eligible Tenants.'
-  status: unverified
+  status: verified
   volatility: residency
-  recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
+  recheck_by: '2027-02-10'
+  note: Verified on a second check on 2026-12-12 (support verdict by support-check agent recheck2 (Sonnet, independent of the researcher), 2026-12-12).
 - id: F-PP-024
   kind: status
   subject:
@@ -3231,12 +3231,12 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/fabric/admin/region-availability
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-12'
   excerpt: UAE UAE North ✅ ✅ South Africa South Africa North
-  status: unverified
+  status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: 'Not verified: the support check says unclear.'
+  recheck_by: '2027-03-12'
+  note: Verified on a second check on 2026-12-12 (support verdict by support-check agent recheck2 (Sonnet, independent of the researcher), 2026-12-12).
 - id: F-PP-171
   kind: status
   subject:
@@ -3805,12 +3805,12 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-12'
   excerpt: Power Pages Copilot No Overview of AI-powered and Copilot features in Power Pages (preview)
-  status: unverified
+  status: verified
   volatility: residency
-  recheck_by: '2027-02-07'
-  note: 'Not verified: the support check says does-not-support.'
+  recheck_by: '2027-02-10'
+  note: Verified on a second check on 2026-12-12 (support verdict by support-check agent recheck2 (Sonnet, independent of the researcher), 2026-12-12).
 - id: F-PP-201
   kind: capability
   subject:
@@ -10122,3 +10122,2264 @@
     evidence:
       confidence: low
       note: The excerpt is a planning checklist item to review data and prompts sent to external services; every facet is unknown because Microsoft publishes no endpoint location for customer-built plugins.
+- id: F-PP-511
+  kind: capability
+  subject:
+    name: Dataverse production environment copies and backups (public cloud, in-region copies)
+    type: feature
+  claim: For the public cloud, Microsoft does not keep a secondary copy of a Dataverse production environment in a remote region unless self-service disaster recovery is turned on.
+  value: 'SSDR off: no remote-region copy; at least two synchronous copies stay in the environment region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: For the public cloud, the system doesn't maintain secondary copies in a remote, secondary region unless you turn on self-service disaster recovery.
+  status: verified
+  volatility: residency
+  note: The sovereign controls page (F-PP-242) says the backup region can in some cases be outside the sovereign boundary. The two first-party pages are not reconciled.
+  recheck_by: '2027-02-10'
+- id: F-PP-512
+  kind: limit
+  subject:
+    name: Power Platform data placement within a region
+    type: feature
+  claim: Microsoft reserves the right to replicate, move and relocate Dataverse data within a region for high availability and operational needs even when self-service disaster recovery is off.
+  value: Data can move within the region regardless of SSDR; the exact location is not disclosed.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Microsoft reserves the right to replicate, move, and relocate the data within a region for high availability and operational needs.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-513
+  kind: limit
+  subject:
+    name: Power Platform data location within a geography
+    type: feature
+  claim: The location of customer data within a geography is not disclosed and might change based on Azure capacity constraints.
+  value: Location within a geography not disclosed and can change with Azure capacity.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: The location of customer data within a geography (for example, APAC) isn't disclosed and might change based on Azure capacity constraints.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-514
+  kind: capability
+  subject:
+    name: Self-service disaster recovery managed environment requirement
+    type: feature
+  claim: Self-service disaster recovery requires a managed environment, which needs a premium licence tier.
+  value: Managed environment required; premium licence tier.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: You must select a managed environment. This environment requires a premium license tier.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-515
+  kind: capability
+  subject:
+    name: Self-service disaster recovery environment types
+    type: feature
+  claim: Cross-region self-service disaster recovery is available only for production environments.
+  value: Production environments only.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: This capability is available only for production environments.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-516
+  kind: capability
+  subject:
+    name: Turning off self-service disaster recovery
+    type: feature
+  claim: Disabling self-service disaster recovery deletes all replicated environment data in the paired region.
+  value: Turning SSDR off deletes the secondary copy; it is a per-environment setting.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/business-continuity-disaster-recovery
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Disabling self-service disaster recovery deletes all replicated environment data in the paired region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-517
+  kind: limit
+  subject:
+    name: Move data across regions setting scope
+    type: feature
+  claim: Some Power Platform and Dynamics 365 generative AI features use alternate services and are not governed by the Move data across regions setting.
+  value: Setting does not cover every feature; use feature-dedicated controls.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Some features use alternate services and aren't subject to the Move data across regions setting.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-518
+  kind: capability
+  subject:
+    name: Microsoft 365 services checkbox in the Generative AI features card
+    type: feature
+  claim: Where the Move data across regions checkbox is displayed, it must be selected before the Microsoft 365 services checkbox can be selected.
+  value: Microsoft 365 services checkbox depends on Move data across regions; it enables features powered by Microsoft 365 services.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: you must have it already selected in order to select the Microsoft 365 services checkbox
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-519
+  kind: limit
+  subject:
+    name: Allow flex routing during periods of peak load checkbox
+    type: feature
+  claim: The Copilot geographical availability page says the flex routing checkbox is displayed for environments in the European Union Data Boundary.
+  value: Displayed for EU Data Boundary environments.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: If your environment is in the European Union Data Boundary, the Allow flex routing during periods of peak load checkbox is displayed.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-520
+  kind: capability
+  subject:
+    name: Power Pages out-of-the-box content delivery network
+    type: feature
+  claim: The Power Pages out-of-the-box content delivery network is not enabled by default and a site administrator can enable it.
+  value: 'Off by default; a site administrator can enable it (CDN global edge caching: F-PP-233).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/admin/architecture
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Power Pages provides an out-of-the-box CDN capability that isn't enabled by default but can be enabled by a site administrator.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-521
+  kind: capability
+  subject:
+    name: Power Pages production site traffic routing
+    type: feature
+  claim: Each Power Pages production website uses an Azure Traffic Manager instance in active/passive mode to direct traffic between its application server nodes.
+  value: Active/passive Traffic Manager across at least two nodes in different Azure datacenter regions.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/admin/architecture
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Each Power Pages production website comes configured with an Azure Traffic Manager instance that is set in active/passive mode
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-522
+  kind: capability
+  subject:
+    name: Power Pages production website
+    type: feature
+  claim: Dataverse is the metadata store and the business data store for a Power Pages website.
+  value: Dataverse holds the metadata and the business data of a Power Pages website.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-pages/admin/architecture
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Microsoft Dataverse is a key component for any Power Pages website. It acts as both a metadata store for the website
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-523
+  kind: status
+  subject:
+    name: Power Apps (Developer Plan, Premium)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Power Apps (Developer Plan, Premium).
+  value: 'UAE: listed as a deployment geography for Power Apps (Developer Plan, Premium). Saudi Arabia: not listed. The page says a listing is not a residency commitment and an unlisted geography is not confirmed as available.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Power Automate (Premium, Process)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-524
+  kind: status
+  subject:
+    name: Power Automate (Premium, Process)
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Power Automate (Premium, Process).
+  value: 'UAE: listed as a deployment geography for Power Automate (Premium, Process). Saudi Arabia: not listed. The page says a listing is not a residency commitment and an unlisted geography is not confirmed as available.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: United Arab Emirates (UAE), United Kingdom, United States, US Government - DoD, US Government - GCC, US Government - GCC High. Power Pages
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-525
+  kind: status
+  subject:
+    name: Power Pages
+    type: service
+  claim: The Microsoft product availability page lists the United Arab Emirates (UAE) among the geographies reported for Power Pages.
+  value: 'UAE: listed as a deployment geography for Power Pages. Saudi Arabia: not listed. The page says a listing is not a residency commitment and an unlisted geography is not confirmed as available.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/product-availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Italy, Japan, Norway, Singapore, South Africa, South America, Sweden, Switzerland, United Arab Emirates (UAE), United Kingdom
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-526
+  kind: residency
+  subject:
+    name: Microsoft 365 core services backup and disaster recovery copies (Exchange Online, SharePoint, OneDrive, Teams, Copilot)
+    type: service
+  claim: For a tenant with a Durable Commitment on Data Location in a Local Region Geography, the Data Location FAQ says backup and disaster recovery copies stay within the committed country or region.
+  value: 'Tenant with a Durable Commitment on Data Location in a Local Region Geography: backup and DR copies stay within the committed country or region (FAQ). Tenant without one: Microsoft may replicate data across datacenters as needed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-data-location-faq
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 'Local Region Geographies: Backup and DR data remains within the committed country or region.'
+  status: verified
+  volatility: residency
+  residency:
+    configuration: Tenant whose Default Geography is the United Arab Emirates (a Local Region Geography) with a Durable Commitment on Data Location. The UAE has the Product Terms commitment without an add-on; ADR and Multi-Geo add commitments. Scope is Microsoft 365 data at rest in the committed Geography, including replicated copies; the FAQ says no specific city is guaranteed.
+    uae:
+      regions_available: unknown
+      stored:
+        value: in-country
+        note: The FAQ says commitments apply to all data stored at rest within the committed Geography; the stored position for the listed content is in the Product Terms record.
+        see_fact: F-PP-032
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: do backup and DR copies stay in the UAE for a UAE tenant? The FAQ gives the rule for Local Region Geographies; the UAE is named only on the key terms page.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Durable Commitment on Data Location (Product Terms for a UAE tenant; ADR or Multi-Geo add commitments)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is a Saudi Arabia tenant''s Microsoft 365 content stored?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and DR copies held for a Saudi Arabia tenant?'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt gives the backup and DR rule for a tenant with a Durable Commitment in a Local Region Geography. Whether the UAE case follows it is read across pages, so the UAE backup-or-dr facet is unknown. KSA facets are open questions.
+  recheck_by: '2027-02-10'
+- id: F-PP-527
+  kind: capability
+  subject:
+    name: Microsoft 365 tenant without a Durable Commitment on Data Location (replication)
+    type: guidance
+  claim: The Data Location FAQ says Microsoft may replicate data across datacenters as needed for service availability for a tenant without a Durable Commitment on Data Location.
+  value: 'No Durable Commitment: Microsoft may replicate data across datacenters as needed.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-data-location-faq
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: For Tenants without a Durable Commitment on Data Location, Microsoft may replicate data across datacenters as needed to ensure service availability.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-528
+  kind: capability
+  subject:
+    name: Durable Commitment on Data Location
+    type: guidance
+  claim: 'Microsoft defines a Durable Commitment on Data Location as a binding commitment that tenant data location for a service does not change, and lists four methods: EU Data Boundary, Product Terms, ADR and Multi-Geo.'
+  value: 'Binding commitment; methods: EUDB, Product Terms, ADR, Multi-Geo Capabilities.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-key-terms-definitions
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: A binding commitment that ensures Tenant data location for a service doesn't change.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-529
+  kind: capability
+  subject:
+    name: Microsoft 365 commitments by Geography (United Arab Emirates row)
+    type: guidance
+  claim: The commitments table shows the United Arab Emirates with Product Terms, Multi-Geo and ADR for Exchange Online, SharePoint and OneDrive, Teams and Copilot, and ADR only for Defender for Office P1, Office for the web, Viva Connections and Purview.
+  value: 'UAE: P-M-A for Exchange, SharePoint/OneDrive, Teams, Copilot and Copilot Chat; A (ADR only) for MDO P1, Office for the web, Viva Connections, Purview.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-compare-offerings
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: United Arab Emirates P-M-A P-M-A P-M-A P-M-A A A A A
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-530
+  kind: capability
+  subject:
+    name: Microsoft 365 commitments by Geography (All Other Geographies row)
+    type: guidance
+  claim: The commitments-by-Geography table ends with an All Other Geographies row that shows "-" in every column.
+  value: 'All Other Geographies row: "-" in every column of the table.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-compare-offerings
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: All Other Geographies - - - - - - - -
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-531
+  kind: capability
+  subject:
+    name: Microsoft 365 Product Terms setting Store Microsoft 365 customer data in-country
+    type: feature
+  claim: The Product Terms data residency setting is available only to eligible commercial tenants whose Default Geography is France, Germany, Norway, Sweden or Switzerland.
+  value: Setting limited to FR, DE, NO, SE, CH tenants.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-product-terms
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: This setting is only available to eligible commercial Tenants with a Default Geography of France, Germany, Norway, Sweden, or Switzerland.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+  note: Only this admin-centre setting is limited to the five Geographies; the Product Terms commitment itself is listed for more Geographies, including the United Arab Emirates (F-PP-529).
+- id: F-PP-532
+  kind: capability
+  subject:
+    name: Microsoft 365 Preferred Data Location
+    type: feature
+  claim: Microsoft defines Preferred Data Location as a Global Administrator property that sets where a user or shared resource data is stored at rest, used with Multi-Geo.
+  value: 'PDL: per user or shared resource, set by a Global Administrator, used with Multi-Geo.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-key-terms-definitions
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: A property set by the Global Administrator that specifies where a user's or shared resource's data should be stored at rest.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-533
+  kind: capability
+  subject:
+    name: Microsoft 365 Advanced Data Residency expanded service coverage
+    type: feature
+  claim: ADR extends data residency commitments beyond Microsoft 365 Core Services to additional Microsoft 365 services for customers already covered by Product Terms.
+  value: ADR adds Defender for Office P1, Exchange Online Protection, Office for the web, Viva Connections and select Purview services.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/advanced-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: For customers already covered by Product Terms, ADR extends Data Residency commitments to additional Microsoft 365 services beyond Microsoft 365 Core Services.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-534
+  kind: limit
+  subject:
+    name: Microsoft 365 services outside ADR and Multi-Geo (Loop, Clipchamp, voice and face enrollment)
+    type: service
+  claim: The Data Location FAQ says Microsoft Loop, Clipchamp and voice and face enrollment are not included in ADR or Multi-Geo commitments.
+  value: 'Loop, Clipchamp, voice/face enrollment: outside ADR and Multi-Geo commitments.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-data-location-faq
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: These services aren't included in Advanced Data Residency (ADR) or Multi-Geo commitments as Microsoft 365 Core Services or Microsoft 365 Expanded Services.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-535
+  kind: residency
+  subject:
+    name: Microsoft Forms
+    type: service
+  claim: The Data Location FAQ says Microsoft Forms data is stored in the United States for tenants that are not in the EU and not (new) Australian tenants, and that Forms has no ADR commitments.
+  value: 'Forms: stored in the United States for tenants in the "All other Tenants" row (not in the EU, not new Australian tenants); Forms has no ADR commitments.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-data-location-faq
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: All other Tenants United States Note Forms doesn't currently have ADR commitments.
+  status: verified
+  volatility: residency
+  note: 'Open question: does a UAE or Saudi Arabia tenant fall under All other Tenants for Forms? The page does not state it.'
+  residency:
+    configuration: Microsoft Forms for a tenant in the All other Tenants row of the Forms table (not in the EU, not new Australian tenants or tenants that have not used Forms).
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Forms data stored for a tenant in this country? The FAQ gives a table by tenant location.'
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Forms data stored for a tenant in this country? The FAQ gives a table by tenant location.'
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The page gives the rule for All other Tenants only; no UAE or KSA value is recorded.
+  recheck_by: '2027-02-10'
+- id: F-PP-536
+  kind: status
+  subject:
+    name: Microsoft 365 Copilot in-country data processing country list
+    type: feature
+  claim: The Microsoft Copilot blog lists the eleven countries to be added in 2026, including the United Arab Emirates.
+  value: 'November 2025 announcement: UAE among eleven countries for in-country Copilot processing in 2026; the April 2026 editor note revises the list and timeline (F-PP-167).'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Canada, Germany, Italy, Malaysia, Poland, South Africa, Spain, Sweden, Switzerland, the United Arab Emirates, and the United States.
+  status: verified
+  volatility: volatile
+  note: The same page carries an April 2026 editor note that revises the timeline (see F-PP-167).
+  recheck_by: '2027-03-12'
+- id: F-PP-537
+  kind: capability
+  subject:
+    name: Copilot Studio, Power Platform and Dynamics 365 Copilot processing during the local inferencing rollout
+    type: guidance
+  claim: The April 2026 editor note says customers using Copilot Studio, Power Platform and Dynamics 365 in the countries awaiting local inferencing see no change to current settings and processing guidance in the Power Platform admin center.
+  value: 'Until local inferencing is delivered: PPAC settings and processing guidance for Copilot Studio, Power Platform and Dynamics 365 are unchanged.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/en-us/copilot/blog/2025/11/04/microsoft-offers-in-country-data-processing-to-15-countries-to-strengthen-sovereign-controls-for-microsoft-365-copilot/
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: there is no change to current settings and processing guidance established in the Power Platform Admin Center (PPAC)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-538
+  kind: residency
+  subject:
+    name: Dynamics 365 Human Resources
+    type: service
+  claim: The data residency page says the Dynamics 365 Human Resources provisioning service stores environment lists in the US and Teams integration may transfer data to the Teams service region.
+  value: 'HR: provisioning service stores environment lists in the US; Teams integration may transfer data to the Teams service region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Dynamics 365 Human Resources Provisioning service stores environment lists in the US. Teams integration may transfer data to the Teams service region.
+  status: verified
+  volatility: residency
+  residency:
+    configuration: Dynamics 365 Human Resources.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Dynamics 365 Human Resources data stored for a UAE tenant, other than the environment lists held in the US?'
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions:
+      - facet: stored
+        what: Environment lists held by the provisioning service
+        destination: United States
+        controlling_setting: none
+      - facet: stored
+        what: Data sent by Teams integration
+        destination: Teams service region
+        controlling_setting: none
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Dynamics 365 Human Resources data stored for a Saudi Arabia tenant?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions:
+      - facet: stored
+        what: Environment lists held by the provisioning service
+        destination: United States
+        controlling_setting: none
+      - facet: stored
+        what: Data sent by Teams integration
+        destination: Teams service region
+        controlling_setting: none
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt gives the two product-specific exceptions. No country value is recorded.
+  recheck_by: '2027-02-10'
+- id: F-PP-539
+  kind: residency
+  subject:
+    name: Dynamics 365 Commerce
+    type: service
+  claim: The data residency page lists, among product-specific variations from the selected geo, that Dynamics 365 Commerce Scale Unit data syncs to the production instance.
+  value: 'Commerce: Commerce Scale Unit data syncs to the production instance.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Dynamics 365 Commerce CSU data syncs to the production instance.
+  status: verified
+  volatility: residency
+  residency:
+    configuration: Dynamics 365 Commerce with a Commerce Scale Unit.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Dynamics 365 Commerce data stored for a UAE tenant, and where do the scale unit and production instance sit?'
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Dynamics 365 Commerce data stored for a Saudi Arabia tenant?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports only that CSU data syncs to the production instance. No country value is recorded.
+  recheck_by: '2027-02-10'
+- id: F-PP-540
+  kind: residency
+  subject:
+    name: Dynamics 365 Finance electronic invoicing
+    type: feature
+  claim: The data residency page says Dynamics 365 Finance electronic invoicing may involve cross-geo transfers.
+  value: 'Finance e-invoicing: may involve cross-geo transfers; no destination stated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Dynamics 365 Finance Electronic invoicing may involve cross-geo transfers.
+  status: verified
+  volatility: residency
+  residency:
+    configuration: Dynamics 365 Finance with the Electronic invoicing service.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Dynamics 365 Finance data stored for a UAE tenant, and where does e-invoicing data go?'
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions:
+      - facet: stored
+        what: Electronic invoicing data
+        destination: Not stated; cross-geo transfer possible
+        controlling_setting: none
+      controlling_setting: none
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Dynamics 365 Finance e-invoicing data stored for a Saudi Arabia tenant?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions:
+      - facet: stored
+        what: Electronic invoicing data
+        destination: Not stated; cross-geo transfer possible
+        controlling_setting: none
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports the cross-geo wording only. No destination or country value is recorded.
+  recheck_by: '2027-02-10'
+- id: F-PP-541
+  kind: capability
+  subject:
+    name: Dynamics 365 Finance and Supply Chain Management Electronic invoicing service deployment geographies
+    type: service
+  claim: The Electronic invoicing service overview lists the Azure geographies where the service can be deployed, including the United Arab Emirates.
+  value: E-invoicing service deploys in 14 Azure geographies including the UAE.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/finance/localizations/global/e-invoicing-service-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 'following Azure geographies: United States Europe United Kingdom Asia Japan Switzerland Brazil United Arab Emirates Australia Canada France India Norway South Africa'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-542
+  kind: residency
+  subject:
+    name: Dynamics 365 finance and operations apps with Lifecycle Services
+    type: service
+  claim: The finance and operations geographies page says separate Lifecycle Services instances provide data residency and lists a UAE instance.
+  value: Lifecycle Services has several instances for data residency, including a UAE instance (uae.lcs.dynamics.com).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/deployment/deployment-options-geo
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Several instances are available globally to provide data residency for the data that's stored in Lifecycle Services.
+  status: verified
+  volatility: residency
+  note: 'Open question: which of the two pages governs for a UAE project? The geographies page lists a UAE Lifecycle Services geography (uae.lcs.dynamics.com); the data residency page (F-PP-009) says the administration portal stores certain customer data, including usage and diagnostic logs, in the United States.'
+  residency:
+    configuration: Dynamics 365 finance and operations apps environment, with the Lifecycle Services project created on a chosen Lifecycle Services endpoint.
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: is the UAE North region marked Data resident region, so that environment data sits in the same geography as the UAE Lifecycle Services instance?'
+        see_fact: F-PP-319
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: do Lifecycle Services usage and diagnostic logs stay in the UAE when the UAE instance is used? The data residency page says they are held in the United States.'
+        see_fact: F-PP-009
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Lifecycle Services endpoint and deployment region chosen when the project is created (the pages disagree on its effect)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where would a Saudi Arabia customer''s finance and operations data and Lifecycle Services data sit?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports that Lifecycle Services has per-geography instances for data residency. Whether the UAE instance changes the United States storage the other page describes is an open question for a Microsoft answer.
+  recheck_by: '2027-02-10'
+- id: F-PP-543
+  kind: residency
+  subject:
+    name: Dynamics 365 Contact Center (telephony and messaging transcripts and recordings)
+    type: service
+  claim: The data residency page says Contact Center transcripts and recordings can be stored temporarily in a location the customer chooses while permanent storage stays in the geo where Contact Center operates.
+  value: 'Contact Center: temporary transcription and recording storage location is customer-chosen; permanent storage stays in the geo where Contact Center operates.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: The permanent storage of this data still resides in the geo where the Contact Center operates.
+  status: verified
+  volatility: residency
+  residency:
+    configuration: Dynamics 365 Contact Center using Azure Communication Services for telephony and messaging. The geographic locations on the Contact Center availability page refer to the Microsoft 365 tenant, not the Power Platform environment datacenter (F-PP-346).
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: in which geo does Dynamics 365 Contact Center operate for a UAE tenant, and so where is permanent storage?'
+      processed:
+        value: unknown
+        note: 'Open question: where is the data processed?'
+      logged:
+        value: unknown
+        note: 'Open question: where are logs and telemetry held?'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions: []
+      controlling_setting: Choice of temporary storage location for transcription and recordings
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: where is Dynamics 365 Contact Center data stored for a Saudi Arabia tenant?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions: []
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports permanent storage in the operating geo and the customer choice of temporary location. The operating geo for a UAE tenant is not recorded.
+  recheck_by: '2027-02-10'
+- id: F-PP-544
+  kind: capability
+  subject:
+    name: Dynamics 365 machine learning cognitive services features
+    type: feature
+  claim: The data residency page says that if features using cognitive services are activated, customer data for product recommendations and demand forecasting may be synchronised outside the configured region.
+  value: 'Optional ML features (for example product recommendations, demand forecasting): data may leave the configured region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: customer data for domains such as product recommendations and demand forecasting may be synchronized outside of the configured region
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-545
+  kind: capability
+  subject:
+    name: Dynamics 365 Core Services Product Terms location commitment
+    type: guidance
+  claim: The Product Terms commit Microsoft to store Dynamics 365 Core Service Customer Data at rest in the Geo the customer specifies, except as described in the Dynamics 365 Trust Center.
+  value: 'Contractual: at rest in the specified Geo, except as described in the Dynamics 365 Trust Center.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Microsoft will store Customer Data at rest within that specified Geo, except as described in the Microsoft Dynamics 365 Trust Center.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-546
+  kind: capability
+  subject:
+    name: Product Terms Core Online Services scope
+    type: guidance
+  claim: The Product Terms say the term Core Online Services applies only to the listed services and excludes any Previews.
+  value: Product Terms location commitments cover listed Core Online Services only; Previews are excluded.
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: The term "Core Online Services" applies only to the services in the table below, excluding any Previews.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-547
+  kind: capability
+  subject:
+    name: Copilot in Fabric tenant setting for processing outside the capacity geography
+    type: feature
+  claim: The Copilot in Fabric privacy page says Copilot is disabled by default for a tenant or capacity outside the US or EU, and that the tenant admin must also enable the setting Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance to use Copilot.
+  value: 'Tenant or capacity outside the US or EU: Copilot off by default; admin must enable processing of data sent to Azure OpenAI outside the capacity geographic region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: enable the Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance tenant setting
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-548
+  kind: capability
+  subject:
+    name: Copilot in Fabric OpenAI as a Microsoft Subprocessor setting
+    type: feature
+  claim: Copilot in Fabric can use OpenAI as a Microsoft subprocessor for designated capacities if the admin opts in to the OpenAI as a Microsoft Subprocessor tenant setting.
+  value: 'Opt-in tenant setting: designated capacities can use OpenAI as a Microsoft subprocessor.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-privacy-security
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: If your admin opts in to the OpenAI as a Microsoft Subprocessor tenant setting, designated capacities can use OpenAI as a Microsoft subprocessor instead.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-549
+  kind: limit
+  subject:
+    name: Fabric and Power BI Multi-Geo data moves between regions
+    type: feature
+  claim: When data is moved from one region to another under Multi-Geo, the source data might remain in the original region for up to 30 days.
+  value: 'Region move: source data may remain up to 30 days (not accessible to end users).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: the source data might remain in the region from which the data was moved for up to 30 days.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-550
+  kind: capability
+  subject:
+    name: Fabric capacity region
+    type: feature
+  claim: Once a Fabric capacity is created it stays in its region and workspaces created under it store their content in that region.
+  value: Capacity region fixed at creation; workspace content sits in the capacity region.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/service-admin-premium-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: After you create a capacity, it remains in that region, and any workspaces created under it will have their content stored in that region.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-551
+  kind: status
+  subject:
+    name: Fabric region availability table (UAE rows)
+    type: service
+  claim: The Fabric region availability table lists UAE Central (Power BI only) and UAE North (Power BI and all Fabric workloads).
+  value: 'UAE North: Power BI and all Fabric workloads; UAE Central: Power BI only (table updated 2026-12-07).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/fabric/admin/region-availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 'UAE UAE Central ✅ ❌ Power BI only region Not available: Observability in Fabric UAE UAE North ✅ ✅'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-552
+  kind: residency
+  subject:
+    name: Microsoft Entra ID directory (Core Store)
+    type: service
+  claim: Microsoft Entra assigns Core Store scale units to a geo-location and each geo-location uses two or more Azure regions.
+  value: 'Entra directory: stored in a geo-location of two or more Azure regions chosen at tenant creation; the listed geo-locations are Australia, Asia/Pacific, EMEA, Japan, North America and Worldwide.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/data-residency
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Scale units are assigned to a geo-location. Each geo-location uses two or more Azure regions to store the data.
+  status: verified
+  volatility: residency
+  residency:
+    configuration: 'Microsoft Entra ID tenant in the public cloud, location chosen at tenant creation (cannot be changed). Geo-locations listed: Australia, Asia/Pacific, Europe Middle East and Africa (EMEA), Japan, North America, Worldwide.'
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: which geo-location does a UAE tenant map to, and do its regions sit in the UAE?'
+      processed:
+        value: unknown
+        note: 'Open question: where are authentication requests processed? The page says users are routed to the geographically nearest datacenter in the Entra logical region.'
+      logged:
+        value: unknown
+        note: 'Open question: where are authentication and identity management logs held? The page says in geo location, which it does not tie to a country.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are Entra Backup and Recovery snapshots held? The page says replicated to multiple datacenters in the same region as the tenant.'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions:
+      - facet: logged
+        what: Multifactor authentication operations data (UPN, voice-call numbers, SMS challenges)
+        destination: North America and/or the geo-location
+        controlling_setting: none
+      - facet: stored
+        what: Managed identities certificates (Azure Cosmos DB)
+        destination: East US, failing over to another region
+        controlling_setting: none
+      controlling_setting: Tenant location chosen at creation (cannot be changed)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: which geo-location does a Saudi Arabia tenant map to? Do the product-wide exceptions on this page apply to a Saudi Arabia tenant?'
+      processed:
+        value: unknown
+        note: 'Open question: as for stored.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions:
+      - facet: logged
+        what: Multifactor authentication operations data (UPN, voice-call numbers, SMS challenges)
+        destination: North America and/or the geo-location
+        controlling_setting: none
+      - facet: stored
+        what: Managed identities certificates (Azure Cosmos DB)
+        destination: East US, failing over to another region
+        controlling_setting: none
+      controlling_setting: none
+    evidence:
+      confidence: low
+      note: The excerpt supports the geo-location model. All facets are unknown for the UAE and KSA. The two exceptions are product-wide statements from the component table on the same page and are listed in the UAE block; whether they apply to a Saudi Arabia tenant is an open question in the KSA note.
+  recheck_by: '2027-02-10'
+- id: F-PP-553
+  kind: capability
+  subject:
+    name: Microsoft Entra multifactor authentication data location
+    type: feature
+  claim: The Entra data residency page says multifactor authentication operations data is held in North America and/or in the tenant geo-location.
+  value: 'MFA: UPN, voice-call numbers, SMS challenges logged in North America and/or the geo-location.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/data-residency
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: SMS challenges. For challenges to mobile app modes, the service logs the UPN and a unique device token. North America and/or in geo location
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-554
+  kind: residency
+  subject:
+    name: Microsoft Intune tenant data
+    type: service
+  claim: The Intune data storage page lists Australia, India and Switzerland as local geographies; it says Customer Data is not stored at rest outside the stated geo except for support, troubleshooting, legal requirements, customer-configured features, CDN and preview services.
+  value: 'Intune: local geographies are Australia, India, Switzerland. Exceptions to the stated geo: support, troubleshooting, legal, customer-configured features, CDN, preview.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/intune/intune-service/protect/privacy-data-store-process
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 'Intune is also available in the following local geographies: Australia India Switzerland'
+  status: verified
+  volatility: residency
+  residency:
+    configuration: 'Intune tenant created with the Entra directory country/region set to the UAE or Saudi Arabia. A new tenant is hosted in the geography that best aligns with that value, which cannot be modified later. Major regions: North America, Europe, Asia Pacific.'
+    uae:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: which Intune geography hosts a UAE tenant, and is it in the UAE? The page lists North America, Europe and Asia Pacific as major regions and Australia, India and Switzerland as local geographies.'
+      processed:
+        value: unknown
+        note: 'Open question: where are enrollment and compliance notification emails processed for a UAE tenant? The page says in EMEA for customers located in EMEA, and in North America for all others; it does not say whether the UAE counts as EMEA.'
+      logged:
+        value: unknown
+        note: 'Open question: where are Intune audit logs held? The page gives retention (up to two years) and no location.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: where are backup and disaster recovery copies held?'
+      support-access:
+        value: unknown
+        note: 'Open question: from which countries can Microsoft support or operations staff reach the data?'
+      cross_border_exceptions:
+      - facet: stored
+        what: Customer Data stored outside the stated geo when necessary for support, troubleshooting or legal compliance
+        destination: Not stated
+        controlling_setting: none
+      - facet: stored
+        what: Content Delivery Network edge caching and pre-release services
+        destination: Edge locations worldwide; United States or global for pre-release
+        controlling_setting: Customer configuration (use of globally operating features such as CDN, or of preview services)
+      controlling_setting: Entra directory country/region at tenant creation (cannot be modified)
+    ksa:
+      regions_available: unknown
+      stored:
+        value: unknown
+        note: 'Open question: which Intune geography hosts a Saudi Arabia tenant? Do the product-wide exceptions on this page apply to a Saudi Arabia tenant?'
+      processed:
+        value: unknown
+        note: 'Open question: as for the UAE processed question; the page does not say whether Saudi Arabia counts as EMEA.'
+      logged:
+        value: unknown
+        note: 'Open question: as for stored.'
+      backup-or-dr:
+        value: unknown
+        note: 'Open question: as for stored.'
+      support-access:
+        value: unknown
+        note: 'Open question: as for stored.'
+      cross_border_exceptions:
+      - facet: stored
+        what: Customer Data stored outside the stated geo when necessary for support, troubleshooting or legal compliance
+        destination: Not stated
+        controlling_setting: none
+      - facet: stored
+        what: Content Delivery Network edge caching and pre-release services
+        destination: Edge locations worldwide; United States or global for pre-release
+        controlling_setting: Customer configuration (use of globally operating features such as CDN, or of preview services)
+      controlling_setting: Entra directory country/region at tenant creation (cannot be modified)
+    evidence:
+      confidence: low
+      note: The excerpt gives the local geographies and the page gives the exceptions. No UAE or KSA value is given.
+  recheck_by: '2027-02-10'
+- id: F-PP-555
+  kind: capability
+  subject:
+    name: Microsoft Entra ID data on the data residency page for Dynamics 365 and Power Platform
+    type: service
+  claim: The Dynamics 365 and Power Platform data residency page lists Entra ID, which may store Active Directory data globally, among services designed to operate globally.
+  value: 'Entra ID: may store Active Directory data globally (global service for Dynamics 365 and Power Platform tenants).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Entra ID which may store Active Directory data globally.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+  note: The Entra data residency page places directory data in the tenant geo-location, with named exceptions (F-PP-552).
+- id: F-PP-556
+  kind: capability
+  subject:
+    name: Azure Multi-Factor Authentication on the data residency page for Dynamics 365 and Power Platform
+    type: service
+  claim: The Dynamics 365 and Power Platform data residency page lists Azure Multi-Factor Authentication, which may store multi-factor authentication data globally, among services designed to operate globally.
+  value: 'Azure MFA: may store multi-factor authentication data globally.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Azure Multi-Factor Authentication, which may store multi-factor authentication data globally.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+  note: The Entra page gives North America and/or the geo-location for MFA data (F-PP-553).
+- id: F-PP-557
+  kind: capability
+  subject:
+    name: Microsoft 365 admin center onboarding data on the data residency page for Dynamics 365 and Power Platform
+    type: service
+  claim: The Dynamics 365 and Power Platform data residency page lists customer data collected during onboarding by the Microsoft 365 admin center among services designed to operate globally.
+  value: 'M365 admin center onboarding data: listed among services designed to operate globally.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/get-started/availability
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Customer data collected during the onboarding process by the Microsoft 365 Admin Center.
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-558
+  kind: capability
+  subject:
+    name: Microsoft Product Terms and Data Protection Addendum precedence
+    type: guidance
+  claim: The Product Terms say the Data Protection Addendum prevails over any other terms in the licensing agreement, including the Product Terms, in a conflict.
+  value: 'Contractual: the DPA prevails over other licensing terms (including Product Terms) in a conflict.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: between the DPA and any other terms in Customer's licensing agreement (including these terms), the DPA shall prevail.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-559
+  kind: capability
+  subject:
+    name: Microsoft 365 Product Terms data residency documentation page
+    type: guidance
+  claim: The Microsoft 365 Product Terms data residency page is a general overview and says the official terms on the Product Terms webpage prevail in a discrepancy.
+  value: Documentation page is an overview; the Product Terms webpage prevails in a discrepancy.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-product-terms
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: In the event of a discrepancy, the official terms listed on the Product Terms webpage shall prevail.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-560
+  kind: capability
+  subject:
+    name: Microsoft Intune Product Terms location commitment
+    type: guidance
+  claim: The Product Terms say Microsoft stores Intune Customer Data at rest within particular Geos as described in the Intune data storage page that the terms link to.
+  value: 'Contractual pointer: Intune at-rest Geo is as described on the Intune data storage page.'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: For Microsoft Intune online services, Microsoft stores Customer Data at rest within particular Geos as described in these terms
+  status: verified
+  volatility: residency
+  recheck_by: '2027-02-10'
+- id: F-PP-561
+  kind: capability
+  subject:
+    name: Microsoft 365 Advanced Data Residency licence coverage
+    type: feature
+  claim: ADR requires ADR add-on licences covering 100% of the paid licences in the tenant.
+  value: 'ADR: 100% of paid tenant licences covered by ADR add-on licences.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/advanced-data-residency
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Customers must cover 100% of paid licenses in the Tenant with ADR add-on licenses.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-562
+  kind: capability
+  subject:
+    name: Microsoft 365 Advanced Data Residency seat shortfall
+    type: feature
+  claim: The Data Location Card warns that without full ADR seat coverage the tenant data may be relocated outside the local region.
+  value: 'ADR shortfall: tenant data may be relocated outside the local region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-adr-license-management
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Without full seat coverage, the tenant's data may be relocated outside the local region.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-563
+  kind: capability
+  subject:
+    name: Microsoft 365 Advanced Data Residency licence expiry
+    type: feature
+  claim: After the ADR licence grace period ends Microsoft removes the Durable Commitment on Data Location that ADR provides.
+  value: 'ADR expiry: commitment removed after the grace period; data may then be relocated.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-adr-license-management
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: After the grace period ends Microsoft removes the Durable Commitment on Data Location provided by ADR
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-564
+  kind: capability
+  subject:
+    name: Microsoft 365 Multi-Geo minimum licensing
+    type: feature
+  claim: Enterprise Agreement customers must buy Multi-Geo licences equal to or greater than 5% of their total eligible Microsoft 365 users.
+  value: 'Multi-Geo: at least 5% of eligible users (EA); a licence for each user hosted in a Satellite Geography.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Enterprise Agreement customers must purchase a quantity of Multi-Geo licenses equal to or greater than 5% of their total eligible Microsoft 365 users.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-565
+  kind: capability
+  subject:
+    name: Microsoft 365 Multi-Geo per-user licence
+    type: feature
+  claim: Multi-Geo is a user-level add-on and a licence is needed for each user hosted in a Satellite Geography.
+  value: 'Multi-Geo: one licence per user hosted in a Satellite Geography.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Customers need a license for each user that they want to host in a Satellite Geography location.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-566
+  kind: limit
+  subject:
+    name: Microsoft 365 Multi-Geo small business and education subscriptions
+    type: feature
+  claim: Subscriptions for small businesses and education do not currently qualify for the Multi-Geo add-on.
+  value: 'Multi-Geo: not available on small business or education subscriptions.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Subscriptions for small businesses and education don't currently qualify for the Multi-Geo add-on
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-567
+  kind: capability
+  subject:
+    name: Microsoft 365 ADR and Multi-Geo licence interaction
+    type: feature
+  claim: Customers who buy Multi-Geo licences do not need to buy ADR for the same licences.
+  value: 'No double licensing: Multi-Geo licences count towards the ADR requirement.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-adr-license-management
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Customers who purchase Multi-Geo licenses for their Tenant don't need to also purchase ADR for the same licenses.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-568
+  kind: capability
+  subject:
+    name: Microsoft 365 Customer Lockbox scope
+    type: feature
+  claim: Microsoft 365 Customer Lockbox supports access requests for Exchange Online, SharePoint, OneDrive, Teams and Windows 365, and covers Copilot interactions through Exchange Online.
+  value: 'M365 Customer Lockbox: Exchange Online, SharePoint, OneDrive, Teams, Windows 365; Copilot interactions via Exchange.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/customer-lockbox-requests
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Customer Lockbox supports requests to access data in Exchange Online, SharePoint, OneDrive, Teams, and Windows 365.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-569
+  kind: capability
+  subject:
+    name: Microsoft 365 Customer Lockbox approver role
+    type: feature
+  claim: Anyone assigned the Customer Lockbox access approver admin role can approve Microsoft 365 Customer Lockbox requests.
+  value: 'Approver role: Customer Lockbox access approver (Microsoft 365 admin center).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/customer-lockbox-requests
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Anyone who is assigned the Customer Lockbox access approver admin role in Microsoft 365 admin center can approve Customer Lockbox requests.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-570
+  kind: capability
+  subject:
+    name: Microsoft 365 Customer Lockbox request expiry
+    type: feature
+  claim: A Microsoft 365 Customer Lockbox request that the customer rejects or does not approve within 12 hours expires and grants no access.
+  value: 'No approval within 12 hours: request expires, no access.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/purview/customer-lockbox-requests
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: doesn't approve the request within 12 hours, the request expires and no access is granted to the Microsoft engineer
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-571
+  kind: limit
+  subject:
+    name: Customer Lockbox in Power Platform
+    type: service
+  claim: A Power Platform lockbox request expires, and the Microsoft engineer gets no access, if the approver rejects it or does not approve it within four days.
+  value: Request expires after four days without approval
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: If the approver rejects the request or doesn't approve it within four days, the request expires and the Microsoft engineer gets no access.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-572
+  kind: limit
+  subject:
+    name: Customer Lockbox in Power Platform
+    type: service
+  claim: The default and fixed Power Platform lockbox access period is 8 hours.
+  value: Access period 8 hours; cannot be changed
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: This value is by default 8 hours and can't be changed.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-573
+  kind: capability
+  subject:
+    name: Customer Lockbox in Power Platform
+    type: service
+  claim: Lockbox policy enforcement for Finance, Project Operations and Supply Chain Management excludes Lifecycle Services.
+  value: Enforced for Finance, Project Operations, Supply Chain Management except Lifecycle Services
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Finance (except Lifecycle Services), Project Operations (except Lifecycle Services), Supply Chain Management (except Lifecycle Services)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-574
+  kind: capability
+  subject:
+    name: Customer Lockbox in Power Platform
+    type: service
+  claim: Lockbox policy enforcement covers Customer Service and Sales (except conversation intelligence).
+  value: Enforced for Customer Service and Sales (not conversation intelligence)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Customer Service, Sales (except conversation intelligence), Communities, Guides
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-575
+  kind: capability
+  subject:
+    name: Customer Lockbox in Power Platform
+    type: service
+  claim: Power Platform environment settings are excluded from lockbox policy enforcement.
+  value: Environment settings are excluded
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Power Platform environment settings are excluded from lockbox policy enforcement.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-576
+  kind: capability
+  subject:
+    name: Customer Lockbox in Power Platform
+    type: service
+  claim: Customer Lockbox requests in Power Platform are not triggered by external legal demands for data.
+  value: 'Exclusion: external legal demands do not trigger lockbox requests'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Customer Lockbox requests are also not triggered by external legal demands for data.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-577
+  kind: limit
+  subject:
+    name: Customer Lockbox in Power Platform
+    type: service
+  claim: Enabling the Power Platform lockbox policy can take up to 24 hours to take effect for all data sources and environments.
+  value: Up to 24 hours to take effect
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/about-lockbox
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: It can take up to 24 hours for all data sources and all environments to implement Customer Lockbox.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-578
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: A cloud flow run lasts at most 30 days, counted from the run's start time, including pending steps such as approvals.
+  value: 'Run duration: 30 days.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Run duration 30 days Run duration is calculated using a run's start time and includes flows with pending steps like approvals.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-579
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: Run history is retained for 30 days.
+  value: 'Run retention in storage: 30 days.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Run retention in storage 30 days Run retention is calculated using a run's start time.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-580
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: 'During the licensing transition period, the limits page gives approximate Power Platform requests per 24 hours by performance profile: 10,000 Low, 200,000 Medium, 500,000 High, 10,000,000 Unlimited Extended; it says they are not guarantees.'
+  value: 'Requests per 24 h: Low 10,000; Medium 200,000; High 500,000; Unlimited Extended 10,000,000 (transition period values).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Power platform requests per 24 hours 10,000 for Low; 200,000 for Medium; 500,000 for High; 10,000,000 for Unlimited Extended
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-581
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: During the transition period a flow may make 100,000 Power Platform requests per 5 minutes.
+  value: 'Requests per 5 min: 100,000 (transition period limit).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Power platform requests per 5 minutes 100,000
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-582
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: Each additional Process licence stacked on a cloud flow adds 250,000 actions per day.
+  value: 'Process licence stacking: +250,000 actions per day each.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Each additional license adds 250,000 actions per day.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-583
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: Outbound synchronous requests and inbound requests time out after 120 seconds.
+  value: 'Outbound synchronous request: 120 s; inbound request: 120 s.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Outbound synchronous request 120 seconds (2 minutes) Examples of outbound requests include calls made by HTTP triggers.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-584
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: Outbound asynchronous requests are configurable up to 30 days.
+  value: 'Outbound asynchronous request: configurable up to 30 days.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Outbound asynchronous request Configurable up to 30 days
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-585
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: Message size is 100 MB, or 1 GB with chunking where supported.
+  value: 'Message size: 100 MB; with chunking 1 GB.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Message size 100 MB To work around this limit, consider allowing chunking under the action content transfer settings.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-586
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows, Medium and High profiles)
+    type: product
+  claim: The default retry policy for the Medium and High performance profiles sends up to 12 retries at exponentially increasing intervals, up to an interval of about an hour for the last retry.
+  value: 'Default retry (Medium, High): up to 12 retries, intervals scale by 7 s to about 1 hour.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Medium, High This policy sends up to 12 retries at exponentially increasing intervals, which scale by seven (7) seconds
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-587
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows, Low profile)
+    type: product
+  claim: The default retry policy for the Low performance profile sends up to two retries.
+  value: 'Default retry (Low): up to 2 retries, intervals scale by 5 min.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Low This policy sends up to two retries at exponentially increasing intervals, which scale by 5 minutes
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-588
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: Retry settings allow up to 90 attempts with a minimum delay of 5 seconds and maximum of one day.
+  value: 'Retry settings: 90 attempts; delay 5 s to 1 day.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Retry attempts 90 Retry maximum delay One (1) day Retry minimum delay Five (5) seconds
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-589
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: Concurrent runs are unlimited with concurrency control off and 1 to 100 (default 25) with it on; concurrency control is off by default.
+  value: 'Concurrent runs: unlimited (control off) or 1-100, default 25 (control on).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Concurrent runs - Unlimited for flows with Concurrency Control turned off - 1 to 100 when Concurrency Control is turned on (defaults to 25)
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-590
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: A flow definition may hold at most 500 actions.
+  value: 'Actions per workflow: 500.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Actions per workflow 500 Flows with a large number of actions might encounter performance issues while you edit them
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-591
+  kind: limit
+  subject:
+    name: Power Automate (cloud flows)
+    type: product
+  claim: A cloud flow that stays above throughput limits for 14 days is turned off by the system.
+  value: 'Flow consistently over limits for 14 days: turned off.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: if a cloud flow consistently remains above the limits for 14 days, the system turns it off.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-592
+  kind: capability
+  subject:
+    name: Power Automate (on-premises data gateway)
+    type: product
+  claim: Gateway region mapping lists the UAE Power Platform region with the UAE Central and UAE North gateway regions.
+  value: UAE Power Platform region maps to gateway regions UAE Central and UAE North.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/regions-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: United Arab Emirates UAE Central, UAE North United Kingdom UK South, UK West, UK East
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-593
+  kind: capability
+  subject:
+    name: Power Automate (on-premises data gateway)
+    type: product
+  claim: The gateway must map to the Power Automate region and gateway-to-region links across geographic boundaries are not supported.
+  value: Gateway and flow region must map; cross-geography not supported.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-automate/regions-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Cross geographic boundaries aren't supported.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-594
+  kind: capability
+  subject:
+    name: Power Platform virtual network support
+    type: feature
+  claim: Virtual network support uses Azure subnet delegation to manage outbound traffic from Power Platform at runtime.
+  value: Outbound traffic from Power Platform is managed via Azure subnet delegation.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: VNet support uses Azure subnet delegation to manage outbound traffic from Power Platform at runtime.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-595
+  kind: status
+  subject:
+    name: Power Platform virtual network support (supported services)
+    type: feature
+  claim: The supported services table lists Dataverse plugins and connectors including SQL Server, Azure Queues, custom connectors, Key Vault, File Storage and Blob Storage as generally available.
+  value: 'Dataverse plugins and listed connectors: GA.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Dataverse Dataverse plugins Generally available Connectors SQL Server Azure SQL Data Warehouse Azure Queues
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-596
+  kind: capability
+  subject:
+    name: Power Platform virtual network support (Azure-aware plug-ins)
+    type: feature
+  claim: Azure-aware plug-ins do not support virtual network support.
+  value: 'Azure-aware plug-ins: not supported.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Do Azure-aware plugins support VNet? No, Azure-aware plugins don't support VNet.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-597
+  kind: capability
+  subject:
+    name: Power Platform virtual network support (environment types)
+    type: feature
+  claim: Production, Default, Sandbox and Developer environments support virtual network support; Trial and Dataverse for Teams do not.
+  value: 'Supported: Production, Default, Sandbox, Developer; not Trial or Dataverse for Teams.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Production Yes Default Yes Sandbox Yes Developer Yes Trial No Microsoft Dataverse for Teams No
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-598
+  kind: capability
+  subject:
+    name: Power Platform virtual network support (UAE)
+    type: feature
+  claim: The supported regions table maps the UAE Power Platform region to the uaenorth and uaecentral Azure regions.
+  value: 'UAE: uaenorth and uaecentral.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: UAE uaenorth, uaecentral Korea koreasouth, koreacentral Norway norwaywest, norwayeast
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-599
+  kind: capability
+  subject:
+    name: Power Platform virtual network support
+    type: feature
+  claim: Dataverse low-code plug-ins that use connectors are not supported until those connector types use subnet delegation.
+  value: 'Low-code plug-ins using connectors: not supported.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Dataverse low-code plugins that use connectors aren't supported until those connector types are updated to use subnet delegation.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-600
+  kind: capability
+  subject:
+    name: Power Platform virtual network support
+    type: feature
+  claim: SQL Server connections through an on-premises data gateway are not supported in environments linked to a virtual network.
+  value: 'SQL Server via on-premises data gateway: not supported.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: SQL Server connections that use an on-premises data gateway aren't supported in Power Platform environments linked to a virtual network.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-601
+  kind: limit
+  subject:
+    name: Power Platform virtual network support (subnet sizing)
+    type: feature
+  claim: Microsoft advises allocating 25 to 30 IP addresses per production environment and 6 to 10 per non-production environment.
+  value: 'Subnet sizing: 25-30 IPs per production environment; 6-10 per non-production; 5 reserved per subnet.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: allocate 25 to 30 IPs for production environments and 6 to 10 IPs for nonproduction environments
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-602
+  kind: capability
+  subject:
+    name: Power Platform virtual network support (failover)
+    type: feature
+  claim: Failover needs delegated virtual networks in both Azure regions associated with the Power Platform region.
+  value: 'Failover: delegate virtual networks in both Azure regions associated with the Power Platform region.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: you need to delegate the virtual networks for both Azure regions that are associated with your Power Platform region.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-603
+  kind: capability
+  subject:
+    name: Power Platform virtual network support
+    type: feature
+  claim: Enabling virtual network support needs an Azure subscription associated with the Power Platform tenant.
+  value: Azure subscription must be linked to the tenant.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: to enable VNet support for Power Platform environments, you must associate an Azure subscription with the Power Platform tenant.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-604
+  kind: capability
+  subject:
+    name: Power Platform virtual network support
+    type: feature
+  claim: A virtual network linked to an environment must be in the environment's region; other regions are reached by peering.
+  value: Virtual network must be in the environment region; peer to reach other regions.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/vnet-support-overview
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: A virtual network linked to a Power Platform environment must reside in the Power Platform environment's region.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-605
+  kind: capability
+  subject:
+    name: Dataverse service endpoint (Azure Service Bus)
+    type: feature
+  claim: Dataverse posts the execution context to Service Bus through a registered service endpoint and authorises with Shared Access Signatures.
+  value: 'Service Bus endpoint: SAS authorisation.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/azure-integration
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: for listener applications to read it is managed by Azure Shared Access Signatures (SAS).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-606
+  kind: capability
+  subject:
+    name: Dataverse service endpoint
+    type: feature
+  claim: The ServiceEndpoint table lists authentication types including SAS Key, SAS Token, Webhook Key, Http Header, Http Query String, Connection String, Access Key and Managed Identity.
+  value: AuthType options include SAS Key, SAS Token, Webhook Key, Http Header, Http Query String, Connection String, Access Key, Managed Identity.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/reference/entities/serviceendpoint
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 6 Http Query String 7 Connection String 8 Access Key 9 Managed Identity
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-607
+  kind: capability
+  subject:
+    name: Dataverse service endpoint
+    type: feature
+  claim: The ServiceEndpoint contract options are OneWay, Queue, Rest, TwoWay, Topic, Queue (Persistent), Event Hub, Webhook, Event Grid, Managed Data Lake and Container Storage.
+  value: 'Contracts: one-way, queue, REST, two-way, topic, persistent queue, Event Hub, webhook, Event Grid, Managed Data Lake, Container Storage.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/reference/entities/serviceendpoint
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 6 Queue (Persistent) 7 Event Hub 8 Webhook 9 Event Grid 10 Managed Data Lake 11 Container Storage
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-608
+  kind: capability
+  subject:
+    name: Dataverse webhooks
+    type: feature
+  claim: 'A webhook registration must use one of three authentication options: HttpHeader, WebhookKey or HttpQueryString.'
+  value: 'Webhook auth: HttpHeader, WebhookKey (code query key), HttpQueryString.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/register-web-hook
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: HttpHeader Includes one or more key value pairs in the header of the HTTP request.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-609
+  kind: limit
+  subject:
+    name: Dataverse webhooks
+    type: feature
+  claim: Registered webhooks support only port 80 for HTTP and port 443 for HTTPS.
+  value: 'Webhook ports: 80 (HTTP) and 443 (HTTPS) only.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/register-web-hook
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Registered webhooks support only port 80 for HTTP and port 443 for HTTPS.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-610
+  kind: capability
+  subject:
+    name: Dataverse webhooks
+    type: feature
+  claim: Webhooks support synchronous and asynchronous steps, whereas Azure Service Bus integration allows asynchronous steps only.
+  value: 'Webhooks: sync and async; Service Bus endpoint: async only.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-webhooks
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Webhooks enable synchronous and asynchronous steps. Azure Service Bus only allows for asynchronous steps.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-611
+  kind: limit
+  subject:
+    name: Dataverse webhooks
+    type: feature
+  claim: A webhook call has a 60-second timeout and Dataverse makes one more attempt only for 502, 503 or 504 responses.
+  value: 'Webhook: 60 s timeout; one retry only on 502, 503, 504.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-webhooks
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: The WebHook service makes one more attempt only when these error codes are returned.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-612
+  kind: limit
+  subject:
+    name: Dataverse webhooks
+    type: feature
+  claim: When the webhook HTTP payload exceeds 256 KB Dataverse removes ParentContext, InputParameters, PreEntityImages and PostEntityImages and sends a size-exceeded header.
+  value: 'Webhook payload over 256 KB: context properties dropped; header x-ms-dynamics-msg-size-exceeded.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-webhooks
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: x-ms-dynamics-msg-size-exceeded Sent only when the HTTP payload size exceeds 256 KB.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-613
+  kind: limit
+  subject:
+    name: Dataverse service endpoint (Azure Service Bus)
+    type: feature
+  claim: When the Service Bus HTTP payload exceeds 192 KB Dataverse removes ParentContext, InputParameters, PreEntityImages and PostEntityImages, and fails the post if it is still over 192 KB.
+  value: 'Service Bus post over 192 KB: properties dropped; if still over, error and not sent.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/azure-integration
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 'When the size of the entire HTTP payload exceeds 192 KB, the following properties are removed: ParentContext, InputParameters, PreEntityImages, PostEntityImages'
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-614
+  kind: capability
+  subject:
+    name: Dataverse service endpoint (Azure Service Bus)
+    type: feature
+  claim: If the Service Bus or listener is unavailable, the asynchronous service retries the post at growing intervals.
+  value: 'Service Bus post failure: exponential back-off retries by the asynchronous service; job ends Failed when aborted.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/azure-integration
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: The asynchronous service continues to try to post the message in an exponential pattern where it tries to post frequently at first
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-615
+  kind: capability
+  subject:
+    name: Dataverse service endpoint
+    type: feature
+  claim: The Service Bus message carries the RemoteExecutionContext data context, which can be formatted as XML, JSON or the default .NET binary format.
+  value: RemoteExecutionContext; Service Bus message formatted as XML, JSON or .NET binary (default).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/azure-integration
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: can be formatted in XML or JSON in addition to the default .NET binary format.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-616
+  kind: capability
+  subject:
+    name: Dataverse webhooks (synchronous step)
+    type: feature
+  claim: If a synchronous webhook step fails after the request is sent, the data operation rolls back but the request already sent cannot be recalled.
+  value: 'Sync webhook: operation rolls back on error; the sent request cannot be recalled.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-webhooks
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: If an error occurs after the request is sent, the data operation rolls back but the request sent to the configured endpoint can't be recalled.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-617
+  kind: capability
+  subject:
+    name: Dataverse service endpoint (Azure Event Hubs)
+    type: feature
+  claim: Dataverse supports sending event data to an Azure Event Hubs solution.
+  value: Event Hubs supported as a service endpoint target.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/azure-integration
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Dataverse supports sending event data to an Azure Event Hubs solution.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-618
+  kind: capability
+  subject:
+    name: Dataverse service endpoint
+    type: feature
+  claim: Microsoft recommends registering the Azure-aware plug-in step to run asynchronously for best system performance.
+  value: Register service endpoint steps asynchronously (recommended).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/azure-integration
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: In either case, register the plug-in to run asynchronously for best system performance.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-PP-619
+  kind: limit
+  subject:
+    name: Dataverse service protection API limits
+    type: feature
+  claim: The default limit is 6,000 requests per user per web server within a five-minute sliding window.
+  value: 6,000 requests per 5 min per user per web server (defaults; can vary).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Number of requests The cumulative number of requests that the user makes. 6,000 within the five-minute sliding window
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-620
+  kind: limit
+  subject:
+    name: Dataverse service protection API limits
+    type: feature
+  claim: The default limit is 20 minutes of combined execution time per user per web server within a five-minute sliding window.
+  value: 'Execution time: 20 min (1,200 s) per 5 min per user per web server.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Execution time The combined execution time of all requests that the user makes. 20 minutes (1,200 seconds) within the five-minute sliding window
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-621
+  kind: limit
+  subject:
+    name: Dataverse service protection API limits
+    type: feature
+  claim: The default concurrent request limit is 52 or higher per user per web server.
+  value: 'Concurrent requests: 52 or higher per user per web server.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Number of concurrent requests The number of concurrent requests that the user makes. 52 or higher
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-622
+  kind: capability
+  subject:
+    name: Dataverse service protection API limits
+    type: feature
+  claim: The Web API returns 429 Too Many Requests with a Retry-After header in seconds; the SDK for .NET returns a Retry-After TimeSpan in the fault details.
+  value: 'Throttle response: HTTP 429 with Retry-After (seconds); honour it before retrying.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: When a 429 error is returned from the Web API, the response includes a Retry-After header with number of seconds.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'
+- id: F-PP-623
+  kind: capability
+  subject:
+    name: Dataverse service protection API limits
+    type: feature
+  claim: Service protection limits do not apply to data operations that originate from plug-ins and custom workflow activities, but their computation time counts towards the triggering request.
+  value: Plug-in and workflow activity calls are not counted; their compute time is added to the initiating request.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Service protection limits don't apply to data operations that originate from plug-ins and custom workflow activities.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-12'

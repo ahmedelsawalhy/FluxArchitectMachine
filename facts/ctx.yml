@@ -9,12 +9,12 @@
     type: official-issuer
     url: https://www.dge.gov.ae/en/news/microsoft-g42
     publisher: Department of Government Enablement - Abu Dhabi
-  accessed: '2026-12-09'
+  accessed: '2026-12-12'
   excerpt: The agreement will create a unified, high-performance sovereign cloud computing environment capable of processing more than 11 million daily digital interactions
-  status: unverified
+  status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: 'Describes an agreement and a target (''will create''), not a delivered service. Not verified: the support check says does-not-support.'
+  recheck_by: '2027-03-12'
+  note: Describes an agreement and a target ('will create'), not a delivered service. Verified on a second check on 2026-12-12 (support verdict by support-check agent recheck2 (Sonnet, independent of the researcher), 2026-12-12).
 - id: F-CTX-002
   kind: capability
   subject:

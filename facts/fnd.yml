@@ -293,3 +293,243 @@
   volatility: stable
   recheck_by: '2027-12-11'
   note: The sentence points to Annex 5 for criteria; the Annex was not read for a grid.
+- id: F-FND-019
+  kind: capability
+  subject:
+    name: Success by Design
+    type: guidance
+  claim: 'Success by Design maps the Dynamics 365 implementation lifecycle into five phases: Discover, Initiate, Implement, Prepare and Operate.'
+  value: 'Five phases: Discover, Initiate, Implement, Prepare, Operate (methodology-agnostic).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 'Success by Design maps the Dynamics 365 implementation lifecycle into five methodology-agnostic phases: Discover, Initiate, Implement, Prepare, and Operate.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-020
+  kind: capability
+  subject:
+    name: Success by Design Solution Blueprint Review
+    type: guidance
+  claim: The Solution Blueprint Review in Success by Design begins in the Discover phase, not the Initiate phase.
+  value: SBR starts in Discover, once the high-level solution approach is shaped.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: The Solution Blueprint Review (SBR) begins in the Discover phase.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-021
+  kind: capability
+  subject:
+    name: Success by Design Solution Blueprint Review
+    type: guidance
+  claim: Success by Design says to make the Solution Blueprint Review a mandatory review for the project.
+  value: SBR is a mandatory review; its findings lead to Implementation Reviews.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Make the Solution Blueprint Review a mandatory review for the project because findings that come from it lead to Implementation Reviews.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-022
+  kind: capability
+  subject:
+    name: Success by Design Go-live Readiness Review
+    type: guidance
+  claim: Success by Design describes the Go-live Readiness Review as a mandatory review and the last stop for assessing remaining risks before go-live.
+  value: 'Go-live Readiness Review: mandatory; last risk check before go-live.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Go live Readiness Review, which is also a mandatory review, is the last stop for assessing any remaining risks before go live.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-023
+  kind: capability
+  subject:
+    name: Success by Design Implementation Reviews
+    type: guidance
+  claim: Success by Design says Implementation Reviews address the risks identified during or after the Solution Blueprint Review before the build is too far along.
+  value: Implementation Reviews follow the SBR and cover risks before build is advanced.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: meant to fully address the risks identified during or after the Solution Blueprint Review but before the solution build is too far along.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-024
+  kind: capability
+  subject:
+    name: Success by Design Initiate phase
+    type: guidance
+  claim: The Initiate phase page says Success by Design begins with the Solution Blueprint once the high-level solution design is produced in the Discover phase.
+  value: Solution Blueprint follows the high-level solution design from Discover.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design-initiate
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Success by Design begins with the Solution Blueprint.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-025
+  kind: status
+  subject:
+    name: Azure Well-Architected Framework
+    type: guidance
+  claim: Microsoft Learn describes the Azure Well-Architected Framework as a design framework that can improve the quality of a workload.
+  value: Current name on Learn; five pillars (F-FND-005).
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: 'The Azure Well-Architected Framework is a design framework that can improve the quality of a workload by helping it to:'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-026
+  kind: status
+  subject:
+    name: Azure Architecture Center
+    type: guidance
+  claim: The Azure Architecture Center home page says its guidance helps build workloads aligned with the Azure Well-Architected Framework and the Cloud Adoption Framework for Azure.
+  value: Architecture Center aligns to the Azure Well-Architected Framework and the Cloud Adoption Framework for Azure.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/architecture/
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: help cloud architects and engineers build workloads aligned with the Azure Well-Architected Framework and the Cloud Adoption Framework for Azure
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-10'
+- id: F-FND-027
+  kind: capability
+  subject:
+    name: Architecture design diagrams (Well-Architected architect role)
+    type: guidance
+  claim: The Well-Architected architecture design diagrams article says to expect to maintain multiple diagrams across envisioning, design elaboration, threat modeling, implementation, operations and governance.
+  value: Maintain several diagrams across lifecycle stages; favour a minimal set of purposeful diagrams.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Expect to maintain multiple diagrams across envisioning, design elaboration, threat modeling, implementation, operations, and governance.
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-12'
+- id: F-FND-028
+  kind: capability
+  subject:
+    name: Architecture design diagrams (Well-Architected architect role)
+    type: guidance
+  claim: 'The article advises progressive disclosure: a context diagram leads to a container diagram, then to a focused component or sequence diagram.'
+  value: Context, then container, then component or sequence diagram for a critical use case.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: a context diagram leads to a container diagram, which leads to a focused component or sequence diagram for a critical use case.
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-12'
+- id: F-FND-029
+  kind: capability
+  subject:
+    name: Architecture design diagrams (Well-Architected architect role)
+    type: guidance
+  claim: The article lists a compliance data residency map as a specialised diagram for regulated workloads.
+  value: 'Compliance data residency map: shows data location, replication, classification, retention.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Compliance data residency map Regulated workloads Show data location, replication, classification, retention.
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-12'
+- id: F-FND-030
+  kind: capability
+  subject:
+    name: Architecture design diagrams (Well-Architected architect role)
+    type: guidance
+  claim: The article says architecture decision records reference the design diagrams to visualise the decision.
+  value: ADRs reference the diagrams that illustrate the decision.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Your architecture decision records reference these diagrams to visualize the decision.
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-12'
+- id: F-FND-031
+  kind: capability
+  subject:
+    name: Architecture design diagrams (Well-Architected architect role)
+    type: guidance
+  claim: The article describes a deployment diagram as showing how infrastructure, off-the-shelf software and custom code are deployed into the hosting environment.
+  value: 'Deployment diagram: mapping of software components to hosting infrastructure.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: A deployment diagram focuses on how infrastructure, commercial off-the-shelf (COTS) software, and custom code are deployed into the hosting environment.
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-12'
+- id: F-FND-032
+  kind: capability
+  subject:
+    name: Architecture design diagrams (Well-Architected architect role)
+    type: guidance
+  claim: The article says a data-flow diagram should emphasise sources, sinks, transformation stages and data classification.
+  value: 'Data-flow diagram: sources, sinks, stages, classification (public, confidential, regulated).'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Emphasize sources, sinks, transformation stages, classification (public, confidential, regulated), and whether movement is batch, streaming, or near real time.
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-12'
+- id: F-FND-033
+  kind: capability
+  subject:
+    name: Architecture design diagrams (Well-Architected architect role)
+    type: guidance
+  claim: The article lists an identity and access flow diagram for security and compliance reviews.
+  value: 'Identity and access flow diagram: authentication and authorisation flows.'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
+    publisher: Microsoft
+  accessed: '2026-12-12'
+  excerpt: Identity & access flow diagram Security and compliance reviews Show authentication and authorization flows.
+  status: verified
+  volatility: stable
+  recheck_by: '2027-12-12'
