@@ -468,10 +468,9 @@
 - name: API Management workspaces
   kind: feature
   skill: A4
-  status: unverified
-  observed_status: current
+  status: current
   source: https://learn.microsoft.com/en-us/azure/api-management/workspaces-overview
-  accessed: '2026-12-09'
+  accessed: '2026-12-12'
   fact_id: F-AZ-022
   match: phrase
   residency_required: true
@@ -855,7 +854,7 @@
   fact_id: F-AZ-057
   match: phrase
   residency_required: true
-  note: 'Announced retirement, not yet closed: no new accounts, maintenance mode through 2027-11-12.'
+  note: 'Data Map page: no new data governance accounts; existing capabilities in maintenance mode through 2027-11-12.'
 - name: Microsoft Purview Unified Catalog
   kind: feature
   skill: A6
@@ -1394,7 +1393,7 @@
   fact_id: F-PP-053
   match: phrase
   residency_required: true
-  note: Page limits the in-browser experience to environments in the United States, Great Britain, Australia or Singapore; connectors, custom APIs and GitHub models are preview
+  note: Page says the in-browser experience is available in the United States, Great Britain, Australia and Singapore; connector support, custom API support and Application Insights telemetry are preview (F-PP-625)
 - name: Microsoft 365 Copilot in model-driven apps
   kind: feature
   skill: P1
@@ -1434,7 +1433,7 @@
   fact_id: F-PP-115
   match: phrase
   residency_required: true
-  note: The model-driven apps overview page labels its link "Mobile offline overview (preview)"; this page carries no preview notice. Pages disagree, see second fact
+  note: The model-driven apps overview page labels its link "Mobile offline overview (preview)" (F-PP-116); F-PP-115 records only how a maker enables offline tables, so the status stays unverified
 - name: business units
   kind: feature
   skill: P2
@@ -1755,13 +1754,14 @@
 - name: GitHub Copilot harness
   kind: feature
   skill: P5
-  status: unverified
-  source: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
-  accessed: '2026-12-09'
-  fact_id: F-PP-037
+  status: renamed
+  renamed_to: Microsoft Copilot harness
+  source: https://techcommunity.microsoft.com/blog/copilot-studio-blog/more-powerful-agents-and-workflows-for-autonomous-business-processes-introducing/4542969
+  accessed: '2026-12-12'
+  fact_id: F-PP-397
   match: phrase
   residency_required: true
-  note: Alias map previous name. The licensing page still uses it while the harness overview uses Microsoft Copilot harness; direction of any rename not confirmed
+  note: Alias map previous name. The Copilot Studio editors' note records that the GitHub Copilot harness is now the Microsoft Copilot harness (F-PP-397); the licensing page still uses the previous name
 - name: knowledge sources
   kind: feature
   skill: P5
@@ -2004,7 +2004,7 @@
   fact_id: F-PP-062
   match: phrase
   residency_required: true
-  note: Environment setting; the page also has preview sections (Copilot Cowork, Dynamics 365 ERP)
+  note: Environment setting; the page marks Dynamics 365 ERP as preview (F-PP-626)
 - name: Dynamics 365 Customer Engagement (on-premises)
   kind: product
   skill: S5
