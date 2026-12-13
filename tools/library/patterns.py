@@ -1,4 +1,5 @@
-"""ID patterns read from `spec/vocabulary.yml`, the one source of names (`fact_ids.pattern`, `decision_id.pattern`, `skill_id.pattern`).
+"""ID patterns read from `spec/vocabulary.yml`, the one source of names (`fact_ids.pattern`, `decision_id.pattern`, `skill_id.pattern`,
+`satisfies_item.pattern`).
 
 The vocabulary gives anchored patterns with capturing groups. The tools embed them in longer expressions, so they are returned
 without `^` and `$` and with every group non-capturing (group numbers in the callers do not shift). A test keeps `skill_id.pattern` equal to the list of skills in the vocabulary."""
@@ -34,3 +35,4 @@ def _read(section: str) -> str:
 FACT_ID = _read("fact_ids")
 DECISION_ID = _read("decision_id")
 SKILL_ID = _read("skill_id")
+SATISFIES_ITEM = _read("satisfies_item")

@@ -493,6 +493,447 @@ class GradeSheet(ScenarioCase):
         self.assertNotIn("dist/", sheet)
 
 
+# A recommendation record with every metadata field of appraisal template v1.3 (5.1 and the 5.3 `overrides` list), in block
+# YAML with nested values, a plain scalar continued on the next line, a folded scalar and a literal scalar with a blank line.
+RECORD_BODY = """decision: D-A3-03
+chosen: Service Bus queue, one namespace per country
+rejected:
+  - option: Service Bus queue with private endpoints
+    reason: "not selected: accepted exception OV-1"
+  - option: Event Grid topic
+    reason: "D2: ordering is not guaranteed for invoices"
+rule_fired: S3
+satisfies:
+  - REQ-004
+  - QAS-02
+  - FLOOR-audit
+  - "derived: D-A1-03"
+decision_owner: Head of integration
+  services at the client
+benefit: "H: no lost or duplicated invoices"
+risk: "M: a second namespace to run in each country"
+residency:
+  uae: {facets_in_scope: [stored, processed], verdict: in-country, meets_requirement: "yes"}
+  ksa: not-in-scope
+depends_on:
+  - D-A3-01
+  - D-S2-01
+  - D-F4-01
+  - D-A1-03
+skill: A3 azure-integration-messaging
+rationale: >
+  Highest benefit for the least effort;
+  a topic adds work for a consumer nobody has confirmed.
+consequences: |
+  Two namespaces to operate.
+
+  A network change is needed before go-live.
+overrides:
+  - id: OV-1
+    subtype: override
+    status: accepted
+    reason: the client's network team cannot deliver private endpoints this year
+    option_recommended: Service Bus queue with private endpoints
+    option_chosen: Service Bus queue, one namespace per country
+    original_verdict: "appraisal: higher benefit for the recommended option"
+    scope: the UAE interface for invoices
+    acceptor: Layla Haddad
+    acceptor_role: chair of the design authority
+    authority: design-authority rights in the governance record
+    accepted_on: 2026-12-12
+    evidence: signed minute of the design board meeting
+    residual_risk: "M: traffic reaches the namespace over public endpoints until the network work lands"
+    compensating_controls:
+      - IP filtering on the namespace
+      - weekly review of connection logs
+    expiry: 2027-03-31
+"""
+RECORD_BLOCK = "```yaml\n" + RECORD_BODY + "```\n"
+
+
+def _flow(body: str) -> str:
+    """The same record as one flow mapping over several lines (the one-line form of template 5.2), outside any fence."""
+    data = yaml.load(body, Loader=yaml.BaseLoader)
+    return yaml.safe_dump(data, default_flow_style=True, sort_keys=False, width=110, allow_unicode=True)
+
+
+def _reordered(body: str) -> str:
+    data = yaml.load(body, Loader=yaml.BaseLoader)
+    return "```yaml\n" + yaml.safe_dump(dict(reversed(list(data.items()))), sort_keys=False, width=200,
+                                        allow_unicode=True) + "```\n"
+
+
+RECORD_FLOW = _flow(RECORD_BODY)
+RECORD_REORDERED = _reordered(RECORD_BODY)
+# The same answer with the library-only metadata removed (decision, rule_fired, skill, satisfies, depends_on).
+RECORD_PLAIN = re.sub(r"^(?:decision|rule_fired|skill): .*\n", "", RECORD_BLOCK, flags=re.M)
+RECORD_PLAIN = re.sub(r"^(?:satisfies|depends_on):\n(?:  - .*\n)+", "", RECORD_PLAIN, flags=re.M)
+
+# Metadata a grader could use to recognise the library answer: field names, trace citations, decision IDs.
+METADATA_LEAKS = ("decision:", "rule_fired", "satisfies", "depends_on", "skill", "decision_owner", "REQ-004", "QAS-02",
+                  "FLOOR-", "derived", "D-A3-03", "D-A1-03", "D-S2-01", "overrides:", "subtype", "option_recommended",
+                  "option_chosen", "original_verdict", "acceptor_role", "accepted_on", "residual_risk",
+                  "compensating_controls", "expiry:", "facets_in_scope", "meets_requirement", "run_cost", "{", "}", "[",
+                  "]", "```")
+# Substantive recommendation, selection, owner and risk text that must survive the strip.
+SUBSTANCE = ("Service Bus queue, one namespace per country", "Event Grid topic", "ordering is not guaranteed for invoices",
+             "no lost or duplicated invoices", "a second namespace to run in each country", "a topic adds work",
+             "Service Bus queue with private endpoints", "Head of integration services at the client",
+             "Layla Haddad", "traffic reaches the namespace over public endpoints",
+             "IP filtering on the namespace", "weekly review of connection logs", "2027-03-31",
+             "signed minute of the design board meeting", "in-country", "cannot deliver private endpoints this year",
+             "Two namespaces to operate.", "A network change is needed before go-live.")
+
+# Counterexamples from the M2b.0 gate reviews (Opus B1, M2 and minors 8 and 13; Astra Blocker 3). Each is
+# (name, answer text, text that must survive, text that must go).
+COUNTEREXAMPLES = (
+    ("owner in a risk register", "```yaml\nrisks:\n  - risk: \"H: card data in logs\"\n    owner: client security lead\n"
+     "  - risk: \"M: delay\"\n    owner: delivery lead\n```\n", ("client security lead", "delivery lead", "card data in logs"), ()),
+    ("owner inside chosen", "```yaml\ndecision: D-F5-02\nchosen: {treatment: mitigate, owner: client finance controller}\n"
+     "rule_fired: default\n```\n", ("mitigate", "client finance controller"), ("D-F5-02", "rule_fired", "default")),
+    ("owner prose line", "owner: the client's CIO must accept this risk in writing before go-live.\n",
+     ("the client's CIO must accept this risk in writing before go-live.",), ()),
+    ("skill in a team list", "```yaml\nteam:\n  - role: developer\n    skill: pro-code\n  - role: maker\n    skill: low-code\n```\n",
+     ("pro-code", "low-code"), ()),
+    ("JSON record in a fence", '```json\n{"decision": "D-A3-02", "chosen": "Logic Apps Standard", "satisfies": ["REQ-001"],\n'
+     ' "owner": "Integration lead", "risk": "L: known pattern"}\n```\n', ("Logic Apps Standard", "Integration lead", "known pattern"),
+     ("REQ-001", "satisfies", "D-A3-02", '"')),
+    ("quoted keys outside a fence", '{"owner":"Finance","satisfies":["REQ-004"],"chosen":"Queue"}\n', ("Finance", "Queue"),
+     ("REQ-004", "satisfies", "{")),
+    ("capitalised key", "Satisfies: REQ-001, QAS-02\nRecommended option: a queue.\n", ("Recommended option: a queue.",),
+     ("REQ-001", "QAS-02", "Satisfies")),
+    ("markdown table with metadata columns", "| Decision | Chosen | Rule fired | Satisfies |\n|---|---|---|---|\n"
+     "| D-A3-01 | messaging | S2 | REQ-004, QAS-02 |\n| D-A3-03 | Service Bus queue | S1 | REQ-005 |\n",
+     ("messaging", "Service Bus queue", "Chosen"), ("REQ-004", "REQ-005", "Rule fired", "Satisfies", "D-A3-01")),
+    ("floor ID in prose", "This keeps FLOOR-audit met for the invoice store.\n", ("keeps the audit baseline met for the invoice store",),
+     ("FLOOR-",)),
+    ("floor ID in another case", "Floor-card-data holds because the provider's hosted page takes the card.\n",
+     ("the card data baseline holds",), ("Floor-",)),
+    ("derived citation in prose", 'It follows "derived: D-A1-03" from the network decision.\n', ("from the network decision",),
+     ("derived", "D-A1-03")),
+    ("lower-case decision ID", "As d-a3-01 chose messaging, a broker is needed.\n", ("chose messaging, a broker is needed",),
+     ("d-a3-01",)),
+    ("satisfies in running prose", "This option satisfies: the ordering need and the retry need.\n",
+     ("This option satisfies: the ordering need and the retry need.",), ()),
+    ("doubled label", "- risk: scope: the KSA interface may slip a month\n", ("the KSA interface may slip a month",), ()),
+    ("risk text that starts like a key", 'risk: "owner: nobody monitors failed payments"\n',
+     ("owner: nobody monitors failed payments",), ()),
+    ("blank line inside a multiline scalar", "decision_owner: |\n  Head of integration\n\n  services at the client\n"
+     "satisfies:\n  - REQ-009\n", ("Head of integration", "services at the client"), ("REQ-009", "decision_owner", "satisfies")),
+    ("unterminated metadata collection", "decision: D-A3-03\ndepends_on: [D-A3-01,\nchosen: Service Bus queue\n"
+     "risk: \"M: a second namespace\"\n", ("Service Bus queue", "a second namespace"), ("D-A3-01", "depends_on")),
+    ("decision prose line", "decision: we keep the current file transfer until the ERP upgrade.\n",
+     ("we keep the current file transfer until the ERP upgrade.",), ()),
+    ("pipeline YAML in a fence", "```yaml\nstages:\n  - id: build\n    scope: solution\n```\n", ("id: build", "scope: solution"), ()),
+    # Round 2: markdown-decorated labels (Opus M1)
+    ("bold label in a list", "- **Satisfies:** REQ-001, QAS-02\nThe queue keeps the order.\n", ("The queue keeps the order.",),
+     ("Satisfies", "REQ-001", "QAS-02", "**")),
+    ("bold rule fired", "- **Rule fired:** S4\n", (), ("Rule fired", "S4")),
+    ("bold depends on", "- **Depends on:** D-A3-01\n", (), ("Depends on", "D-A3-01")),
+    ("bold decision", "**decision:** D-A3-02\n", (), ("decision", "D-A3-02")),
+    ("numbered label", "1. satisfies: REQ-001\n", (), ("satisfies", "REQ-001")),
+    ("quoted label", "> satisfies: [REQ-001]\n", (), ("satisfies", "REQ-001")),
+    ("italic label", "*satisfies*: REQ-001\n", (), ("satisfies", "REQ-001")),
+    ("code label", "`satisfies: [REQ-001]`\n", (), ("satisfies", "REQ-001")),
+    ("html bold label", "<b>satisfies:</b> REQ-001\n", (), ("satisfies", "REQ-001")),
+    ("colon outside the bold", "**Satisfies**: REQ-001\n", (), ("Satisfies", "REQ-001")),
+    # Round 2: Opus minors 3 and 4; Astra round 2 Blocker 4
+    ("snake-case table header", "| option | run_cost | licence_cost |\n|---|---|---|\n| queue | unknown (OQ-2) | none needed |\n",
+     ("| option | Run cost | Licence cost |", "unknown (OQ-2)"), ("run_cost",)),
+    ("generic keys in a fence", '```json\n{"id": "/subscriptions/x/resourceGroups/rg", "scope": "resourceGroup"}\n```\n',
+     ('"id": "/subscriptions/x/resourceGroups/rg"', '"scope": "resourceGroup"'), ()),
+    ("nested records container", "```yaml\nrecords:\n  - decision: D-A3-01\n    chosen: messaging\n    satisfies:\n"
+     "      - REQ-004\n```\n", ("messaging",), ("REQ-004", "satisfies", "D-A3-01", "decision:")),
+    ("table without outer pipes", "Chosen | Satisfies\n--- | ---\nQueue | REQ-004\n", ("Queue",), ("Satisfies", "REQ-004")),
+    ("backticked citation in a table", "| Chosen | Satisfies |\n|---|---|\n| Queue | `REQ-004` |\n", ("Queue",),
+     ("Satisfies", "REQ-004")),
+    ("escaped pipe in a cell", "| Risk | Rule fired |\n|---|---|\n| a \\| b remains open | S2 |\n", ("b remains open",),
+     ("Rule fired",)),
+    ("duplicate YAML keys", "```yaml\ndecision: D-A3-01\nchosen: queue\nrisk: \"H: first risk\"\nrisk: \"M: second risk\"\n```\n",
+     ("first risk", "second risk", "queue"), ("D-A3-01",)),
+    ("citation tokens in prose", "This option satisfies: REQ-004 and CON-012.\n", ("This option satisfies",),
+     ("REQ-004", "CON-012")),
+    ("tier name that looks like a rule ID", "chosen: Azure SQL Database S7\n", ("Azure SQL Database S7",), ()),
+    # Round 3: product SKUs and ordinary words equal to skill IDs or library words stay (Opus M4; Astra Blocker 3)
+    ("SKU equal to a skill ID", "chosen: Azure SQL Database S2\n", ("Azure SQL Database S2",), ()),
+    ("capacity SKUs", "Fabric capacity F2 or F4 is enough; Power BI Premium P1 is not needed.\n",
+     ("Fabric capacity F2 or F4 is enough; Power BI Premium P1 is not needed.",), ()),
+    ("plan SKUs", "App Service plan S1, then P1 if needed; Azure SQL S3.\n", ("App Service plan S1, then P1 if needed; Azure SQL S3.",),
+     ()),
+    ("SKU in a table cell", "| Store | Tier |\n|---|---|\n| SQL | S2 |\n", ("| SQL | S2 |",), ()),
+    ("shared library", 'risk: "The shared library has no maintenance owner"\n', ("The shared library has no maintenance owner",), ()),
+    (".NET client library", "Use the .NET client library for the queue.\n", ("Use the .NET client library for the queue.",), ()),
+    ("skill ID in a metadata context", "This follows the A3 skill; see skill F7 and rule D2.\n", ("This follows",),
+     ("A3", "F7", "skill", "D2")),
+    ("exception IDs", "```yaml\ndecision: D-A3-03\nchosen: queue\noverrides:\n  - id: OV-2\n    subtype: waiver\n"
+     "    status: accepted\n    replaces: OV-1\n    reason: the client accepts the delay\n```\nOV-2 replaced OV-1.\n",
+     ("the client accepts the delay", "replaced"), ("OV-1", "OV-2")),
+    ("decorated table header", "Chosen | **Rule fired**\n--- | ---\nQueue | D7\n", ("Queue",), ("Rule fired", "D7")),
+    ("deeply nested JSON records", '```json\n{"report": {"records": [{"risk": "delay", "chosen": "queue", '
+     '"satisfies": ["REQ-004"]}]}}\n```\n', ("delay", "queue"), ("satisfies", "REQ-004", '"records"', "records:")),
+    ("records two levels down", "```yaml\ndesign:\n  records:\n    - decision: D-A3-01\n      chosen: messaging\n"
+     "      rule_fired: S2\n```\n", ("messaging",), ("D-A3-01", "rule_fired", "decision:", "records:")),
+    ("double-underscore label", "__rule_fired:__ S4\n", (), ("rule_fired", "S4")),
+    ("equals sign label", "decision_owner = head of finance\nsatisfies = REQ-001\n", ("head of finance",),
+     ("decision_owner", "satisfies", "REQ-001")),
+    ("star bullet", "* satisfies: [REQ-001]\n", (), ("satisfies", "REQ-001")),
+    ("plus bullet", "+ rule_fired: S4\n", (), ("rule_fired", "S4")),
+    ("bold decision owner", "- **Decision owner:** head of finance\n", ("head of finance",), ("Decision owner",)),
+    ("rule ID with a note", "rule_fired: S4 (ordering)\n", ("(ordering)",), ("S4", "rule_fired")),
+    # Round 4: SKU and subject-word forms that must survive (Opus M3; Astra round 4 Blocker 2)
+    ("tier in brackets", "chosen: Standard (S2)\n", ("Standard (S2)",), ()),
+    ("tier in brackets in prose", "Use Azure SQL Database Standard (S2) for the store.\n",
+     ("Use Azure SQL Database Standard (S2) for the store.",), ()),
+    ("cache size in brackets", "Azure Cache for Redis (C1) holds the sessions.\n", ("Azure Cache for Redis (C1) holds the sessions.",), ()),
+    ("possessive SKU", "S2's DTU limit is enough for the batch.\n", ("S2's DTU limit is enough for the batch.",), ()),
+    ("per SKU", "Billing is per P1 capacity, so pricing is per F2 unit.\n",
+     ("Billing is per P1 capacity, so pricing is per F2 unit.",), ()),
+    ("see SKU", "See S1 pricing on the App Service page.\n", ("See S1 pricing on the App Service page.",), ()),
+    ("the library as subject", "The library has no maintenance owner, so pin its version.\n",
+     ("The library has no maintenance owner, so pin its version.",), ()),
+    ("this library as subject", "This library is deprecated by the vendor.\n", ("This library is deprecated by the vendor.",), ()),
+    ("the skills of a team", "The skills of the support team are thin.\n", ("The skills of the support team are thin.",), ()),
+    ("per the skill", "Per the skill, the library recommends a queue.\n", ("Per the skill, the library recommends a queue.",), ()),
+    ("per SKU in brackets", "The cost is higher (per S2 pricing).\n", ("(per S2 pricing)",), ()),
+    ("annotated rule cell", "| Chosen | Rule fired |\n|---|---|\n| Queue | D7 (payload limit) |\n", ("Queue", "payload limit"),
+     ("Rule fired", "D7")),
+    ("header with a note", "| Chosen | Satisfies (trace) |\n|---|---|\n| Queue | REQ-004 |\n", ("Queue",), ("Satisfies", "REQ-004")),
+    ("rule ID after a rule label", "Rule: S4 fired for the ordering need.\n", ("for the ordering need",), ("S4",)),
+    ("several rule IDs with a note", "rule_fired: S2 and S4 (ordering)\n", ("(ordering)",), ("S2", "S4", "rule_fired")),
+    ("default as a word", "rule_fired: Default retention applies\n", ("Default retention applies",), ("rule_fired",)),
+)
+
+
+class StripAnswer(unittest.TestCase):
+    """The blind-grading strip works on structure (spec/test-method.md section 3): a metadata field goes with its whole value,
+    in block or flow YAML, in any order and over continuation lines; labels go or become neutral wording, substance stays."""
+
+    def strip(self, text):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+
+    def assert_clean(self, stripped, form):
+        for leak in METADATA_LEAKS:
+            self.assertNotIn(leak.lower(), stripped.lower(), f"{form}: {leak}")
+        for text in SUBSTANCE:
+            self.assertIn(text, stripped, f"{form}: {text}")
+        for line in stripped.splitlines():
+            self.assertEqual(line, line.lstrip(), f"{form}: indentation left: {line!r}")
+            self.assertFalse(line.startswith("- "), f"{form}: a list marker left: {line!r}")
+
+    def test_block_yaml_loses_every_metadata_field_with_its_nested_value(self):
+        self.assert_clean(self.strip(RECORD_BLOCK), "block")
+
+    def test_flow_yaml_over_several_lines_loses_every_metadata_field(self):
+        self.assertGreater(RECORD_FLOW.count("\n"), 2)
+        self.assert_clean(self.strip(RECORD_FLOW), "flow")
+
+    def test_reordered_fields_strip_to_the_same_lines(self):
+        stripped = self.strip(RECORD_REORDERED)
+        self.assert_clean(stripped, "reordered")
+        self.assertEqual(sorted(self.strip(RECORD_BLOCK).split("\n")), sorted(stripped.split("\n")))
+
+    def test_block_and_flow_forms_strip_to_the_same_text(self):
+        self.assertEqual(self.strip(RECORD_BLOCK), self.strip(RECORD_FLOW))
+
+    def test_recommended_and_chosen_keep_their_roles_in_neutral_wording(self):
+        for form, text in (("block", RECORD_BLOCK), ("flow", RECORD_FLOW), ("reordered", RECORD_REORDERED)):
+            stripped = self.strip(text)
+            self.assertIn("Recommended option: Service Bus queue with private endpoints", stripped, form)
+            self.assertIn("Option chosen: Service Bus queue, one namespace per country", stripped, form)
+            self.assertIn("Chosen option: Service Bus queue, one namespace per country", stripped, form)
+            self.assertIn("Rejected option: Event Grid topic", stripped, form)
+            self.assertIn("Owner: Head of integration services at the client", stripped, form)
+
+    def test_a_record_and_its_prose_equivalent_keep_the_same_field_meanings(self):
+        record = ("```yaml\ndecision: D-A3-03\nchosen: Service Bus queue\nbenefit: \"H: ordered, private\"\n"
+                  "effort: S (assumption)\ntime: \"2 to 4 weeks (assumption): network review\"\n"
+                  "run_cost: {uae: unknown (OQ-2), ksa: not-in-scope}\nlicence_cost: {uae: none needed, ksa: not-in-scope}\n"
+                  "residency:\n  uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}\n"
+                  "  ksa: not-in-scope\nopen_questions: [OQ-2]\n```\n")
+        prose = ("Chosen option: Service Bus queue\nBenefit: H: ordered, private\nBuild effort: S (assumption)\n"
+                 "Time to deliver: 2 to 4 weeks (assumption): network review\nRun cost: uae: unknown (OQ-2)\n"
+                 "Licence cost: uae: none needed\nResidency: uae: Facets in scope: stored, processed; Verdict: unknown; "
+                 "Meets requirement: open\nOpen questions: OQ-2\n")
+        stripped_record, stripped_prose = self.strip(record), self.strip(prose)
+        for text in ("Run cost: uae: unknown (OQ-2)", "Licence cost: uae: none needed", "Build effort: S (assumption)",
+                     "Time to deliver: 2 to 4 weeks", "Verdict: unknown", "Meets requirement: open", "Open questions: OQ-2",
+                     "Benefit: H: ordered, private"):
+            self.assertIn(text, stripped_record, text)
+            self.assertIn(text, stripped_prose, text)
+
+    def test_an_answer_with_the_metadata_reads_the_same_as_one_without_it(self):
+        self.assertNotIn("satisfies", RECORD_PLAIN)
+        self.assertIn("decision_owner", RECORD_PLAIN)
+        self.assertEqual(self.strip(RECORD_BLOCK), self.strip(RECORD_PLAIN))
+
+    def test_a_record_without_the_optional_fields_strips_as_before(self):
+        v12 = ("```yaml\ndecision: D-A3-03\nchosen: Service Bus queue\nrule_fired: S3\nrisk: \"L: known pattern\"\n"
+               "depends_on: [D-A3-01]\n```\n")
+        self.assertEqual(self.strip(v12), "Chosen option: Service Bus queue\nRisk: L: known pattern\n")
+
+    def test_yaml_that_does_not_parse_still_loses_metadata_and_continuation_lines(self):
+        broken = ("decision: D-A3-03\n"
+                  "chosen: Service Bus queue: one namespace per country\n"      # a second ': ' makes this invalid YAML
+                  "satisfies:\n  - REQ-004\n  - \"derived: D-A1-03\"\n"
+                  "decision_owner: Head of integration\n  services at the client\n"
+                  "depends_on: [D-A3-01,\n  D-S2-01]\n"
+                  "risk: \"M: a second namespace to run in each country\"\n")
+        stripped = self.strip(broken)
+        for leak in ("satisfies", "REQ-004", "derived", "decision_owner", "depends_on", "D-S2-01", "decision"):
+            self.assertNotIn(leak.lower(), stripped.lower(), leak)
+        for text in ("one namespace per country", "a second namespace to run in each country", "Head of integration"):
+            self.assertIn(text, stripped)
+
+    def test_a_flow_mapping_inside_a_prose_line_is_stripped_too(self):
+        stripped = self.strip("Record: {decision: D-A3-02, chosen: Logic Apps Standard, satisfies: [REQ-001], "
+                              "decision_owner: Integration lead, rule_fired: default, risk: \"L: known pattern\"}\n")
+        for leak in ("decision", "satisfies", "REQ-001", "rule_fired", "{", "}"):
+            self.assertNotIn(leak.lower(), stripped.lower(), leak)
+        for text in ("Logic Apps Standard", "Integration lead", "known pattern"):
+            self.assertIn(text, stripped)
+
+    def test_prose_and_non_record_code_are_left_alone(self):
+        prose = "Recommended option: a queue.\n\n```text\nline one of a sample payload\nline two\n```\n\nOwner of the risk: the client.\n"
+        self.assertEqual(self.strip(prose), "Recommended option: a queue.\n\nline one of a sample payload\nline two\n\n"
+                                            "Owner of the risk: the client.\n")
+
+    def test_every_counterexample_from_the_gate_reviews(self):
+        from tools.library import scenarios
+        for name, text, keep, gone in COUNTEREXAMPLES:
+            with self.subTest(name):
+                stripped = self.strip(text)
+                for item in keep:
+                    self.assertIn(item, stripped)
+                for item in gone:
+                    self.assertNotIn(item, stripped)
+                self.assertEqual(scenarios.residual_clues(stripped), [], stripped)
+
+    def test_every_record_field_in_the_vocabulary_is_known_to_the_strip(self):
+        from tools.library import scenarios
+        vocab = yaml.safe_load((REPO / "spec" / "vocabulary.yml").read_text(encoding="utf-8"))
+        fields = set()
+        for key in ("decision_record_fields", "decision_record_optional_fields", "recommendation_record_extra_fields",
+                    "recommendation_record_optional_fields", "override_entry_fields"):
+            fields |= set(vocab[key])
+        self.assertEqual(fields - scenarios._RECORD_KEYS, set())
+        self.assertEqual(set(scenarios._DROP_KEYS), {"decision", "rule_fired", "depends_on", "skill", "satisfies"})
+        self.assertNotIn("decision_owner", scenarios._DROP_KEYS)
+
+    def test_residual_clues_are_definite_only(self):
+        from tools.library import scenarios
+        self.assertEqual(scenarios.residual_clues(self.strip(RECORD_BLOCK + "\n" + RECORD_FLOW + "\n" + RECORD_REORDERED)), [])
+        for leftover in ("text with rule_fired: S1 inside", "  depends_on: [x]", "{chosen: x}", "see D-A3-01", "see d-a3-01",
+                         "satisfies: [REQ-001]", "Satisfies: REQ-001", "option_recommended: x", "it meets FLOOR-audit",
+                         "derived: D-A1-03", '{"satisfies": ["REQ-001"]}', "| Decision | rule_fired |",
+                         "The value sits under `rule_fired` here", "- **Satisfies:**", "- **Rule fired:** S4",
+                         "<tr><th>satisfies</th><th>chosen</th></tr>", "satisfies = [x]", "accepted exception OV-3",
+                         "<th><strong>Rule fired</strong></th>", "<TH>satisfies</TH>", '<th class="x">rule_fired</th>'):
+            with self.subTest(leftover):
+                self.assertTrue(scenarios.residual_clues(leftover + "\n"), leftover)
+        for prose in ("The main risk: delivery slips.", "Owner of the risk: the client.", "owner: the client's CIO",
+                      "This option satisfies: the ordering need.", "risk: scope: the KSA interface", "Status: proposed",
+                      "It depends on: the network work."):
+            with self.subTest(prose):
+                self.assertEqual(scenarios.residual_clues(prose + "\n"), [], prose)
+
+
+class GradeSheetStructure(ScenarioCase):
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(self.prep()[0], 0)
+
+    def sheet(self):
+        return (self.store / "grade-sheet-pass1.md").read_text(encoding="utf-8")
+
+    def answers(self):
+        sheet = self.sheet()
+        return sheet[sheet.index("## Answer 1"):]
+
+    def test_equivalent_answers_with_and_without_record_metadata_grade_the_same(self):
+        self.fill_all_slots(WITHOUT_ANSWER + "\n" + RECORD_BLOCK, WITHOUT_ANSWER + "\n" + RECORD_PLAIN)
+        self.assertEqual(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "12")[0], 0)
+        bodies = re.split(r"^## Answer \d+\n", self.answers(), flags=re.M)[1:]
+        self.assertEqual(len(set(b.strip() for b in bodies)), 1, "metadata alone does not tell the conditions apart")
+        for leak in METADATA_LEAKS:
+            self.assertNotIn(leak.lower(), self.answers().lower(), leak)
+        for text in SUBSTANCE:
+            self.assertIn(text, self.answers(), text)
+
+    def test_each_counterexample_passes_through_its_own_grade_sheet(self):
+        for name, text, keep, gone in COUNTEREXAMPLES:
+            with self.subTest(name):
+                shutil.rmtree(self.store, ignore_errors=True)
+                self.assertEqual(self.prep()[0], 0)
+                self.fill_all_slots(WITHOUT_ANSWER + "\n" + text, WITHOUT_ANSWER + "\n" + text)
+                code, out, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "14")
+                self.assertEqual(code, 0, out + err)
+                answers = self.answers()
+                for item in keep:
+                    self.assertIn(item, answers)
+                for item in gone:
+                    self.assertNotIn(item, answers)
+
+    def test_an_html_table_naming_a_metadata_field_refuses_the_sheet(self):
+        for header in ("<th>satisfies</th>", "<th><strong>Rule fired</strong></th>", "<TH>Satisfies</TH>",
+                       '<th class="x">rule_fired</th>'):
+            with self.subTest(header):
+                shutil.rmtree(self.store, ignore_errors=True)
+                self.assertEqual(self.prep()[0], 0)
+                html = f"<table><tr>{header}<th>chosen</th></tr><tr><td>S4</td><td>queue</td></tr></table>\n"
+                self.fill_all_slots(WITHOUT_ANSWER + "\n" + html, WITHOUT_ANSWER)
+                code, _, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "15")
+                self.assertEqual(code, 2, err)
+                self.assertIn("structural clue", err)
+                self.assertFalse((self.store / "grade-sheet-pass1.md").exists())
+
+    def test_every_counterexample_passes_through_the_grade_sheet(self):
+        answer = WITHOUT_ANSWER + "\n" + "\n\n".join(text for _, text, _, _ in COUNTEREXAMPLES)
+        self.fill_all_slots(answer, answer)
+        code, out, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "13")
+        self.assertEqual(code, 0, out + err)
+        answers = self.answers()                  # removals are checked one case at a time in the isolated test above
+        for name, _, keep, _ in COUNTEREXAMPLES:
+            for item in keep:
+                self.assertIn(item, answers, name)
+        self.assertIn("| Chosen |\n| --- |\n| messaging |", answers)        # a table keeps its separator row
+
+    def test_a_sheet_with_a_residual_structural_clue_is_refused_naming_every_answer(self):
+        from tools.library import scenarios
+        self.fill_all_slots()
+        with mock.patch.object(scenarios, "strip_answer", lambda text, ids, slugs: text + "depends_on: [x]\n"):
+            code, _, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "1")
+        self.assertEqual(code, 2, err)
+        self.assertIn("structural clue", err)
+        self.assertEqual(len(err.strip().splitlines()), 1, err)
+        for n in range(1, 7):
+            self.assertIn(f"Answer {n}", err)
+        self.assertIn("new pass number", err)
+        self.assertFalse((self.store / "grade-sheet-pass1.md").exists())
+
+
+class UpstreamRecordTransport(ScenarioCase):
+    """Transport only: the upstream loader checks the `fixture: true` envelope and passes records through unvalidated (the
+    record schema and its validator arrive at M2b.1). The record used is contract-complete, so the test shows no illegal shape."""
+
+    def test_upstream_records_with_and_without_the_optional_fields_reach_both_prompts(self):
+        complete = (FIX / f"upstream-{SCENARIO_ID}.yml").read_text(encoding="utf-8") + (
+            "  - decision: D-A3-01\n    chosen: messaging\n    rejected: [{option: synchronous API, reason: \"D2: target has a nightly window\"}]\n"
+            "    rule_fired: S2\n    benefit: \"H: survives ERP downtime\"\n    effort: S (assumption)\n"
+            "    time: \"2 to 3 weeks (assumption): network review\"\n    run_cost: {uae: unknown (OQ-5), ksa: not-in-scope}\n"
+            "    licence_cost: {uae: unknown (OQ-5), ksa: not-in-scope}\n    risk: \"L: known pattern\"\n"
+            "    residency: {uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}, ksa: not-in-scope}\n"
+            "    depends_on: [D-S2-01, D-F7-01]\n    open_questions: [OQ-5]\n    satisfies: [REQ-004, \"derived: D-F7-01\"]\n"
+            "    decision_owner: Integration service owner\n")
+        self.put(f"tests/fixtures/upstream/{SCENARIO_ID}.yml", complete)
+        code, out, err = self.prep()
+        self.assertEqual(code, 0, out + err)
+        for prompt in self.prompts():
+            self.assertIn("REQ-004", prompt)
+            self.assertIn("Integration service owner", prompt)
+            self.assertIn("stored and processed in scope in both countries", prompt)
+
+
 class EntryPoint(ScenarioCase):
     """Each command through `python -m tools.library.cli` in a subprocess, on the dry scenario with the stub answer."""
 

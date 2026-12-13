@@ -98,6 +98,20 @@ class VocabularyPatterns(unittest.TestCase):
             with self.subTest(decision=text):
                 self.assertEqual(bool(re.fullmatch(catalogue.DECISION_ID, text)), bool(re.match(pattern, text)))
 
+    def test_satisfies_item_pattern_takes_minimum_widths_and_the_vocabulary_decision_id(self):
+        from tools.library.patterns import DECISION_ID, SATISFIES_ITEM
+        pattern = self.vocab["satisfies_item"]["pattern"]
+        derived = re.search(r"derived: (D-.*?)\)\$$", pattern).group(1)
+        self.assertEqual("^" + derived + "$", self.vocab["decision_id"]["pattern"])     # the derived part stays in step
+        for text, ok in (("REQ-004", True), ("REQ-1234", True), ("REQ-04", False), ("CON-001", True), ("CON-12", False),
+                         ("QAS-02", True), ("QAS-120", True), ("QAS-2", False), ("FLOOR-audit", True), ("FLOOR-card-data", True),
+                         ("FLOOR-Audit", False), ("derived: D-A1-03", True), ("derived:D-A1-03", False),
+                         ("derived: D-C1-01", False), ("REQ-004 ", False)):
+            with self.subTest(item=text):
+                self.assertEqual(bool(re.fullmatch(SATISFIES_ITEM, text)), ok)
+                self.assertEqual(bool(re.match(pattern, text)), ok)
+        self.assertIn(DECISION_ID, SATISFIES_ITEM)
+
     def test_skill_id_pattern_matches_exactly_the_vocabulary_skill_ids(self):
         """The vocabulary lists skill IDs but gives no pattern for them, so the tools keep one; this keeps it in step."""
         candidates = {f"{letter}{n}" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" for n in range(0, 12)}

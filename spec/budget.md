@@ -29,7 +29,7 @@ Two different costs are tracked and never added together:
 | A-11 | C1 and C2 core packs are planned at about 1,500 words (2,250 tokens) each. This is a guide, not a cap: legal content is never trimmed to fit (OD14, OD15); the measured size is reported against A-15 and a miss goes to the owner. Sector overlays are references. | `spec/test-method.md` section 6 |
 | A-12 | The shared common file loads once per task and is about 900 words (1,350 tokens). The limit is advisory (OD22): the file now carries section 8 (acceptance and waivers) and is measured and reported, not shortened; 1,350 stays as the planning figure until it is re-measured at the first checkpoint. In S3 it loads once per step sub-agent. | `spec/skill-format.md` section 6 |
 | A-14 | A decision section (scope line, rules, default, options) is about 315 words, so about 420 tokens at A-7 (the skeleton's two decisions average about this). An S3 step loads one per decision in its row. | Assumption; M2 measures |
-| A-15 | A two-country task loads both core packs, so it has its own budget: median at most 11,500 load tokens. If M2 measures a fail, the M2 option is a residency-core extract per pack. | Owner decision, round 2 of gate D; assumption until M2 |
+| A-15 | A two-country task loads both core packs, so it has its own budget: median at most 11,500 load tokens, a warning level (OD33 (1), "warnings only"; nothing fails on it). If a measure is over, one option is a residency-core extract per pack. | Owner decision, round 2 of gate D; assumption until M2 |
 
 Not covered by ROADMAP 4.2 (it prices skills and reviews only), so no figure is derived: the M1 baseline and specs work, M0a and M0b building,
 the M7 role files, the M8 fact sweep and the M9 re-checks. Each of these milestones sets its Sonnet and Haiku budget at its own P gate.
@@ -200,10 +200,14 @@ Worked ceiling for a typical task at M6, with the loading rule (a stage skill is
 
 The common file was measured at 1,223 words (about 1,835 tokens at A-7; it moves by a few words with each edit), not the 1,350 tokens the table uses: at 1,835 the one-skill ceiling is 7,745 (still within 8k), one other skill body 9,545, the rule maximum 15,845, and the two-country task 11,795, which is over the 11,500 budget by this estimate. The common-file size is re-measured at the first checkpoint (F5 and P5); nothing is shortened to fit (OD22).
 
-The rule maximum is above the 8k target. The reference and card limits are advisory (owner decision OD15): lint warns above them, the load of every measured task is reported against the targets, and no skill content is cut to meet a target; a miss goes to the owner. The structural limits do not guarantee 8k; the measured scenario tasks do (`tests/scenarios/typical-tasks.md`,
-`spec/test-method.md`). Context packs count as load but not against the skill and reference limits. TT-03 and TT-05 are two-country tasks: they are held to
-11,500 (A-15), not 8k. M3 (when C1 and C2 are built) measures real pack sizes; if M2 or M3 measures a fail, the option is a residency-core extract per pack,
-not a quietly higher budget. Load tokens per scenario task are recorded at every milestone and compared with 8k or 11.5k in the milestone report.
+The rule maximum is above the 8k target. The reference and card limits are advisory (owner decision OD15): lint warns above
+them, the load of every measured task is reported against the targets, and no skill content is cut to meet a target; a miss
+goes to the owner. The structural limits do not guarantee 8k; the measured scenario tasks do
+(`tests/scenarios/typical-tasks.md`, `spec/test-method.md`). Context packs count as load but not against the skill and
+reference limits. TT-03 and TT-05 are two-country tasks: they are held to 11,500 (A-15), not 8k. M3 (when C1 and C2 are
+built) measures real pack sizes; if M2 or M3 measures a task over its level, one option is a residency-core extract per pack,
+not a quietly higher budget. All these levels are warnings, measured and reported; none fails a task (OD33 (1)). Load tokens
+per scenario task are recorded at every milestone and compared with 8k or 11.5k in the milestone report.
 
 **S3 run ceiling** (*estimate*, recomputed on 2026-12-10 for the 131 decisions and the A8 and A9 key-input reads, to be re-measured at the first checkpoint, F5 and P5). One sub-agent per step (A-10). Per step: common file 1,350 (A-12) + 420 per decision section (A-14) +
 300 per record handed in. Records handed in are the distinct earlier records that the key inputs of the row's decisions name in `spec/decision-catalogue.md`,
@@ -234,6 +238,49 @@ Ceiling = orchestrator 4,000 + 110,160 = **114,160** tokens per full run, an est
 (OD22 item 4) move three rows: step 1d from 8 to 9 records (D-A8-01 reads D-F6-03), step 9 from 7 to 10 (12 distinct records, counted at the cap of 10) and step 10 from 7 to 10 (18 distinct, at the cap): +7 records, +2,100 tokens, from 112,060. The decision count (113 in the step rows, 131 in the catalogue) is unchanged by the reads. Every step's load
 is under the 8,000 step cap, a warning level that is measured and reported, not a limit that fails; no skill is trimmed to fit it (largest: step 4 and step 7, 7,650 each; no other step is within 1,000 tokens of 8,000, the next being step 6 at 6,390). Step 4 and step 7 each leave 350 tokens: room for a card, not for a 2,250-token reference, so a reference at those steps is loaded in place of a decision section, not in addition. The common file is now 1,223 words (about 1,835 tokens at A-7), not the 900 words (1,350 tokens) the table uses (A-12): at 1,835 each step load is 485 tokens higher, step 4 and step 7 reach 8,135 (above the 8,000 warning level) and the ceiling is 114,160 + 16 x 485 = 121,920. The table keeps 1,350 until the first checkpoint re-measures the file. Recompute when the step table or the key inputs change. Records handed out
 and dispatch (A-10) are outside the ceiling and costed in section 2a.
+
+**Effect of M2b.0 (2026-12-13; advisory, OD22; the table above is unchanged until the first checkpoint re-measures).**
+Figures use A-7 (1.5 tokens per word); the proposal cites a measured 2.36, at which every overrun below is larger.
+
+- *Handoff.* Appraisal template 1.3 adds the optional fields `satisfies` and `decision_owner` to the decision record and an
+  optional `overrides` list of accepted exceptions to the recommendation record. Estimated from field sizes (about four
+  characters per token for text, fewer for IDs): `satisfies` with one to four citations and a `decision_owner` role add about
+  10 to 35 tokens per record, so a record is about 310 to 335 tokens against the 300 used here, and a step at the cap of 10
+  records receives about 3,100 to 3,350. Each `overrides` entry adds about 120 to 320 tokens to its record. On the ceiling:
+  137 records x 10 to 35 = 1,370 to 4,795. Records handed out (section 2a): 113 x 10 to 35 = 1,130 to 3,955. A record that
+  cites a `REQ` or `CON` also reads its D-S2-01 slice, which is not one 300-token record; its size is measured at M2b.1.
+  Step 6 was already at the cap of 10 records, so the new A3 key inputs (D-S2-01, D-P2-06, D-F4-01) add no records.
+- *Steps 12 and 13.* The 137 records handed in count steps 12 and 13 at the cap of 10 each, because they read every record
+  through a roll-up table, not the 113 records in full. If they received all 113 records at 300 tokens, each would take
+  33,900 instead of 3,000, adding 61,800 to the ceiling. How much of an `overrides` entry the roll-up carries (it must carry
+  status and expiry for D-S3-04) is measured at M2b.1.
+- *Common file.* The record contract, the workload figures and their comparisons, the floors with their conditions, the
+  `satisfies` and `decision_owner` rules and the `overrides` contract take the common file from 1,331 to 3,103 words
+  (`words.count_words`, 2026-12-13, after the fifth fix round; 2,310, 2,778, 2,883 and 3,026 at the earlier reviews; the
+  1,223 above is an older count): growth of 1,772 words against the 400 to 800 that proposal section 3.7 assumed. That is
+  about 4,655 tokens against the 1,350 the table uses, so each step load is about 3,305 tokens above the table: 16 x 3,304.5
+  = 52,872, and the ceiling at the measured common file is about 167,032 (168,402 to 171,827 with the handoff growth). Three
+  step loads pass the 8,000 warning level: steps 4 and 7 at about 10,955 each and step 6 at about 9,695; with the handoff
+  growth at the 10-record cap those steps also receive about 350 more tokens of records (about 11,305 and 10,045 in load and
+  growth together).
+- *Full-run test cost* (section 2a). 164,060 becomes about 219,432 to 225,682: 52,872 from the common file at every step,
+  1,370 to 4,795 from records handed in and 1,130 to 3,955 from records handed out (166,560 to 172,810 with the handoff
+  growth alone).
+- *Single-decision and two-country tasks* (`spec/test-method.md` section 6, maximum sizes). The typical task rises from
+  7,260 to about 10,565 (catalogue 1,860, common file 4,655, skill body 1,800, reference 2,250), above the 8,800 level. The
+  two-country task rises from 11,310 to about 14,615 (catalogue, common file, two skill bodies, two core packs of 4,500),
+  above the 12,650 level, so TT-03 and TT-05 would be reported over it by this estimate.
+- *What moving text would do.* Section 9 has 488 words (about 732 tokens); moving it alone would leave the typical task at
+  about 9,833 and would break the pointers to "common file section 9" in D-A3-02 D7, D-A3-03 D5 and the F5 inputs. Clearing
+  8,800 on maximum sizes would need about 1,177 words off the single-decision path, and 12,650 about 1,310.
+
+**Owner decision OD33 (1), 2026-12-13, at the M2b.0 gate: warnings only.** The single-decision level (8,800) and the
+two-country level (12,650) become warnings, measured and reported at every milestone, as OD22 did for the step figure and
+the run ceiling (`spec/test-method.md` section 6). No common-file text is moved or cut (OD14, OD22). No tool fails a task on
+these levels: the scoring tool's check 4 compares each measured load with the budget given in its load file and reports it to
+the owner, never as a reason by itself to trim or withhold (OD14). The first checkpoint re-measures the common file and these
+tasks with the consuming model's token counter; moving engagement-path or exception-only text to references with stated load
+triggers remains an option for M2b.1, when S0 exists.
 
 By consuming tier: Haiku (mechanical checks), Sonnet (research, drafting, most roles) and Opus (solution architect, review) all use the same 8k target. The roadmap sets no
 lower ceiling for the cheaper tiers; M2 measures whether one is needed. For comparison, ROADMAP section 0 gives about 41k for the solution architect today.

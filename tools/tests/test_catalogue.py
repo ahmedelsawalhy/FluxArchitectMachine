@@ -81,10 +81,16 @@ class RealCatalogue(unittest.TestCase):
     def test_known_row_is_parsed_in_full(self):
         d = self.cat.decisions["D-A3-02"]
         self.assertEqual(d.skill, "A3")
-        self.assertEqual(d.key_inputs, ("D-A3-01", "D-F3-02", "D-A1-03"))
+        # M2b.0 (OD29): volume and peak figures come from the workload record (D-S2-01) with D-P2-06 for Dataverse throttling;
+        # D-F4-01 is read for performance targets only, never for a volume
+        self.assertEqual(d.key_inputs, ("D-A3-01", "D-F3-02", "D-A1-03", "D-S2-01", "D-P2-06", "D-F4-01"))
+        self.assertIn("D-F4-01 for performance targets only", d.key_inputs_text)
         self.assertEqual(d.feeds, ("P4", "A7", "X1"))
         self.assertIn("Power Automate, Logic Apps", d.text)
         self.assertTrue(d.residency.startswith("Where each service"))
+        # D-F4-01 is read by D-A3-03 for availability and recovery targets only, never for volume
+        self.assertEqual(self.cat.decisions["D-A3-03"].key_inputs, ("D-A3-01", "D-S2-01", "D-P2-06", "D-F4-01"))
+        self.assertIn("D-F4-01 for availability and recovery targets only", self.cat.decisions["D-A3-03"].key_inputs_text)
 
     def test_feeds_are_skill_ids(self):
         for d in self.cat.decisions.values():

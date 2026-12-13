@@ -35,7 +35,8 @@ Run it for every option still standing, before the appraisal, including for a on
 8. **meets_requirement** per country is `yes`, `no` or `open` (with an open question), judged on the facets in scope only.
 9. **D1 of every decision:** an option with `meets_requirement: no` for a country is out for that country.
 
-A country with no workload is written `not-in-scope` in place of its residency entry and its costs.
+A country with no workload is written `not-in-scope` in place of its residency entry and its costs. The floors (section 10)
+apply beside this check.
 
 ## 3. Unknown values
 
@@ -46,7 +47,9 @@ question, who can answer it, what it blocks and when it is needed. `n/a` needs a
 
 **Full appraisal** (options table and recommendation record) only when two or more options survive the disqualify rules and
 differ materially: in benefit, effort, risk, a country's verdict or `meets_requirement`, or a cost difference that F5's
-scoring rule (D-F5-01) counts. Otherwise write the one-line record.
+scoring rule (D-F5-01) counts. Otherwise write the one-line record. An accepted override, waiver or dispensation needs the
+recommendation record with an `overrides` entry (an interim floor waiver on a not-applicable record excepted, section 10); a
+request is an open question (section 8).
 
 - `benefit`: H, M or L against the decision's drivers, then the drivers met.
 - `effort`: a size from the effort scale (XS to XL), marked "(assumption)" until M2.
@@ -55,13 +58,22 @@ scoring rule (D-F5-01) counts. Otherwise write the one-line record.
   `owner-contract: <reference>` (the owner's amount, currency, unit and date), or `unknown (OQ-<n>)`. Nothing else.
 - `risk`: H, M or L and the main risk.
 - `depends_on`: decisions whose records this one used, only from earlier S3 steps or earlier in the same skill.
+- `satisfies` (optional): what the decision serves: `REQ-nnn` or `CON-nnn` (D-S2-01 record), `QAS-nn` (D-F4-01 record),
+  `FLOOR-<name>` (section 10) or the quoted `"derived: D-XX-nn"` (the decision that makes this one necessary). Required in a
+  design run (an S3 run whose requirements record issues IDs) on every record but a not-applicable one. A platform-hygiene
+  decision is exempt from citing a requirement, not from citing: it cites its floor or `derived:` decision, else
+  `"derived: D-S3-01"` (never its own decision). Outside a design run it is required only when the task names requirement,
+  constraint or scenario IDs the decision serves; IDs are never invented. Every record cited is also in `depends_on`
+  (D-S2-01 is an S3 entry record; before D-F4-01, cite the requirement, not the scenario).
+- `decision_owner` (optional): the customer-side role owning the decision, or an opaque reference; never a personal name
+  unless that person is an acceptor.
 
 **Decision record:**
 
 ```yaml
 decision: D-XX-00
 chosen: <option>                 # decision with parts: {A: <option>, B: <option>}
-rejected: [{option: <option>, reason: "<D rule | not selected | appraisal>: <one line>"}]   # decision with parts: add part: <letter>
+rejected: [{option: <option>, reason: "<D rule | not selected | appraisal>: <one line>"}]   # decision with parts: add part: <letter> (optional key)
 rule_fired: <S rule | default>   # decision with parts: {A: S2, B: default}
 benefit: "<H|M|L>: <drivers met>"
 effort: <XS-XL> (assumption)
@@ -74,14 +86,21 @@ residency:
   ksa: {facets_in_scope: [<facets>], verdict: <value>, meets_requirement: <yes|no|open>}
 depends_on: [<decision ids>]
 open_questions: [<OQ ids>]
+# optional, only when they apply: satisfies: [<citations>]; decision_owner: <role or opaque reference>
 ```
 
+Every field is required except the two optional ones, which are absent or well formed, never empty; no other key is
+allowed. This holds for parts and one-line records; a not-applicable record adds only `open_question_details` with its reason
+(`spec/s3-flow.md`) and, until M2b.1, `overrides` entries for interim floor waivers (section 10), and a fixture file's
+`fixture: true` belongs to the file, not to a record.
+
 **Decision with parts** (`spec/skill-format.md` section 5): the record is still one record. `chosen` and `rule_fired` hold
-one entry per part, keyed by the part letter, for example `rule_fired: {A: S2, B: default}`; a rejected option names its part.
+one entry per part, keyed by the part letter, for example `rule_fired: {A: S2, B: default}`; a rejected option names its
+part in the optional key `part`.
 A not-applicable decision with parts takes a single `not-applicable` in `chosen` and in `rule_fired`, not one per part.
 
 **One-line form:** the same fields as one YAML flow mapping, `{decision: ..., chosen: ..., ..., open_questions: []}`. The
-recommendation record adds the appraisal template's ADR fields.
+recommendation record adds the appraisal template's ADR fields and, when needed, the `overrides` list, never one-line.
 
 ## 5. Capability switch
 
@@ -94,7 +113,8 @@ recommendation record adds the appraisal template's ADR fields.
 - [ ] Every input has a value, a labelled assumption or an open question.
 - [ ] `rule_fired` is set (one per part for a decision with parts); each rejected option has its reason.
 - [ ] One residency row per option per country, five facets each, no blank cell.
-- [ ] Every record field is filled; every price is a marker, `owner-contract` or `unknown (OQ-n)`.
+- [ ] Required record fields filled, optional ones absent or well formed, no other key; in a design run `satisfies` is set
+  on every record but a not-applicable one; every price is a marker, `owner-contract` or `unknown (OQ-n)`.
 - [ ] No status, limit, price, date or residency behaviour without a fact marker.
 - [ ] `depends_on` names only earlier decisions.
 
@@ -107,13 +127,14 @@ recommendation record adds the appraisal template's ADR fields.
 
 ## 8. Acceptance and waivers
 
-An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named person at the customer
-can accept it, in writing, for that country, stating the date and exactly what is accepted; more generally, only a named
-person at the customer, in writing, can accept a risk, an assumption kept as a labelled assumption, an unconfirmed
+An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named person at the
+customer can accept it, in writing, for that country, stating the date and exactly what is accepted; more generally, only a
+named person at the customer, in writing, can accept a risk, an assumption kept as a labelled assumption, an unconfirmed
 residency fact or a preview feature, or waive or override a criterion or rule, and the solution architect, the build team,
 the vendor and the delivery lead never can (owning or treating a risk is not the same as accepting it); the solution
-architect may accept an ADR itself (status accepted), but a risk, an unconfirmed residency fact, a preview feature, a waiver
-or an override that the ADR records still needs a named person at the customer to accept it in writing. An acceptance
+architect may accept an ADR itself (status accepted), but a risk, an assumption (a derived figure included), an unconfirmed
+residency fact, a preview feature, a waiver, an override or a dispensation that the ADR records or relies on still needs a
+named person at the customer to accept it in writing, and that acceptance must match the item and be current. An acceptance
 covers only the facts it names, and is re-checked when Microsoft confirms or changes a named fact or its re-check date
 passes.
 
@@ -125,3 +146,105 @@ scope and, where it applies, the country; without that acceptance a preview feat
 A client may waive an unmet go-live or test-exit criterion, a skipped or failed rehearsal, or an unmet hypercare exit
 criterion, including a residency criterion, when a named person at the customer gives the waiver in writing with its date, its exact
 scope and a re-check date; the solution architect never waives for the client.
+
+Every accepted override, waiver or dispensation is one entry of the recommendation record's `overrides` list (appraisal
+template 5.3), at the decision where it arises; a decision may carry several, each authorised on its own. An entry holds
+`id`, `subtype`, `part`, `status` (accepted, expired or replaced), `replaces`, `reason`, `option_recommended`,
+`option_chosen`, `original_verdict` (the findings set aside, copied word for word: an override never changes a verdict),
+`criterion`, `scope`, `exception_record`, `acceptor`, `acceptor_role`, `authority`, `accepted_on`, `evidence`,
+`residual_risk` (which D-F5-02 takes into its log; the written acceptance covers it), `compensating_controls`, `expiry` and
+`legal_referral`. An effective entry is accepted and not past its expiry. An entry's selection takes effect when every
+finding against its option for that part is set aside by an effective entry.
+
+- A request not yet accepted is an open question on the decision, never an entry, and blocks readiness; it never moves
+  `chosen`, which stays the current selection. A refused request closes the open question with the reason.
+- A selection changes only when it takes effect (several entries may name the same option); then `chosen` holds it, the
+  option it replaces moves to `rejected` (the recommended one as `not selected: accepted exception <id>`) and downstream
+  records are stale. Until then the earlier selecting entries stay effective; when it takes effect, its completing entry
+  lists them in `replaces` and each becomes `replaced`, never revives and reopens nothing when its own expiry passes.
+- When the run date passes the `expiry` of an effective entry it is `expired` and the decision is reopened; `chosen` may keep
+  the stale value until the decision is re-taken, never counting towards readiness.
+- A residency finding is set aside only by a D-F7-03 record, existing at acceptance, that chose (C) or (D) for that country,
+  facet, destination and scope, names its signer, and is within its review date and before its re-check trigger fires
+  (`exception_record`).
+- A floor, or an option a floor removed, is set aside by a written waiver from a named person at the customer (OD33 (3)); the
+  waiver and its context define its scope and whether it is time-limited, and a stated time limit is its `expiry`. A
+  time-limited exemption from an estate standard is a dispensation (OD33 (3)); one without a time limit is a waiver. Either
+  is accepted in writing by a named person at the customer with design-authority rights in the D-F3-01 record; a board
+  decision, or a vendor or partner member's vote or signature, accepts nothing. Setting aside any legal or regulatory
+  constraint, whatever the subtype, is referred to the client's legal function for confirmation (not legal advice).
+- A set-aside rule or floor stays visible against its decision while the decision stands.
+
+A role in `decision_owner`, a confirmer of a derived figure, an ADR status or a proof-of-concept plan never confers
+acceptance authority.
+
+## 9. Engagement record
+
+An engagement's state lives outside the model in typed files, each the artefact of exactly one owning decision: requirements
+(`REQ-nnn`), constraints (`CON-nnn`), workload and data inventory, D-S2-01; quality scenarios (`QAS-nn`) with their
+availability, recovery and performance targets, D-F4-01; the ASR set and `asr` flag, D-F4-05; components, D-S3-05; archetype
+and capability modules, D-S3-06 (these three designed at M2b.1); decision records with `satisfies`, each decision; the risk,
+assumption and acceptance log, D-F5-02. A step appends only to its own decision's file; any other copy is written from the
+owner's file, never edited where copied. The record also holds the open-question register and the engagement ledger (phases
+run, release tag, practice IDs), and from M2b.1 the lesson log; their owners, placement and the KB bridge are set at M2b.1.
+
+- **Slices:** a step receives at most ten records; a larger set goes as slices (by component, `asr`, requirement type or
+  country), never whole.
+- **Handling:** when the source material's handling rules are unknown, nothing is processed outside the client's own
+  environment. The record is client data, classified under D-F6-01, and never sits in the library repository, its snapshot
+  or the KB instruction folders.
+- **Personal data:** acceptors' names and nothing else; `decision_owner` and every confirmer is a role or an opaque
+  reference, never a personal name unless that person is an acceptor; contact details stay in the customer's own directory.
+- **Unattended runs** write open questions and stop at intake; they never infer countries or data classes and never create
+  lesson-log entries (they record an open question for the next owner review).
+
+**Workload figures** (D-S2-01 record), each with its unit and time window: users per population; peak concurrency; peak
+periods; transaction or message rates; payload sizes (typical, largest); burst or peak factor; message retention or replay
+window; fan-out (consumers or subscriptions per message); request amplification (calls or actions per business transaction);
+execution concurrency and duration per run; entity backlog (items waiting at peak); data volumes; growth over a stated
+period. Each is **stated** (source and date), **derived** (a labelled assumption with a confirmer, accepted only under
+D-F5-02; the derivation names its inputs and shows every ratio, for example a peak rate from a daily volume, a peak-hour
+share and a burst factor) or **unknown** (`unknown (OQ-n)`). A rule compares known figures with its limits, alone or combined
+in matching units and windows and by processing model (for example requests = rate x amplification; a consuming queue does
+not accumulate rate x retention), labelled an estimate where demand is not exact: a breach that known figures show still
+disqualifies, a comparison that needs an unknown figure becomes an open question, and a selection that depends on it is
+marked provisional. No default volume is written in. Availability, recovery and performance targets come only from D-F4-01. A
+derived figure may drive tier and licence options as a labelled assumption; copying or accepting it never makes it a D-F4-01
+target.
+
+## 10. Floors
+
+Beside the residency check, while a floor's condition holds, an option that fails it is disqualified and the bound decision
+must give the record it requires. Floors depend on audience and data class, never on an archetype; field names come with the
+record schema at M2b.1, and until then a floor is checked on the bound decision's record. Conditions read the D-S2-01 record
+and the records named.
+
+- `FLOOR-identity` (D-A2-02). Condition: the requirements record names at least one user population. Every population has
+  an identity record with a stated authentication strength.
+- `FLOOR-encryption` (D-A8-02). Condition: the design holds a data store (the stores of D-P1-04, D-P2-07 and D-A7-02). Every
+  store names encryption at rest and key management.
+- `FLOOR-audit` (D-A8-03, D-A9-01). Condition: a component holds data that D-F6-01 classifies above the client's lowest
+  (public) class. Each such component has its own audit judgement citing its record; `logged` in `facets_in_scope` alone does
+  not meet it.
+- `FLOOR-backup` (D-A9-03). Condition: the design holds a data store, Dataverse included. Every store has a backup and
+  recovery record.
+- `FLOOR-edge` (D-A1-04, D-P3-03). Condition: a component is internet-facing. There is an endpoint inventory and an edge
+  record per endpoint; a portal has a Power Pages exposure record.
+- `FLOOR-accessibility` (D-F4-01 D6). Condition: the audience includes the public. An accessibility standard is named, or an
+  open question.
+- `FLOOR-card-data`. Condition: the requirements record has payments in scope. No card data is stored, processed or logged
+  (logs, telemetry and failure paths included) outside a payment provider's hosted page or tokenisation. D-A8-04 states the
+  condition as a baseline control; the check also binds D-A9-01 (telemetry) and the failure-path decisions such as D-A3-04
+  (dead-letter content) and flow run history; the owning decision is settled at M2b.1.
+
+A floor-bound decision is never not-applicable while its condition holds; this takes effect when the S3 flow amendment passes
+gate D at M2b.1. Until then `spec/s3-flow.md` "Steps that do not apply" stands, and when it skips a floor-bound decision
+whose condition holds, the run records "floor evidence missing: <floor ID>" as an open question for D-S3-04, never as passed.
+It is resolved only by the floor's record or a written waiver, never by accepting the open question; such a waiver is an
+`overrides` entry on the skipped decision's not-applicable record (its option fields read `n/a: decision skipped`), which the
+roll-up lists for D-S3-04; it needs no recommendation record or ADR until the skipped decision is taken at M2b.1. Unknown
+applicability (for example whether a component is internet-facing) stays an open question. A floor is set aside only by a
+written waiver from a named person at the customer (section 8, OD33 (3)), never by a profile or a depth; a waiver with a
+stated time limit carries `expiry`, one without names its re-check trigger, and the waiver stays visible against the
+decision. Candidates for M2b.1, not yet floors: least-privilege authorisation and privileged access; workload identities and
+secrets; transport encryption; Power Platform connector and data-loss-prevention governance; retention and deletion.

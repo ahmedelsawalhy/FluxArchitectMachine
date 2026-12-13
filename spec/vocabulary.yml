@@ -312,6 +312,13 @@ decision_id:
   pattern: '^D-(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])-[0-9]{2}$'
   meaning: The ID of one decision in the decision catalogue, D-<owning skill id>-<nn>, for example D-P5-01; never reused.
 
+# One item of the optional decision record field satisfies (appraisal template 1.3, section 5.1): a requirement or constraint
+# in the D-S2-01 record, a quality scenario in the D-F4-01 record, a floor (common file section 10), or the quoted
+# "derived: <decision ID>". Minimum widths, no maximum. The derived part must stay equal to decision_id.pattern (a test checks).
+satisfies_item:
+  pattern: '^(REQ-[0-9]{3,}|CON-[0-9]{3,}|QAS-[0-9]{2,}|FLOOR-[a-z]+(-[a-z]+)*|derived: D-(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6])-[0-9]{2})$'
+  meaning: One citation in satisfies; REQ, CON and QAS IDs are issued by the owning records, never invented.
+
 # Verdict per country: the worst value among the facets in scope, worst first.
 residency_verdict_order: [leaves-the-country, unknown, in-country-with-exceptions, in-country]
 
@@ -370,6 +377,11 @@ decision_record_fields:
   - residency
   - depends_on
   - open_questions
+# Optional decision record fields (template version 1.3), after the required ones: absent or well formed, never empty.
+# satisfies items follow satisfies_item.pattern; decision_owner is a customer-side role or an opaque reference.
+decision_record_optional_fields:
+  - satisfies
+  - decision_owner
 recommendation_record_extra_fields:
   - skill
   - date
@@ -384,6 +396,41 @@ recommendation_record_extra_fields:
   - consequences
   - revisit_when
   - escalations
+# Optional list of the recommendation record (template 1.3, section 5.3): one entry per ACCEPTED override, waiver or
+# dispensation, each authorised on its own; a request not yet accepted is an open question, never an entry. Which fields an
+# entry needs depends on its subtype (template 5.3). An effective entry is accepted and not past its expiry.
+recommendation_record_optional_fields:
+  - overrides
+override_entry_fields:
+  - id
+  - subtype
+  - part
+  - status
+  - replaces
+  - reason
+  - option_recommended
+  - option_chosen
+  - original_verdict
+  - criterion
+  - scope
+  - exception_record
+  - acceptor
+  - acceptor_role
+  - authority
+  - accepted_on
+  - evidence
+  - residual_risk
+  - compensating_controls
+  - expiry
+  - legal_referral
+override_subtypes:
+  - override
+  - waiver
+  - dispensation
+override_statuses:
+  - accepted
+  - expired
+  - replaced
 
 # ---------------------------------------------------------------------------
 # Facts register (ROADMAP 2.3).

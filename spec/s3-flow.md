@@ -32,7 +32,9 @@ the only entry records.
 
 
 A row is one sub-agent. It takes the decisions in the order shown and receives the earlier records its decisions read. Outside the table: D-S3-02 (loop-back) can be taken at any step, and F7 takes D-F7-03 whenever
-a loop-back needs an exception; D-S2-02, D-F3-04 and the S1, S4, S5 and S6 decisions belong to other phases.
+a loop-back needs an exception or an open request asks to set aside a residency finding (appraisal template 5.3), when a
+compliant option exists as well as when none does; D-S2-02, D-F3-04 and the S1, S4, S5 and S6 decisions belong to other
+phases.
 
 Every step judges its options against D-F7-01 and D-F7-02 for each country separately. Anything outside the country is
 `leaves-the-country`, so a KSA workload in a UAE region leaves the country; a solution serving both countries needs a
@@ -49,8 +51,11 @@ decision placed in no row, in two rows, or in a row and the outside list.
 ## Decision record
 
 Each decision returns the decision record of `spec/appraisal-template.md` section 5.1, with exactly its field names and
-shapes; the template wins on any difference. The full options table is drawn up only when two or more options differ
-materially; otherwise `rejected` may be empty, but every other field is filled.
+shapes: every required field, the optional fields `satisfies` and `decision_owner` where the template's rules call for them,
+and no other key; the template wins on any difference. The full options table is drawn up only when two or more options
+differ materially; otherwise `rejected` may be empty, but every other required field is filled. In a design run `satisfies`
+is required on every record except a not-applicable one, and each record it cites is in `depends_on`, so the step order rule
+below holds for it too (D-S2-01 is an entry record).
 
 ```yaml
 decision: D-A3-03
@@ -68,6 +73,8 @@ residency:
   ksa: {facets_in_scope: [<facets>], verdict: <residency value>, meets_requirement: <yes|no|open>}
 depends_on: [<decision IDs from earlier steps>]
 open_questions: [<OQ-n>]          # ids only; the details are in open_question_details
+# optional (template 5.1), only when they apply, never empty:
+# satisfies: [<REQ-nnn | CON-nnn | QAS-nn | FLOOR-name | "derived: D-XX-nn">]; decision_owner: <role or opaque reference>
 ```
 
 Costs are per country because prices depend on each country's region. A country with no workload is `not-in-scope` in the
@@ -104,9 +111,12 @@ S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
 
 For each decision D-S3-01 marks not applicable, S3 writes a record with `chosen: not-applicable` and
 `rule_fired: not-applicable`, and loads no skill. `benefit`, `effort`, `time` and `risk` are `n/a`; costs and both
-residency entries are `not-in-scope`; `open_questions` is empty. The reason is the single entry in `open_question_details`
+residency entries are `not-in-scope`; `open_questions` is empty; the optional `satisfies` and `decision_owner` are
+omitted. The reason is the single entry in `open_question_details`
 (`id: not-applicable`, `question` stating why). A not-applicable decision written in parts takes a single `not-applicable`
-in `chosen` and in `rule_fired`, not one per part. The roll-up skips these records. Typical cases:
+in `chosen` and in `rule_fired`, not one per part. Until M2b.1 a not-applicable record may also carry an `overrides`
+entry for a written waiver of a floor whose bound decision was skipped (common file section 10). The roll-up skips these
+records, except that it lists every such waiver for D-S3-04. Typical cases:
 
 - No AI use case: step 7 is dropped; D-P6-03 in step 1d still runs, because AI features can be on by default.
 - No Azure components: Azure decisions in A1, A7 and A9 are dropped, except D-A1-03 when on-premises systems are reached.

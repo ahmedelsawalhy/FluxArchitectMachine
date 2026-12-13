@@ -64,14 +64,48 @@ Behaviour chosen where the test method and the plan are silent:
   written pass is never replaced by a different sheet. The sheet holds the task as given (identical in both conditions), the
   Expected, Must state, Disqualifiers and Grader notes sections as written, and the answers; the scenario ID, skills and
   condition are only in the key.
-- Stripping (answers only; the scenario's own fields are shown as written): markdown headings, setext underlines and code-fence
-  lines are removed; decision-record field labels (`chosen:` and the rest) are removed and the `decision`, `rule_fired`,
-  `depends_on` and `skill` lines dropped; `{{F:id}}` becomes the fact ID and a rendered marker `[F-.., checked <date>, ..]`
-  becomes `(F-.., checked <date>, ..)`, keeping the value for rubric dimension 5; library paths, `SKILL.md`, skill and pack
-  slugs and IDs, decision IDs, rule IDs (D1, S2, also `rule D1`), the words skill and library, "common file", "decision
-  catalogue" and condition labels are removed, then empty brackets and stray spaces are tidied. Skill titles are not removed:
-  they are everyday phrases (Identity, Data and analytics) and removing them would change answers. A bare skill ID also
-  removes a look-alike such as a P1 priority label."""
+- Stripping (answers only; the scenario's own fields are shown as written) works on structure first, then line by line.
+  First, a leading metadata label in markdown decoration (`**satisfies:**`, `__x:__`, `*x*:`, a code span, `<b>x:</b>`, the
+  colon inside or outside, after `> `, a `1.`, `*` or `+` marker, or written `name = value`) is rewritten as `name: value`. A markdown table (outer pipes optional, an
+  escaped pipe kept inside its cell) loses each column headed by a metadata field whose cells all have the metadata shape, and
+  its snake-case or decorated record headers become neutral wording. A record (a fenced block, or a run of lines that starts with a record
+  key or a bare bracket before one, in block YAML, flow YAML or JSON, quoted keys and capitalised distinctive keys included,
+  with its deeper-indented lines, continuation lines and blank lines inside a multiline scalar) is parsed as YAML with every
+  scalar kept as written; a repeated key makes the text go to the line fallback, so no entry is dropped. A mapping counts as a
+  record when it holds `decision` or `chosen`, or two record keys of which one is a core 5.1 key (a generic key such as `id`
+  or `scope` counts only beside a core key); a container of records, up to three levels deep, counts too; any other fence is left as
+  written. A record becomes protected plain lines with no keys, indentation, list markers or brackets. The metadata fields
+  `decision`, `rule_fired`, `depends_on` and `satisfies` go with their whole value, at any depth and in any order, only when the
+  value has the metadata shape (a decision ID, rule IDs, decision IDs, citations); `skill` goes only as a top-level key of a
+  mapping that holds `decision` or `chosen`. Any other value is substance and stays. Every other record label becomes the
+  template's own heading as neutral wording ("Run cost:", "Verdict:", "Meets requirement:", "Recommended option:",
+  "Option chosen:", "Owner:" ...), nested labels inline (`uae: Facets in scope: ...; Verdict: ...`). A key that is not a record
+  key (a country, a part letter) stays in front of its value. Text that does not parse falls back to lines: a metadata key line
+  goes with the lines its value spans only when that value has the metadata shape, and an unclosed bracket never takes a
+  following sibling key such as `chosen` or `risk`. A flow mapping inside a prose line that is a record is treated the same
+  way. Protected lines skip the label pass, so a kept value such as `risk: "owner: ..."` is never re-read as a key. Then lines:
+  markdown headings, setext underlines and code-fence lines are removed; record labels are made neutral; `{{F:id}}` becomes the
+  fact ID and a rendered marker `[F-.., checked <date>, ..]` becomes `(F-.., checked <date>, ..)`, keeping the value for rubric
+  dimension 5; a floor ID becomes neutral words ("the audit baseline"); library paths, `SKILL.md`, skill and pack slugs,
+  decision IDs in any case, `derived:` citations, requirement, constraint and scenario IDs (`REQ-`, `CON-`, `QAS-`, in
+  either condition alike), exception entry IDs (`OV-n`), rule IDs where they are metadata ("rule D2", "B.S2", a reason that
+  starts "D2:", the rule IDs leading a `rule_fired` note), "common file", "decision catalogue" and condition labels are
+  removed, then empty brackets and stray spaces are tidied. A skill or pack ID goes only beside a slug or a slug form ("A3 skill",
+  "skill A3", "C1 pack", "pack C1", "C1 context pack") or as a `skill:` value; anywhere else it may be a product SKU
+  ("Standard (S2)", "S2's", "per P1", "See S1") and stays. The words skill and library go only where they name this library
+  by a path, `SKILL.md`, "common file" or "the skill library"; "the library" or "the skills" in prose stay, because they cannot
+  be told from substance (a known limit: such a phrase can hint at provenance). In a rule column whose cells carry notes
+  ("D7 (payload limit)") the rule IDs go and the notes stay under the header "Note"; a header with a bracketed note
+  ("Satisfies (trace)") is matched by its name. A container heading that names a record list (`records:`, `decisions:`) goes;
+  containers deeper than three levels are not stripped and refuse the sheet. Skill titles are not removed: they are everyday
+  phrases (Identity, Data and analytics) and removing them would change answers. An HTML table naming a metadata field (any
+  case, attributes or nested formatting) is not stripped; the clue check refuses it.
+  Each stripped answer is then checked for definite structural clues only (a snake-case record key, alone in a code span or
+  before a colon; `satisfies` with a citation, or `rule fired` or `depends on` with rule or decision IDs, at a line start or
+  after `{` or `,`; a distinctive label left at a line start in any decoration; a flow mapping opening with a core record key;
+  a decision ID; a floor ID; a `derived:` citation; a table header naming a snake-case field). Any clue refuses the sheet,
+  nothing is written, and the error names every answer and clue. Recovery: fix and test the strip, then run again on a new
+  pass number; a stored answer is never edited."""
 from __future__ import annotations
 
 import math
@@ -83,7 +117,7 @@ from pathlib import Path
 import yaml
 
 from .loaders import LoadError, load_register, load_vocabulary, load_yaml_text, read_text, split_frontmatter
-from .patterns import DECISION_ID, FACT_ID, SKILL_ID
+from .patterns import DECISION_ID, FACT_ID, SATISFIES_ITEM, SKILL_ID
 from .render import _rename
 from .specs import CONDITIONS as KINDS, FACETS, HAIKU_MESSAGE, TIERS
 from .words import count_words
@@ -622,22 +656,565 @@ def _names(root: Path) -> tuple[list[str], list[str]]:
     return [e["id"] for e in entries], sorted((e["slug"] for e in entries), key=len, reverse=True)
 
 
-_DROP_LINE = re.compile(r"^\s{0,3}(?:#{1,6}(?:\s.*)?|=+\s*|-{3,}\s*|(?:```|~~~).*)$"
-                        r"|^\s*(?:-\s+)?(?:decision|rule_fired|depends_on|skill)\s*:")
+# Record fields (appraisal template v1.3, sections 5.1 and 5.3) that only say where an answer came from. Each is dropped with its
+# whole value (nested values and continuation lines included), but only when the value has the metadata shape (a decision ID,
+# rule IDs, decision IDs, satisfies citations); `skill` only as a top-level key of a record. Any other value is substance and
+# is kept with its label dropped, so prose such as `decision: we keep the file transfer` survives.
+_DROP_KEYS = ("decision", "rule_fired", "depends_on", "skill", "satisfies")
+# Record field labels: the label goes and the value stays, because the value is the answer's substance (the 5.3 overrides
+# list and the open-question detail keys included). `owner` is kept as a label for answers that use the short name.
 _LABEL_KEYS = ("chosen", "rejected", "option", "reason", "benefit", "effort", "time", "run_cost", "licence_cost", "risk",
                "residency", "facets_in_scope", "verdict", "meets_requirement", "open_questions", "date", "status",
                "supersedes", "context", "drivers", "rationale", "facts", "assumptions", "open_question_details",
-               "consequences", "revisit_when", "escalations")
-_LABEL = re.compile(r"^(\s*(?:-\s+)?)(?:" + "|".join(_LABEL_KEYS) + r")\s*:[ \t]?")
+               "consequences", "revisit_when", "escalations", "id", "question", "answer_from", "blocks", "needed_by",
+               "decision_owner", "owner", "overrides", "override", "subtype", "part", "option_recommended", "option_chosen",
+               "original_verdict", "criterion", "scope", "exception_record", "open_question", "replaces", "acceptor", "acceptor_role",
+               "authority", "accepted_on", "evidence", "residual_risk", "compensating_controls", "expiry", "legal_referral")
+# Every record label becomes neutral wording, the template's own headings, which either condition could write, so the grader
+# can still tell the run cost from the licence cost and the verdict from meets-requirement. `option` and `id` keep the value
+# alone (the item's own label says what it is).
+_NEUTRAL = {"chosen": "Chosen option", "rejected": "Rejected option", "reason": "Reason", "benefit": "Benefit",
+            "effort": "Build effort", "time": "Time to deliver", "run_cost": "Run cost", "licence_cost": "Licence cost",
+            "risk": "Risk", "residency": "Residency", "facets_in_scope": "Facets in scope", "verdict": "Verdict",
+            "meets_requirement": "Meets requirement", "open_questions": "Open questions", "date": "Date", "status": "Status",
+            "supersedes": "Supersedes", "context": "Context", "drivers": "Drivers", "rationale": "Rationale", "facts": "Facts",
+            "assumptions": "Assumptions", "open_question_details": "Open question", "consequences": "Consequences",
+            "revisit_when": "Revisit when", "escalations": "Escalations", "question": "Question", "answer_from": "Answer from",
+            "blocks": "Blocks", "needed_by": "Needed by", "decision_owner": "Owner", "owner": "Owner",
+            "subtype": "Exception type", "part": "Part", "option_recommended": "Recommended option",
+            "option_chosen": "Option chosen", "original_verdict": "Original finding", "criterion": "Criterion set aside",
+            "scope": "Scope", "exception_record": "Exception record", "open_question": "Open question",
+            "acceptor": "Accepted by", "acceptor_role": "Role", "authority": "Authority", "accepted_on": "Accepted on",
+            "evidence": "Evidence", "residual_risk": "Residual risk", "compensating_controls": "Compensating controls",
+            "expiry": "Expiry or review date", "legal_referral": "Legal referral"}
+# Core keys of the 5.1 payload (plus the optional fields and the overrides list): a generic key (id, scope, status, time ...)
+# makes a mapping a record only alongside one of these, so a pipeline or ARM fence is left as written.
+_CORE_KEYS = frozenset(("decision", "chosen", "rejected", "rule_fired", "benefit", "effort", "run_cost", "licence_cost",
+                        "risk", "residency", "depends_on", "open_questions", "satisfies", "decision_owner", "overrides"))
+_RECORD_KEYS = frozenset(_DROP_KEYS + _LABEL_KEYS)
+_KEYS = "|".join(sorted(_RECORD_KEYS, key=len, reverse=True))
+# Distinctive names: no prose writes them, so they are matched in any case and with a space for the underscore.
+_DISTINCTIVE = ("satisfies", "rule[_ ]fired", "depends[_ ]on", "decision[_ ]owner")
+_DISTINCTIVE_ANY = "|".join(_DISTINCTIVE)
+_SNAKE = "|".join(k for k in sorted(_RECORD_KEYS, key=len, reverse=True) if "_" in k)
+_Q = "[\"']?"                                                     # an optional quote around a key (JSON, quoted YAML keys)
+_NAMES = rf"(?:(?:{_KEYS})|(?i:{'|'.join(_DISTINCTIVE)}))"
+_START_KEY = rf"(?:[\"']{_NAMES}[\"']\s*:|{_NAMES}\s*:(?:\s|$))"     # a quoted key may be followed at once by its value
+_STRUCTURE_LINE = re.compile(r"^\s{0,3}(?:#{1,6}(?:\s.*)?|=+\s*|-{3,}\s*|(?:```|~~~).*)$")
+_FENCE = re.compile(r"^\s{0,3}(?:```|~~~)")
+_KEY_LINE = re.compile(r"^(\s*)(-\s+)?[\"']?([A-Za-z_][\w -]*?)[\"']?\s*:(?:\s(.*))?$")
+_YAML_KEY = re.compile(r"^\s*(?:-\s+)?[\"']?[A-Za-z_][\w-]*[\"']?\s*:(?:\s|$)")
+_RECORD_START = re.compile(rf"^\s*(?:-\s+)?(?:\{{\s*)?{_START_KEY}")
+_FLOW_KEY = re.compile(rf"\{{\s*{_START_KEY}")
+_OPEN_ONLY = re.compile(r"^\s*[\[{]\s*$")
+_LABEL = re.compile(r"^(\s*(?:-\s+)?)(" + "|".join(sorted(_LABEL_KEYS, key=len, reverse=True)) + r")\s*:[ \t]?")
 _EMPTY_BRACKETS = re.compile(r"\(\s*(?:[,;:]\s*)*\)|\[\s*(?:[,;:]\s*)*\]")
 _ONLY_PUNCTUATION = re.compile(r"^[\s\-*+:;,.|>]*$")
+_DECISION = re.compile(DECISION_ID, re.I)
+_SATISFIES = re.compile(SATISFIES_ITEM)
+_RULE = re.compile(r"(?:[A-Z]\s*:\s*)?(?:[DS][1-9][0-9]*|default|not-applicable)", re.I)
+_RULE_LEAD = re.compile(r"^\s*(?:(?:[A-Z]\s*:\s*)?(?:[DS][1-9][0-9]*|default|not-applicable)\s*[,;]?\s*)+", re.I)
+
+
+def _strip_rule_ids(text: str) -> str:
+    """A `rule_fired` value or cell without its rule IDs: every D or S rule ID goes, `default` and `not-applicable` only when
+    they stand alone or before a bracket, and a joining word left at the start goes; the note stays ("S2 and S4 (ordering)"
+    becomes "(ordering)")."""
+    text = re.sub(r"(?<![\w-])(?:[A-Z]\s*[:.]\s*)?[DS][1-9][0-9]*(?![\w-])", "", text)
+    text = re.sub(r"(?i)^\s*(?:default|not-applicable)\s*(?=\(|$)", "", text)
+    previous = None
+    while previous != text:
+        previous = text
+        text = re.sub(r"^\s*(?:and|or|,|;)(?:\s+|$)", "", text.strip())
+        text = re.sub(r"\s+(?:and|or)\s*(?=\(|$)", "", text)
+    return text.strip()
+_CITATION = r"(?:REQ-[0-9]|CON-[0-9]|QAS-[0-9]|FLOOR-[a-z]|derived:)"
+# A leading label in markdown decoration (bold, italic, code, HTML bold, the colon inside or outside), after an optional quote
+# marker `> ` or a list marker (`-`, `*`, `+`, `1.`, `1)`). Only metadata names are undecorated (drop keys, distinctive names,
+# snake-case record keys), so ordinary bold prose keeps its markup.
+_DECOR_OPEN = r"(?:\*\*|__|\*|_|`|<b>|<strong>)"
+_DECOR_CLOSE = r"(?:\*\*|__|\*|_|`|</b>|</strong>)"
+_DECORATED = re.compile(rf"^(\s*)(?:>\s*)?((?:[-*+]|[0-9]+[.)])\s+)?(?:(`)([A-Za-z_][\w ]*?)\s*:\s*(.*?)`\s*$"
+                        rf"|{_DECOR_OPEN}\s*([A-Za-z_][\w ]*?)\s*(:?)\s*{_DECOR_CLOSE}(?!\w)\s*(:?)\s*(.*)$"
+                        rf"|([A-Za-z_][\w ]*?)\s*([:=])\s*(.*)$)")
+_METADATA_NAMES = frozenset(_DROP_KEYS) | {k for k in _RECORD_KEYS if "_" in k} | {"rule fired", "depends on", "decision owner"}
+# Definite clues only (a false clue refuses the whole sheet): a snake-case record key anywhere; `satisfies` with a citation, or
+# `rule fired` and `depends on` with rule or decision IDs, at a line start or after `{` or `,`; a flow mapping that opens with
+# a record key; a decision ID in any case; a floor ID; a `derived:` citation; a table header naming a snake-case field.
+_CLUES = (re.compile(rf"(?i)(?<![A-Za-z0-9-]){_Q}(?:{_SNAKE}){_Q}\s*[:=]"),
+          re.compile(rf"(?im)(?:^\s*(?:-\s+)?|[{{,]\s*){_Q}satisfies{_Q}\s*:\s*\[?\s*{_Q}{_CITATION}"),
+          re.compile(rf"(?im)(?:^\s*(?:-\s+)?|[{{,]\s*){_Q}(?:rule fired|depends on){_Q}\s*:\s*\[?\s*(?:D-|S[0-9]|default)"),
+          re.compile(rf"\{{\s*{_Q}(?:decision|chosen|rejected|residency|open_questions|satisfies|{_SNAKE}){_Q}\s*:", re.I),
+          re.compile(rf"(?i)(?<![\w-]){DECISION_ID}(?![\w-])"),
+          re.compile(r"(?i)(?<![\w-])FLOOR-[a-z]"),
+          re.compile(r"(?i)\bderived:\s*D-"),
+          re.compile(rf"(?im)^\|.*\b(?:{_SNAKE})\b.*\|\s*$"),
+          re.compile(rf"(?i)`\s*(?:{_SNAKE})\s*`"),
+          re.compile(rf"(?im)^[^A-Za-z0-9\n]*(?:[0-9]+[.)]\s*)?(?:<\w+>)?\s*(?:{_DISTINCTIVE_ANY})\s*(?:</\w+>)?[*_`]*\s*[:=]"),
+          re.compile(rf"(?i)<t[hd][^>]*>\s*(?:<[^>]+>\s*)*(?:{_DISTINCTIVE_ANY}|{_SNAKE})\s*(?:<[^>]+>\s*)*</t[hd]>"),
+          re.compile(r"(?<![\w-])OV-[0-9]+(?![\w-])"))
+
+
+def _norm(key) -> str:
+    return re.sub(r"[\s-]+", "_", str(key).strip().strip("\"'")).lower()
+
+
+class _StrictLoader(yaml.BaseLoader):
+    """BaseLoader that refuses a mapping with a repeated key, so an entry is never dropped silently by mapping construction
+    (the text then goes to the line fallback, which keeps every line)."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=True)
+            try:
+                if key in seen:
+                    raise yaml.constructor.ConstructorError(None, None, "repeated key", key_node.start_mark)
+                seen.add(key)
+            except TypeError:
+                pass
+        return super().construct_mapping(node, deep)
+
+
+def _yaml(text: str):
+    """The YAML value of `text` with every scalar kept as written (BaseLoader: `yes` stays `yes`, a date stays text; it builds
+    only strings, lists and mappings, never objects), or None when it does not parse or repeats a key. JSON is YAML too."""
+    try:
+        return yaml.load(text, Loader=_StrictLoader)
+    except yaml.YAMLError:
+        return None
+
+
+def _is_record(node, depth: int = 0) -> bool:
+    """A record: a mapping whose top level holds `decision` or `chosen`, or at least two record keys of which one is a core
+    key; a list holding one; or, at the top, a container whose value is a record or a list of records (`records:`)."""
+    if isinstance(node, list):
+        return any(_is_record(item, depth) for item in node)
+    if not isinstance(node, dict):
+        return False
+    keys = {_norm(k) for k in node}
+    if keys & {"decision", "chosen"} or (len(keys & _RECORD_KEYS) >= 2 and keys & _CORE_KEYS):
+        return True
+    return depth < 3 and any(_is_record(v, depth + 1) for v in node.values() if isinstance(v, (dict, list)))
+
+
+def _holds_core(node) -> bool:
+    """A mapping that holds `decision` or `chosen`: its top-level `skill` is record metadata."""
+    return isinstance(node, dict) and bool({_norm(k) for k in node} & {"decision", "chosen"})
+
+
+def _items(value) -> list[str]:
+    """A value as its list of items, for the metadata shape tests."""
+    if isinstance(value, dict):
+        return [f"{k}: {_inline(v)}" for k, v in value.items()]
+    if isinstance(value, list):
+        return [_inline(item) for item in value]
+    text = re.sub(r"^\s*\[|\]\s*$", "", str(value).strip())
+    return [item.strip().strip("\"'`") for item in re.split(r"[,;\n]", text)]
+
+
+def _is_metadata(key, value, top_record: bool = False) -> bool:
+    """True when `key` is a metadata field and `value` has the metadata shape, so both go."""
+    key = _norm(key)
+    items = [i.strip().strip("\"'`") for i in _items(value) if i.strip().strip("\"'`")]
+    if key == "skill":
+        return top_record or bool(items and re.match(rf"(?:{SKILL_ID})(?![\w-])", items[0]))
+    if key == "decision":
+        return len(items) == 1 and bool(_DECISION.fullmatch(items[0]))
+    if key == "depends_on":
+        return all(_DECISION.fullmatch(i) for i in items)
+    if key == "rule_fired":
+        return bool(items) and all(_RULE.fullmatch(i) for i in items)
+    if key == "satisfies":
+        return all(_SATISFIES.fullmatch(i) for i in items)
+    return False
+
+
+def _scalar_lines(value) -> list[str]:
+    return [line for line in (" ".join(part.split()) for part in str(value).split("\n")) if line]
+
+
+def _labelled(key: str, lines: list[str], each: bool) -> list[str]:
+    label = _NEUTRAL.get(key)
+    if not label or not lines:
+        return lines
+    if each:
+        return [f"{label}: {line}" if line else "" for line in lines]
+    return [f"{label}: {lines[0]}"] + lines[1:]
+
+
+def _field(key, value, top_record: bool = False) -> list[str]:
+    """Lines for one mapping entry: a metadata field gives none; a record label gives its value, in neutral wording where its
+    role matters; any other key (a country, a part letter, a client's own term) stays in front of its value."""
+    name = _norm(key)
+    if name in _DROP_KEYS and _is_metadata(name, value, top_record):
+        return []
+    if name in ("id", "replaces") and re.fullmatch(r"OV-[0-9]+", _inline(value)):     # exception entry IDs
+        return []
+    if name in _RECORD_KEYS:
+        each = isinstance(value, dict) or (isinstance(value, list) and any(isinstance(item, dict) for item in value))
+        lines = _value_lines(value)
+        if name == "rule_fired":                                     # "S4 (ordering)": the rule IDs go, the note stays
+            lines = [_strip_rule_ids(line) for line in lines]
+        return _labelled(name, [line for line in lines if line], each)
+    if isinstance(value, (dict, list)) and _is_record(value, 1):         # a container of records keeps its name as a heading
+        heading = [] if _norm(key) in ("records", "decisions", "decision_records") else [f"{str(key).strip()}:"]
+        return heading + _flatten(value)
+    inline = _inline(value)
+    return [f"{str(key).strip()}: {inline}"] if inline else []
+
+
+def _value_lines(value) -> list[str]:
+    if isinstance(value, dict):
+        top = _holds_core(value)
+        return [line for k, v in value.items() for line in _field(k, v, top)]
+    if isinstance(value, list):
+        if all(not isinstance(item, (dict, list)) for item in value):
+            joined = ", ".join(s for s in (" ".join(str(item).split()) for item in value) if s)
+            return [joined] if joined else []
+        out: list[str] = []
+        for item in value:
+            if isinstance(item, dict) and len(item) > 4:          # a large entry (an override) keeps one line per field
+                out += ([""] if out else []) + _value_lines(item)
+            else:
+                text = _inline(item)
+                if text:
+                    out.append(text)
+        return out
+    return _scalar_lines(value)
+
+
+def _inline(value) -> str:
+    if isinstance(value, dict):
+        return "; ".join(" ".join(_field(k, v)) for k, v in value.items() if _field(k, v))
+    if isinstance(value, list):
+        return ", ".join(s for s in (_inline(item) for item in value) if s)
+    return " ".join(str(value).split())
+
+
+def _flatten(node) -> list[str]:
+    """A parsed record (or list of records) as plain lines: no keys, no indentation, no brackets; records apart by a blank."""
+    if isinstance(node, list) and any(isinstance(item, dict) for item in node):
+        out: list[str] = []
+        for item in node:
+            lines = _flatten(item) if isinstance(item, (dict, list)) else _scalar_lines(item)
+            if lines:
+                out += ([""] if out else []) + lines
+        return out
+    if isinstance(node, dict):
+        top = _holds_core(node)
+        return [line for k, v in node.items() for line in _field(k, v, top)]
+    return _value_lines(node)
+
+
+def _scan(text: str, start: int, stop_at_comma: bool) -> int:
+    """Index where a flow value starting at `start` ends: a top-level comma (when asked) or the bracket that closes outside it,
+    outside quotes."""
+    depth, quote, j = 0, None, start
+    while j < len(text):
+        ch = text[j]
+        if quote:
+            quote = None if ch == quote else quote
+        elif ch in "\"'":
+            quote = ch
+        elif ch in "{[":
+            depth += 1
+        elif ch in "}]":
+            if depth == 0:
+                return j
+            depth -= 1
+        elif ch == "," and depth == 0 and stop_at_comma:
+            return j
+        j += 1
+    return j
+
+
+def _balance(text: str) -> int:
+    """Open brackets minus closed ones, outside quotes."""
+    depth, quote = 0, None
+    for ch in text:
+        if quote:
+            quote = None if ch == quote else quote
+        elif ch in "\"'":
+            quote = ch
+        elif ch in "{[":
+            depth += 1
+        elif ch in "}]":
+            depth -= 1
+    return depth
+
+
+def _strip_flow_text(segment: str) -> str:
+    """Fallback for a flow mapping that does not parse: a metadata pair goes when its value has the metadata shape, record
+    labels and brackets go, the rest stays."""
+    out, i = segment, 0
+    pair = re.compile(rf"(?<![\w-]){_Q}(" + "|".join(_DROP_KEYS) + rf"){_Q}\s*:\s*", re.I)
+    while True:
+        m = pair.search(out, i)
+        if not m:
+            break
+        end = _scan(out, m.end(), True)
+        if _is_metadata(m.group(1), out[m.end():end]):
+            out = out[:m.start()] + out[min(end + 1, len(out)):]
+            i = m.start()
+        else:
+            out = out[:m.start()] + out[m.end():]
+            i = m.start()
+    out = re.sub(rf"(?<![\w-]){_Q}({_KEYS}){_Q}\s*:\s*",
+                 lambda k: (_NEUTRAL[k.group(1)] + ": ") if k.group(1) in _NEUTRAL else "", out)
+    return re.sub(r"\s+", " ", re.sub(r"[{}\[\]\"]", " ", out)).strip(" ,;")
+
+
+def _inline_flows(line: str) -> str:
+    """Each flow mapping inside a line that opens with a record key and is a record, replaced by its values on one line."""
+    pos = 0
+    while True:
+        m = _FLOW_KEY.search(line, pos)
+        if not m:
+            return line
+        close = _scan(line, m.start() + 1, False)
+        if close >= len(line):
+            return line[:m.start()] + _strip_flow_text(line[m.start():])
+        node = _yaml(line[m.start():close + 1])
+        if isinstance(node, dict) and (_is_record(node) or any(_norm(k) in _DROP_KEYS for k in node)):
+            text = "; ".join(_flatten(node))
+        elif node is None:
+            text = _strip_flow_text(line[m.start():close + 1])
+        else:
+            pos = close + 1
+            continue
+        line = line[:m.start()] + text + line[close + 1:]
+        pos = m.start() + len(text)
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip())
+
+
+def _next_text(lines: list[str], i: int) -> int:
+    while i < len(lines) and not lines[i].strip():
+        i += 1
+    return i
+
+
+def _strip_record_lines(lines: list[str]) -> list[tuple[str, bool]]:
+    """Fallback for record text that does not parse as YAML. A metadata key line goes, with every line its value spans, only
+    when that value has the metadata shape. The span is the deeper-indented lines, a block list at the key's own indent, a
+    scalar continued under it, or an open flow collection; an open collection never runs past a sibling key, so a missing
+    bracket cannot take the `chosen` or `risk` lines that follow. Other lines are left for the line pass."""
+    out: list[tuple[str, bool]] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = _KEY_LINE.match(line)
+        if m and _norm(m.group(3)) in _DROP_KEYS:
+            column = len(m.group(1)) + len(m.group(2) or "")
+            rest = m.group(4) or ""
+            depth, j = _balance(rest), i + 1
+            while j < len(lines):
+                nxt = lines[j]
+                if not nxt.strip():
+                    k = _next_text(lines, j)
+                    if k < len(lines) and _indent(lines[k]) > column:
+                        j = k
+                        continue
+                    break
+                indent, item, key = _indent(nxt), nxt.lstrip().startswith("- "), _YAML_KEY.match(nxt)
+                sibling = key and indent <= column and not item
+                if (indent > column
+                        or (depth > 0 and not sibling)
+                        or (indent == column and not rest.strip() and item)
+                        or (indent == column and rest.strip() and not item and not key)):
+                    depth += _balance(nxt)
+                    j += 1
+                    continue
+                break
+            value = "\n".join([rest] + [re.sub(r"^\s*-\s+", "", l) for l in lines[i + 1:j]])
+            if _is_metadata(m.group(3), value):
+                i = j
+                continue
+        out.append((_inline_flows(line), False))
+        i += 1
+    return out
+
+
+def _structure(lines: list[str], fenced: bool) -> list[tuple[str, bool]] | None:
+    """Record text as protected plain lines from parsed YAML; the line fallback where it does not parse; None when the text is
+    not a record, so it is left as written (in a fence, protected from the label pass too)."""
+    node = _yaml("\n".join(lines))
+    if node is not None and _is_record(node):
+        return [(line, True) for line in _flatten(node)]
+    if node is not None and not fenced and isinstance(node, dict):
+        return [(line, True) for line in _flatten(node)]
+    if node is None and any(_RECORD_START.match(l) or _FLOW_KEY.search(l) for l in lines):
+        return _strip_record_lines(lines)
+    return None
+
+
+_TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
+
+
+def _cells(row: str) -> list[str]:
+    """The cells of a table row, with or without outer pipes; an escaped pipe (`\\|`) stays inside its cell."""
+    parts = [c.strip() for c in re.split(r"(?<!\\)\|", row.strip())]
+    if row.strip().startswith("|"):
+        parts = parts[1:]
+    if row.strip().endswith("|") and not row.strip().endswith("\\|"):
+        parts = parts[:-1]
+    return parts
+
+
+def _plain_name(cell: str) -> str:
+    """A header for matching: its decoration and any bracketed note removed (`Satisfies (trace)` becomes `Satisfies`)."""
+    return re.sub(r"\s*\([^)]*\)\s*$", "", _plain(cell)).strip()
+
+
+def _plain(cell: str) -> str:
+    """A cell without markdown or HTML decoration (`**Rule fired**` becomes `Rule fired`)."""
+    return re.sub(r"</?\w+>|\*\*|__|[*`]", "", cell).strip().strip("_").strip()
+
+
+def _header_name(name: str) -> str:
+    """A snake-case or decorated record header in neutral wording (`run_cost` becomes "Run cost"); any other as written."""
+    plain = _plain(name)
+    norm = _norm(plain)
+    if norm in _RECORD_KEYS and ("_" in plain or plain != name):
+        return _NEUTRAL.get(norm, norm.replace("_", " ").capitalize())
+    return name
+
+
+def _strip_tables(lines: list[str]) -> list[str]:
+    """A markdown table (outer pipes optional) loses each column headed by a metadata field whose every cell has the metadata
+    shape; a rule column whose cells carry notes keeps only the notes, under the neutral header "Note"; snake-case or decorated
+    record headers become neutral wording, before the clue check sees them."""
+    out, i = [], 0
+    while i < len(lines):
+        if ("|" in lines[i] and i + 1 < len(lines) and _TABLE_RULE.match(lines[i + 1]) and "|" in lines[i + 1] + lines[i]
+                and len(_cells(lines[i])) > 1):
+            j = i + 2
+            while j < len(lines) and lines[j].strip() and "|" in lines[j]:
+                j += 1
+            header, body = _cells(lines[i]), [_cells(l) for l in lines[i + 2:j]]
+            names = [_plain_name(h) for h in header]
+
+            def metadata_cell(c: int, cell: str) -> bool:
+                if _norm(names[c]) == "skill":
+                    return bool(re.match(rf"(?:{SKILL_ID})\b", cell))
+                return _is_metadata(names[c], cell)
+
+            drop, noted = set(), set()
+            for c, name in enumerate(names):
+                if _norm(name) not in _DROP_KEYS:
+                    continue
+                cells = [row[c] for row in body if c < len(row) and row[c]]
+                if all(metadata_cell(c, cell) for cell in cells):
+                    drop.add(c)
+                elif _norm(name) == "rule_fired" and all(_RULE_LEAD.match(cell) for cell in cells):
+                    noted.add(c)
+            renamed = ["Note" if c in noted else _header_name(h) for c, h in enumerate(header)]
+            body = [[_strip_rule_ids(cell) if c in noted else cell for c, cell in enumerate(row)] for row in body]
+            if drop or noted or renamed != header:
+                keep = [c for c in range(len(header)) if c not in drop]
+                rows = [renamed, ["---"] * len(header)] + body
+                out += ["| " + " | ".join(row[c] if c < len(row) else "" for c in keep) + " |" for row in rows] if keep else []
+            else:
+                out += lines[i:j]
+            i = j
+            continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
+def _undecorate(line: str) -> str:
+    """A leading metadata label in markdown decoration, or after `> ` or a numbered marker, rewritten as a plain `name: value`
+    (a `- ` marker kept), so the structural and line passes see it; any other line is returned unchanged."""
+    m = _DECORATED.match(line)
+    if not m:
+        return line
+    indent, marker = m.group(1), m.group(2) or ""
+    if m.group(4) is not None:                                       # `name: value`
+        name, value = m.group(4), m.group(5)
+    elif m.group(6) is not None:                                     # **name:** value, **name**: value, <b>name:</b> value
+        if not (m.group(7) or m.group(8)):
+            return line
+        name, value = m.group(6), m.group(9)
+    else:                                       # plain name: value after >, a numbered, * or + marker, or name = value
+        if not (marker.strip()[:1].isdigit() or marker.strip() in ("*", "+") or line.lstrip().startswith(">")
+                or m.group(11) == "="):
+            return line
+        name, value = m.group(10), m.group(12)
+    if name.strip().lower() not in _METADATA_NAMES and _norm(name) not in _METADATA_NAMES:
+        return line
+    keep_marker = "- " if marker.strip() in ("-", "*", "+") else ""
+    return f"{indent}{keep_marker}{name.strip()}: {value}".rstrip()
+
+
+def _strip_structures(text: str) -> list[tuple[str, bool]]:
+    """The structural pass. Fenced blocks and record-shaped runs of lines (block YAML, flow YAML or JSON, starting with a
+    record key or with a bare bracket before one) are replaced by protected plain lines; flow mappings inside other lines are
+    stripped where they stand; tables lose their metadata columns. A run continues over blank lines when the next text line is
+    deeper-indented (a multiline scalar). Each line comes with a flag: protected lines skip the label pass."""
+    lines = _strip_tables([_undecorate(l) for l in text.split("\n")])
+    out: list[tuple[str, bool]] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if _FENCE.match(line):
+            j = i + 1
+            while j < len(lines) and not _FENCE.match(lines[j]):
+                j += 1
+            body = lines[i + 1:j]
+            flat = _structure(body, True)
+            out.append((line, False))
+            out += [(l, True) for l in body] if flat is None else flat
+            if j < len(lines):
+                out.append((lines[j], False))
+            i = j + 1
+            continue
+        opener = _OPEN_ONLY.match(line) and (k := _next_text(lines, i + 1)) < len(lines) and _RECORD_START.match(lines[k])
+        if _RECORD_START.match(line) or opener:
+            start_indent = _indent(line)
+            j, depth = i + 1, _balance(line)
+            while j < len(lines):
+                nxt = lines[j]
+                if not nxt.strip():
+                    k = _next_text(lines, j)
+                    if k < len(lines) and _indent(lines[k]) > start_indent:
+                        j = k
+                        continue
+                    break
+                indent = _indent(nxt)
+                if depth > 0 or indent > start_indent or (indent == start_indent and (nxt.lstrip().startswith("- ")
+                                                                                      or _YAML_KEY.match(nxt))):
+                    depth += _balance(nxt)
+                    j += 1
+                    continue
+                break
+            region = lines[i:j]
+            dedented = [l[start_indent:] if _indent(l) >= start_indent else l.lstrip() for l in region]
+            flat = _structure(dedented, False)
+            out += [(l, False) for l in region] if flat is None else flat
+            i = j
+            continue
+        flowed = _inline_flows(line)
+        out.append((flowed, flowed != line))
+        i += 1
+    return out
+
+
+def residual_clues(text: str) -> list[str]:
+    """Definite structural clues still in stripped text (see `_CLUES`), one entry per clue found."""
+    return [m.group(0).strip() for pattern in _CLUES for m in pattern.finditer(text)]
 
 
 def strip_answer(text: str, skill_ids: list[str], slugs: list[str]) -> str:
     """The answer with what could reveal its condition removed (see the module notes)."""
-    subs: list[tuple[str, str, int]] = [
-        (r"\{\{F:(" + FACT_ID + r")\}\}", r"\1", 0),
-        (r"\[(" + FACT_ID + r"), (checked [^\]\n]*)\]", r"(\1, \2)", 0),
+    text = re.sub(r"\{\{F:(" + FACT_ID + r")\}\}", r"\1", text)
+    text = re.sub(r"\[(" + FACT_ID + r"), (checked [^\]\n]*)\]", r"(\1, \2)", text)
+    ids = "|".join(re.escape(i) for i in skill_ids) or "(?!)"
+    slug_alt = "|".join(re.escape(x) for x in slugs) or "(?!)"
+    subs: list[tuple] = [
         (r"(?:\bdist/)?\b(?:skills|references|common)/[\w./-]+", "", 0),
         (r"\b(?:with|without)[- ](?:the\s+)?skills?\b", "", re.I),
         (r"\bcondition\s*:\s*(?:with|without)\b", "", re.I),
@@ -645,37 +1222,65 @@ def strip_answer(text: str, skill_ids: list[str], slugs: list[str]) -> str:
         (r"\blibrary[- ]common(?:\.md)?\b", "", re.I),
         (r"\bcommon file\b", "", re.I),
         (r"\bdecision catalogue\b", "", re.I),
+        # a skill or pack ID goes only beside a slug or a slug form ("A3 skill", "skill A3", "C1 pack", "pack C1", "C1 context
+        # pack"); anywhere else it may be a product SKU ("Standard (S2)", "S2's", "per P1", "See S1") and stays
+        (rf"(?<![\w-])(?:{ids})\s+(?:{slug_alt})(?![\w-])", "", 0),
+        (rf"(?:\b(?:the|this|that)\s+)?(?<![\w-])(?:{ids})\s+(?:skill|context pack|pack)s?\b", "", re.I),
+        (rf"\b(?:skill|pack|context pack)s?\s+(?:{ids})(?![\w-])", "", re.I),
         ("(?<![\\w-])(?:" + "|".join(re.escape(s) for s in slugs) + ")(?![\\w-])", "", 0),
-        (r"(?<![\w-])(?:" + DECISION_ID + r")(?:'s)?(?![\w-])", "", 0),
-        (r"(?<![\w-])(?:rules?\s+)?[DS][1-9][0-9]?(?![\w-])", "", 0),
-        ("(?<![\\w-])(?:" + "|".join(re.escape(i) for i in skill_ids) + ")(?![\\w-])", "", 0),
-        (r"\bskills?\b", "", re.I),
-        (r"\blibrary\b", "", re.I),
+        (r"(?<![\w-])OV-[0-9]+(?![\w-])", "", 0),                    # exception entry IDs
+        (r"[\"']?\bderived:\s*" + DECISION_ID + r"[\"']?", "", re.I),
+        # a floor ID becomes neutral words ("the audit baseline"), so what was set aside stays readable
+        (r"(?<![\w-])FLOOR-([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: f"the {m.group(1).lower().replace('-', ' ')} baseline", re.I),
+        (r"(?<![\w-])(?:REQ-[0-9]{3,}|CON-[0-9]{3,}|QAS-[0-9]{2,})(?![\w-])", "", 0),    # citations, in either condition alike
+        (r"(?<![\w-])(?:" + DECISION_ID + r")(?:'s)?(?![\w-])", "", re.I),
+        # rule IDs only where they are metadata ("rule D2", "B.S2", a reason that starts "D2:"), so a tier name such as S2 stays
+        (r"(?<![\w-])(?i:rules?)\s*:?\s+(?:[A-Z]\.)?[DS][1-9][0-9]?(?![\w-])", "", 0),
+        (r"(?<![\w-])[A-Z]\.[DS][1-9][0-9]?(?![\w-])", "", 0),
+        (r"(^|[;(\"']\s*|:\s+)[DS][1-9][0-9]?(?=\s*:)", r"\1", 0),
+        # the words skill and library only where they name this library by a path (above), SKILL.md (above) or as "the skill
+        # library"; "the library" or "the skills" in prose may be substance and stays (a documented limit)
+        (r"\b(?:the\s+)?(?:architecture\s+)?skills?\s+library\b", "", re.I),
     ]
     out = []
-    for line in text.split("\n"):
+    for line, protected in _strip_structures(text):
         if not line.strip():
             out.append("")
             continue
-        if _DROP_LINE.match(line):
+        if not protected:
+            if _STRUCTURE_LINE.match(line):
+                out.append("")
+                continue
+            m = _KEY_LINE.match(line)
+            if m and _norm(m.group(3)) in _DROP_KEYS and _is_metadata(m.group(3), m.group(4) or ""):
+                out.append("")
+                continue
+            line = _LABEL.sub(lambda k: k.group(1) + (_NEUTRAL[k.group(2)] + ": " if k.group(2) in _NEUTRAL else ""), line)
+            line = re.sub(r"^(\s*(?:-\s+)?)(?i:decision[ _]owner)\s*:\s*", r"\1Owner: ", line)
+        elif _FENCE.match(line):
             out.append("")
             continue
-        new = _LABEL.sub(r"\1", line)
+        indent = re.match(r"^\s*", line).group(0)
+        body = line[len(indent):]
         for pattern, repl, flags in subs:
-            new = re.sub(pattern, repl, new, flags=flags)
-        indent = re.match(r"^\s*", new).group(0)
-        body = re.sub(r"[ \t]{2,}", " ", new[len(indent):])
+            body = re.sub(pattern, repl, body, flags=flags)
+        body = re.sub(r"[ \t]{2,}", " ", body).lstrip()
         previous = None
         while previous != body:
             previous = body
             body = _EMPTY_BRACKETS.sub("", body)
             body = re.sub(r"\(\s*[,;]\s*", "(", body)
+            body = re.sub(r"\(\s+", "(", body)
             body = re.sub(r"\s*[,;]\s*\)", ")", body)
             body = re.sub(r",\s*,", ",", body)
-            body = re.sub(r"[ \t]+([,.;:!?)\]])", r"\1", body)
+            body = re.sub(r"[ \t]+([,.;:!?)\]])(?=\s|$|[,.;:!?)\]])", r"\1", body)
             body = re.sub(r"[ \t]{2,}", " ", body)
+            body = re.sub(r"^[:;,]\s*", "", body)                  # a removed rule ID that led the text ("D2: ...")
+            body = re.sub(r"([;,])\s*[:;,]\s*", r"\1 ", body)       # or that followed a separator ("option; D2: ...")
+            body = re.sub(r"(\w):\s*:\s", r"\1: ", body)            # or that followed a neutral label ("Reason: D2: ...")
         new = (indent + body).rstrip()
-        out.append("" if _ONLY_PUNCTUATION.match(new) else new)
+        table_rule = re.fullmatch(r"\s*\|[\s:|-]*-[\s:|-]*\|", new)              # a table's separator row stays
+        out.append("" if _ONLY_PUNCTUATION.match(new) and not table_rule else new)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip("\n") + "\n"
 
 
@@ -718,12 +1323,20 @@ def grade_sheet(root: Path, scenario_path: Path, pass_no: int, seed: int) -> She
              "## Task as given\n\n" + task.strip("\n")]
     parts += [f"## {name}\n\n{scenario.sections[name]}" for name in GRADER_SECTIONS]
     key_answers = []
+    found: list[str] = []
     for i, attempt in enumerate(order, start=1):
         answer_path = store / attempt["file"]
         answer = read_text(answer_path, _label(answer_path, root))
-        parts.append(f"## Answer {i}\n\n" + strip_answer(answer, skill_ids, slugs).strip("\n"))
+        stripped = strip_answer(answer, skill_ids, slugs)
+        clues = residual_clues(stripped)
+        if clues:
+            found.append(f"Answer {i} ({attempt['file']}): " + ", ".join(repr(c) for c in dict.fromkeys(clues)))
+        parts.append(f"## Answer {i}\n\n" + stripped.strip("\n"))
         key_answers.append({"label": f"Answer {i}", "run": attempt["run"], "condition": attempt["condition"],
                             "attempt": attempt["attempt"], "file": attempt["file"]})
+    if found:
+        raise ScenarioError("a structural clue remains after stripping, so no grade sheet was written: " + "; ".join(found)
+                            + ". Fix and test the strip, then run again on a new pass number; never edit a stored answer")
     sheet = "\n\n".join(parts) + "\n"
     key = _dump({"scenario": scenario.id, "pass": pass_no, "seed": seed, "sheet": f"grade-sheet-pass{pass_no}.md",
                  "answers": key_answers})

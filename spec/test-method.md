@@ -73,9 +73,29 @@ scenario file, not of the skill, and changes only at a gate.
 
 **Sonnet grades every answer of a Sonnet-tier scenario** (owner decision), and **Opus grades a sample of 25%** of them, to
 calibrate Sonnet. **Opus grades every answer of an Opus-tier scenario** (`tier: Opus`; among the typical tasks TT-03, TT-05
-and TT-08), with no Sonnet grade, because a Sonnet grader is weakest on the answers Opus writes. The grader is a fresh instance with no sight of the run. Grading is blind (condition and
-skill names removed, answers shuffled); the grader sees the scenario fields and one answer. The rubric changes only at a
-gate, with re-grading.
+and TT-08), with no Sonnet grade, because a Sonnet grader is weakest on the answers Opus writes. The grader is a fresh
+instance with no sight of the run. Grading is blind (condition and skill names removed, answers shuffled); the grader sees
+the scenario fields and one answer. The strip works on structure, not on lines (M2b.0, light gate D;
+`tools/library/scenarios.py`): a decision-record field that only shows where an answer came from (`decision`, `rule_fired`,
+`depends_on`, `satisfies`, and `skill` as a top-level record key) is removed with its whole value, in block or flow YAML,
+JSON or a markdown table, nested, reordered, quoted, decorated (bold, italic, code, a numbered or quoted line) or continued
+over several lines, but only when that value has the metadata shape (decision IDs, rule IDs, citations). Every other record
+label is turned into the template's own heading as neutral wording (for example "Run cost:", "Meets requirement:",
+"Recommended option:", "Option chosen:") and its value kept, so substantive recommendation, selection, cost, residency, owner
+and risk text is kept in every form tested. Requirement, constraint and scenario IDs and exception entry IDs (`OV-n`) are removed from every
+answer alike, and a floor ID becomes neutral words. Each stripped answer is then checked for definite structural clues only
+(a snake-case record key, a citation after a `satisfies` key, a distinctive label left at a line start, a flow-mapping
+record, a decision or floor ID, a `derived:` citation); one clue refuses the sheet, and the error names every answer and
+clue. Recovery: fix and test the strip, then run the sheet again on a new pass number; a stored answer is never edited by
+hand. Skill and pack IDs are removed only beside a slug or a slug form ("A3 skill", "skill A3", "C1 pack", "pack C1") or as a
+`skill:` value, so product SKUs such as "Standard (S2)", "S2's", "per P1" or "F2 or F4" stay; the words skill and library are
+removed only in a library path, `SKILL.md`, "common file" or "the skill library". Known limits: neutral wording hides single
+labels, not the set, so the order and set of fields in an overrides entry stay recognisable as a record; a bare skill ID, or
+"the library" or "the skills" in prose, stays in the answer and can hint at provenance, because it cannot be told from
+substance; record containers deeper than three levels and HTML tables naming a metadata field are not stripped but refuse the
+sheet. The strip is tested against the counterexamples of the gate reviews, not proved complete: where a form cannot be
+stripped soundly the clue check fails closed, and substance may still be lost in forms nobody has tested. The rubric changes
+only at a gate, with re-grading.
 
 - **Sample.** For Sonnet-tier scenarios only. Drawn after Sonnet grading, at random with the seed recorded: 25% of a
   skill's Sonnet-graded answers, rounded up (for 15 answers, 4), with both conditions present. Opus grades it blind and independently of the Sonnet grade.
@@ -145,19 +165,27 @@ Budgets (*assumption*, from the roadmap's 8k target):
   token of it counts as load. A task loads one core pack per country in scope.
 - **Typical task** (`tests/scenarios/typical-tasks.md`): median of three runs at most **8,000** load tokens for a
   single-country task, catalogue, the common file (once) and context packs included. 8,001 to 8,800 is a recorded warning
-  ("about"); above 8,800 fails.
+  ("about"); above 8,800 is a recorded warning ("over"). Neither level fails a task: both are measured and reported to the
+  owner at every milestone (OD33 (1), "warnings only", 2026-12-13, as OD22 did for the step figure
+  and the run ceiling); nothing is trimmed to meet them (OD14).
 - **Two-country task** (TT-03, TT-05, and any task with both countries in scope): its own stated budget, median at most
   **11,500** load tokens (*assumption*, re-measured in M2), because it loads both core packs (about 4,500 tokens). 11,501 to
-  12,650 is a warning; above 12,650 fails. The maximum composition in `spec/budget.md` section 3 is 11,310 at the table's 1,350-token common file and about 11,795 at the measured common file (an estimate, re-measured at the first checkpoint; a warning level, not a limit). If M2 measures
-  a fail, the M2 option is a residency-core extract per pack loaded in place of the full pack; the budget is never raised
+  12,650 is a recorded warning ("about") and above 12,650 a recorded warning ("over"); neither fails (the same owner
+  decision). The maximum composition in `spec/budget.md` section 3 is 11,310 at the table's 1,350-token common file and about
+  14,615 at the common file measured after M2b.0 (an estimate, re-measured at the first checkpoint). If a measure is over,
+  the options include a residency-core extract per pack loaded in place of the full pack; the budget is never raised
   silently.
 - **S3** is divided as in `spec/s3-flow.md`: an orchestrator and **one sub-agent per step** (16 rows). Orchestrator at most
   **4,000** (catalogue, S3 body, step table). Each step sub-agent loads the common file once and only the decision sections
   its row names, at most **8,000** load tokens (no catalogue). Each decision record at most **300** handoff tokens, and at
-  most **3,000** (10 records) handed to one step. **Run ceiling** (*estimate*, re-measured at the first checkpoint, F5 and P5): 4,000 + the sum over
-  steps of (common file 1,350 + 420 per decision section + 300 per record handed in) = **114,160** tokens for the 113
-  decisions of the current table and the 137 records handed in, assuming about 315 words (420 tokens) per decision section. The arithmetic is in
-  `spec/budget.md` section 3; recompute it when the step table changes. The ceiling counts load and records handed in; a
+  most **3,000** (10 records) handed to one step. Appraisal template 1.3 (M2b.0) adds optional fields that add tokens to the
+  handoff (advisory, OD22): `satisfies` and `decision_owner` about 10 to 35 per record (about 310 to 335 a record, 3,100 to
+  3,350 at the 10-record cap), and each `overrides` entry about 120 to 320 more on the record that carries it; estimated from
+  field sizes, kept as estimates until the first measure, with the effect on the run ceiling and on load in `spec/budget.md`
+  section 3. **Run ceiling** (*estimate*, re-measured at the first checkpoint, F5 and P5): 4,000 + the sum over steps of
+  (common file 1,350 + 420 per decision section + 300 per record handed in) = **114,160** tokens for the 113 decisions of the
+  current table and the 137 records handed in, assuming about 315 words (420 tokens) per decision section. The arithmetic is
+  in `spec/budget.md` section 3; recompute it when the step table changes. The ceiling counts load and records handed in; a
   reference or card a section names counts against the step's 8,000 and is reported. A full run exceeds today's about 41k
   single-architect load; the owner accepted a total-token ceiling with one sub-agent per step. Records handed out and
   dispatch overhead are reported separately (`spec/budget.md` section 2a).
