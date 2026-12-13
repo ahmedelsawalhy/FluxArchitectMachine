@@ -39,7 +39,7 @@ Evidence that must stay out of the public repository (transcripts, raw answers, 
 3. **Scenarios that cannot separate a skill from an unaided model (F-016).** Each scenario has a discriminating condition and the grader's list of unsourced claims; the "without scores 90 or more" rule is applied.
 4. **KB safety.** A lint error, stale role block, uncommitted or ignored file or dangling pack name stops every daily agent run. Staging follows `spec/kb-bridge.md` section 7; each K merge, the first pin and
    any dispatch against the scheduled checkout need the owner's approval.
-5. **Residency honesty.** KSA has 0 of 155 verified cells; unknown stays unknown. The shared acceptance rule (OD13) is in the common file once and cited by F5 D-F5-02 and the other skills; a scenario where the
+5. **Residency honesty.** No KSA cell has a verified value in the baseline; unknown stays unknown. The shared acceptance rule (OD13) is in the common file once and cited by F5 D-F5-02 and the other skills; a scenario where the
    architect accepts an open fact for the client carries that as a disqualifier (dimension 1 zero, counted under win rule 3).
 6. **Cost tracking.** M1 overran both tiers without a re-plan. There is no stop line (OD22), so the control is visibility: the ledger and `token_actual` are updated after every agent batch and reported to the owner, and CP1 is mandatory.
 7. **Public repository hygiene.** `scripts/scrub-check.sh` runs before every commit; the local scrub-terms file is copied into a new worktree before the first commit.

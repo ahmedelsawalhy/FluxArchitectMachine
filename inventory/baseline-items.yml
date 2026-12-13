@@ -56,11 +56,11 @@ items:
     uae: [F-PP-030]
 - id: B-10
   group: Power Platform and Dynamics 365
-  title: Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations, Human Resources)
+  title: Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center, Project Operations; only its Dataverse-only Core deployment is in scope, and the two availability variants are not tied to deployments)
   subjects: [Dynamics 365, Dynamics 365 Customer Engagement (on-premises)]
-  prefixes: [Dynamics 365 Sales, Dynamics 365 Customer, Dynamics 365 Field, Dynamics 365 Contact Center, Dynamics 365 Project Operations, Dynamics 365 Human, Dynamics 365 Sustainability, Copilot-Summarize, Advanced data residency, Dynamics 365 preview, Dynamics 365 external service, 'Dynamics 365, Power Platform and Copilot Studio product availability', Saudi Arabia (KSA) on the product]
+  prefixes: [Dynamics 365 Sales, Dynamics 365 Customer, Dynamics 365 Field, Dynamics 365 Contact Center, Dynamics 365 Project Operations, Dynamics 365 Sustainability, Copilot-Summarize, Advanced data residency, Dynamics 365 preview, Dynamics 365 external service, 'Dynamics 365, Power Platform and Copilot Studio product availability', Saudi Arabia (KSA) on the product]
   availability:
-    uae: [F-PP-274, F-PP-276, F-PP-277, F-PP-278, F-PP-283, F-PP-298, F-PP-281]
+    uae: [F-PP-274, F-PP-276, F-PP-277, F-PP-278, F-PP-283, F-PP-298, F-PP-281, F-PP-282]
     ksa: [F-PP-299]
 - id: B-11
   group: Power Platform and Dynamics 365
@@ -93,13 +93,6 @@ items:
   subjects: [Self-service disaster recovery in the United Arab Emirates, Self-service disaster recovery regional pairs, Power Platform Customer Lockbox, Power Platform data resiliency replication]
   availability:
     uae: [F-PP-238]
-- id: B-16
-  group: Power Platform and Dynamics 365
-  title: Dynamics 365 Commerce (regions, e-invoicing); borderline scope until the owner rules (OD29)
-  prefixes: [Dynamics 365 Commerce]
-  availability:
-    uae: [F-PP-272, F-PP-273]
-    ksa: []
 - id: B-20
   group: Azure platform
   title: Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East)
