@@ -13449,3 +13449,470 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-10'
+- id: F-PP-629
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce
+    type: product
+  claim: The finance and operations service description lists Dynamics 365 Commerce among the solution areas that finance and operations apps can include.
+  value: Listed as a finance and operations apps solution area
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/service-description
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Dynamics 365 Finance Dynamics 365 Human Resources Dynamics 365 Supply Chain Management Dynamics 365 Commerce Dynamics 365 Project Operations
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Excerpt is the list that follows the sentence "Finance and operations apps can include one or more of the following solution areas".
+- id: F-PP-630
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce
+    type: product
+  claim: Dynamics 365 Commerce shares a platform with Supply Chain Management and Finance, and its back-office capabilities are built on the same web experience and data stores.
+  value: Shares the platform and data stores of Supply Chain Management and Finance
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/commerce-architecture
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: All back-office capabilities across these applications are built on the same web experience and data stores.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: The sentence before it names Commerce, Supply Chain Management and Finance as the applications that share the platform.
+- id: F-PP-631
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce
+    type: product
+  claim: The unified admin experience page lists Commerce among the finance and operations apps that an environment template can deploy.
+  value: Listed with Finance, Supply Chain Management, Project Operations as a finance and operations app
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/finance-operations-apps-overview
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: you only see references to Finance, Supply Chain Management, Commerce, Project Operations, and other finance and operations apps
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-633
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce
+    type: product
+  claim: The Commerce environment template for unified environments is available for trials only and includes all Project Operations apps plus Commerce-specific components.
+  value: 'Unified-environment Commerce template: trials only (preview)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/unified-environment-types-and-templates
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: The Commerce template (trials only) is the most comprehensive, including all Project Operations apps plus Commerce-specific components.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-634
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce
+    type: product
+  claim: Dynamics 365 Commerce integrates with Microsoft Dataverse and Azure Data Lake Storage through out-of-the-box integrations.
+  value: Out-of-the-box integration with Dataverse and Azure Data Lake Storage
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/commerce/commerce-architecture
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Dynamics 365 Commerce provides a unified data solution through out-of-the-box integrations with Microsoft Dataverse and Azure Data Lake Storage.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-635
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce
+    type: product
+  claim: The licensing guidance lists Commerce among the few products that share Operations database and file storage capacity, distinct from Dataverse capacity.
+  value: Uses Operations database and file capacity (with Finance, SCM, Human Resources, Project Operations)
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/guidance/Dynamics-365
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: 'are shared between only a few products: Finance, Supply Chain Management, Commerce, Human Resources, and Project Operations.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Licensing guidance web page as served on 2026-12-13; its page footers show November 2025 and December 2026 editions; re-check before use.
+- id: F-PP-636
+  kind: capability
+  subject:
+    name: Dynamics 365 Commerce
+    type: product
+  claim: The Commerce entitlements table in the licensing guidance lists one production (AOS) and one non-production (Sandbox Tier 2) environment.
+  value: 'Entitlement: 1 production (AOS) and 1 non-production (Sandbox Tier 2) environment'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/guidance/Dynamics-365
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: 1 production (AOS) / 1 non-production (Sandbox Tier 2)
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: 'Same page, environments section: Application object server (AOS): For Human Resources, Finance, Supply Chain Management, Commerce, and Project Operations. Licensing guidance web page as served on 2026-12-13; its page footers show November 2025 and December 2026 editions; re-check before use.'
+- id: F-PP-637
+  kind: capability
+  subject:
+    name: Dynamics 365 Human Resources
+    type: product
+  claim: The finance and operations service description lists Dynamics 365 Human Resources among the solution areas that finance and operations apps can include.
+  value: Listed as a finance and operations apps solution area
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/service-description
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Dynamics 365 Finance Dynamics 365 Human Resources Dynamics 365 Supply Chain Management Dynamics 365 Commerce Dynamics 365 Project Operations
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Excerpt is the list that follows the sentence "Finance and operations apps can include one or more of the following solution areas".
+- id: F-PP-638
+  kind: capability
+  subject:
+    name: Dynamics 365 Human Resources
+    type: product
+  claim: The Human Resources provisioning article refers to the cloud deployment of finance and operations apps, including Human Resources.
+  value: Provisioned as a finance and operations app
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/human-resources/hr-admin-setup-provision
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Deployment of finance and operations apps, including Human Resources, in the cloud requires that you understand the environment and subscription
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-639
+  kind: capability
+  subject:
+    name: Dynamics 365 Human Resources
+    type: product
+  claim: The Human Resources integration article says Human Resources is built primarily on the same platform as finance and operations applications.
+  value: Built primarily on the same platform as finance and operations applications
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/human-resources/hr-admin-integration-choose-technology
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Human Resources, built primarily on the same platform as finance and operations applications, provides a Data Management Framework (DMF).
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-640
+  kind: capability
+  subject:
+    name: Dynamics 365 Human Resources
+    type: product
+  claim: When Human Resources is deployed, it connects to a Dataverse instance.
+  value: Connects to a Dataverse instance; Dataverse is the preferred public data interface
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/human-resources/hr-admin-integration-choose-technology
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: When you deploy Human Resources, it connects to a Dataverse instance.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Same page says "Dataverse is the preferred public data interface for Human Resources" and that Human Resources synchronizes data to and from the Dataverse tables. The same page calls Dataverse the preferred public data interface for Human Resources.
+- id: F-PP-641
+  kind: capability
+  subject:
+    name: Dynamics 365 Human Resources
+    type: product
+  claim: The Human Resources provisioning article lists, as a prerequisite for a new production environment, signing in to Lifecycle Services as the designated service account user and creating a new finance and operations project.
+  value: 'Prerequisite: a Lifecycle Services finance and operations project'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/human-resources/hr-admin-setup-provision
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: You sign in to Microsoft Dynamics Lifecycle Services (LCS) as the designated service account user and create a new finance and operations project.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: The same prerequisite list also requires purchase through a Cloud Solution Provider or enterprise agreement. A Project Operations provisioning page (resource-provision-new-environment) says that starting February 2026 new customers can't create Lifecycle Services projects for Human Resources and should use the Power Platform admin center.
+- id: F-PP-642
+  kind: capability
+  subject:
+    name: Dynamics 365 Human Resources
+    type: product
+  claim: The licensing guidance lists Human Resources among the few products that share Operations database and file storage capacity, distinct from Dataverse capacity.
+  value: Uses Operations database and file capacity (with Finance, SCM, Commerce, Project Operations)
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/guidance/Dynamics-365
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: 'are shared between only a few products: Finance, Supply Chain Management, Commerce, Human Resources, and Project Operations.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Licensing guidance web page as served on 2026-12-13; its page footers show November 2025 and December 2026 editions; re-check before use.
+- id: F-PP-643
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations
+    type: product
+  claim: The finance and operations service description lists Dynamics 365 Project Operations among the solution areas that finance and operations apps can include.
+  value: Listed as a finance and operations apps solution area
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/service-description
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Dynamics 365 Finance Dynamics 365 Human Resources Dynamics 365 Supply Chain Management Dynamics 365 Commerce Dynamics 365 Project Operations
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Excerpt is the list that follows the sentence "Finance and operations apps can include one or more of the following solution areas".
+- id: F-PP-644
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations
+    type: product
+  claim: 'Project Operations supports three deployment types: Project Operations Core, Project Operations Integrated with ERP and Project Operations for manufacturing.'
+  value: 'Deployment types: Core; Integrated with ERP; for manufacturing'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/environment/determine-deployment-type
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: 'The results will guide you toward one of the following deployment types: Project Operations Core Project Operations Integrated with ERP Project Operations for manufacturing'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-645
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations Core
+    type: product
+  claim: The Project Operations Core (deal to proforma invoicing) deployment results in a Dataverse-only deployment of Project Operations.
+  value: Dataverse only
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/environment/lite-deployment
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: This deployment, Project Operations Core - deal to proforma invoicing, results in a Dataverse-only deployment of Project Operations.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-646
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations Core
+    type: product
+  claim: The Project Operations Core installation steps tell an administrator with a Project Operations licence to create a new Dataverse environment in the Power Platform admin center.
+  value: Installed in a new Dataverse environment by an administrator with a Project Operations licence
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/environment/lite-deployment
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: As the Global or Power Platform Administrator with a Project Operations license, create a new Dataverse environment in the PowerPlatform admin center.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: 'Same page: Create a database for this environment and Dynamics 365 Apps are enabled.'
+- id: F-PP-647
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations Integrated with ERP
+    type: product
+  claim: The page says the Project Operations Integrated with ERP deployment type provides an extension to the functionality provided by Dynamics 365 Finance and Supply Chain Management.
+  value: Extension to Finance and Supply Chain Management functionality
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/environment/project-operations-integrated-deployment-overview
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: This deployment type provides an extension to the functionality provided by Dynamics 365 Finance and Dynamics 365 Supply Chain Management applications.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: The platform reading for this deployment rests on F-PP-649 and F-PP-650.
+- id: F-PP-648
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations Core
+    type: product
+  claim: On a Dataverse environment that already has dual-write components, the Project Operations Core page says the installation also installs the components that integrate project data with finance and operations apps.
+  value: 'Core on a dual-write environment: integration components are installed, then removed manually'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/environment/lite-deployment
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: the Project Operations installation also installs the capabilities and extensions required to integrate project related data to finance and operations apps
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: The next sentence on the page says to uninstall the solutions Dynamics 365 Project Operations Dual Write and Dynamics 365 Project Operations Dual Write Entity Maps for a Core deployment.
+- id: F-PP-649
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations Integrated with ERP
+    type: product
+  claim: The Lifecycle Services provisioning article for Project Operations Integrated with ERP says Project Operations requires a Finance environment with application version 10.0.13 (10.0.569.20009) or higher.
+  value: Finance environment, application version 10.0.13 or higher (Lifecycle Services provisioning route)
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/environment/resource-provision-new-environment
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Project Operations requires a Finance environment with application version 10.0.13 (10.0.569.20009) or higher.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: 'Historical provisioning route: the page banner says that from February 2026 new customers can''t create Lifecycle Services projects for Finance, Human Resources, Supply Chain Management and Project Operations and should use the Power Platform admin center.'
+- id: F-PP-650
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations Integrated with ERP
+    type: product
+  claim: The Project Operations template for unified environments installs all applications of the Finance template plus further dual-write solutions and the Project Operations applications.
+  value: 'Unified-environment template D365_FinOps_ProjOps: Finance template apps plus Project Operations (preview)'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/unified-environment-types-and-templates
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: The D365_FinOps_ProjOps template installs all of the applications in the Finance template, plus the following additional applications.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: The template table names D365_FinOps_ProjOps 'Project Operations Integrated (preview)'.
+- id: F-PP-651
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations
+    type: product
+  claim: The unified admin experience page lists Project Operations among the finance and operations apps that an environment template can deploy.
+  value: Listed with Finance, Supply Chain Management, Commerce as a finance and operations app
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/finance-operations-apps-overview
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: you only see references to Finance, Supply Chain Management, Commerce, Project Operations, and other finance and operations apps
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-652
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations for manufacturing
+    type: product
+  claim: The Project Operations for manufacturing deployment overview lists project-based sales, pricing and costing, resource management, and progress and time tracking as capabilities in finance and operations apps.
+  value: Project sales, pricing, resourcing and time tracking in finance and operations apps
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-operations-prod-order-deployment-overview
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Managing project-based sales using the Sales and marketing module in Dynamics 365 finance and operations apps
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+- id: F-PP-653
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations for manufacturing
+    type: product
+  claim: The page says the Project Operations for manufacturing deployment type also provides an extension to the functionality provided by Dynamics 365 Finance and Supply Chain Management.
+  value: Extension to Finance and Supply Chain Management functionality
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/project-operations-prod-order-deployment-overview
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: This deployment type also provides an extension to the functionality provided by the Dynamics 365 Finance and Dynamics 365 Supply Chain Management applications.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: The page says to select this deployment type when the organisation already has Finance or Supply Chain and Manufacturing; that is a selection condition on the page.
+- id: F-PP-654
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations
+    type: product
+  claim: The move-to-modern-architecture article places the project capabilities of the Project management and accounting module in the finance and operations architecture.
+  value: 'Project management and accounting: finance and operations architecture'
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/dynamics365/project-operations/prod-pma/move-to-modern-architecture
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: the project capabilities of the Project management and accounting module in the finance and operations architecture
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: From 10.0.45, in a legal entity opted in as an integrated company, existing projects can be completed and new projects are created in Dataverse. The Project management and accounting module is listed under both Integrated with ERP and for manufacturing.
+- id: F-PP-655
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations
+    type: product
+  claim: The licensing guidance lists Project Operations among the few products that share Operations database and file storage capacity, distinct from Dataverse capacity.
+  value: Shares Operations database and file capacity with Finance, Supply Chain Management, Commerce and Human Resources
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/guidance/Dynamics-365
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: 'are shared between only a few products: Finance, Supply Chain Management, Commerce, Human Resources, and Project Operations.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Licensing guidance web page as served on 2026-12-13; its page footers show November 2025 and December 2026 editions; re-check before use. The sentence names the product, not a deployment.
+- id: F-PP-656
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations
+    type: product
+  claim: The licensing guidance says the Project Operations Team Members app provides Dataverse capabilities only when Project Operations is installed in Dataverse.
+  value: 'Team Members app: Dataverse capabilities only when Project Operations is installed in Dataverse'
+  source:
+    type: microsoft
+    url: https://www.microsoft.com/licensing/guidance/Dynamics-365
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Dynamics 365 Project Operations Team Members app provides Dataverse capabilities only when Dynamics 365 Project Operations is installed in Dataverse.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: Licensing guidance web page as served on 2026-12-13; its page footers show November 2025 and December 2026 editions; re-check before use.
+- id: F-PP-657
+  kind: capability
+  subject:
+    name: Dynamics 365 Project Operations
+    type: product
+  claim: The data subject request article refers to Project Operations as one of the customer engagement applications, together with Customer Service, Field Service, Sales and Customer Insights.
+  value: Named a customer engagement application in this privacy document
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-dsr-Dynamics365
+    publisher: Microsoft
+  accessed: '2026-12-13'
+  excerpt: Dynamics 365 Project Operations, and Dynamics 365 Customer Insights are referenced collectively as "customer engagement applications" in this document.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-11'
+  note: The wording applies in this document. Not an architecture page. The same page also groups Project Operations with Commerce, Finance, Human Resources and Supply Chain Management for searching customer data; this is not an architecture classification.
