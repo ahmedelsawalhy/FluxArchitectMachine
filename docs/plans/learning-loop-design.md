@@ -113,11 +113,13 @@ materials are (references, never copies); the **permission and its basis** (the 
 limit); the **handling level**; the **retention** (section 5); and what is known of the **outcome** (live and healthy, live with problems, abandoned,
 unknown) and who can say.
 
-**Handling levels, per project, default none.** (0) None: no model reads anything; the owner writes a summary only if they want it used. (1)
+**Handling levels, chosen per project on its card.** (0) None: no model reads anything; the owner writes a summary only if they want it used. (1)
 Owner-written summary only. (2) Locally redacted extracts: a local script applies the scrub list and removes personal data before any model call. (3)
-Full materials. Sending any material to a hosted model is a disclosure to the model provider, so levels 1 to 3 need the owner's recorded approval of the
-provider's terms for client data; a project's contract may forbid it. When the rule is unknown, the level is 0. Entries and dossiers hold role titles
-only, never personal data of client staff.
+Full materials. **The owner has allowed level 3 (full documents read by the agent) once a project is approved (OD30 item 4b, 2026-12-13)**, accepting the
+disclosure to the model provider; this replaces the earlier recommended default of level 0. Each project still needs its own approval on its card, with the
+basis recorded (the contract clause or employer policy), the retention period and the level chosen. **A project's contract may forbid sending its material
+to a hosted model, and the owner must record on the card that they checked.** No model reads anything before the card is approved. The card may choose a
+lower level for a sensitive project. Entries and dossiers hold role titles only, never personal data of client staff.
 
 **Step 1, inventory and dossier.** Within the approved level, the analyst lists the materials by type and date and builds a private **project dossier**:
 requirements, architecture and design documents, decision logs, configuration or code where present, test and acceptance results, incident and
@@ -156,7 +158,7 @@ ritual). Confirmed findings stay at level 0 until generalised (section 2) and th
 
 **Step 6, aggregate across projects.** The maintainer joins findings by target and cause. **Evidence weight:** an old project counts as one known use
 only when a person states the outcome; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a live
-engagement); projects led by the same architect count as independent or not by the owner's decision (decision 4). Contradictions are listed and **the
+engagement); projects led by the same architect follow the proposed independence rule below (owner to confirm). **Proposed independence rule, owner to confirm (from OD30 item 4d):** two projects count as separate evidence only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach counts again. Contradictions are listed and **the
 owner resolves them**; a later owner decision supersedes an earlier one with a pointer.
 
 **Step 7, other outputs of the same pass** (private unless generalised and approved). (a) A **private scenario bank**: requirements of each project,
@@ -185,23 +187,29 @@ and a question for the client's legal function (not legal advice).
 M2b.1 fixes the schemas (entry, event, project card, dossier, review pack), the three maintainer modes, the handling levels and the retention rules, and
 the KB-side writer K row. M2b.3 builds v1: `library lesson add` (file writer) and ingest, validate and verify commands, the event log, triage and
 report modes, apply mode reusing the 3.8 checks (scrub, leak scan, held-out run), the project-card and dossier templates, the local file-lister and
-redaction scripts, and a replay harness that reuses the method-proof harness. **Cost (estimates, OD22):** the proposal's learning-loop line (0.9M to
-1.5M) covered the CPR schema, practice register, L20, checks, held-out arrangement and checklist only; this design adds about 0.6M to 1.0M for the
-register, ingest, modes, project-card tooling and replay harness. An old-project pilot adds about 1M to 1.5M per project (sized from material volume).
+redaction scripts, and a replay harness that reuses the method-proof harness. **Cost (estimates, OD22):** the approved M2b range is 13M to 22M tokens (OD30 item 3). The proposal's learning-loop line (0.9M to
+1.5M, inside that range) covered the CPR schema, practice register, L20, checks, held-out arrangement and checklist only; this design adds about 0.6M to 1.0M for the
+register, ingest, modes, project-card tooling and replay harness, and an old-project pilot adds about 1M to 1.5M per project (sized from material volume);
+these additions are outside the approved range unless the owner agrees them at gate D.
 The pilot is either part of M2b.4 and the M2b exit (an owner decision, decision 3) or deferred to M9; until the owner decides, the M2b exit runs loop v1
 only on the owner's review of a sample of the method proof. M9 runs the maintainer on the owner's trigger.
 
-## 7. Decisions needed from the owner
+## 7. Decisions for the owner at gate D of M2b.1
 
-1. **Register location.** Recommend: a separate private Git repository on the owner's working drive, no remote by default, outside this repository and
-   the KB.
-2. **Hosted-model processing of old-project material.** Whether it is allowed at all, at which handling level, on whose terms, and the basis you will
-   record per project. Recommend: level 0 by default; level 2 (locally redacted extracts) once you have approved the model provider's terms for client
-   data.
-3. **Pilot.** Which one or two old projects first, whether replay runs on them, and whether the pilot sits in M2b.4 (adds about 1M to 1.5M and an exit
-   criterion) or in M9. Recommend: one well-documented project with a known outcome, with replay, in M2b.4.
-4. **Evidence weight.** Whether projects led by the same architect count as independent; recommend: no (one use per architect-led group) until the
-   owner decides otherwise.
+The owner answered some of these on 2026-12-13 (OD30 item 4). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
+an approval of the design.
+
+1. **Register location.** Answered (OD30 4a): a separate private Git repository on the working drive, no online copy by default, outside the public
+   library and the KB.
+2. **Hosted-model processing of old-project material.** Answered (OD30 4b): full documents may be read by the agent once a project is approved. The owner
+   accepts the disclosure to the model provider. Each project still needs a per-project approval on its card with the basis recorded (contract or employer
+   policy), the retention period and the handling level, and the owner records that they checked whether the contract forbids it. This changes the earlier
+   recommendation (level 0 by default).
+3. **Pilot.** Answered in part (OD30 4c): one well-documented project with a known outcome, with the replay test. The owner will name the project later.
+   Open: whether the pilot sits in M2b.4 (adds about 1M to 1.5M and an exit criterion, outside the approved range) or in M9.
+4. **Evidence weight, independence of projects led by the same architect.** Proposed, owner to confirm (OD30 4d): two projects count as separate evidence
+   only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach
+   counts again.
 5. **Permission model.** Whether generalised reuse of old-project lessons in the public repository needs a per-project yes. Recommend: per-project yes
    recorded on the card.
 6. **Retention.** The default retention period and who may purge. Recommend: owner-set per card; owner-only purge.

@@ -436,8 +436,8 @@ learning loop v1 with the practice register, marker and lint 0.9M to 1.5M; gates
 8.5M; M2b.5, the focused research and cards for the six deferred archetypes, 1.5M to 3M. **Gross about 14.9M to 23.8M.** F4 and S2 are moved, not
 added (about 1.5M), so **net new about 13.4M to 22.3M**. Running the loop afterwards is a separate cost (3.8), costed at M9's plan gate. M2 has run
 at about 2.2 to 2.3 times its estimate, but that figure includes about 14.2M of spec regeneration approved outside the M2 budget table, so no
-like-for-like ratio is claimed; treat the upper end as the more likely, not as a forecast. Cheaper variant: the four main cases with the injected
-events inside them, three arms, three runs (about 36 runs, proof 2.1M to 4.3M), which gives about 11.3M to 18.1M net. Recommendation: the
+like-for-like ratio is claimed; treat the upper end as the more likely, not as a forecast. Cheaper variants exist (fewer cases or runs, for example the four main cases with the injected events inside them); their totals
+are recomputed if one is chosen. **The owner approved the range of 13M to 22M tokens (OD30 item 3).** Recommendation: the
 eight-case, three-run design, because the stop-and-ask, analyst-bias, decoy and KSA-default cases are the ones that catch what an unaided model
 gets wrong.
 
