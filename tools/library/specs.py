@@ -131,7 +131,7 @@ class Checker:
         self.packs = {p["id"]: p for p in self.vocab.get("context_packs", [])}
         self.classes = {c["class"] for c in self.vocab.get("volatility_classes", {}).get("classes", [])}
         self.residency_required = set(self.vocab.get("residency_check_required", []))
-        self.milestones = [m for m in self.vocab.get("milestones", []) if m in ("M2", "M3", "M4", "M5", "M6")]
+        self.milestones = [m for m in self.vocab.get("milestones", []) if m in ("M2", "M2b", "M3", "M4", "M5", "M6")]
         self.findings: list[Finding] = []
 
     # --- plumbing -----------------------------------------------------------------------------------------------

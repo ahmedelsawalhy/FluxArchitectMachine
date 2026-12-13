@@ -15,10 +15,10 @@ Two different costs are tracked and never added together:
 | ID | Assumption | Source |
 |---|---|---|
 | A-1 | Build cost is about 300k Sonnet tokens per skill (research, draft, fact check, tests), for 29 skills. | ROADMAP 4.2 |
-| A-2 | A review costs about 150k Opus tokens. There are about 50 review-equivalents: four gates plus a coherence review in each of the 11 milestones M0a to M8, lighter for the small ones. Allocation used here: 5 for M0, M2, M3, M4, M5, M6 and 4 for M0a, M0b, M1, M7, M8 (total 50). M9 has no allocation; each patch release needs its own Opus diff review. | ROADMAP 4.2 (allocation by milestone is this plan's assumption) |
+| A-2 | A review costs about 150k Opus tokens. There are about 50 review-equivalents: four gates plus a coherence review in each of the 11 milestones M0a to M8, lighter for the small ones (OD29 inserts M2b; its review allocation is set at its P gate). Allocation used here: 5 for M0, M2, M3, M4, M5, M6 and 4 for M0a, M0b, M1, M7, M8 (total 50). M9 has no allocation; each patch release needs its own Opus diff review. | ROADMAP 4.2 (allocation by milestone is this plan's assumption) |
 | A-3 | Haiku does the mechanical checks. ROADMAP gives no Haiku figure; it is added here as 10% of the milestone's Sonnet figure. | Assumption |
 | A-4 | The Opus draft of decision rules for P1, P5, A5, F7 and S3 (ROADMAP 4.1) costs about 60k Opus tokens per skill, on top of the Sonnet figure. | Assumption |
-| A-5 | S3 is built in M2 and finished in M6: the second pass costs one extra skill-equivalent (300k Sonnet) in M6, because each flow step is run as a sub-agent in tests. | Assumption (ROADMAP 4.2: S3 is budgeted per step and as a whole) |
+| A-5 | S3 is built in M2b (moved from M2 by OD29, 2026-12-13) and finished in M6: the second pass costs one extra skill-equivalent (300k Sonnet) in M6, because each flow step is run as a sub-agent in tests. | Assumption (ROADMAP 4.2: S3 is budgeted per step and as a whole) |
 | A-6 | C1, C2 and the sector overlays have no line in ROADMAP 4.2. They are costed as two skill-equivalents (600k Sonnet) in M3. | Assumption; the owner may prefer a different figure |
 | A-7 | One word is about 1.5 tokens (markdown tables included), so 1,200 words is about 1.8k tokens. | Assumption; the load measurement at M0b.4 replaces it |
 | A-8 | Scenario test runs are included in the 300k per skill and run on the consuming tier. Extra Opus spend when Opus is the consuming tier is not budgeted here; it is measured at M2 and added to the plan then. Grading is not in the 300k: see A-9. | ROADMAP 4.2 says "plus scenario tests on the consuming tier"; runs read here as included, which needs confirming at M2 |
@@ -46,6 +46,7 @@ decision-rule drafting (A-4). The figures are estimates. A milestone or tier tha
 | M0b | 0 | 1,300k | 150k | 600k | 0 | 600k (the trial, reduced by the owner, used 994k Opus on top: 8 runs and 2 batched grading passes) |
 | M1 | 0 (31 specs) | 3,200k | 150k | 950k (plan `docs/plans/m1-inventory-baseline-specs.md`; includes 160k of calibration runs) | 0 | 950k |
 | M2 | 5 (F5, F7, P5, A3, S3) | 5,942k | 150k | 1,100k | 1,159k (drafting 180k, grading sample 280k, typical tasks 699k) | 2,259k |
+| M2b | OD29: S3, F4 and S2 (moved here) plus S0 and the method layer | planning estimate, set at the M2b P gate: net new about 13.4M to 22.3M tokens all tiers (docs/plans/architect-method-proposal.md section 6) | Haiku for excerpt and link checks only | set at its P gate | set at its P gate | set at its P gate |
 | M3 | 5 (F1 to F4, F6) + C1, C2 | 5,150k | 210k | 1,100k | 280k (grading sample) | 1,380k |
 | M4 | 5 (P1 to P4, P6) | 4,550k | 150k | 1,100k | 340k (drafting 60k, grading sample 280k) | 1,440k |
 | M5 | 8 (A1, A2, A4 to A9) | 7,280k | 240k | 1,100k | 508k (drafting 60k, grading sample 448k) | 1,608k |
@@ -54,6 +55,8 @@ decision-rule drafting (A-4). The figures are estimates. A milestone or tier tha
 | M8 | 0 | set at its P gate | set at its P gate | 600k | 0 | 600k |
 | M9 | ongoing | set per release | set per release | per patch release | 0 | per release |
 | **Derived total (M2 to M6)** | 29 skills | **30,861k** | **960k** | 5,500k | 3,382k | **8,882k** |
+
+**OD29 (2026-12-13) note.** S3 (M2), F4 (M3) and S2 (M6) are built in M2b. The M2, M3 and M6 cells above still include them and have not been re-baselined; the M2b estimate nets out F4 and S2 but not S3's M2 share, so S3 is counted in both until the M2b gate P re-baselines these rows.
 
 The M2 to M6 rows above were **re-baselined on 2026-12-10** (section 2c explains each figure). The Sonnet figures of M2 (5,942k) and M6 (7,939k) were raised by 10k and 48k after the S3 run cost was recomputed on 2026-12-10 for the 131 decisions and the A8 and A9 key-input reads (OD22 items 4 and 5; section 2a); they are estimates, re-measured at the first checkpoint (F5 and P5). The earlier planning rows were Sonnet 1,500k, 2,100k, 1,500k, 2,400k and 2,100k (9,600k in total) and Opus 930k, 750k, 810k, 810k and 810k (4,110k in total); they counted 300k Sonnet per skill and 150k per review, and left runs, most grading and the typical-task runs out of the milestone figure.
 

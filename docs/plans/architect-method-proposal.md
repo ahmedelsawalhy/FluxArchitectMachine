@@ -277,6 +277,12 @@ skills beat comprehensive ones. Other documented risks: stored mistakes get copi
 poisoned through stored lessons; lessons get identified and never learned. So the loop is gated, tested and owner-approved, and it never writes
 engagement text into the public repository.
 
+**Refined by the owner on 2026-12-13 (OD29).** Agents write what they would have done, their findings and their lessons into one **central
+lessons register** (a private store, append-only, with the source, context, materials and the information the maintainer needs to apply each entry);
+the **owner runs the maintainer** to apply them; and the maintainer, or another agent, can also learn from **old projects**, list what it found and ask
+for the owner's feedback. The detailed design is `docs/plans/learning-loop-design.md`; where it differs from the table below (for example the owner
+starting the maintainer, and the register being the single funnel for every source), 3.8 governs until the owner approves the design document at gate D of M2b.1, recorded as an owner decision.
+
 **Two sides.** The **engagement side** (part of the architect's work, in the private engagement record) captures lessons. The **library side** is a
 **maintainer workflow** in the library's own tooling and M9, not an architect skill, so it never enters the architect's token path.
 
@@ -466,7 +472,7 @@ gets wrong.
 4. **Milestones:** S3 leaves M2 for M2b; F4 moves from M3 and S2 from M6 into M2b; the M2 exit is amended; C1, C2 and F6 start before M2b closes.
    Recommend: approve.
 5. **Entry-path token measure.** A separate measure for an engagement entry (the single-decision path keeps 8,800). Recommend: approve at M2b.1.
-6. **Proof design and cost:** eight cases, three arms, three runs, Opus tier and grading; net new about 11.5M to 19.5M tokens; full run at M6.
+6. **Proof design and cost:** eight cases, three arms, three runs, Opus tier and grading; net new about 13.4M to 22.3M tokens; full run at M6.
    Recommend: approve; cheaper variants are in section 6.
 7. **Archetype scope:** Finance and Operations in or out; whether the deferred archetypes (case management, CRM, field service, contact centre,
    analytics landing, business app over an existing system) get a focused research pass in M2b.5 or earlier; whether anonymised pattern cards may sit

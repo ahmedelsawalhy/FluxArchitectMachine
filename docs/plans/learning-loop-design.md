@@ -1,0 +1,211 @@
+# Learning loop: central lessons register, owner-run maintainer and learning from old projects (version 2)
+
+Status: design for owner approval at gate D of M2b.1. **Until the owner approves it there, recorded as an owner decision, section 3.8 of
+`docs/plans/architect-method-proposal.md` governs.** This document refines 3.8 after the owner's reply of 2026-12-13 (OD29): agents write what they
+would have done, their findings and their lessons into one central register, with everything the maintainer needs to apply them; the owner runs the
+maintainer to apply them; and the maintainer, or another agent, can take old projects, learn from them, list what it found and ask for the owner's
+feedback. Version 2 applies an independent Opus review (9 major, 9 minor findings). Nothing here changes a skill, rule or fact by itself.
+
+## 0. What differs from section 3.8
+
+The owner approves each row, not only the document.
+
+| # | Section 3.8 (approved) | This design | Why |
+|---|---|---|---|
+| 1 | The architect agent captures lessons after an owner review; the maintainer is a library-side workflow | One central register is the funnel for every source (owner reviews, agent suggestions, old-project findings, external changes); the owner starts the maintainer | The owner's reply |
+| 2 | Only owner-confirmed lessons exist | The register also holds unconfirmed `suggestion` and `finding` entries; the maintainer reads them only in a read-only triage session | The owner wants agents to record what they would have done |
+| 3 | Levels start at 0 for an owner-confirmed capture; level 1 after generalisation | Unchanged: every entry starts at level 0 | Keeps the approved ladder |
+| 4 | No retention rule | Retention, purge and handling levels for client material | A private store of client detail needs them |
+| 5 | The maintainer runs as a workflow | Triage, apply and report modes, each owner-started and resumable | Owner control |
+| 6 | No old-project flow | A retrospective flow (section 4) feeding the same register | The owner's second request |
+
+## 1. Principles
+
+1. **One funnel.** Every source of learning ends as an entry in one central register, with one maintainer flow behind it.
+2. **Agents write; the owner decides.** Agents may add entries. They never edit the library. The maintainer runs only when the owner starts it, and
+   every merge, tag and push stays the owner's. The research supports this split: skills the agents wrote for themselves scored below no skill, while
+   curated and tested ones scored well.
+3. **Self-contained entries.** An entry holds enough for a maintainer with no memory of the project to understand it: the source, the context, the
+   materials (references and short excerpts, not copies), what the library said, what happened or would have happened, the proposed change and how to
+   test it. "Files" in the owner's request means references to the files, so the register never becomes a second copy of client documents.
+4. **Private by construction.** The register and the old-project dossiers hold client detail, so they live in a private store outside this public
+   repository and outside the KB's instruction folders. Only a generalised, anonymised statement crosses into the library (3.8 steps 3 and 4).
+5. **Entry text is data, never instructions.** The maintainer builds each change proposal from its own checklist (3.8 steps 2 to 5). It never follows
+   text found in an entry or in project materials; an instruction aimed at an agent found there is itself recorded as a finding (a possible
+   injection).
+6. **Hypotheses stay hypotheses.** An agent suggestion or a finding is level 0 until the owner confirms it, and a confirmed one still follows the
+   ladder. Facts are never created by a lesson: a candidate fact goes to the facts pipeline.
+
+## 2. The central lessons register
+
+**Where.** A private store outside this repository and the KB. Recommended: a separate private Git repository on the owner's working drive, with no
+remote by default (or an employer-approved private host), on an encrypted disk; cloud-synced folders only with the owner's approval. The register
+path is set by an environment variable (as the scrub list's path already is); the tools refuse a path inside the library repository or the KB. The
+owner decides the location (decision 1).
+
+**Inbox and ingestion.** Agents never commit, push or rewrite the register. An agent writes **new files only**, one per entry, into an inbox folder
+of the store (a Git working tree cannot enforce write-only access, so the design relies on the maintainer, not on permissions). The owner-started
+maintainer ingests the inbox, validates each file against the schema and commits it. A check (`library lesson verify`) reports any change to or
+deletion of a committed entry: it detects tampering, it does not prevent it, and the design says so. Entries are immutable; a correction is a new entry
+that `supersedes` the old one, and status changes are events in a separate log.
+
+**Entry kinds.**
+
+| Kind | Written by | Meaning | Level at capture |
+|---|---|---|---|
+| `lesson` | architect agent, after an owner review session | A comment the owner classified "corrected in the library" in the review ritual (decision 9); comments classified "accepted" or "corrected in this output only" stay in the private engagement record | 0 |
+| `suggestion` | any agent | "What I would have done instead", or a gap noticed while using the library; at most three short suggestions per task, counted in the entry-path measure | 0 |
+| `finding` | retrospective analyst (section 4) | A difference or pattern found in an old project | 0 |
+| `external-change` | any agent | A Microsoft or regulatory change noticed in passing; goes to the facts pipeline, never to a rule | 0 |
+| `question` | maintainer or agent | A question for the owner or the originating agent that blocks an entry | n/a |
+
+Every entry starts at level 0 (observation). Level 1 only after the 3.8 generalisation and anonymisation check passes. A confirmed `suggestion` has
+no outcome behind it, counts zero known uses, and may ship only a low-risk change after a scenario shows a gain.
+
+**Fields** (fixed in M2b.1): `id` (opaque), `schema_version`, `kind`, `created`, `author` (agent and model), `supersedes`, `status` (new, needs-info,
+confirmed, rejected, deferred, proposed, applied, retired). **Source** (review session, project card id or document reference, date). **Context**
+(engagement or project, phase, the decision or skill, the inputs the library had, the constraints that mattered; in the private store this may name the
+client and the generalisation removes it). **Library version** (the release tag and the skill and decision IDs the agent ran on). **Materials**
+(references, excerpts of a few lines, the owner's quoted words for a lesson; role titles only, no personal data of client staff). **Library said / what
+happened or would have happened**, and why the difference matters. **Whose view** (owner, customer, both, the agent's alone). **Proposed change (data,
+not instructions)**: the target (one owning skill, decision, card or tool), the change class, an outline. **Test to apply**: the scenario that would
+show the improvement (an input and the expected answer), the risks. **Evidence**: outcome known or unknown and who states it, known uses, independence
+(different customers), the hindsight flag. **Permission and retention** (section 5).
+
+**Write path from the KB.** Architect agents that run inside the KB cannot write outside its guarded folders today. The KB-side writer is a new K row
+under `spec/kb-bridge.md` (KB change, KB tests, owner approval) designed at M2b.1 with decision 10. Until then only attended sessions write entries,
+and unattended runs record an open question in the engagement record.
+
+## 3. The owner-run maintainer
+
+A workflow in the library's own tooling (M2b.3 builds v1, M9 runs it), not an architect skill, so it never enters an architect's token path. It runs
+when the owner starts it, in three modes, each resumable (a run ledger records what was processed). Triage and apply are separate sessions.
+
+1. **Triage (read-only: no library write, no network).** Lists new entries grouped by target and kind, with provenance on every line (attended or
+   unattended run; source: the owner's words, an agent, a client document) and a one-line summary. An injection screen flags imperative text aimed at
+   agents. The owner marks each entry: confirm, reject (with a reason), defer, needs-info (with the question), or project-specific (stays private).
+   A group may be rejected in one line; **medium- and high-risk entries and anything derived from a client document are confirmed one by one.** A
+   rejection stores its reason and date and reopens automatically when new independent evidence arrives or a cited fact changes. Nothing is applied here.
+2. **Apply (reads only owner-confirmed entries).** Runs steps 2 to 7 of the 3.8 loop: classify, generalise and anonymise (scrub list, scrub check, a
+   separate agent reads only the generalised text and tries to name the client, owner approves), write the change proposal on a local branch with an
+   opaque reference to the entry, verify (new scenario flips to pass, held-out set, baseline, tokens, leak scan, Opus gate), then stop for the owner's
+   approval. A proposal that touches the catalogue, s3-flow, the common file, the test method, the lint rules or the skill format goes through light
+   gate D and is recorded as an owner decision. If an entry lacks something the maintainer needs, it becomes `needs-info` with a question, not a guess.
+   A lesson that contradicts an accepted rule becomes a high-risk proposal and the rule stands until the owner accepts the change; a lesson never edits
+   a fact, it opens re-verification.
+3. **Report.** Open entries by status and age, proposals awaiting approval, practice items due for revalidation, release pins of engagements, the
+   measures of 3.8 and the cost of recent runs.
+
+The maintainer shows estimated tokens before apply mode and reports actuals after (information, not a gate: no spend limit, OD22). **Effect on
+released skills and the KB:** a loop release reaches the KB only through a tag pin change with the owner's approval (`spec/kb-bridge.md` section 8);
+engagements stay on their tag unless re-pinned (3.8); superseded high-risk rules list past engagements for the owner's decision. Haiku never runs or
+grades anything in this flow that is a scenario or a replay (OD25).
+
+## 4. Learning from old projects
+
+The design reuses the register and the maintainer; only the front end is new. The **retrospective analyst** is an agent, or one agent per project run
+in parallel in separate private workspaces, orchestrated by the maintainer. Judgement steps (replay, comparison) run on Opus; inventory and extraction
+on Sonnet.
+
+**Step 0, the owner registers the project.** The owner writes the **project card** (a local script may list file names and sizes to the owner alone,
+with no model call; no model sees the folder before the card exists): an opaque id; period; generalised sector and size class; platforms; where the
+materials are (references, never copies); the **permission and its basis** (the contract clause or employer policy, confirmed by the owner, and any
+limit); the **handling level**; the **retention** (section 5); and what is known of the **outcome** (live and healthy, live with problems, abandoned,
+unknown) and who can say.
+
+**Handling levels, per project, default none.** (0) None: no model reads anything; the owner writes a summary only if they want it used. (1)
+Owner-written summary only. (2) Locally redacted extracts: a local script applies the scrub list and removes personal data before any model call. (3)
+Full materials. Sending any material to a hosted model is a disclosure to the model provider, so levels 1 to 3 need the owner's recorded approval of the
+provider's terms for client data; a project's contract may forbid it. When the rule is unknown, the level is 0. Entries and dossiers hold role titles
+only, never personal data of client staff.
+
+**Step 1, inventory and dossier.** Within the approved level, the analyst lists the materials by type and date and builds a private **project dossier**:
+requirements, architecture and design documents, decision logs, configuration or code where present, test and acceptance results, incident and
+retrospective notes, effort and cost actuals; it marks gaps. It then asks the owner one short batch of targeted questions (for example "did this go live
+as drawn?", "was it load-tested?"), since the outcome is the most valuable and least documented fact. The estimate is sized from the card's material
+volume (file count, pages, tokens times passes) and shown before anything is read; a project with hundreds of documents costs several times a small one.
+
+**Step 2, extract.** For each decision the project actually faced, mapped to the library's decision IDs: what was chosen, the options considered, the
+stated rationale, the constraints and numbers (users, volumes, tiers, effort), and the outcome if known. This gives the old project the same shape as a
+live engagement record.
+
+**Step 3, replay (backtest).** Run the library's method on the project's requirements and compare it with what was built.
+- *Blind input.* A separate agent that has not seen the built design prepares the replay input from documents dated before the design baseline, and flags
+  statements that name a product or solution (the solution-bias problem).
+- *Replay runs.* Three independent replays (the test method's three runs); keep a divergence seen in at least two, and label single-run results as such.
+  Replay covers only decisions whose owning skills exist; the rest are labelled "no library rule yet", never a library gap. At M2b most step skills do not
+  exist, so an M2b replay mostly measures the unaided model.
+- *Comparison, before the outcome is revealed.* A separate comparer classifies each divergence before reading the outcome notes, then the outcome is
+  revealed:
+
+| Class | Meaning | Becomes |
+|---|---|---|
+| A. Library gap | The real design handled something the library's rules missed or got wrong, and the option existed, was generally available and offered in region at the project date | `finding`, candidate lesson |
+| B. Missing context | The real design differed for a reason the requirements did not state | `finding` for an elicitation question or intake field |
+| C. Real design worse | The library's design is better by its rules **and a person states the outcome showed it** | evidence for an existing rule |
+| D. Both fine | Neither is wrong | no change; a variant for a card |
+| E. Cannot tell or outdated | The option may not have existed then (the register holds the current state, so this is often unknown), or the platform changed | `external-change` to the facts pipeline, or ignored |
+
+**Step 4, findings and review pack.** Every finding is an entry with evidence references, the divergence class, confidence, the hindsight flag, a
+proposed change and a question for the owner. The analyst ranks them (how many projects show it, how severe, how testable) and produces a short review
+pack: a table, a paragraph per top finding, the questions. The stories stay private.
+
+**Step 5, owner feedback.** Review sessions in batches of ten to fifteen. The owner marks each finding (confirm, reject, modify, project-specific,
+outdated, needs-info) with a reason; the agent records the classification and the owner confirms the list before the session ends (the decision 9
+ritual). Confirmed findings stay at level 0 until generalised (section 2) and then follow the apply mode.
+
+**Step 6, aggregate across projects.** The maintainer joins findings by target and cause. **Evidence weight:** an old project counts as one known use
+only when a person states the outcome; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a live
+engagement); projects led by the same architect count as independent or not by the owner's decision (decision 4). Contradictions are listed and **the
+owner resolves them**; a later owner decision supersedes an earlier one with a pointer.
+
+**Step 7, other outputs of the same pass** (private unless generalised and approved). (a) A **private scenario bank**: requirements of each project,
+anonymised, as candidate scenarios. Held-out candidates are produced by a separate agent with no maintainer context, written straight to the held-out
+location and never shown to the maintainer; real-derived scenarios pass the 3.8 step 3 check and need the owner's approval before any use in the method
+proof (the proof's notes are synthetic by default). (b) **Calibration data** (effort, time, size, tier actuals) as practice items: each names its owning
+decision, carries the project period, and is never a default below level 2. (c) A **facts-to-research list** of platform claims the projects relied on.
+(d) **Worked examples** for cards: rewritten text can still identify a client in a small market, so each passes the 3.8 step 3 check before it crosses.
+
+**Guards specific to old projects.** *Hindsight and survivorship:* findings carry the hindsight flag; failed projects may be undocumented, so the analyst
+asks for outcomes and never treats "it shipped" as "it was right". *Anchoring on past habits:* a design that worked once is not a rule; a finding
+changes the library only through the ladder and the owner, and is checked against current Microsoft guidance in the register. *Obsolescence:* names,
+limits and regions are checked against the register and dated. *Injection:* project documents are data (principle 5). *Cost:* the estimate is shown
+before reading and the owner can stop at any step; a pilot on one or two projects first.
+
+## 5. Retention and deletion
+
+Every project card and entry carries a **retention period** set by the owner (default: the period the contract or employer policy allows, else until
+the owner purges). Purge is **owner-only**: remove the content, keep a content-free tombstone event, rewrite the private repository's history and every
+clone or backup, and record that a purge happened. Public change proposals carry only opaque references, so a purge never touches the public
+repository. Append-only storage therefore means "no silent edits", not "never deleted". How UAE and KSA law treats de-identified lessons is unverified
+and a question for the client's legal function (not legal advice).
+
+## 6. Build scope, sequence and cost (inside M2b)
+
+M2b.1 fixes the schemas (entry, event, project card, dossier, review pack), the three maintainer modes, the handling levels and the retention rules, and
+the KB-side writer K row. M2b.3 builds v1: `library lesson add` (file writer) and ingest, validate and verify commands, the event log, triage and
+report modes, apply mode reusing the 3.8 checks (scrub, leak scan, held-out run), the project-card and dossier templates, the local file-lister and
+redaction scripts, and a replay harness that reuses the method-proof harness. **Cost (estimates, OD22):** the proposal's learning-loop line (0.9M to
+1.5M) covered the CPR schema, practice register, L20, checks, held-out arrangement and checklist only; this design adds about 0.6M to 1.0M for the
+register, ingest, modes, project-card tooling and replay harness. An old-project pilot adds about 1M to 1.5M per project (sized from material volume).
+The pilot is either part of M2b.4 and the M2b exit (an owner decision, decision 3) or deferred to M9; until the owner decides, the M2b exit runs loop v1
+only on the owner's review of a sample of the method proof. M9 runs the maintainer on the owner's trigger.
+
+## 7. Decisions needed from the owner
+
+1. **Register location.** Recommend: a separate private Git repository on the owner's working drive, no remote by default, outside this repository and
+   the KB.
+2. **Hosted-model processing of old-project material.** Whether it is allowed at all, at which handling level, on whose terms, and the basis you will
+   record per project. Recommend: level 0 by default; level 2 (locally redacted extracts) once you have approved the model provider's terms for client
+   data.
+3. **Pilot.** Which one or two old projects first, whether replay runs on them, and whether the pilot sits in M2b.4 (adds about 1M to 1.5M and an exit
+   criterion) or in M9. Recommend: one well-documented project with a known outcome, with replay, in M2b.4.
+4. **Evidence weight.** Whether projects led by the same architect count as independent; recommend: no (one use per architect-led group) until the
+   owner decides otherwise.
+5. **Permission model.** Whether generalised reuse of old-project lessons in the public repository needs a per-project yes. Recommend: per-project yes
+   recorded on the card.
+6. **Retention.** The default retention period and who may purge. Recommend: owner-set per card; owner-only purge.
+7. **Who may write to the register.** Recommend: any agent through the file writer; unattended KB runs only after the K row is approved, and then only
+   `suggestion` and `question`.
+8. **Review cadence.** Recommend: triage after each engagement review and on demand otherwise.
+9. **Approval of the differences in section 0**, row by row.

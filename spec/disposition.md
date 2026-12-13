@@ -33,7 +33,7 @@ the bridge (M2.5a) or the cutover (M7); none is scheduled earlier (owner decisio
 |---|---|---|---|
 | Decision records and ADR method | 1 | F5 | M2 |
 | Integration architecture | 1 | A3 | M2 |
-| Quality attributes and Well-Architected guidance | 2 | F4 | M3 |
+| Quality attributes and Well-Architected guidance | 2 | F4 | M2b |
 | Licensing and capacity | 1 | F2 | M3 |
 | UAE regulatory and residency context (monolith, split) | 1 | C1 | M3 |
 | Architecture method and platform architecture (platform choice, fit-gap, layer separation) | 2 | P1 (design-documentation templates also feed F5) | M4 |
@@ -46,7 +46,7 @@ the bridge (M2.5a) or the cutover (M7); none is scheduled earlier (owner decisio
 | Test strategy | 1 | S4 | M6 |
 | Migration (on-premises Customer Engagement to online; data migration) | 2 | S5 | M6 |
 | Transition and cutover planning | 1 | S6 | M6 |
-| Business analysis, requirements, tender reading and process documentation | 3 | S2 (tender reading also feeds S1) | M6 |
+| Business analysis, requirements, tender reading and process documentation | 3 | S2 (tender reading also feeds S1) | M2b |
 | **Total** | **21** | | |
 
 A pack whose content feeds more than one skill is assigned to the skill that owns most of it (see `spec/decision-catalogue.md` for decision

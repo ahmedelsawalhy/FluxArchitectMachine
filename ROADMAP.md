@@ -1,7 +1,7 @@
 # PP + Azure architecture skills library: vision and roadmap (v3, draft for owner approval)
 
 Status: reviewed twice by Opus (design and plan gate, rounds 1 and 2; round 2: approve with changes, applied here). Approved by the
-owner on 2026-12-08; M0, M0b and M1 (inventory, baseline, specs) are closed; M2 is next, not started. This repository is public: no client or engagement names, local paths or internal tool
+owner on 2026-12-08; M0, M0b and M1 (inventory, baseline, specs) are closed; M2 is in progress. OD29 (2026-12-13) inserts M2b, the architect method layer, after M2 (section 4) and adds R17 and R18. This repository is public: no client or engagement names, local paths or internal tool
 details are tracked here.
 Standing instructions are in section 1 and are checked at every gate. Evidence is in `audit/` and `research/`
 (scratchpad copies; they move into the repository at M0).
@@ -9,7 +9,7 @@ Standing instructions are in section 1 and are checked at every gate. Evidence i
 ## 0. Vision and success measures
 
 A compact, verified library of **decision skills** that lets an agent decide how to build a Power Platform,
-Dynamics 365 and Azure solution, for work mostly in the UAE and KSA. It covers the whole SDLC and the non-technical side of
+Dynamics 365 (customer engagement and platform apps; ERP and finance applications are out of scope, see the non-goals) and Azure solution, for work mostly in the UAE and KSA. It covers the whole SDLC and the non-technical side of
 architecture (value, governance, adoption, risk, responsible AI, cost). A few specialist agents compose the skills.
 
 Measures (all tested, not asserted):
@@ -22,7 +22,7 @@ Measures (all tested, not asserted):
 - **Useful:** a skill ships only if agents using it beat agents without it on the same scenarios (decision quality,
   trade-offs stated, residency verdict stated).
 
-Non-goals: mirroring Microsoft documentation; project facts inside skills; skills for products the owner does not architect.
+Non-goals: mirroring Microsoft documentation; project facts inside skills; skills for products the owner does not architect. **ERP and finance applications are out of scope (OD29 item 2)**: designing, configuring, sizing or licensing Dynamics 365 Finance, Supply Chain Management, Business Central and any other strict ERP or finance-specific platform. The Dynamics 365 customer engagement apps stay in scope. In scope: the Power Platform and Azure side of working with an ERP or finance system (integration patterns, including the Dataverse side of dual-write or virtual tables; payments through a payment service provider; messaging; data export; e-invoicing as an integration service) and Power Platform and Dataverse apps that work with finance data. Open for the owner (tracked as F-024 and open question 31): Commerce, Project Operations and Human Resources; proposed rule: on the Finance and Operations platform, out; on Dataverse alone, in.
 
 ## 1. Standing requirements (the matrix keys; never dropped until the roadmap is finished)
 
@@ -44,6 +44,8 @@ Non-goals: mirroring Microsoft documentation; project facts inside skills; skill
 | R14 | Cover the Azure services a PP/D365 architect meets |
 | R15 | Separate repository in native skill format; the owner's existing knowledge-base pipeline (the KB) reads it |
 | R16 | Remember these instructions until the roadmap is complete |
+| R17 | An agent starting from a customer's raw notes follows the architect's phases, and a trace check shows every architecturally significant and Must requirement linked to a component and a decision (OD29) |
+| R18 | The library learns from owner-reviewed project outputs and from old projects through a gated, tested, owner-approved loop that never moves client data into the public repository (OD29) |
 
 ## 2. Design of the library
 
@@ -171,7 +173,7 @@ budget. A milestone closes only when its exit criteria hold and the tracker show
 work for a re-plan. Release of anything the KB runs in production needs the owner's explicit approval.
 
 **Standard entry and exit for M1 to M7.** Entry: the previous milestone has closed (M1's entry is "M0b closed", since M1 produces
-the specs), this milestone's skill specs are approved and its facts are researched. Exit: every skill released with evidence (lint clean, facts verified, scenario scores beat the
+the specs; OD29 waives it for M2b.0, and for C1, C2 and F6 in M3), this milestone's skill specs are approved and its facts are researched. Exit: every skill released with evidence (lint clean, facts verified, scenario scores beat the
 baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens reported against budget.
 
 Effort labels (S, M, L) are planning assumptions, replaced by measured figures at M2. M0 starts first. The owner decided that the KB
@@ -227,23 +229,42 @@ Goal: cut daily token cost with no content rewrite. Corrected against the KB cod
 - M1.4 Level-2 spec for each of the 29 skills (decisions owned, inputs, outputs, sources to check, scenario tasks), after the lock.
 - Exit: baseline reviewed, open questions listed for the owner, specs approved. Models: Sonnet research and verification; Opus review.
 
-### M2 Pilot: F5, F7, P5, A3, the S3 flow, and the bridge (size L)
+### M2 Pilot: F5, F7, P5, A3 and the bridge (size L; the S3 flow moved to M2b, OD29)
 Proves format, facts pipeline, tests and the KB bridge on representative skills. Pilot skills research their own price facts.
-- M2.1 to M2.5 Pipeline (4.1) for F5, F7, P5, A3 and the S3 flow.
+- M2.1 to M2.5 Pipeline (4.1) for F5, F7, P5 and A3. F5, F7 and A3 are drafted after M2b.0 (the record contract and the F5 and A3 deltas).
 - M2.5a KB-side bridge code, each with KB tests and owner approval: the KB's pack check, the citation-host allow-list from the register, packet paths,
   the dangling-name check for retired packs (beyond the role files), tests that the integrity check covers the library folder (the existing
   agents path already does), the new `library sync` command.
 - M2.6 Bridge end to end: a real architect-role dispatch that passes the KB's citation check.
 - M2.7 Measure: re-check cost and accuracy on 20 volatile facts (Haiku against Sonnet), linter false positives, tokens per task.
-- Exit: every pilot skill beats its baseline, residency and cost verdicts present, each task under budget, bridge proven. Full coherence
-  review; the format may change.
+- Exit: every pilot skill (F5, F7, P5, A3) beats its baseline, residency and cost verdicts present, each task under budget, bridge proven. Full coherence
+  review; the format may change. The S3 flow is built and tested in M2b.
 
-### M3 Foundations and context packs: F1 to F4, F6, C1, C2 and sector overlays (size L)
+### M2b Architect method layer (size L; inserted by OD29, 2026-12-13, after M2 and before M3)
+Design: `docs/plans/architect-method-proposal.md` (version 4, approved with the changes recorded in OD29) and `docs/plans/learning-loop-design.md` (the lessons register, the owner-run maintainer and learning from old projects; for owner approval at gate D of M2b.1). It adds the engagement router S0, the
+engagement record and trace check, S3's shape row 1e (component cut and archetype), F4's drivers extension, S2's workload and analyst interface,
+floors, the practice register, the central lessons register with the owner-run maintainer (the learning loop, including learning from old
+projects) and an end-to-end method proof. S3, F4 and S2 are built here (moved from M2, M3 and M6).
+- M2b.0 Record contract and the F5 and A3 deltas: appraisal template v1.3, the common-file contract, the workload field list, D-F5-02 and D-F5-03
+  changes, the D-A3-02 and D-A3-03 key-input change, the floors skeleton (light gate D). Runs before F5, F7 and A3 are drafted.
+- M2b.1 Design: dispatch spike first; process model and record schema; S0; S3 row 1e and the D-S3-01 rules; F4 and S2 changes; floors;
+  practice register and lint L20; lessons register and maintainer design; the test-method answer line and the separate entry-path token measure; the
+  engagement record placement and the KB bridge row; the search-tier owner; card format; catalogue and vocabulary changes (gate D).
+- M2b.2 Plan; M2b.3 Build (S0, S3, F4, S2, five cards, trace and floor checks, route validator, harness, learning loop v1); M2b.4 Prove (eight cases,
+  three arms, Opus tier and grading); M2b.5 Re-baseline (remaining cards, focused research for the deferred archetypes, M3 plan updated).
+- Entry: M2b.0 starts on OD29 and runs inside M2's timeline, before F5, F7 and A3 are drafted, and closes on a light gate D. M2b.1 onwards: M2 closed (F5, F7, P5, A3, the bridge). C1, C2 and F6 may run in parallel (the standard entry rule is waived for them).
+- Exit: the with-layer arm beats the no-library arm and the library-without-layer arm on the graded answer line by the test-method win margin (eight cases, three runs, Opus-tier consumers and grading); the deterministic trace, floor, per-country residency and token checks pass; the computed proportionality result (case b at most a third of case a) is reported; S0, S3, F4 and S2 released with evidence, learning loop v1 run once on
+  the owner-reviewed sample, all four gates and the coherence review passed, M3 plan re-baselined, owner approval. Models: Opus drafts the S0 routing, the
+  S3 decisions and the card rules; Sonnet builds references and tooling; Opus-tier consumers and Opus grading for the proof. Estimate (OD22):
+  net new work about 13M to 22M tokens.
+
+### M3 Foundations and context packs: F1 to F3, F6, C1, C2 and sector overlays (size L; F4 moved to M2b, OD29)
 C1 and C2 items are labelled "not legal advice; confirm with the client or legal" and use `official-issuer` sources.
-Licensing source folder (OD23, 2026-12-11): ready for F2 and the licence-dependent decisions. It holds the Dynamics 365, Power Platform, Copilot Studio and Copilot Credits guides and the Dynamics 365 and Power Platform decks, all printed December 2026, a Finance and Operations security-role FAQ (March 2026), a How to buy sheet, and the Microsoft 365 Enterprise guide (February 2024, no newer PDF found); the April 2026 guides are kept as superseded. Every licence fact states its edition date (standing rule SR2); a newer edition found at M3 is added and the old one kept. The Dynamics 365 licence option in D-F2-01 is added at M3 (OD22 item 7).
+Licensing source folder (OD23, 2026-12-11): ready for F2 and the licence-dependent decisions. It holds the Dynamics 365, Power Platform, Copilot Studio and Copilot Credits guides and the Dynamics 365 and Power Platform decks, all printed December 2026, a Finance and Operations security-role FAQ (March 2026; not used, ERP and finance applications are out of scope, OD29), a How to buy sheet, and the Microsoft 365 Enterprise guide (February 2024, no newer PDF found); the April 2026 guides are kept as superseded. Every licence fact states its edition date (standing rule SR2); a newer edition found at M3 is added and the old one kept. The Dynamics 365 licence option in D-F2-01 is added at M3 (OD22 item 7).
 ### M4 Power Platform: P1 to P4, P6 (size L)
 ### M5 Azure: A1, A2, A4 to A9 and all service cards (size L; extra exit check: each named service has a card and at least one rule that selects it)
-### M6 Delivery and ALM: X1, S1, S2, S4, S5, S6, final S3 flow (size L)
+### M6 Delivery and ALM: X1, S1, S4, S5, S6, final S3 flow (size L; S2 moved to M2b, OD29; the full notes-to-ADRs run is an exit criterion here)
+Exit includes: the full notes-to-ADRs run (R17) passes the trace and floor checks; M4 and M5 re-run it on the steps then built and report the result (OD29).
 Each of M3 to M6: research that milestone's facts then, build skills by the pipeline, retire the packs they replace, report tracker
 status, gate verdicts, tokens against budget and risks.
 
@@ -254,11 +275,12 @@ old packs. Exit: a full KB dispatch per role passes the KB checks; token cost pe
 
 ### M8 Release (size M)
 Full fact sweep (everything past its re-check date re-verified), measured token report, usage guide, plugin packaging, final coherence
-review, requirements matrix closed (R1 to R16 each mapped to evidence). Owner approves publication.
+review, requirements matrix closed (R1 to R18 each mapped to evidence). Owner approves publication.
 
 ### M9 Maintain (ongoing)
 Scheduled re-check script (parameterised, indexed in the shared Scripts folder), monthly what's-new review of Microsoft pages, a re-release rule
-(any change to a volatile fact releases a patch version with Opus review of the diff).
+(any change to a volatile fact releases a patch version with Opus review of the diff). The owner runs the lessons-register maintainer
+(OD29): it applies owner-reviewed lessons as change proposals through the loop's gates; its running cost is set at M9's plan gate.
 
 ### 4.1 Per-skill pipeline (stage IDs `<milestone>.<skill>.<stage>`)
 1. **Spec** (from M1.4): Sonnet. 2. **Research** into the facts register: Sonnet with web access. 3. **Draft**: Sonnet; Opus for the
@@ -268,7 +290,7 @@ consumer) and a different model grades it; the same facts extract goes to both c
 
 ### 4.2 Cost control (assumption, replaced by measurement at M2)
 About 300k Sonnet tokens per skill (research, draft, fact check, tests), 29 skills; about 150k Opus tokens per review, and about 50 reviews
-(four gates plus a coherence review across 11 milestones, lighter for small ones): order of 9M Sonnet and 7.5M Opus tokens (about 50 reviews at about 150k), plus scenario
+(four gates plus a coherence review across 11 milestones, lighter for small ones; OD29 inserts M2b, whose review allocation is set at its P gate): order of 9M Sonnet and 7.5M Opus tokens (about 50 reviews at about 150k), plus scenario
 tests on the consuming tier. Not yet counted: context packs C1 and C2 count as about two extra skill-equivalents, the S3 second pass
 as about one, scenario tests on the Opus tier are unbudgeted until M2, and M9 has no review allocation yet (set at its P gate). Grading (Sonnet grades Sonnet-tier scenarios with a 25% Opus sample; Opus grades Opus-tier scenarios such as TT-03, TT-05 and TT-08 in full: about 3.9M Sonnet and 1.3M Opus) and the S3 test runs (about 1.2M Sonnet) are costed in `spec/budget.md`. **Projected totals: about 14.7M Sonnet (13.5M without S3 test runs), 9.8M Opus and 1.1M Haiku**, well above the order of magnitude above; the owner acknowledges this or cuts scope. They are driven by 300k Sonnet per skill, 150k Opus per review and 6.5k per grade, all assumptions re-measured in M2. The 8k
 single-country and 11.5k two-country targets depend on measured scenarios, because the structural caps alone allow about 15k. Budget is split by tier and by milestone; S3 runs **one sub-agent per step**, which loads the common file once and only the decision sections in its row; its run ceiling is 114,160 tokens (estimate, re-measured at the first checkpoint; arithmetic in `spec/budget.md`). Reviews batch skills and read diffs, lint and scores, not whole bodies. Haiku does mechanical checks. Budgets are estimates, not limits (OD22): there is no stop line, no spend notice
@@ -300,4 +322,4 @@ Owner decisions (all received 2026-12-06):
 5. Scenario tasks: anonymised real tasks may be used (client names and identifying details removed before use).
 6. Repository: FluxArchitectMachine, public, on the owner's GitHub (owner decision 2026-12-08). Concrete KB details stay local and untracked.
 
-Later owner decisions (OD7 grading cost, OD8 scrub rule, OD9 reduced trial, OD10 re-baseline of M2 to M6) are recorded with their dates in `tracker.yml` (`owner_decisions`).
+Later owner decisions (OD7 grading cost, OD8 scrub rule, OD9 reduced trial, OD10 re-baseline of M2 to M6, OD28 and OD29 the architect method layer) are recorded with their dates in `tracker.yml` (`owner_decisions`).

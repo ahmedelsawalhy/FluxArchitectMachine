@@ -251,7 +251,7 @@ effort_scale:
 # ---------------------------------------------------------------------------
 # Milestones and gates (ROADMAP section 4).
 # ---------------------------------------------------------------------------
-milestones: [M0a, M0, M0b, M1, M2, M3, M4, M5, M6, M7, M8, M9]
+milestones: [M0a, M0, M0b, M1, M2, M2b, M3, M4, M5, M6, M7, M8, M9]
 
 gates:
   - id: D
@@ -286,7 +286,7 @@ pipeline:
     - release
   stage_id_format: "<milestone>.<skill>.<stage>"
   stage_id_example: M2.P5.draft
-  stage_id_pattern: '^(M0a|M0b|M[0-9])\.(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6]|C[12])\.(spec|research|draft|fact_check|scenario_test|opus_review|release)$'
+  stage_id_pattern: '^(M0a|M0b|M2b|M[0-9])\.(F[1-7]|P[1-6]|A[1-9]|X1|S[1-6]|C[12])\.(spec|research|draft|fact_check|scenario_test|opus_review|release)$'
 
 # Status values for tracker.yml items (skill stages, milestones, findings).
 tracker_status:

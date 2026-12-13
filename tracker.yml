@@ -5,10 +5,10 @@
 
 version: 0.1.0
 vocabulary_version: 0.1.0
-updated: "2026-12-09"
+updated: "2026-12-13"
 
 # Gate object: status uses tracker_status; verdict uses gate_verdicts (null until a verdict exists).
-# entry_basis: roadmap = stated for this milestone; standard = ROADMAP 4 standard entry for M1 to M7; inferred = not stated, set from the order of milestones.
+# entry_basis: roadmap = stated for this milestone; standard = ROADMAP 4 standard entry for M1 to M7; inferred = not stated, set from the order of milestones; owner-decision = set or waived by a recorded owner decision (OD29).
 milestones:
   - id: M0a
     title: "KB load baseline and quick wins"
@@ -91,33 +91,53 @@ milestones:
     open_findings: []
     note: "Produces the spec stage of every skill (M1.4). Plan: docs/plans/m1-inventory-baseline-specs.md (v2, gate P applied). Closed 2026-12-10 after owner approval to merge; tooling tag tools-v0.2.0; owner decisions OD10 to OD14 recorded."
   - id: M2
-    title: "Pilot: F5, F7, P5, A3, the S3 flow, and the bridge"
+    title: "Pilot: F5, F7, P5, A3 and the bridge (S3 moved to M2b, OD29)"
     size: L
-    status: not-started
-    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
+    status: in-progress
+    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched. T4 for F5, F7 and A3 waits for the light gate D of M2b.0 (OD29)."
     entry_basis: standard
     exit: "Every pilot skill beats its baseline, residency and cost verdicts present, each task under budget, bridge proven; full coherence review (the format may change)."
     models: "Pipeline models per ROADMAP 4.1; Opus review"
-    scope: [F5, F7, P5, A3, S3]
+    scope: [F5, F7, P5, A3]
     gates:
       D: {status: not-started, verdict: null, date: null}
       P: {status: done, verdict: approve-with-changes, date: "2026-12-10", changes_applied: true, note: "round 1 changes-requested (1 blocker: budget by consuming tier; 16 majors; 5 minors), round 2 approve-with-changes (L12 per-skill with per-decision cap as owner decision 7, gate I before T7, minors); plan v3 answered by the owner (OD15) and applied as v4 in docs/plans/m2-pilot.md; the owner decisions 1 to 7 of v3 are closed except K9 (reply awaited)"}
       I: {status: not-started, verdict: null, date: null}
       R: {status: not-started, verdict: null, date: null}
       coherence: {status: not-started, verdict: null, date: null}
-    token_actual: {haiku: 0, sonnet: 19605000, opus: 7844000, basis: "plan gate rounds 1 and 2 (Opus 193k) plus the owner-requested spec regeneration check (OD16): six Sonnet drafters 1,705k and one Opus comparison 273k; plus OD17 regeneration batches (docs/m2/spec-regeneration-ledger.md): 14,155k of the 13M approved (OD18), 109% (includes the OD19 and OD20 bundled-decision reviews, Opus 211k and 146k; T0 including the OD22, OD23 and T1 batches: Sonnet 2,464k and Opus 2,744k plus unreported; T3 for F5 and P5 adds Sonnet 1,993k and Opus 245k sub-agent usage; T2 for F7, A3 and S3 adds Sonnet 703k and Opus 839k, see the ledger; T3 for F7, A3 and S3 adds Sonnet about 7,060k (researchers 3,558k, support checks about 3,500k estimated) and Opus 838k; OD26 likelihood assessments, re-research, support checks, Opus reviews and the spec sweep add Sonnet about 2,300k and Opus 1,441k; OD27 support check and Opus review add Sonnet 80k and Opus 163k; the architect-process research and proposal reviews add Opus 1,894k): all 25 remaining specs regenerated, compared and applied; sub-agent totals, lower bound, may include cached reads; main thread excluded"}
+    token_actual: {haiku: 0, sonnet: 19605000, opus: 8781000, basis: "plan gate rounds 1 and 2 (Opus 193k) plus the owner-requested spec regeneration check (OD16): six Sonnet drafters 1,705k and one Opus comparison 273k; plus OD17 regeneration batches (docs/m2/spec-regeneration-ledger.md): 14,155k of the 13M approved (OD18), 109% (includes the OD19 and OD20 bundled-decision reviews, Opus 211k and 146k; T0 including the OD22, OD23 and T1 batches: Sonnet 2,464k and Opus 2,744k plus unreported; T3 for F5 and P5 adds Sonnet 1,993k and Opus 245k sub-agent usage; T2 for F7, A3 and S3 adds Sonnet 703k and Opus 839k, see the ledger; T3 for F7, A3 and S3 adds Sonnet about 7,060k (researchers 3,558k, support checks about 3,500k estimated) and Opus 838k; OD26 likelihood assessments, re-research, support checks, Opus reviews and the spec sweep add Sonnet about 2,300k and Opus 1,441k; OD27 support check and Opus review add Sonnet 80k and Opus 163k; the architect-process research and proposal reviews add Opus 1,894k; OD29 reviews and the ERP scope clean-up add Opus 937k): all 25 remaining specs regenerated, compared and applied; sub-agent totals, lower bound, may include cached reads; main thread excluded"}
     token_budget: {haiku: 540000, sonnet: 7010000, opus: 4200000}
     open_findings: []
-    note: "Includes M2.5a (KB-side bridge code, owner approval per change), M2.6 (bridge end to end), M2.7 (measure re-check cost and accuracy); measured figures replace the planning figures."
+    note: "Includes M2.5a (KB-side bridge code, owner approval per change), M2.6 (bridge end to end), M2.7 (measure re-check cost and accuracy); measured figures replace the planning figures. OD29 (2026-12-13): the S3 flow moves to M2b and the M2 exit is amended to F5, F7, P5, A3 and the bridge; F5, F7 and A3 are drafted after M2b.0. M2 closes before M2b.1 starts."
+  - id: M2b
+    title: "Architect method layer"
+    size: L
+    status: not-started
+    entry: "M2b.0 starts on OD29 (2026-12-13) and runs inside M2's timeline, before F5, F7 and A3 are drafted; it closes on a light gate D. M2b.1 onwards: M2 closed (gate R). C1, C2 and F6 may start in parallel (OD29 waiver of the standard entry rule)."
+    entry_basis: owner-decision
+    exit: "The with-layer arm beats the no-library arm and the library-without-layer arm on the graded answer line by the test-method win margin (eight cases, three runs, Opus-tier consumers, Opus grading); the deterministic trace, floor, per-country residency and token checks pass; the computed proportionality result (case b at most a third of case a) is reported; S0, S3, F4 and S2 released with evidence; five cards (external portal, internal workflow, integration hub, agent over knowledge, payments); the learning loop v1 runs once on the owner-reviewed sample; all four gates and the coherence review passed; M3 plan re-baselined; owner approval."
+    models: "Opus drafts S0 routing, the S3 decisions and card rules; Sonnet builds references and tooling; Opus-tier consumers and Opus grading for the method proof"
+    scope: [S3, F4, S2]
+    gates:
+      D: {status: not-started, verdict: null, date: null}
+      P: {status: not-started, verdict: null, date: null}
+      I: {status: not-started, verdict: null, date: null}
+      R: {status: not-started, verdict: null, date: null}
+      coherence: {status: not-started, verdict: null, date: null}
+    token_budget: {haiku: null, sonnet: null, opus: null}
+    token_actual: {haiku: null, sonnet: null, opus: null}
+    open_findings:
+      - {id: F-024, milestone: M2b, gate: D, source: "OD29 review", summary: "Borderline products for the ERP scope boundary: Commerce, Project Operations, Human Resources. Proposed rule for the owner to confirm: on the Finance and Operations platform, out; on Dataverse alone, in (product facts to verify through the facts pipeline). Also for the owner: F-PP-322 (unverified record on finance and operations in Saudi Arabia) is the last finance and operations record in the register; OD27 item 3 said to keep it, OD29 puts its subject out of scope. Retire it under OD29, or keep it?", severity: minor, status: not-started, owner: "owner", evidence: ""}
+    note: "Inserted by OD29 (2026-12-13). Design: docs/plans/architect-method-proposal.md. Steps: M2b.0 record contract and the F5 and A3 deltas (light gate D); M2b.1 design (dispatch spike first); M2b.2 plan; M2b.3 build; M2b.4 prove; M2b.5 re-baseline. Planning estimate under OD22, not a commitment and not fixed until the M2b gate P: net new work about 13.4M to 22.3M tokens (proposal section 6; the Sonnet and Opus split is inferred, roughly Sonnet 9M and Opus 8.5M at the mid-range, with Haiku for excerpt and link checks only). S3's M2 share is not netted out of M2's budget. S3, F4 and S2 are built here, moved from M2, M3 and M6. S0 joins the scope and the skills list at gate D of M2b.1 (vocabulary patterns change then). The light gate D of M2b.0 is recorded here as a round of gate D (date and verdict to be added when it runs); the full round is the M2b.1 design review."
   - id: M3
     title: "Foundations and context packs"
     size: L
     status: not-started
-    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
+    entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched. Waived for C1, C2 and F6, which may start in parallel with M2b (OD29)."
     entry_basis: standard
     exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget. C1 and C2 items labelled not legal advice, confirm with the client or legal, and sourced from official issuers."
     models: "Pipeline models per ROADMAP 4.1; Opus review"
-    scope: [F1, F2, F3, F4, F6, C1, C2]
+    scope: [F1, F2, F3, F6, C1, C2]
     gates:
       D: {status: not-started, verdict: null, date: null}
       P: {status: not-started, verdict: null, date: null}
@@ -127,14 +147,14 @@ milestones:
     token_budget: {haiku: null, sonnet: null, opus: null}
     token_actual: {haiku: null, sonnet: null, opus: null}
     open_findings: []
-    note: "Also sector overlays (references)."
+    note: "Also sector overlays (references). OD29: F4 moves to M2b; F1 and F2 wait for M2b.1."
   - id: M4
     title: "Power Platform"
     size: L
     status: not-started
     entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
     entry_basis: standard
-    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget."
+    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget. The notes-to-ADRs run (R17) is re-run on the steps then built and its result reported (OD29)."
     models: "Pipeline models per ROADMAP 4.1; Opus review"
     scope: [P1, P2, P3, P4, P6]
     gates:
@@ -153,7 +173,7 @@ milestones:
     status: not-started
     entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
     entry_basis: standard
-    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget. Extra check: each named service has a card and at least one rule that selects it."
+    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget. Extra check: each named service has a card and at least one rule that selects it. The notes-to-ADRs run (R17) is re-run on the steps then built and its result reported (OD29)."
     models: "Pipeline models per ROADMAP 4.1; Opus review"
     scope: [A1, A2, A4, A5, A6, A7, A8, A9]
     gates:
@@ -172,9 +192,9 @@ milestones:
     status: not-started
     entry: "Previous milestone closed, this milestone's skill specs approved and its facts researched."
     entry_basis: standard
-    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget."
+    exit: "Every skill released with evidence (lint clean, facts verified, scenario scores beat the baseline), disposition rows closed for the packs it replaces, all four gates and the coherence review passed, tokens within budget. The full notes-to-ADRs run (R17) passes the trace and floor checks (OD29)."
     models: "Pipeline models per ROADMAP 4.1; Opus review"
-    scope: [X1, S1, S2, S4, S5, S6, S3]
+    scope: [X1, S1, S4, S5, S6, S3]
     gates:
       D: {status: not-started, verdict: null, date: null}
       P: {status: not-started, verdict: null, date: null}
@@ -184,7 +204,7 @@ milestones:
     token_budget: {haiku: null, sonnet: null, opus: null}
     token_actual: {haiku: null, sonnet: null, opus: null}
     open_findings: []
-    note: "S3 here means the final S3 flow (first built in M2)."
+    note: "S3 here means the final S3 flow (first built in M2b). OD29: S2 moves to M2b. The full notes-to-ADRs run is an exit criterion of M6, re-run at M4 and M5 on the steps then built."
   - id: M7
     title: "Specialist agents and KB cutover"
     size: M
@@ -210,7 +230,7 @@ milestones:
     status: not-started
     entry: "M7 closed."
     entry_basis: inferred
-    exit: "Full fact sweep done, measured token report, usage guide, plugin packaging, final coherence review, requirements matrix closed (R1 to R16 each mapped to evidence); owner approves publication."
+    exit: "Full fact sweep done, measured token report, usage guide, plugin packaging, final coherence review, requirements matrix closed (R1 to R18 each mapped to evidence); owner approves publication."
     models: "Sonnet sweeps; fresh Opus reviews"
     scope: []
     gates:
@@ -274,7 +294,7 @@ open_findings:
 
 risks:
   - {id: RK-01, summary: "Two-country tasks exceed their stated load budget (median at most 11,500 tokens; single-country tasks stay at 8,000).", measured_in: M2, trigger: "Median above 12,650 on TT-03 or TT-05.", response: "Load a residency-core extract per context pack in place of the full pack.", status: open}
-  - {id: RK-02, summary: "A full S3 run exceeds its 114,160-token ceiling, an estimate recomputed on 2026-12-10 (one sub-agent per step; 420 tokens per decision section assumed; 137 records handed in at 300 each).", measured_in: M2, trigger: "Measured run above the ceiling, or a step above 8,000 load tokens (both are warning levels, OD22).", response: "Shorten decision sections or move options into per-decision references; recompute the ceiling.", status: open}
+  - {id: RK-02, summary: "A full S3 run exceeds its 114,160-token ceiling, an estimate recomputed on 2026-12-10 (one sub-agent per step; 420 tokens per decision section assumed; 137 records handed in at 300 each).", measured_in: M2b, trigger: "Measured run above the ceiling, or a step above 8,000 load tokens (both are warning levels, OD22).", response: "Shorten decision sections or move options into per-decision references; recompute the ceiling.", status: open}
   - {id: RK-03, summary: "Projected build cost (about 14.7M Sonnet, 9.8M Opus, 1.1M Haiku) is above the roadmap's order of magnitude.", measured_in: M2, trigger: "Pilot spend 25% over its milestone budget (a flag in the report, not a stop; OD22 removed the stop lines).", response: "Report the overage with the ledger; the owner decides whether to acknowledge the totals or cut scope.", status: open, acknowledged_by_owner: "2026-12-09"}
   - {id: RK-04, summary: "Scenario tests cannot separate a skill from an unaided model (ceiling effect), so beats-baseline exits are met or missed by noise.", measured_in: M2, trigger: "Pilot scenarios score 90 or more without the skill, or the win margin exceeds the possible gain.", response: "Redesign scenarios with discriminating conditions (F-016); if still flat, review the exit rule with the owner.", status: open}
 
@@ -313,6 +333,7 @@ owner_decisions:
   - {id: OD26, decision: "Owner decisions, 2026-12-12. (1) Likelihood field on unknown residency facets (outcome, level, basis, judgement true; never changes a value or verdict). (2) The 62 unverified records re-researched and the likelihood assessments applied (commits f5a6164, cf8c184, a276aa9). (3) Spec fixes for S3 and F7. ACS rewrite of SC-A3-02 and D-A3-06 is T4 work.", date: "2026-12-12", status: received, note: "Applied on claude/m2-pilot in commits f5a6164, cf8c184 and a276aa9."}
   - {id: OD27, decision: "Owner decisions, 2026-12-12, after the OD26 commits. (1) T4 (drafts for F7, A3, S3) on hold until the owner says so. (2) The three Saudi likelihood guesses (F-AZ-238, F-AZ-266, F-AZ-560) stay at low with the condition written out. (3) F-PP-322 stays unverified with its recorded reason and next action. (4) Alias map: GitHub Copilot harness recorded as renamed to Microsoft Copilot harness (relation renamed, verified, F-PP-397); the rename date stays unknown and open in the P5 spec; SC-P5-02 rewritten to match. (5) F-PP-293 retired into F-PP-029 (duplicate: Dynamics 365 and Power Platform, ADR on all seats, UAE region selected); specs F4, F7, P1, P2, P4, S6 re-pointed; residency baseline regenerated. (6) Wording 'Nine geographies, none of them Saudi Arabia' kept. (7) Copilot Studio Saudi storage likelihoods kept.", date: "2026-12-12", status: received, note: "Items 4 and 5 applied on claude/m2-pilot after the OD26 commits; the rest are no change."}
   - {id: OD28, decision: "Owner reply, 2026-12-12, on the architect method proposal. (1) The owner cannot list recurring designs and switch points; the library researches the most common Power Platform, Azure and e-service solution patterns itself (done: Microsoft archetype research and UAE and KSA research, kept local). (2) New requirement: the library must learn and adapt. While the skills work in a project context and produce output, the owner reviews and discusses it and they agree; the library must be able to create, update, refine and revise skills, processes, stages, steps and cards from that. Recorded as proposed R18 and design section 3.8 of docs/plans/architect-method-proposal.md; not yet approved.", date: "2026-12-12", status: received, note: "Proposal version 3 under owner review; no roadmap change made."}
+  - {id: OD29, decision: "Owner decisions, 2026-12-13, on the architect method proposal (docs/plans/architect-method-proposal.md, version 4). (1) The 11 decisions in section 8 are approved with their recommendations: direction with R17 and R18 added to the matrix and the M8 exit; M2b.0 widened (record contract plus the F5 and A3 deltas) with F5, F7 and A3 drafted after it; the named rule changes through gate D; S3 leaves M2 and F4 and S2 move into M2b with the M2 exit amended and C1, C2 and F6 starting in parallel; the separate entry-path token measure; the proof design (eight cases, three arms, three runs, Opus tier and grading, full end-to-end run at M6) at an estimated net 13.4M to 22.3M tokens (proposal section 6; section 8 item 6 said 11.5M to 19.5M, corrected; the owner is asked to confirm the range); archetype scope (anonymised pattern cards may sit in the public repository after the anonymisation check; the deferred archetypes are researched in M2b.5; Finance and Operations out of scope, see item 2); the learning loop with the practice register, the starting thresholds (known uses 1, 2, 3; revalidation 12 months), the held-out set arrangement, an M9 loop line costed at M9's plan gate, and the owner approving every merge, tag and push; the review ritual; the engagement record placement and KB bridge row decided at M2b.1; T4 resumes for F5, F7 and A3 after M2b.0 while S3 waits for M2b.1. (2) Scope: Finance and Operations and any strict ERP or finance-specific platform are out of scope; services that support finance or ERP operations (integration with an ERP or finance system, payments, messaging, data export, e-invoicing as an integration service) are in scope. (3) The central register: agents write what they would have done, their findings and lessons into a central register with source, context, files or materials and the information the maintainer needs to apply each one; the owner runs the maintainer to apply them. (4) Old projects: the maintainer or another agent can take old projects, learn from them, list what it found and ask the owner for feedback; flow to be designed.", date: "2026-12-13", status: received, note: "Applied in ROADMAP (M2b, R17, R18, scope boundary), matrix.yml, tracker.yml, vocabulary.yml and the spec headers; the scope clean-up of ERP and finance-platform content and the register and old-project design follow in the same batch."}
 
 # Context packs C1 and C2 follow the same pipeline; the vocabulary stage ID pattern now covers them (F-003 closed).
 # Status is tracked here at pack level until their stages are built (M3).
@@ -364,16 +385,16 @@ skills:
       - {id: M3.F3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
   - id: F4
     slug: quality-attributes-well-architected-review
-    built_in: M3
+    built_in: M2b
     residency_check_required: false
     stages:
-      - {id: M3.F4.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
-      - {id: M3.F4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
-      - {id: M3.F4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
-      - {id: M3.F4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
-      - {id: M3.F4.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
-      - {id: M3.F4.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
-      - {id: M3.F4.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.F4.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2b.F4.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.F4.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.F4.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2b.F4.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2b.F4.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2b.F4.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
   - id: F5
     slug: decisions-risks-options-appraisal
     built_in: M2
@@ -616,29 +637,29 @@ skills:
       - {id: M6.S1.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
   - id: S2
     slug: discovery-requirements-fit-gap
-    built_in: M6
+    built_in: M2b
     residency_check_required: false
     stages:
-      - {id: M6.S2.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
-      - {id: M6.S2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
-      - {id: M6.S2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
-      - {id: M6.S2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
-      - {id: M6.S2.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
-      - {id: M6.S2.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
-      - {id: M6.S2.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.S2.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2b.S2.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.S2.draft, stage: draft, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.S2.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2b.S2.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2b.S2.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2b.S2.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
   - id: S3
     slug: design-a-solution
-    built_in: M2
+    built_in: M2b
     finalised_in: M6
     residency_check_required: true
     stages:
-      - {id: M2.S3.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
-      - {id: M2.S3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
-      - {id: M2.S3.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
-      - {id: M2.S3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
-      - {id: M2.S3.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
-      - {id: M2.S3.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
-      - {id: M2.S3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.S3.spec, stage: spec, status: in-review, evidence: "spec/skills/ (M1, commit on claude/m1-specs); owner approval at M2 entry for pilots, at milestone entry for the rest", owner_model: sonnet, produced_in: M1.4}
+      - {id: M2b.S3.research, stage: research, status: not-started, evidence: "", owner_model: sonnet}
+      - {id: M2b.S3.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2b.S3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}
+      - {id: M2b.S3.scenario_test, stage: scenario_test, status: not-started, evidence: "", owner_model: consuming-tier}
+      - {id: M2b.S3.opus_review, stage: opus_review, status: not-started, evidence: "", owner_model: opus}
+      - {id: M2b.S3.release, stage: release, status: not-started, evidence: "", owner_model: sonnet}
     rework_m6:
       - {id: M6.S3.draft, stage: draft, status: not-started, evidence: "", owner_model: opus}
       - {id: M6.S3.fact_check, stage: fact_check, status: not-started, evidence: "", owner_model: haiku+sonnet}

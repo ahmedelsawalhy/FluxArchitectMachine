@@ -59,6 +59,7 @@ The percentage column is against 7M up to and including batch 3 and against 13M 
 | OD27 independent support check of the merged F-PP-029 (one Sonnet run, 80k) | 80k | 0 | docs/evidence-local/t3 |
 | OD27 Opus review of the alias rename and the F-PP-293 merge (163k) | 0 | 163k | read-only; report od27-review |
 | Architect-process work, 2026-12-12: gap analysis (316k), standards research (261k), proposal review rounds 1 and 2 (340k, 274k), Microsoft archetype research (275k), UAE and KSA research (252k), learning-loop research (176k) | 0 | 1,894k | read-only; reports kept local in docs/evidence-local/arch; round 3 and later work not yet added |
-| **Total known** | **about 14,600k** | **8,164k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
+| Architect-process work, 2026-12-13: round 3 proposal check (208k), OD29 application and learning-design review (215k), ERP scope clean-up agent (307k), scope clean-up review (207k) | 0 | 937k | specs and register edits by the Opus scope agent; reviews read-only; reports kept local |
+| **Total known** | **about 14,600k** | **9,101k plus unreported** | lower bounds; agent-reported sub-agent totals, main thread excluded |
 
 Against the T0 estimates (about 580k Sonnet and 215k Opus), Sonnet is now about double and Opus about five times, mainly because of the OD22 batches (the acceptance sweep, the independent review, the recompute and the L15 parts work were not in the T0 estimate). The figures are estimates, not limits (OD22), and are reported to the owner; the T0 work is complete; the figures are re-baselined in the report to the owner.

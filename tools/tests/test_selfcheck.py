@@ -98,6 +98,23 @@ class RealRepository(unittest.TestCase):
         flags = {s["id"]: s["residency_check_required"] for s in load_yaml(REPO / "tracker.yml")["skills"]}
         self.assertEqual({k for k, v in flags.items() if v}, set(required))
 
+    def test_tracker_stage_ids_scope_and_milestones_agree_with_the_vocabulary(self):
+        # OD29: M2b is a milestone; every stage ID prefix equals its skill's built_in and matches stage_id_pattern;
+        # every scope entry is a vocabulary skill or context pack.
+        import re
+        vocab = load_yaml(REPO / "spec" / "vocabulary.yml")
+        tracker = load_yaml(REPO / "tracker.yml")
+        pattern = re.compile(vocab["pipeline"]["stage_id_pattern"])
+        self.assertEqual([m["id"] for m in tracker["milestones"]], vocab["milestones"])
+        known = {s["id"] for s in tracker["skills"]} | {p["id"] for p in tracker.get("context_packs", [])}
+        for m in tracker["milestones"]:
+            for s in m.get("scope") or []:
+                self.assertIn(s, known, f"{m['id']} scope names an unknown skill or pack: {s}")
+        for skill in tracker["skills"]:
+            for stage in skill["stages"]:
+                self.assertRegex(stage["id"], pattern)
+                self.assertEqual(stage["id"].split(".")[0], skill["built_in"], stage["id"])
+
     def test_invalid_fact_examples_fail_the_fact_schema_as_intended(self):
         schema = json.loads((REPO / "facts" / "fact.schema.json").read_text(encoding="utf-8"))
         for path in sorted((REPO / "facts" / "examples").glob("invalid-*.yml")):

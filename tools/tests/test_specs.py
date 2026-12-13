@@ -217,6 +217,11 @@ class Header(SpecCase):
         self.spec(title="Something else")
         self.assertEqual(self.rules(), [("SP01", "error")])
 
+    def test_m2b_is_an_accepted_milestone(self):
+        # OD29 (2026-12-13): S3, F4 and S2 are built in M2b; SP01 accepts it and still refuses M7.
+        self.spec(skill_spec().replace("milestone: M2", "milestone: M2b"))
+        self.assertEqual([r for r in self.rules() if r[0] == "SP01"], [])
+
     def test_a_wrong_layer_and_a_milestone_outside_m2_to_m6_are_errors(self):
         self.spec(skill_spec(layer="delivery").replace("milestone: M2", "milestone: M7"))
         self.assertEqual(self.rules(), [("SP01", "error")] * 2)
