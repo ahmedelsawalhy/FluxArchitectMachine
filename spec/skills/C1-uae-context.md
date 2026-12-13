@@ -94,7 +94,7 @@ UAE, Microsoft records already in the register for F7 to test against (named by 
 - Microsoft's September 2026 sovereign-cloud, Project Digital Shield and data-protection sovereignty announcements for the UAE: announced and conditional, availability not stated.
 - Baseline coverage at the M1 close: 13 of 155 UAE facet cells have a verified value, mostly stored and a few processed.
 
-KSA. Not covered by this pack: C2 holds Saudi Arabia. A UAE rule, a UAE region or a UAE offering never satisfies a KSA requirement. One inference, not backed by a residency record: Business Central lists Saudi Arabia as available with Azure geography UAE, so Business Central data for a KSA tenant would be held in the UAE and so leave the country. It is C2's and F7's to carry; C1 only records that it exists. No verified KSA facet value exists for any baseline item (0 of 155).
+KSA. Not covered by this pack: C2 holds Saudi Arabia. A UAE rule, a UAE region or a UAE offering never satisfies a KSA requirement. No verified KSA facet value exists for any baseline item (0 of 155).
 
 **Who reads the pack, and what they take from it.**
 - F7, D-F7-01: rule statements with issuer, date, status and who each binds, to set the requirement per class and facet. D-F7-05: the status and scope of each sovereign or partner offering. D-F7-02 reads it indirectly through D-F7-01.
@@ -227,7 +227,7 @@ KSA. Not covered by this pack: C2 holds Saudi Arabia. A UAE rule, a UAE region o
 | Unreachable official sources: five TDRA pages returned a 503 error at the gate I re-fetch of the register. What is the handling: a browser-rendered fetch step in research, a manual read, or mark the item unverified | research; owner | Verification of every UAE item |
 | Which language of an official instrument governs, and how the pack quotes it where the Arabic text is the official one; whether the 25-word verbatim excerpt may be in Arabic | owner; research | Facts schema use for UAE items |
 | Whether volatility classes are right: instruments are provisionally semi-stable, statuses and onboarding volatile; some regulators change guidance often | research | Re-check cadence for every item |
-| Is UAE e-invoicing, VAT and other tax-technology in scope for Dynamics 365 Finance solutions, and the rest of the "leaves out" list (labour, intellectual property, consumer protection, cybercrime) | owner | Scope; D-F2 inputs if tax is added |
+| Partly answered by OD29 (2026-12-13): e-invoicing is in scope as an integration service (the pack holds the tax-authority rules such a service must meet) for a solution that issues, exchanges or stores tax invoices, and strict ERP and finance platforms are outside the library's scope. Still open: does this pack cover UAE e-invoicing, VAT and other tax-technology rules for such a solution, and the rest of the "leaves out" list (labour, intellectual property, consumer protection, cybercrime) | owner | Scope; D-F2 inputs if tax is added |
 | Does the pack state any language requirement (for example Arabic in government-facing documents or portals), only where an official source states one; Arabic is never a default | owner | D-P1-07 inputs |
 | Procurement and tender rules: which entity types, and whether in-country value scoring or local content rules are in scope for S1 | owner; research | Tender rules item; S1 |
 | Which accessibility standard is in force and for which entities | research | Accessibility item; F4 input |

@@ -7,7 +7,7 @@ items:
   group: Power Platform and Dynamics 365
   title: Geography, regions, data location and environments
   roadmap: M1.2 Dynamics 365 and Power Platform region availability and data location
-  prefixes: [Dynamics 365 and Power Platform, Power Platform and Dynamics 365, Dynamics 365 datacenter, Dynamics Lifecycle, Power Platform geography, Power Platform home geo, Power Platform multi-geo, Power Platform Core Services, Product availability page, Content delivery network, Power Platform environments, Power Platform data, Power Platform requests, Data integration with external services, Application Insights export, Power Apps and Power Automate connected, data movement across regions, Move data across regions]
+  prefixes: [Dynamics 365 and Power Platform, Power Platform and Dynamics 365, Dynamics 365 datacenter, Power Platform geography, Power Platform home geo, Power Platform multi-geo, Power Platform Core Services, Product availability page, Content delivery network, Power Platform environments, Power Platform data, Power Platform requests, Data integration with external services, Application Insights export, Power Apps and Power Automate connected, data movement across regions, Move data across regions]
   availability:
     uae: [F-PP-012, F-PP-013, F-PP-029]
     ksa: [F-PP-012, F-PP-013, F-PP-029]
@@ -95,11 +95,11 @@ items:
     uae: [F-PP-238]
 - id: B-16
   group: Power Platform and Dynamics 365
-  title: Dynamics 365 Finance, Supply Chain Management, Commerce and Business Central (regions, Lifecycle Services, e-invoicing)
-  prefixes: [Dynamics 365 Finance, Dynamics 365 Supply Chain, Dynamics 365 Commerce, Dynamics 365 Business Central, Dynamics 365 finance and operations, Electronic Invoicing Service, Lifecycle Services, Microsoft Dynamics Lifecycle, Saudi Arabia electronic invoicing, Self-service disaster recovery for finance, Unified environments for finance]
+  title: Dynamics 365 Commerce (regions, e-invoicing); borderline scope until the owner rules (OD29)
+  prefixes: [Dynamics 365 Commerce]
   availability:
-    uae: [F-PP-271, F-PP-272, F-PP-279, F-PP-285, F-PP-316, F-PP-321, F-PP-326, F-PP-273]
-    ksa: [F-PP-327, F-PP-331, F-PP-336]
+    uae: [F-PP-272, F-PP-273]
+    ksa: []
 - id: B-20
   group: Azure platform
   title: Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East)

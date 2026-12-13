@@ -35,10 +35,10 @@ Each side is a separate register fact; none is ruled on. A skill that needs the 
 | Dataverse backup location | Without self-service disaster recovery, backups stay in the primary region | The sovereign controls page says backups are geo-redundant and the backup region can be outside the sovereign boundary | F-PP-237 (verified), F-PP-242 (verified) |
 | Foundry Standard and Regional Provisioned processing scope | Deployment types page: within the customer-specified geography, possibly between regions | Region availability page: the region of the deployment; architecture page: a single region | F-AZ-112, F-AZ-118 (verified); F-AZ-209, F-AZ-281 (unverified) |
 | Geography named for the UAE | Region availability page lists Middle East and Africa | Regions list gives the geography as UAE | F-AZ-208 (unverified) |
-| Lifecycle Services data | Product availability page: the administration portal stores certain data in the United States | Finance and operations geographies page lists a UAE Lifecycle Services geography | F-PP-359 (unverified), F-PP-316 (verified) |
+| Lifecycle Services data | Product availability page: the administration portal stores certain data in the United States | Finance and operations geographies page lists a UAE Lifecycle Services geography | F-PP-359 (unverified), F-PP-316 (verified; both retired, F-PP-316 by OD29) |
 | Purview Data Map status | Inventory read it as retiring | Register: new accounts stop and the capability stays in maintenance mode to 2027-11-12 | F-AZ-057 (unverified); inventory entry carries the status as unverified |
 
-One finding that is not a contradiction but changes an answer: Business Central lists Saudi Arabia as available with Azure geography UAE (F-PP-327), so, as an inference not backed by a residency record, Business Central data for a KSA tenant would be held in the UAE and so leave Saudi Arabia.
+One finding that is not a contradiction but changes an answer: Business Central lists Saudi Arabia as available with Azure geography UAE (F-PP-327, retired by OD29 because Business Central is out of scope), so, as an inference not backed by a residency record, Business Central data for a KSA tenant would be held in the UAE and so leave Saudi Arabia.
 
 ## How the baseline is protected
 
