@@ -6161,23 +6161,6 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-07'
-- id: F-PP-322
-  kind: status
-  subject:
-    name: Unified environments for finance and operations apps in Saudi Arabia
-    type: feature
-  claim: The table of production cloud regions for unified finance and operations environments does not list Saudi Arabia.
-  value: No Saudi Arabia row in the production regions table (absence; no excerpt can show it).
-  source:
-    type: microsoft
-    url: https://learn.microsoft.com/en-us/power-platform/admin/unified-experience/unified-environment-types-and-templates
-    publisher: Microsoft
-  accessed: '2026-12-09'
-  excerpt: The following table shows the production cloud (public) regions and which unified environment types are supported in each region.
-  status: unverified
-  volatility: semi-stable
-  recheck_by: '2027-06-07'
-  note: 'Not verified. Reason: the claim is that Saudi Arabia is absent from the production regions table, and no excerpt can show an absence (the cached page text of 2026-12-12 has no Saudi Arabia match). Next action: owner to decide whether to retire this record; until then the spec rows that cite it should cite F-PP-321 for the UAE row and treat KSA as unknown.'
 - id: F-PP-341
   kind: capability
   subject:

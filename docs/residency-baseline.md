@@ -252,6 +252,5 @@ A facet value holds only under the configuration its record states; the table sh
 - Self-service disaster recovery managed environment requirement
 - Turning off self-service disaster recovery
 - Twilio connector
-- Unified environments for finance and operations apps in Saudi Arabia
 - Upgrade agents to the Microsoft Copilot harness
 - Uploaded documents as a Copilot Studio knowledge source
