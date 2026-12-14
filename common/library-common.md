@@ -15,20 +15,40 @@ record shape; this is its working summary.
 **Owner hard limits** (owner decision OD39: every decision runs them, one-line records included). Read them from the
 D-F5-01 rule sheet. With no rule sheet (step 1a not run, or a task outside an S3 run), ask the owner; until the
 owner answers, assume none stated, label that in the record, raise an open question and treat the recommendation as
-provisional; an owner who states none means none apply. Each limit records its measure and unit, its operator (a maximum
+provisional (owner-approved, OD40); an owner who states none means none apply. Each limit records its measure and unit, its operator (a maximum
 or a minimum), whether the boundary value is allowed, and its scope (the countries, components or decisions it binds; for
 cost, the period and currency). A limit binds only the options in its scope; outside it, it is not tested and raises
 nothing. D-F5-01 D10 runs each limit with every decision's disqualify rules, before the surviving options are counted and
 before the full-appraisal test (section 4), so it binds a one-line record exactly as a full appraisal. A known breach is a
 figure every value of which violates the limit (a range includes its lower end and not its upper end, D-F5-01 clause 5); it
 removes the option, and `rejected` reads `"D-F5-01 D10: <limit> against <figure>"`. A figure that is unknown, or on another
-basis than the limit (period, currency, unit), or a range with values on both sides of the limit leaves the option
-standing with an open question, and a selection that rests on it is provisional (`<option>, subject to OQ-<n>`). Such an
+basis than the limit (period, currency, unit), or a range that contains at least one permitted value and at least one violating value (with an inclusive maximum of six weeks, 6 to 7 weeks is such a range) leaves the option
+standing with an open question (owner-approved, OD40), and a selection that rests on it is provisional (`<option>, subject to OQ-<n>`). Such an
 option ranks below an otherwise equal option that is clear of the limit: a select rule or default whose condition both meet
 chooses the clear one, and the other is `rejected` as `not selected: <limit> not shown to be met (OQ-<n>)`. No select rule,
 default or one-line record ever chooses an option with a known breach. Only the owner changes a hard limit, on the rule
 sheet; an `overrides` entry never sets one aside (section 8). Adding, changing or removing a limit re-takes D-F5-01 and
 reassesses every decision it binds, one-line records and the records that depend on them included.
+
+**Unknown facts** (owner decision OD40 item 6). An unknown or unreadable fact, or an open verdict, never removes an option.
+The option stays, the record raises an open question (section 3), a selection that rests on it is provisional
+(`<option>, subject to OQ-<n>`), and a named customer person may accept the risk in writing (section 8). Only a confirmed
+no removes an option: a confirmed incompatibility or a confirmed prohibition. Two first-party statements that conflict make
+the fact unknown, not a no. **Negative-evidence test:** a removal that rests on something being absent needs either an
+explicit negative statement (for example "not available in", "not supported for"), or a list that is dated, verified,
+applicable to the service, tier and configuration in question, states that it is complete, and was read with its columns
+and legend intact (D2 of D-F7-02). A list that is merely silent on the item, or that does not say it is complete, or whose
+columns, icons or legend did not survive extraction, leaves the option standing as unknown. A missing statement (no
+documented purge path, no stated delivery date, no record of approval evidence) is likewise unknown, not a no. Skill rules
+and their trigger examples that remove on an absence apply this test. **What acceptance does:** a written risk acceptance
+records the residual risk and who carries it, nothing more. It never establishes a fact, a permission, a copy or retention
+behaviour, a technical enforcement or a legal effect; an applicable prohibition stays binding and is set aside only through
+its own exception or waiver route; and an option whose unknown is unresolved is never described as compliant, nor relied on
+as satisfying the unresolved requirement, accepted or not. Refusing a claim is not removing an option: a rule may withhold
+a calculation, a compliance or feasibility statement, or a readiness status that rests on an unknown while the option
+stays. An unknown adds no ranking of its own: one standing option ranks below another only where an owner hard limit is not shown to be met
+(above) and for an open residency verdict against a `yes` for the same country (D-F5-01 standing clause 1). Skill rules
+cite this paragraph rather than restate it.
 
 `rule_fired` is the select rule (S1, S2 ...) or `default`, or `unknown (OQ-<n>)` when nothing is chosen (below); for a
 decision written in parts it is one per part (section 4).

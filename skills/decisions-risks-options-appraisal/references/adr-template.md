@@ -37,9 +37,10 @@ The guidance lists these record fields: {{F:F-FND-001}} The fields map onto the 
 context to `context` and `drivers`; options considered to `rejected` and the options table; decision outcome to `chosen` and
 `rationale`; trade-offs to `consequences`; confidence level to `rationale`, because the record has no field for it.
 
-- Scope of an ADR: {{F:F-FND-004}} D-F5-03 D2 sets the library's policy (OD36 item 3): above the project's threshold,
+- Scope of an ADR: {{F:F-FND-004}} D-F5-03 D2 sets the library's policy (OD36 item 3): at or above the project's threshold,
   reasonably critical, or an implementation change after approval or action; each threshold measure has a library
-  starting value, proposed for owner review, which a project value the owner sets replaces, kept on the rule sheet.
+  starting value, the library default (owner decision OD40), which a project value the owner sets replaces, kept on the
+  rule sheet; the defaults are tuned later in the learning and maintenance process.
 - Status values: {{F:F-FND-003}} The library uses proposed, accepted and superseded.
 - Change: {{F:F-FND-002}}
 - Diagrams: {{F:F-FND-030}}

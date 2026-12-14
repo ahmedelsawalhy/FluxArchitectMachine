@@ -254,12 +254,15 @@ projects) and an end-to-end method proof. S3, F4 and S2 are built here (moved fr
   country, and a residency finding set aside by an effective, signed D-F7-03 exception counts as met, with the exception listed (item 8);
   (2) extra proof runs approved: an independent expected-requirements list per case for the R17 trace check, a matched lite pair (one case
   at lite and at standard depth) for the at-most-a-third-of-the-cost figure, and the sensitivity pair (tight against generous budget). The
+  matched lite and standard-depth pair is the one-third test, owner-approved (OD40, 2026-12-14); case b against case a stays a descriptive
+  measure only. Known uses (OD40): the engagement that produced a lesson counts once as its first known use, later independent engagements
+  with an outcome a person states add more, and the library applying its own advice never counts (proposal 3.8). The
   two pairs cost about 0.35M to 0.7M tokens (an estimate: six extra graded runs; the lists are extra and small), inside the 13M to 22M range
   unless the upper end is reached: with the net new 13.4M to 22.3M the total is about 13.75M to 23.0M (proposal sections 5 and 6) (item 13).
 - M2b.2 Plan; M2b.3 Build (S0, S3, F4, S2, five cards, trace and floor checks, route validator, harness, learning loop v1); M2b.4 Prove (eight cases,
   three arms, Opus tier and grading); M2b.5 Re-baseline (remaining cards, focused research for the deferred archetypes, M3 plan updated).
 - Entry: M2b.0 starts on OD29 and runs inside M2's timeline, before F5, F7 and A3 are drafted, and closes on a light gate D. M2b.1 onwards: M2 closed (F5, F7, P5, A3, the bridge). C1, C2 and F6 may run in parallel (the standard entry rule is waived for them).
-- Exit: the with-layer arm beats the no-library arm and the library-without-layer arm on the graded answer line by the test-method win margin (eight cases, three runs, Opus-tier consumers and grading); the deterministic trace, floor, per-country residency and token checks pass; the one-third figure is tested on the matched lite pair (the same case at lite costs at most a third of its tokens at standard depth, OD39 item 13), and case b against case a is reported as a separate descriptive measure, not as that test; S0, S3, F4 and S2 released with evidence, learning loop v1 run once on
+- Exit: the with-layer arm beats the no-library arm and the library-without-layer arm on the graded answer line by the test-method win margin (eight cases, three runs, Opus-tier consumers and grading); the deterministic trace, floor, per-country residency and token checks pass; the one-third figure is tested on the matched lite pair (the same case at lite costs at most a third of its tokens at standard depth; OD39 item 13, the pair owner-approved as the one-third test by OD40), and case b against case a is reported as a separate descriptive measure, not as that test; S0, S3, F4 and S2 released with evidence, learning loop v1 run once on
   the owner-reviewed sample, all four gates and the coherence review passed, M3 plan re-baselined, owner approval. Models: Opus drafts the S0 routing, the
   S3 decisions and the card rules; Sonnet builds references and tooling; Opus-tier consumers and Opus grading for the proof. Estimate (OD22):
   net new work about 13M to 22M tokens.

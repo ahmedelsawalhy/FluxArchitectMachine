@@ -26,8 +26,8 @@ dependency or risk it rests on is (library-common, section 4).
 The status words here and the proof-of-concept states below are local words of this register, a proposal for the register
 template. They are never a record `status` (that is proposed, accepted or superseded) and never go in a decision record.
 
-Success by Design reviews record findings as assertions, risks and issues {{F:F-FND-008}}. Keep a risk (could affect the
-solution) apart from an issue (already affecting it). A risk register tool identifies, prioritises, monitors and mitigates
+Success by Design reviews record three kinds of finding ({{F:F-FND-008}}). Keep a risk apart from an issue as that record
+defines them: an issue is affecting the implementation now, or will if not resolved. A risk register tool identifies, prioritises, monitors and mitigates
 {{F:F-FND-010}}; assign an owner and an action to each {{F:F-FND-011}}.
 
 ## Rating

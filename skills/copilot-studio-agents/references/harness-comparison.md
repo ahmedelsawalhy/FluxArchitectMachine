@@ -19,11 +19,11 @@ The harnesses overview page uses the name Microsoft Copilot harness ({{F:F-PP-39
 | Moving between harnesses | Upgrade to the Microsoft Copilot harness: {{F:F-PP-409}} | No move back ({{F:F-PP-414}}) | Not registered |
 | Environment limits | None registered | Not in Dataverse for Teams environments ({{F:F-PP-413}}) | None registered |
 | Authoring | Topics and flows | Natural-language authoring: {{F:F-PP-410}} | Not registered |
-| Credits for authoring and testing | Not stated | {{F:F-PP-431}} | Not stated |
-| Microsoft 365 Copilot licensed users | Not stated | Excluded from the no-charge statement ({{F:F-PP-426}}) | Not stated |
+| Credits for authoring and testing | {{F:F-PP-430}} | {{F:F-PP-431}} | Not stated |
+| Microsoft 365 Copilot licensed users | Not stated | Not stated | Not stated |
 | Maker licence | Not registered here | {{F:F-PP-477}} | Not registered |
 
-A cell marked "not registered" or "not stated" is an open question for the record, never a "no". Two statements name no harness: connections to Foundry, Fabric and Microsoft 365 Agents SDK agents are public preview ({{F:F-PP-403}}); and in test chat the agent's own answers, actions and tenant graph grounding consume no credits, which does not cover flows or prompts, and the Microsoft Copilot harness differs ({{F:F-PP-430}}, {{F:F-PP-431}}).
+A cell marked "not registered" or "not stated" is an open question for the record, never a "no". Two statements name no harness: connections to Foundry, Fabric and Microsoft 365 Agents SDK agents are public preview ({{F:F-PP-403}}); and the no-charge statement for Microsoft 365 Copilot licensed users ({{F:F-PP-426}}), so whether it covers each harness is an open question. The test chat statement is from a page on standard harness agents and covers neither flows nor prompts ({{F:F-PP-430}}); the Microsoft Copilot harness differs ({{F:F-PP-431}}).
 
 ## Model processing by harness
 

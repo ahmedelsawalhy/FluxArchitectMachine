@@ -55,7 +55,15 @@ Each country block holds:
   `unknown` means not established.
 - Five facets, `stored`, `processed`, `logged`, `backup-or-dr` and `support-access`, each with a `value` of `in-country`,
   `in-country-with-exceptions`, `leaves-the-country` or `unknown`. `unknown` needs a `note` phrased as the open question.
-  `see_fact` points to another fact when this record's excerpt does not support the facet.
+  `see_fact` points to another fact when this record's excerpt does not support the facet. A facet with a value other than
+  `unknown` rests on this record's own excerpt or on a chain of `verified` `see_fact` records; a value resting on inference
+  outside such a chain is `unknown`. Selected-region rule (owner decision OD40): where the page says the data stays in the
+  region the customer selects or creates the resource in, a facet the page statement covers (for example `stored` for a
+  statement about where data is stored, not `processed` or `logged` unless it names them), whose `configuration` pins a
+  named region and whose
+  `see_fact` cites a `verified` record placing that region in the country is a verified chain. Whether the service is
+  offered in that region is a separate fact: record it where it matters; where it is not shown, the chain and the facet
+  stand, and the open availability is an open question.
 - `likelihood` (optional, only on a facet whose value is `unknown`): the assistant's judgement of how the open question is likely to
   resolve, `{outcome: in-country | leaves-the-country | mixed, level: high | medium | low | none, basis: <one sentence>, judgement: true}`.
   It is never a page statement, never changes the `value`, and never counts as a verified cell in the baseline. `basis` is required and,

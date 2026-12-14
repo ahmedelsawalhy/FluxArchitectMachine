@@ -61,10 +61,15 @@ that `supersedes` the old one, and status changes are events in a separate log.
 
 Every entry starts at level 0 (observation). Level 1 only after the 3.8 generalisation and anonymisation check passes. A confirmed `suggestion` has
 no outcome behind it, counts zero known uses, and may ship only a low-risk change after a scenario shows a gain. **A known use** (the
-"uses" of the ladder, up to level 3's three) is an independent engagement with an outcome a person states; the library applying its own
-advice never counts (OD39 item 10, 2026-12-14). A duplicate entry, a replay, a class C finding (a failed real design against a better
-library replay) or an agent applying a practice is corroborating or counterfactual evidence, recorded beside the count and never added to
-it; where a level needs live evidence, it needs a known use from a live engagement.
+"uses" of the ladder, up to level 3's three) is counted this way (OD39 item 10 and OD40, 2026-12-14): the engagement that produced a lesson
+counts once, as its first known use, so a confirmed lesson can reach level 1 from it (a lesson here is a `lesson` or `finding` entry only; a
+confirmed `suggestion` earns no first known use and still counts zero); each later independent engagement with an outcome a
+person states adds one more; the library applying its own advice never counts. A duplicate report from the producing engagement, a
+monitoring-ledger record that a practice was applied, a replay, a class C finding (a failed real design against a better library replay) or
+an agent applying a practice is corroborating or counterfactual evidence, recorded beside the count and never added to it; where a level
+needs live evidence, it needs a known use from a live engagement. Precedence: where the owner confirms a lesson that originates from a
+class C finding, the engagement that produced it earns that lesson's first known use, as any producing engagement does; the replay adds
+nothing, and the same lesson reported again from that engagement adds nothing.
 
 **Fields** (fixed in M2b.1): `id` (opaque), `schema_version`, `kind`, `created`, `author` (agent and model), `supersedes`, `status` (new, needs-info,
 confirmed, rejected, deferred, proposed, applied, retired). **Source** (review session, project card id or document reference, date). **Context**
@@ -149,7 +154,7 @@ live engagement record.
 |---|---|---|
 | A. Library gap | The real design handled something the library's rules missed or got wrong, and the option existed, was generally available and offered in region at the project date | `finding`, candidate lesson |
 | B. Missing context | The real design differed for a reason the requirements did not state | `finding` for an elicitation question or intake field |
-| C. Real design worse | The library's design is better by its rules **and a person states the outcome showed it** | counterfactual evidence for an existing rule, never a known use (nobody used the rule) |
+| C. Real design worse | The library's design is better by its rules **and a person states the outcome showed it** | counterfactual evidence for an existing rule, never a known use of its own (nobody used the rule); an owner-confirmed lesson that originates from it earns its first known use from the producing project (section 2), and the replay adds nothing |
 | D. Both fine | Neither is wrong | no change; a variant for a card |
 | E. Cannot tell or outdated | The option may not have existed then (the register holds the current state, so this is often unknown), or the platform changed | `external-change` to the facts pipeline, or ignored |
 
@@ -161,9 +166,10 @@ pack: a table, a paragraph per top finding, the questions. The stories stay priv
 outdated, needs-info) with a reason; the agent records the classification and the owner confirms the list before the session ends (the decision 9
 ritual). Confirmed findings stay at level 0 until generalised (section 2) and then follow the apply mode.
 
-**Step 6, aggregate across projects.** The maintainer joins findings by target and cause. **Evidence weight:** an old project counts as one known use
-of a practice only when the project itself used it and a person states the outcome (the known-use rule of section 2); a class C finding
-never counts; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a known use from a live
+**Step 6, aggregate across projects.** The maintainer joins findings by target and cause. **Evidence weight** (the known-use rule of section 2, OD40): the old project that
+produced a confirmed finding counts once, as that lesson's first known use, so the lesson can reach level 1 from it; a further old project
+adds one only when it is independent, used the practice itself and a person states the outcome; a second finding on the same point from the
+producing project adds nothing; a class C finding adds no known use of its own (the library applying its own advice in a replay), but an owner-confirmed lesson that originates from one earns its first known use from the producing project, as above, and the replay adds nothing; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a known use from a live
 engagement); projects led by the same architect follow the proposed independence rule below (owner to confirm). **Proposed independence rule, owner to confirm (from OD30 item 4d):** two projects count as separate evidence only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach counts again. Contradictions are listed and **the
 owner resolves them**; a later owner decision supersedes an earlier one with a pointer.
 

@@ -119,7 +119,8 @@ Within design, S3 owns and gains:
   never outline in a design run; in S1's outline route they are labelled drafts that discovery re-takes.
 - **Paper test before M2b.3**: case (b) is routed through lite and compared with today's not-applicable result (not with full depth
   everywhere). The target is lite at most one third of the tokens of the same case at standard depth, tested in the proof on the matched
-  lite pair (section 5; OD39 item 13, 2026-12-14; this version first stated it against full depth).
+  lite pair (section 5; OD39 item 13, and the matched pair approved by the owner as the one-third test, OD40, 2026-12-14; this version
+  first stated it against full depth).
 - **Loop-backs (D-S3-02)** gain causes: unreachable quality target, archetype rejected, fit-gap changes the cut, requirement change after
   readiness, fact change. Each marks downstream records stale. The archetype-rejected cause is exempt from D5's escalation after two
   loop-backs (re-run 1e with the next candidate; after two candidates, proceed with no archetype).
@@ -293,13 +294,13 @@ starting the maintainer, and the register being the single funnel for every sour
 | Step | Where | Who | Artefact | Exit |
 |---|---|---|---|---|
 | 1 Capture | Engagement record | Architect agent drafts; owner confirms in the review session | **Lesson log entry**: trigger (owner correction, resolved disagreement, gate finding, test failure), what the library said, what was agreed, whose view (owner, customer or both), the skill, decision or card involved, an evidence pointer. At the end of each review session the agent shows the list of the owner's comments with a classification (accepted; corrected in this output only; corrected in the library); the owner confirms the list in the same session | Owner confirmed; status `observation`; phase 12 compares the confirmed list with the log |
-| 2 Triage | Library side | Maintainer agent, reading only owner-confirmed lessons exported under the KB bridge K row | Class: engagement fact (stays in the engagement record; **the maintainer writes nothing to the KB**); candidate fact (to the facts pipeline for first-party verification); legal or regulatory reading (to the facts pipeline and C1 or C2, labelled not legal advice; never a lesson); customer override, waiver or dispensation (an engagement fact, unless the owner states the library's rule was wrong); general lesson; duplicate (linked to the earlier lesson as corroboration; it adds a known use only when it meets the known-use rule in the ladder below, and never otherwise) | Owner may reject; else `candidate` |
+| 2 Triage | Library side | Maintainer agent, reading only owner-confirmed lessons exported under the KB bridge K row | Class: engagement fact (stays in the engagement record; **the maintainer writes nothing to the KB**); candidate fact (to the facts pipeline for first-party verification); legal or regulatory reading (to the facts pipeline and C1 or C2, labelled not legal advice; never a lesson); customer override, waiver or dispensation (an engagement fact, unless the owner states the library's rule was wrong); general lesson; duplicate (linked to the earlier lesson as corroboration; it adds a known use only when it comes from a later independent engagement with an outcome a person states, under the known-use rule in the ladder below; a duplicate from the producing engagement never adds one). The producing engagement is recorded as the lesson's first known use (OD40) | Owner may reject; else `candidate` |
 | 3 Generalise | Boundary | Maintainer agent | Generalised statement, then the test-method anonymisation check: the engagement's names go on the local scrub list, the scrub check runs, a separate agent reads only the generalised text and tries to name the client, and the owner approves the text | Passes all three; **nothing is committed before this passes** |
 | 4 Propose | Local branch `claude/…` in the library | Maintainer agent | **Change proposal record (CPR)**, written only from the generalised statement and pointing to the private lesson by an opaque local reference: the one owning skill or decision, change class, diff, rationale, evidence level, known uses, conflicts found, new scenario, expected effect, rollback. The scrub check runs before every commit. **A loop branch is pushed only with the owner's approval; review can be local** | One owner; no conflict with the facts register |
 | 5 Verify | Test harness | The test-method runner on the consuming tier, a different grader, never Haiku, scores only returned to the maintainer; a fresh Opus reviews | New scenario flips to pass; previous version and no-skill baseline; the **held-out set** (untracked under the evidence folder, outside the maintainer's worktree, written by a non-drafting agent and approved by the owner); token and size delta; leak scan; Opus gate verdict. Tolerance: the test-method win margin for the new scenario, zero per-scenario regressions for high-risk changes. CPRs are verified in batches per release so one suite run serves several | Beats baseline; no regression beyond tolerance |
 | 6 Approve | Owner | Owner only | Approval of the merge; a push for a public pull request needs it too | Agent never approves its own change |
 | 7 Release | Library | Owner approves the merge and the tag | Version bump, changelog linking the CPR | Merged and tagged |
-| 8 Monitor | Later engagements | Architect agent records; maintainer reviews | The **engagement ledger records the library release tag and the practice IDs applied, per phase** (a record of application, never evidence by itself); outcome notes against the lesson; revalidation queue | Reaches `established` only through known uses that meet the ladder's known-use rule; or is downvoted, superseded or retired |
+| 8 Monitor | Later engagements | Architect agent records; maintainer reviews | The **engagement ledger records the library release tag and the practice IDs applied, per phase** (a record of application, never a known use: the library applying its own advice never counts); outcome notes against the lesson, where a later independent engagement with an outcome a person states adds a known use; revalidation queue | Reaches `established` only through known uses that meet the ladder's known-use rule (the producing engagement's first known use plus later independent ones; OD40); or is downvoted, superseded or retired |
 
 **Releases and engagements already run.** An engagement in flight stays on its release tag unless the owner re-pins it; a re-pin runs D-S3-02's
 fact-change cause and marks affected records stale. When a high-risk change supersedes a rule, the CPR lists past engagements that applied the old
@@ -329,12 +330,14 @@ render label; and loop diffs that touch source files only, with the built output
 **Ladder.** Levels: 0 observation (private only); 1 candidate (generalised, one known use, owner-agreed; may ship low-risk changes); 2
 **established** (two known uses, or one plus a first-party source, with a measured gain; medium-risk changes); 3 standard (three known uses, or a
 first-party source, plus the owner's decision; high-risk changes). "First-party source" means a `verified` register record, never `assumption` or
-`unverified`; "independent" means different customers at the least. A **known use**, the only thing every count above counts, is an independent
-engagement with an outcome a person states; the library applying its own advice never counts (OD39 item 10, 2026-12-14). So a ledger record
-that a practice item was applied (step 8), a person reporting that an agent applied it, a duplicate lesson, a synthetic proof run and a
-retrospective replay or a failed real design are never known uses by themselves: they are corroborating or counterfactual evidence, recorded
-beside the count and never added to it. Open for gate D: whether a lesson's originating engagement counts as its first known use; if it does
-not, level 1 is unreachable for an ordinary lesson, whose origin is an owner correction, not a stated outcome. Deprecated, superseded and retired states keep a pointer to the replacement; the ladder names
+`unverified`; "independent" means different customers at the least. A **known use** is the only thing every count above counts (OD39 item
+10 and OD40, 2026-12-14): the engagement that produced the lesson counts once, as its first known use, so level 1 is reachable from it; each
+later independent engagement with an outcome a person states adds one more; the library applying its own advice never counts. So a second
+report from the producing engagement, a ledger record that a practice item was applied (step 8), a person reporting that an agent applied it,
+a synthetic proof run and a retrospective replay or a failed real design are never known uses by themselves: they are corroborating or
+counterfactual evidence, recorded beside the count and never added to it. Precedence: an owner-confirmed lesson that originates from a
+failed real design (a class C finding of the retrospective, learning-loop design step 3) earns its first known use from the engagement that
+produced it, as any producing engagement does; the replay adds nothing. Deprecated, superseded and retired states keep a pointer to the replacement; the ladder names
 go into `spec/vocabulary.yml` (the level is called "established", not "accepted", to avoid customer acceptance and ADR status). The thresholds are a
 proposal, not an industry standard; the owner may set a level by explicit decision, recorded as an owner decision that overrides the
 threshold and leaves the known-use count unchanged. The owner's agreement is the
@@ -418,12 +421,13 @@ Split by what exists:
   where the obvious archetype is wrong; (h) an archetype whose default has no KSA option. Notes are synthetic by default.
 - **Grading.** An end-to-end answer line recorded as a test-method change at a gate; Opus tier consumers and Opus grading of every answer (the
   Sonnet-tier sample rule does not fit this judgement); trace, floors, per-country residency and tokens as deterministic checks outside the graded
-  rubric; the one-third figure (lite tokens divided by standard-depth tokens for the same case inputs, on the matched lite pair below),
-  proportionality (b against a, a descriptive measure only, not the test of that figure) and the sensitivity pair (tight against generous
+  rubric; the one-third figure (lite tokens divided by standard-depth tokens for the same case inputs, on the matched lite pair below; this
+  pair is the one-third test, owner-approved, OD40, 2026-12-14), proportionality (b against a, a descriptive measure only, not the test of that figure) and the sensitivity pair (tight against generous
   budget) **computed** across answers (components, decisions, depth, tokens), not graded. Haiku never runs or grades a scenario (OD25).
 - **Extra proof runs, approved (OD39 item 13, 2026-12-14; recorded for M2b.1 gate D).** An independent expected-requirements list per case,
   so the R17 trace check scores against it and not only against the requirements the run extracted itself; a matched lite pair (one case
-  at lite and at standard depth) for the at-most-a-third-of-the-cost figure; and the sensitivity pair as runs of their own. Cost, an
+  at lite and at standard depth) for the at-most-a-third-of-the-cost figure, which the owner approved as the one-third test (OD40,
+  2026-12-14); and the sensitivity pair as runs of their own. Cost, an
   estimate: about 0.35M to 0.7M tokens for the two pairs, on the basis of three extra graded runs per pair (six, outside the 72 in section
   6), which assumes the other half of each pair reuses runs already among the 72; if neither half is reused, twelve runs cost about 0.7M to
   1.4M. M2b.2 confirms the basis. The expected-requirements lists are extra and small, not costed here. With the net new 13.4M to 22.3M
@@ -465,7 +469,7 @@ gets wrong.
 - The archetypes are the library's own composed patterns. Microsoft publishes none as a unit, and no frequency data exists, so priority is reasoned
   not measured; the owner's review of each card, and later the learning loop, are what turn plausible patterns into tested ones.
 - A bigger front end can become a heavier process. Lite has a stated target (at most a third of the same case at standard depth, tested on the matched
-  lite pair, OD39 item 13) checked on paper before build; if the pair shows lite costing nearly as much as standard depth, the profile
+  lite pair, OD39 item 13 and OD40) checked on paper before build; if the pair shows lite costing nearly as much as standard depth, the profile
   design has failed.
 - Limits, tiers and prices change; they stay in the facts register with dates, and a card names the fact, never the number. Power Pages pack size
   and price, Azure AD B2C commercial status, Dataverse capacity per licence and the general-availability status of Power Pages payments are not
@@ -508,3 +512,20 @@ gets wrong.
 10. **Engagement record placement and the KB bridge row** (approval under `spec/kb-bridge.md`), including how owner-confirmed lessons are exported
     from KB engagement records to the maintainer; decided at M2b.1, not now.
 11. **T4:** F5, F7 and A3 resume after M2b.0; S3 waits for M2b.1. Recommend that.
+
+### 8.1 Item 6 sweep: kept classes (owner to confirm)
+
+Owner decision OD40 item 6 (an unknown fact never removes an option; common file section 1) was applied to facts about
+products, services and tenant state and to client facts that can be checked. Two classes still act on an unknown and were
+kept unchanged:
+
+- **Gate rules on a readiness claim** (F1 D-F1-04 D2, D6 and D9; F5 D-F5-03 D4 and D5; S3 D-S3-04 options (b) and (c);
+  S4 D-S4-02; F4 D-F4-04 D2; S1 D-S1-03; S6 D-S6-01 D15, borderline). They stop a record claiming "ready", "proceed" or
+  "accepted" while an unknown is open and not accepted in writing; they do not remove a design option, and a named
+  customer person can still accept the open item (common file section 8).
+- **Labelled protective defaults for an unanswered client input** (P1 Inputs: strictest delivery case, most sensitive
+  class, high risk, preview barred; P5 Inputs and references: high risk and most sensitive class; A4 Inputs: highest risk
+  tier; A8 Inputs and S6: highest class). They are labelled assumptions about the client's own requirements, and the
+  weaker value could under-protect data nobody has classified yet.
+
+Question for the owner: confirm this line, or say which of these rules should change.

@@ -22,7 +22,7 @@ references.
 | Time and budget envelope (D-F1-03) | D-F5-01 clause 2 | Ask. If absent, label the envelope unknown and raise no overrun. |
 | Client's prescribed evaluation method | D-F5-01 D2, D3, D9, S2, S3 | Ask. If none, use the library method and label that no client method was given. |
 | Materiality thresholds for money, and any tie-break order | D-F5-01 clauses 6 and 7 | Ask. If absent, use the proposal in clause 6, label it an assumption and count any known money difference. |
-| Close-call share for time estimates, and the ADR threshold (cost with its period, currency and country; risk; reversal with its unit; dependent design decisions of later steps): per-project values for the rule sheet | Clause 5; D-F5-03 D2 (a) | Ask at step 1a. Until the owner sets a project value, use the library starting values, each labelled proposed for owner review (owner decision OD39): close call, a quarter (25%) of the wider range; ADR threshold, 5% of the budget envelope, an M risk, an M-sized effort to undo, three dependent design decisions. A project value or a later change reissues the rule sheet and reassesses the appraisals and ADR dispositions it affects. |
+| Close-call share for time estimates, and the ADR threshold (cost with its period, currency and country; risk; reversal with its unit; dependent design decisions of later steps): per-project values for the rule sheet | Clause 5; D-F5-03 D2 (a) | Ask at step 1a. Until the owner sets a project value, use the library starting values: close call, a quarter (25%) of the wider range, labelled library default (owner decision OD39); ADR threshold, the library defaults (owner decision OD40; tuned later in the learning and maintenance process), 5% of the budget envelope, an M risk, an M-sized effort to undo, three dependent design decisions. A project value or a later change reissues the rule sheet and reassesses the appraisals and ADR dispositions it affects. |
 | Surviving options per decision, with their records and options tables | D-F5-01 D1, D4, D5 and clause 9, at each appraisal | Not needed to choose the method at step 1a. At an appraisal, stop: there is nothing to appraise. |
 | Residency requirement per country: `facets_in_scope`, verdict and `meets_requirement` of each option record | D-F5-01 D1, clause 1, at each appraisal | Assume nothing. Mark residency fit open. F5 runs at step 1a and F7 at step 1b, so F5 reads the option records, not D-F7-01. Facets and countries are never assumed: stop when a record has none. |
 | Countries in scope and the workload in each | All decisions | Stop. |
@@ -74,9 +74,11 @@ decision OD39). The standing clauses follow the Options table and apply to every
   so it binds a one-line record as it binds a full appraisal (library-common, section 1). A known breach is a figure every
   value of which violates the limit (a range includes its lower end and not its upper end): against a maximum of 6 weeks,
   8 to 10 weeks is a breach; against a minimum of 100 transactions a second, 60 to 90 is. A figure that is unknown or on
-  another basis than the limit (period, currency, unit), or a range with values on both sides of it (5 to 7 weeks; 90 to
-  120 transactions), stays with an open question, a selection that rests on it is provisional, and it ranks below an
-  otherwise equal option clear of the limit: a select rule or default whose condition both meet chooses the clear one.
+  another basis than the limit (period, currency, unit), or a range that contains at least one permitted value and at least one violating value (5 to 7 weeks; 6 to 7 weeks
+  against an inclusive maximum of 6; 90 to 120 transactions), stays with an open question, a selection that rests on it is provisional, and it ranks below an
+  otherwise equal option clear of the limit: a select rule or default whose condition both meet chooses the clear one
+  (owner-approved, OD40). With no hard limits given, ask the owner once; until answered, assume none stated, label it,
+  raise an open question and treat the recommendation as provisional (library-common, section 1; owner-approved, OD40).
   `rejected` reads `"D-F5-01 D10: <limit> against <figure>"`. Only the owner changes a limit, on the rule sheet (D8); an
   `overrides` entry never sets one aside.
 
@@ -127,7 +129,7 @@ order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights 
    and (F) keeping one of them, time is ranked on the midpoint of each estimate, with the range shown beside it (OD36 item
    2). Test equality first: equal midpoints tie. For unequal midpoints the earlier ranks first, and two estimates whose
    midpoints differ by no more than the close-call share of the wider range are flagged as a close call, which keeps its
-   rank. The share starts at a quarter (25%) of the wider range, a library starting value proposed for owner review and
+   rank. The share starts at a quarter (25%) of the wider range, a library default the owner approved and
    tuned later (owner decision OD39); a per-project value the owner sets on the rule sheet replaces it. Overlap alone never
    creates a tie. A range includes its lower end but not its upper end, so a range that ends where another starts does not
    overlap it; a single figure is a point that overlaps any range containing it. Under (D) and (E) keep the client's time
@@ -219,7 +221,8 @@ and main risk in a D-F5-02 record, otherwise `n/a` with its reason.
 3. The **appraisal rule sheet** from D-F5-01: method (for (F), the method it keeps), disqualifiers, ranked drivers or
    weights, whether the owner gave a strict order, hard limits (time, cost or another measure, each with its basis, which
    D10 tests in every decision), materiality thresholds, the close-call share for time and the ADR threshold that D-F5-03
-   reads (each the owner's project value or the library starting value, labelled proposed for owner review), how unknown is handled (with the clause 9 fallback and its D6 escalation), effort scale.
+   reads (each the owner's project value or the library starting value, labelled library default for both the
+   close-call share and the ADR threshold, OD39 and OD40), how unknown is handled (with the clause 9 fallback and its D6 escalation), effort scale.
 4. The **risk and assumption register** (`risk-register.md`): owner, treatment, rating, trigger, due date and status; for a
    proof of concept its scope, success measure, owner, date and the records it re-opens; for a derived figure its method,
    ratios, confirmer and acceptance state.

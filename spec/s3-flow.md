@@ -90,7 +90,9 @@ is the worst value among them; `unknown` is an open question with an owner. `ope
 - Effort: records per size. Time: the longest `depends_on` chain, adding low and high `time`.
 - Benefit against cost: records with benefit L and effort L or XL go to D-F2-05 and D-F1-04.
 - Risk: every H `risk` and open question goes to D-F5-02.
-- Residency: `meets_requirement: no` is a disqualifier; `open` goes to D-F7-04 and D-S3-04.
+- Residency: `meets_requirement: no` is a disqualifier; `open` never removes an option (owner decision OD40): the option
+  stands with its open question, a named customer person may accept the risk in writing (common file section 8), and the
+  open item goes to D-F7-04 and D-S3-04.
 
 ## When the flow loops back
 
