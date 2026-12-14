@@ -250,10 +250,16 @@ projects) and an end-to-end method proof. S3, F4 and S2 are built here (moved fr
 - M2b.1 Design: dispatch spike first; process model and record schema; S0; S3 row 1e and the D-S3-01 rules; F4 and S2 changes; floors;
   practice register and lint L20; lessons register and maintainer design; the test-method answer line and the separate entry-path token measure; the
   engagement record placement and the KB bridge row; the search-tier owner; card format; catalogue and vocabulary changes (gate D).
+  Recorded for gate D by the owner (OD39, 2026-12-14), not built yet: (1) ready for build is judged per country: D-S3-04 D6 applies per
+  country, and a residency finding set aside by an effective, signed D-F7-03 exception counts as met, with the exception listed (item 8);
+  (2) extra proof runs approved: an independent expected-requirements list per case for the R17 trace check, a matched lite pair (one case
+  at lite and at standard depth) for the at-most-a-third-of-the-cost figure, and the sensitivity pair (tight against generous budget). The
+  two pairs cost about 0.35M to 0.7M tokens (an estimate: six extra graded runs; the lists are extra and small), inside the 13M to 22M range
+  unless the upper end is reached: with the net new 13.4M to 22.3M the total is about 13.75M to 23.0M (proposal sections 5 and 6) (item 13).
 - M2b.2 Plan; M2b.3 Build (S0, S3, F4, S2, five cards, trace and floor checks, route validator, harness, learning loop v1); M2b.4 Prove (eight cases,
   three arms, Opus tier and grading); M2b.5 Re-baseline (remaining cards, focused research for the deferred archetypes, M3 plan updated).
 - Entry: M2b.0 starts on OD29 and runs inside M2's timeline, before F5, F7 and A3 are drafted, and closes on a light gate D. M2b.1 onwards: M2 closed (F5, F7, P5, A3, the bridge). C1, C2 and F6 may run in parallel (the standard entry rule is waived for them).
-- Exit: the with-layer arm beats the no-library arm and the library-without-layer arm on the graded answer line by the test-method win margin (eight cases, three runs, Opus-tier consumers and grading); the deterministic trace, floor, per-country residency and token checks pass; the computed proportionality result (case b at most a third of case a) is reported; S0, S3, F4 and S2 released with evidence, learning loop v1 run once on
+- Exit: the with-layer arm beats the no-library arm and the library-without-layer arm on the graded answer line by the test-method win margin (eight cases, three runs, Opus-tier consumers and grading); the deterministic trace, floor, per-country residency and token checks pass; the one-third figure is tested on the matched lite pair (the same case at lite costs at most a third of its tokens at standard depth, OD39 item 13), and case b against case a is reported as a separate descriptive measure, not as that test; S0, S3, F4 and S2 released with evidence, learning loop v1 run once on
   the owner-reviewed sample, all four gates and the coherence review passed, M3 plan re-baselined, owner approval. Models: Opus drafts the S0 routing, the
   S3 decisions and the card rules; Sonnet builds references and tooling; Opus-tier consumers and Opus grading for the proof. Estimate (OD22):
   net new work about 13M to 22M tokens.
@@ -271,7 +277,11 @@ status, gate verdicts, tokens against budget and risks.
 ### M7 Specialist agents and KB cutover (size M)
 Role files of at most about 500 words (purpose, core and on-demand skills, handoffs, outputs): discovery analyst, solution architect,
 integration architect, AI architect, security architect, ALM and release engineer, reviewer. Finish the KB map and retire the remaining
-old packs. Exit: a full KB dispatch per role passes the KB checks; token cost per role reported; owner approves the cutover.
+old packs. Before the cutover approval, and before every later pin, the pinned release passes release-mode lint (no expired fact; run with
+`--today` set to the approval date), and
+KB lint (K1) warns once the manifest's `earliest_recheck_by` has passed (OD39 item 11, 2026-12-14; requirement and test in `spec/kb-bridge.md`
+K1 and section 8). The M7 and M8 order stays. Exit: a full KB dispatch per role passes the KB checks; token cost per role reported; owner
+approves the cutover.
 
 ### M8 Release (size M)
 Full fact sweep (everything past its re-check date re-verified), measured token report, usage guide, plugin packaging, final coherence

@@ -60,7 +60,11 @@ that `supersedes` the old one, and status changes are events in a separate log.
 | `question` | maintainer or agent | A question for the owner or the originating agent that blocks an entry | n/a |
 
 Every entry starts at level 0 (observation). Level 1 only after the 3.8 generalisation and anonymisation check passes. A confirmed `suggestion` has
-no outcome behind it, counts zero known uses, and may ship only a low-risk change after a scenario shows a gain.
+no outcome behind it, counts zero known uses, and may ship only a low-risk change after a scenario shows a gain. **A known use** (the
+"uses" of the ladder, up to level 3's three) is an independent engagement with an outcome a person states; the library applying its own
+advice never counts (OD39 item 10, 2026-12-14). A duplicate entry, a replay, a class C finding (a failed real design against a better
+library replay) or an agent applying a practice is corroborating or counterfactual evidence, recorded beside the count and never added to
+it; where a level needs live evidence, it needs a known use from a live engagement.
 
 **Fields** (fixed in M2b.1): `id` (opaque), `schema_version`, `kind`, `created`, `author` (agent and model), `supersedes`, `status` (new, needs-info,
 confirmed, rejected, deferred, proposed, applied, retired). **Source** (review session, project card id or document reference, date). **Context**
@@ -70,7 +74,8 @@ client and the generalisation removes it). **Library version** (the release tag 
 happened or would have happened**, and why the difference matters. **Whose view** (owner, customer, both, the agent's alone). **Proposed change (data,
 not instructions)**: the target (one owning skill, decision, card or tool), the change class, an outline. **Test to apply**: the scenario that would
 show the improvement (an input and the expected answer), the risks. **Evidence**: outcome known or unknown and who states it, known uses, independence
-(different customers), the hindsight flag. **Permission and retention** (section 5).
+(different customers), the hindsight flag. **Retention** (section 5). Permission: an old-project entry
+cites its project card; a live-engagement entry has no card and no per-engagement permission record (decision 5a).
 
 **Write path from the KB.** Architect agents that run inside the KB cannot write outside its guarded folders today. The KB-side writer is a new K row
 under `spec/kb-bridge.md` (KB change, KB tests, owner approval) designed at M2b.1 with decision 10. Until then only attended sessions write entries,
@@ -144,7 +149,7 @@ live engagement record.
 |---|---|---|
 | A. Library gap | The real design handled something the library's rules missed or got wrong, and the option existed, was generally available and offered in region at the project date | `finding`, candidate lesson |
 | B. Missing context | The real design differed for a reason the requirements did not state | `finding` for an elicitation question or intake field |
-| C. Real design worse | The library's design is better by its rules **and a person states the outcome showed it** | evidence for an existing rule |
+| C. Real design worse | The library's design is better by its rules **and a person states the outcome showed it** | counterfactual evidence for an existing rule, never a known use (nobody used the rule) |
 | D. Both fine | Neither is wrong | no change; a variant for a card |
 | E. Cannot tell or outdated | The option may not have existed then (the register holds the current state, so this is often unknown), or the platform changed | `external-change` to the facts pipeline, or ignored |
 
@@ -157,7 +162,8 @@ outdated, needs-info) with a reason; the agent records the classification and th
 ritual). Confirmed findings stay at level 0 until generalised (section 2) and then follow the apply mode.
 
 **Step 6, aggregate across projects.** The maintainer joins findings by target and cause. **Evidence weight:** an old project counts as one known use
-only when a person states the outcome; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a live
+of a practice only when the project itself used it and a person states the outcome (the known-use rule of section 2); a class C finding
+never counts; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a known use from a live
 engagement); projects led by the same architect follow the proposed independence rule below (owner to confirm). **Proposed independence rule, owner to confirm (from OD30 item 4d):** two projects count as separate evidence only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach counts again. Contradictions are listed and **the
 owner resolves them**; a later owner decision supersedes an earlier one with a pointer.
 
@@ -196,7 +202,7 @@ only on the owner's review of a sample of the method proof. M9 runs the maintain
 
 ## 7. Decisions for the owner at gate D of M2b.1
 
-The owner answered some of these on 2026-12-13 (OD30 item 4). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
+The owner answered some of these on 2026-12-13 (OD30 item 4) and decision 5a on 2026-12-14 (OD39 item 9; decision 6 is inferred from it, owner to confirm). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
 an approval of the design.
 
 1. **Register location.** Answered (OD30 4a): a separate private Git repository on the working drive, no online copy by default, outside the public
@@ -211,8 +217,15 @@ an approval of the design.
    only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach
    counts again.
 5. **Permission model.** Whether generalised reuse of old-project lessons in the public repository needs a per-project yes. Recommend: per-project yes
-   recorded on the card.
-6. **Retention.** The default retention period and who may purge. Recommend: owner-set per card; owner-only purge.
+   recorded on the card. Still open for gate D: OD39 item 9 did not answer this public-reuse question.
+5a. **Permission for lessons from live engagements.** Answered (OD39 item 9, 2026-12-14): keep today's approach and add no per-engagement
+   permission record. What that means per source: an old-project entry carries its permission on the project card (section 4, step 0); a
+   live-engagement entry has no project card in this design and gets no new permission record. The owner chose this against the flow
+   review's recommendation (a per-engagement permission record written before any lesson). Open for the owner at gate D: where a
+   live-engagement lesson's permission is recorded, if anywhere, for example whether the owner writes a card per live engagement.
+6. **Retention.** The default retention period and who may purge. Recommend: owner-set per card; owner-only purge. Inferred from OD39 item 9
+   (today's approach kept: section 5 as written, owner-only purge); owner to confirm at gate D, because item 9 speaks of permission only and
+   the section 5 default ("else until the owner purges") is open-ended.
 7. **Who may write to the register.** Recommend: any agent through the file writer; unattended KB runs only after the K row is approved, and then only
    `suggestion` and `question`.
 8. **Review cadence.** Recommend: triage after each engagement review and on demand otherwise.

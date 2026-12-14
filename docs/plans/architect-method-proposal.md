@@ -1,6 +1,9 @@
 # Architect method layer: proposal for owner decision (version 4)
 
-Status: proposal, not approved. Nothing in ROADMAP.md, the catalogue or the specs has been changed by it. Reviewed by an independent
+Status note (2026-12-14): the owner approved version 4 with the changes recorded in OD29 (2026-12-13); that is the approved baseline, and
+ROADMAP.md M2b follows it. Later owner decisions are cited where they apply (OD30, OD39) and govern over this text. Section 8 keeps the
+original recommendations as history; choices not yet answered there, and the points marked open for gate D, are decided at gate D of M2b.1.
+The original status line follows. Status: proposal, not approved. Nothing in ROADMAP.md, the catalogue or the specs has been changed by it. Reviewed by an independent
 Opus twice (design gate: round 1 rework with one blocker; round 2 approve with changes, no blocker, 11 major). Versions 3 and 4 apply both
 and add the owner's learning requirement (section 3.8) and the third review's changes. Written 2026-12-12 after the owner's note that the library must capture how an
 architect works, not only what the technology can do. The owner could not list recurring designs, so the library researches them
@@ -115,7 +118,8 @@ Within design, S3 owns and gains:
   the D-F4-03 set covered, so D-F4-04 can return V2. Hard-to-reverse decisions (D-F7-02, D-F7-05, D-P6-05, D-P1-01, D-P1-04, D-A2-01) are
   never outline in a design run; in S1's outline route they are labelled drafts that discovery re-takes.
 - **Paper test before M2b.3**: case (b) is routed through lite and compared with today's not-applicable result (not with full depth
-  everywhere); the target is lite at most one third of the tokens of full.
+  everywhere). The target is lite at most one third of the tokens of the same case at standard depth, tested in the proof on the matched
+  lite pair (section 5; OD39 item 13, 2026-12-14; this version first stated it against full depth).
 - **Loop-backs (D-S3-02)** gain causes: unreachable quality target, archetype rejected, fit-gap changes the cut, requirement change after
   readiness, fact change. Each marks downstream records stale. The archetype-rejected cause is exempt from D5's escalation after two
   loop-backs (re-run 1e with the next candidate; after two candidates, proceed with no archetype).
@@ -289,13 +293,13 @@ starting the maintainer, and the register being the single funnel for every sour
 | Step | Where | Who | Artefact | Exit |
 |---|---|---|---|---|
 | 1 Capture | Engagement record | Architect agent drafts; owner confirms in the review session | **Lesson log entry**: trigger (owner correction, resolved disagreement, gate finding, test failure), what the library said, what was agreed, whose view (owner, customer or both), the skill, decision or card involved, an evidence pointer. At the end of each review session the agent shows the list of the owner's comments with a classification (accepted; corrected in this output only; corrected in the library); the owner confirms the list in the same session | Owner confirmed; status `observation`; phase 12 compares the confirmed list with the log |
-| 2 Triage | Library side | Maintainer agent, reading only owner-confirmed lessons exported under the KB bridge K row | Class: engagement fact (stays in the engagement record; **the maintainer writes nothing to the KB**); candidate fact (to the facts pipeline for first-party verification); legal or regulatory reading (to the facts pipeline and C1 or C2, labelled not legal advice; never a lesson); customer override, waiver or dispensation (an engagement fact, unless the owner states the library's rule was wrong); general lesson; duplicate (adds a known use) | Owner may reject; else `candidate` |
+| 2 Triage | Library side | Maintainer agent, reading only owner-confirmed lessons exported under the KB bridge K row | Class: engagement fact (stays in the engagement record; **the maintainer writes nothing to the KB**); candidate fact (to the facts pipeline for first-party verification); legal or regulatory reading (to the facts pipeline and C1 or C2, labelled not legal advice; never a lesson); customer override, waiver or dispensation (an engagement fact, unless the owner states the library's rule was wrong); general lesson; duplicate (linked to the earlier lesson as corroboration; it adds a known use only when it meets the known-use rule in the ladder below, and never otherwise) | Owner may reject; else `candidate` |
 | 3 Generalise | Boundary | Maintainer agent | Generalised statement, then the test-method anonymisation check: the engagement's names go on the local scrub list, the scrub check runs, a separate agent reads only the generalised text and tries to name the client, and the owner approves the text | Passes all three; **nothing is committed before this passes** |
 | 4 Propose | Local branch `claude/…` in the library | Maintainer agent | **Change proposal record (CPR)**, written only from the generalised statement and pointing to the private lesson by an opaque local reference: the one owning skill or decision, change class, diff, rationale, evidence level, known uses, conflicts found, new scenario, expected effect, rollback. The scrub check runs before every commit. **A loop branch is pushed only with the owner's approval; review can be local** | One owner; no conflict with the facts register |
 | 5 Verify | Test harness | The test-method runner on the consuming tier, a different grader, never Haiku, scores only returned to the maintainer; a fresh Opus reviews | New scenario flips to pass; previous version and no-skill baseline; the **held-out set** (untracked under the evidence folder, outside the maintainer's worktree, written by a non-drafting agent and approved by the owner); token and size delta; leak scan; Opus gate verdict. Tolerance: the test-method win margin for the new scenario, zero per-scenario regressions for high-risk changes. CPRs are verified in batches per release so one suite run serves several | Beats baseline; no regression beyond tolerance |
 | 6 Approve | Owner | Owner only | Approval of the merge; a push for a public pull request needs it too | Agent never approves its own change |
 | 7 Release | Library | Owner approves the merge and the tag | Version bump, changelog linking the CPR | Merged and tagged |
-| 8 Monitor | Later engagements | Architect agent records; maintainer reviews | The **engagement ledger records the library release tag and the practice IDs applied, per phase**; outcome notes against the lesson; revalidation queue | Reaches `established`, is downvoted, superseded or retired |
+| 8 Monitor | Later engagements | Architect agent records; maintainer reviews | The **engagement ledger records the library release tag and the practice IDs applied, per phase** (a record of application, never evidence by itself); outcome notes against the lesson; revalidation queue | Reaches `established` only through known uses that meet the ladder's known-use rule; or is downvoted, superseded or retired |
 
 **Releases and engagements already run.** An engagement in flight stays on its release tag unless the owner re-pins it; a re-pin runs D-S3-02's
 fact-change cause and marks affected records stale. When a high-risk change supersedes a rule, the CPR lists past engagements that applied the old
@@ -322,12 +326,18 @@ a sidecar field `practice_ids` (schema change); a new lint rule (L20) that each 
 level meets the minimum for the change class, and that an expired `revalidate_by` warns daily and errors at release (as L07 does for facts); the
 render label; and loop diffs that touch source files only, with the built output regenerated (L10).
 
-**Ladder.** Levels: 0 observation (private only); 1 candidate (generalised, one use, owner-agreed; may ship low-risk changes); 2 **established**
-(two independent engagements, or one plus a first-party source, with a measured gain; medium-risk changes); 3 standard (three uses, or a first-party
-source, plus the owner's decision; high-risk changes). "First-party source" means a `verified` register record, never `assumption` or `unverified`;
-"independent" means different customers at the least. Deprecated, superseded and retired states keep a pointer to the replacement; the ladder names
+**Ladder.** Levels: 0 observation (private only); 1 candidate (generalised, one known use, owner-agreed; may ship low-risk changes); 2
+**established** (two known uses, or one plus a first-party source, with a measured gain; medium-risk changes); 3 standard (three known uses, or a
+first-party source, plus the owner's decision; high-risk changes). "First-party source" means a `verified` register record, never `assumption` or
+`unverified`; "independent" means different customers at the least. A **known use**, the only thing every count above counts, is an independent
+engagement with an outcome a person states; the library applying its own advice never counts (OD39 item 10, 2026-12-14). So a ledger record
+that a practice item was applied (step 8), a person reporting that an agent applied it, a duplicate lesson, a synthetic proof run and a
+retrospective replay or a failed real design are never known uses by themselves: they are corroborating or counterfactual evidence, recorded
+beside the count and never added to it. Open for gate D: whether a lesson's originating engagement counts as its first known use; if it does
+not, level 1 is unreachable for an ordinary lesson, whose origin is an owner correction, not a stated outcome. Deprecated, superseded and retired states keep a pointer to the replacement; the ladder names
 go into `spec/vocabulary.yml` (the level is called "established", not "accepted", to avoid customer acceptance and ADR status). The thresholds are a
-proposal, not an industry standard; the owner may set a level by explicit decision, recorded as an owner decision. The owner's agreement is the
+proposal, not an industry standard; the owner may set a level by explicit decision, recorded as an owner decision that overrides the
+threshold and leaves the known-use count unchanged. The owner's agreement is the
 authority; the ladder is the guard against one project's preference becoming a rule for all.
 
 **Guards.** Two-record rule (the private lesson never moves; only the generalisation crosses); a regression scenario for every established
@@ -408,8 +418,17 @@ Split by what exists:
   where the obvious archetype is wrong; (h) an archetype whose default has no KSA option. Notes are synthetic by default.
 - **Grading.** An end-to-end answer line recorded as a test-method change at a gate; Opus tier consumers and Opus grading of every answer (the
   Sonnet-tier sample rule does not fit this judgement); trace, floors, per-country residency and tokens as deterministic checks outside the graded
-  rubric; proportionality (b against a) and the sensitivity pair (tight against generous budget) **computed** across answers (components,
-  decisions, depth, tokens), not graded. Haiku never runs or grades a scenario (OD25).
+  rubric; the one-third figure (lite tokens divided by standard-depth tokens for the same case inputs, on the matched lite pair below),
+  proportionality (b against a, a descriptive measure only, not the test of that figure) and the sensitivity pair (tight against generous
+  budget) **computed** across answers (components, decisions, depth, tokens), not graded. Haiku never runs or grades a scenario (OD25).
+- **Extra proof runs, approved (OD39 item 13, 2026-12-14; recorded for M2b.1 gate D).** An independent expected-requirements list per case,
+  so the R17 trace check scores against it and not only against the requirements the run extracted itself; a matched lite pair (one case
+  at lite and at standard depth) for the at-most-a-third-of-the-cost figure; and the sensitivity pair as runs of their own. Cost, an
+  estimate: about 0.35M to 0.7M tokens for the two pairs, on the basis of three extra graded runs per pair (six, outside the 72 in section
+  6), which assumes the other half of each pair reuses runs already among the 72; if neither half is reused, twelve runs cost about 0.7M to
+  1.4M. M2b.2 confirms the basis. The expected-requirements lists are extra and small, not costed here. With the net new 13.4M to 22.3M
+  (section 6), the total is about 13.75M to 23.0M: inside the 13M to 22M range, as the owner approved, unless the upper end is reached;
+  the approved range is not changed.
 - **Full notes-to-ADRs run** is an exit criterion of **M6**, re-run at M4 and M5 on the steps then built. At M2b most step skills (P1, P2, P3,
   A2, A7, F1, F2) do not exist, so a whole-design test there would mostly measure unaided work.
 
@@ -433,7 +452,7 @@ rules; Sonnet for references and tooling (ROADMAP 4.1).
 **Cost** (an estimate under OD22, not a commitment; per-run figures from the repository's budget: a method-output run is about 50k to 100k tokens, a
 grade about 8.5k to 18k). Gross: design 0.8M to 1.5M; M2b.0 0.6M to 1.0M; S0, S3, F4, S2 and tooling about 5M to 6M; five cards 0.7M to 1.1M;
 learning loop v1 with the practice register, marker and lint 0.9M to 1.5M; gates about 1.2M Opus; proof (8 cases, 3 arms, 3 runs, 72 runs) 4.2M to
-8.5M; M2b.5, the focused research and cards for the six deferred archetypes, 1.5M to 3M. **Gross about 14.9M to 23.8M.** F4 and S2 are moved, not
+8.5M (the extra runs approved by OD39 item 13 sit outside the 72 and these totals: section 5); M2b.5, the focused research and cards for the six deferred archetypes, 1.5M to 3M. **Gross about 14.9M to 23.8M.** F4 and S2 are moved, not
 added (about 1.5M), so **net new about 13.4M to 22.3M**. Running the loop afterwards is a separate cost (3.8), costed at M9's plan gate. M2 has run
 at about 2.2 to 2.3 times its estimate, but that figure includes about 14.2M of spec regeneration approved outside the M2 budget table, so no
 like-for-like ratio is claimed; treat the upper end as the more likely, not as a forecast. Cheaper variants exist (fewer cases or runs, for example the four main cases with the injected events inside them); their totals
@@ -445,8 +464,9 @@ gets wrong.
 
 - The archetypes are the library's own composed patterns. Microsoft publishes none as a unit, and no frequency data exists, so priority is reasoned
   not measured; the owner's review of each card, and later the learning loop, are what turn plausible patterns into tested ones.
-- A bigger front end can become a heavier process. Lite has a stated target (at most a third of full, against today's not-applicable result) checked
-  on paper before build; if the proof shows case (b) costing nearly as much as case (a), the profile design has failed.
+- A bigger front end can become a heavier process. Lite has a stated target (at most a third of the same case at standard depth, tested on the matched
+  lite pair, OD39 item 13) checked on paper before build; if the pair shows lite costing nearly as much as standard depth, the profile
+  design has failed.
 - Limits, tiers and prices change; they stay in the facts register with dates, and a card names the fact, never the number. Power Pages pack size
   and price, Azure AD B2C commercial status, Dataverse capacity per licence and the general-availability status of Power Pages payments are not
   verified yet.
@@ -468,7 +488,9 @@ gets wrong.
    six-part scenario form; D-S3-04 readiness conditions (PoC pending, unaccepted derived figures); single-context lite runs; the hard-to-reverse
    never-outline rule; the common-file floors section and record contract; template 5.1 "every field is required"; the practice register changes
    (skill-format section 4, sidecar `practice_ids`, lint L20, render label, vocabulary ladder names); the regression suite as a test-method change;
-   the search-tier owner. Recommend: approve as a named list.
+   the search-tier owner. Recommend: approve as a named list. Recorded by the owner for gate D (OD39 item 8, 2026-12-14): ready for build
+   is judged per country; D-S3-04 D6 applies per country, and a residency finding set aside by an effective, signed D-F7-03 exception
+   counts as met, with the exception listed.
 4. **Milestones:** S3 leaves M2 for M2b; F4 moves from M3 and S2 from M6 into M2b; the M2 exit is amended; C1, C2 and F6 start before M2b closes.
    Recommend: approve.
 5. **Entry-path token measure.** A separate measure for an engagement entry (the single-decision path keeps 8,800). Recommend: approve at M2b.1.
