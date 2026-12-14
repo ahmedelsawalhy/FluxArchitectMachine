@@ -62,7 +62,7 @@ as a statement by the architect:
 |---|---|
 | Item | The risk, assumption, residency fact, preview feature or derived figure, by register ID |
 | Acceptor | Name and role at the customer; contact details stay in the customer's own directory |
-| Date and scope | The date, the exact scope and what the item's kind needs: the country for a residency item; the feature and the country for a preview feature; the figure, its method and its ratios for a derived figure |
+| Date and scope | The date, the exact scope and what the item's kind needs: the country for a residency item, and each specific exception it accepts (a client rule that accepts exceptions in general is no acceptance); the feature and the country for a preview feature; the figure, its method and its ratios for a derived figure |
 | Evidence | Reference to the signed document, minute or message |
 | Current until | The re-check trigger: Microsoft confirming or changing a named fact, the fact's re-check date, a change to a derivation input |
 

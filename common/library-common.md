@@ -31,7 +31,11 @@ Run it for every option still standing, before the appraisal, including for a on
    in, is `leaves-the-country`. An exception with no recorded controlling setting and no stated destination (for example
    "global, no destination stated") makes that facet `unknown`, not `leaves-the-country`; a named customer person may
    accept it in writing (section 8). An exception whose recorded setting the design does not apply, and whose destination is not stated, is likewise
-   `unknown`. Item 4 applies to a service that is itself global, not to a documented exception to an otherwise
+   `unknown`. A client rule that accepts exceptions in general (for example "the exceptions Microsoft lists") accepts
+   nothing, and the facet keeps the value this section derives (`unknown` for an exception with no setting and no stated
+   destination); an acceptance counts only when it names the specific exceptions, the named
+   customer person and the date; it accepts the item and leaves the facet value derived under this section unchanged (an
+   unknown stays `unknown` under section 3, and a known destination outside the country stays `leaves-the-country`). Item 4 applies to a service that is itself global, not to a documented exception to an otherwise
    in-country facet.
 6. An option with no residency fact is `unknown` on every facet, with one open question.
    A register facet that is `unknown` may carry a `likelihood` (the assistant's judgement, with the page or record it rests on). Show it as
@@ -168,7 +172,7 @@ the vendor and the delivery lead never can (owning or treating a risk is not the
 architect may accept an ADR itself (status accepted), but a risk, an assumption (a derived figure included), an unconfirmed
 residency fact, a preview feature, a waiver, an override or a dispensation that the ADR records or relies on still needs a
 named person at the customer to accept it in writing, and that acceptance must match the item and be current. An acceptance
-covers only the facts it names, and is re-checked when Microsoft confirms or changes a named fact or its re-check date
+covers only the facts it names (a general rule accepting exceptions names none; section 2, item 5), and is re-checked when Microsoft confirms or changes a named fact or its re-check date
 passes.
 
 Where two first-party pages give different values for one fact, the value stays unknown and both pages are shown.

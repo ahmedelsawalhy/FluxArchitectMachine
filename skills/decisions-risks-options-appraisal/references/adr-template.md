@@ -1,10 +1,12 @@
 # ADR template, override entries and worked example
 
-Loaded by D-F5-03. An ADR is a recommendation record: the decision record of library-common, section 4, plus the fields below
-(library-common, section 4 lists them). The rules of choice are in `references/decisions-risks-options-appraisal/D-F5-03.md`.
+Loaded by D-F5-03. An ADR is an entry issued in the client's log that renders a recommendation record (for a group ADR, one
+per member): the decision record of library-common, section 4, plus the fields below (library-common, section 4 lists them).
+A recommendation record is not an ADR until it is issued, and a decision that needs no ADR keeps its recommendation record
+where a full appraisal or an override already required one. The rules of choice are in `references/decisions-risks-options-appraisal/D-F5-03.md`.
 
-Two records are involved, and they are not the same. The **ADR** is the recommendation record of the decision under review. It
-keeps that decision's ID, `chosen`, `rule_fired` and `overrides`; F5 completes the fields below and sets `status`. When D2
+Two records are involved, and they are not the same. The **ADR** renders the recommendation record of the decision under
+review. That record keeps that decision's ID, `chosen`, `rule_fired` and `overrides`; F5 completes the fields below and sets `status`. When D2
 requires an ADR for a decision that wrote only a one-line record, expand that record: keep every field it has, add the fields
 below, and give `rejected` at least one alternative (D6). The **D-F5-03 record** is a separate decision record, usually
 one-line, whose `decision` is D-F5-03 and whose `chosen` names the result and the decision, for example `ADR proposed:
@@ -35,7 +37,9 @@ The guidance lists these record fields: {{F:F-FND-001}} The fields map onto the 
 context to `context` and `drivers`; options considered to `rejected` and the options table; decision outcome to `chosen` and
 `rationale`; trade-offs to `consequences`; confidence level to `rationale`, because the record has no field for it.
 
-- Scope of an ADR: {{F:F-FND-004}} D-F5-03 D2 sets the library's triggers; the threshold is an open question for the owner.
+- Scope of an ADR: {{F:F-FND-004}} D-F5-03 D2 sets the library's policy (OD36 item 3): above the project's threshold,
+  reasonably critical, or an implementation change after approval or action; the threshold values are set per project by
+  the owner and kept on the rule sheet.
 - Status values: {{F:F-FND-003}} The library uses proposed, accepted and superseded.
 - Change: {{F:F-FND-002}}
 - Diagrams: {{F:F-FND-030}}
@@ -52,6 +56,15 @@ becomes superseded once the new one is accepted (S1). Do not edit the
 earlier record in any other way. A client's loaded ADR stays listed as a candidate for supersession until a new record names it
 and is or has been accepted while naming it (D10): list its ID, its status as loaded, the new decision that conflicts with it and the successor record or
 "none yet".
+
+A group ADR (D-F5-03, Order of work) is F5's rendering in the log over its member records, and adds no field or state to any
+record: one log entry with the client's ADR number, the exact member record references (decision ID, with the record's date
+where an ID repeats) and, for each member, the earlier record it supersedes. Its title is the lead member's decision ID
+followed by the other members' IDs, for example `D-A3-03, D-A3-04`; every member's `status` holds the group's one status,
+and each member's own D-F5-03 record names the group ADR. It is accepted only by a dated acceptance that identifies the
+group ADR and its exact membership. A change to any member, or to the membership, is a successor in which every member is a
+new record naming its own earlier record in `supersedes` (unchanged members copied except `status`, `date` and
+`supersedes`; a removed member gets its own ADR); the earlier group reads superseded once all its members are.
 
 The ID scheme for ADRs, risks and open questions, and the place the log lives (repository, wiki or tracker), are the client's:
 ask. A declined proposal has no status of its own; the open question is whether a declined ADR is superseded by the record that
@@ -92,7 +105,7 @@ residency:
   uae: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
   ksa: {facets_in_scope: [stored, processed], verdict: unknown, meets_requirement: open}
 depends_on: [<earlier decision IDs>]
-open_questions: [OQ-1, OQ-2, OQ-3, OQ-4]
+open_questions: [OQ-1, OQ-2, OQ-3, OQ-4, OQ-5]
 skill: <ID and slug>
 date: <YYYY-MM-DD>
 status: proposed
@@ -107,8 +120,9 @@ open_question_details:
   - {id: OQ-2, question: "<any licence needed, and its price>", answer_from: register research, blocks: licence cost, needed_by: <date>}
   - {id: OQ-3, question: "<where is processing done for the UAE environment>", answer_from: Microsoft, blocks: UAE verdict, needed_by: <date>}
   - {id: OQ-4, question: "<is the service offered in a KSA region> (unconfirmed, likelihood only: <likelihood and basis from the record>)", answer_from: Microsoft, blocks: KSA verdict, needed_by: <date>}
+  - {id: OQ-5, question: "<the stored exceptions with no destination and no setting, each named: where are they held, or does a named person at the customer accept each in writing, with the date>", answer_from: <named customer person> or Microsoft, blocks: UAE verdict and acceptance, needed_by: <date>}
 consequences: [<good and bad>]
-revisit_when: [OQ-3 answered, OQ-4 answered]
+revisit_when: [OQ-3 answered, OQ-4 answered, OQ-5 answered or accepted]
 escalations: [<what the owner must decide now>]
 ```
 
@@ -116,7 +130,12 @@ How the block was read: take the five facet values per country from the residenc
 page. The verdict is the worst value among the facets in scope (library-common, section 2). With no known `leaves-the-country`
 facet, a facet in scope that is `unknown` makes the country read `unknown`, and `meets_requirement` reads `open`. A likelihood
 the record carries for an unknown facet is shown beside the open question as "unconfirmed, likelihood only", as in OQ-4; it
-never changes the verdict.
+never changes the verdict. Read the UAE stored facet the same way: where the record's stored exceptions have no controlling
+setting and no stated destination, stored is `unknown`, not the record's `in-country-with-exceptions` (library-common,
+section 2, item 5), as in OQ-5. A client rule that accepts the exceptions Microsoft lists, in general, changes nothing. Only
+a named customer person's written acceptance that names each exception and the date counts (OD36 item 1). It clears OQ-5's
+part of D4 only: D4 still blocks accepted for the UAE while OQ-3 is open and not accepted, and stored stays `unknown`, the
+verdict `unknown` and `meets_requirement` `open`.
 
 The separate D-F5-03 record for this ADR (the other required fields follow library-common, section 4):
 
@@ -124,7 +143,8 @@ The separate D-F5-03 record for this ADR (the other required fields follow libra
 {decision: D-F5-03, chosen: "ADR proposed: D-XX-00", rule_fired: default}
 ```
 
-D2 removed the result no ADR (a full appraisal and an open country), S1 found no accepted successor naming it, S2 found no
+D2 removed the result no ADR (a full appraisal, the cost stand-in of (a) while the owner has set no threshold; and an open
+country, reasonably critical under (b)), S1 found no accepted successor naming it, S2 found no
 acceptance, and S3 found no earlier ADR. D4
 removes accepted for both countries until the open questions are answered or a named client owner accepts them in writing, and
 D-F5-02 carries each as a risk with a named owner.

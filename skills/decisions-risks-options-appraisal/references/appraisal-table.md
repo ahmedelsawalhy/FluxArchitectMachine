@@ -12,7 +12,7 @@ removed it. Show all seven columns (D-F5-01 clause 3).
 |---|---|
 | Benefit | H, M or L against the decision's named drivers, then the drivers met. Judge against drivers, not product features. How many drivers make H, M or L is an open question: list the drivers met so a reviewer can check the letter. |
 | Build effort | A size from the effort scale below, then "(assumption)" until the scale is calibrated, then a short basis. Split an XL option where possible. |
-| Time to deliver | Elapsed weeks as a range, "(assumption)", naming the critical-path item (licence purchase, region access, security review). Effort and time differ: two person-weeks may take six weeks. |
+| Time to deliver | Elapsed weeks as a range with its midpoint beside it, for example "3 to 6 weeks (midpoint 4.5)", then "(assumption)", naming the critical-path item (licence purchase, region access, security review). Effort and time differ: two person-weeks may take six weeks. |
 | Run cost, licence cost | Per country, UAE and KSA side by side, from price cells only. Show unit price x quantity = monthly figure. Never add figures in different currencies. A country with no workload reads `not-in-scope`. |
 | Risk | H, M or L and the main risk in a few words (delivery, operational, vendor status, skills). |
 | Residency fit | The per-country verdicts from the residency table, UAE and KSA separately. |
@@ -24,29 +24,46 @@ Comparing two options (clauses 5 and 6 of D-F5-01). A material difference in any
 |---|---|
 | Benefit, risk | The letters differ |
 | Effort | The sizes differ by at least one step |
-| Time | Not a trigger on its own: template v1.3 does not list time. Ranges that do not overlap are still shown and compared within an appraisal |
+| Time | Not a trigger on its own: template v1.3 does not list time. Time is still shown and compared within an appraisal, by midpoint (Calculations) |
 | Residency | A country's verdict or `meets_requirement` differs |
 | Money | The difference is above the owner's threshold; with no threshold set (labelled assumption), any known difference counts |
 
 ## Calculations
 
-The spec fixes the methods but not their arithmetic. These are the minimal readings, listed as departures to confirm with the
-owner. Work per country (clause 8) and compare only options that survived the disqualify rules.
+The spec fixes the methods but not all of their arithmetic. The time reading below is the owner's (OD36 item 2, 2026-12-14);
+the others are minimal readings, listed as departures to confirm with the owner. Work per country (clause 8) and compare
+only options that survived the disqualify rules.
 
-**Direction of each column.** Benefit: H is best. Risk: L is best. Effort: the smaller size is best. Time: an earlier range
-is best; overlapping ranges tie. Money: the lower figure is best, compared only within one currency and one country.
+**Direction of each column.** Benefit: H is best. Risk: L is best. Effort: the smaller size is best. Time: the earlier
+midpoint is best (below). Money: the lower figure is best, compared only within one currency and one country.
+
+**Time (clause 5).** Under methods (A) to (C), and (F) keeping one of them, rank each estimate on its midpoint, (lower end
++ upper end) / 2, and show the range beside it. Test equality first: equal midpoints tie. For unequal midpoints, the earlier
+ranks first, and the two are a **close call** when their midpoints differ by no more than the close-call share of the wider
+range (the upper end minus the lower end of the wider of the two). Overlap alone never creates a tie. A range includes its
+lower end but not its upper end, so two ranges overlap only when each starts before the other ends: 3 to 6 and 6 to 9 weeks
+do not overlap. A single figure is a point, never an empty range: its midpoint is the figure, it overlaps any range that
+contains it, and it is a close call when within the share. The share is a per-project value the owner sets on the rule
+sheet, asked at step 1a; no share is invented. Until the owner sets one, flag as close any two estimates that overlap, label
+that an assumption and ask for the share. A close call keeps its rank. Mark it "close" in the options table and in
+`rationale`, with both ranges; under method (A), also state how the two options compare on the next ordered driver, so the
+owner can see what the close call decides. Under (D) and (E), keep the client's prescribed time calculation and show the
+midpoint and any close call beside it. The midpoint is a display that template v1.3 section 1 does not list (a note for the
+next gate D).
 
 **Method (A), rank on drivers.** Compare the options on the owner's first driver. Where they tie on it (same letter, same
-size, overlapping ranges, equal money), compare on the next driver in the owner's strict order. Use only the drivers the owner
+size, equal time midpoints, equal money), compare on the next driver in the owner's strict order; a close call on time is
+not a tie. Use only the drivers the owner
 ordered strictly. A tie after the last ordered driver goes to the owner with the trade-off stated (clause 7).
 
 **Method (B), weighted ordinal score.** Score only columns the owner weighted, each country on its own. In each column rank the
-options and give n points to the best of n options, n minus 1 to the next, down to 1; options tied in a column each take the
-points of the best position they share. Weighted score = the sum of weight x points. The highest score ranks first. A score is
+options and give n points to the best of n options, n minus 1 to the next, down to 1 (time by midpoint; a close call keeps
+its order and is flagged); options tied in a column each take the points of the best position they share. Weighted score = the sum of weight x points. The highest score ranks first. A score is
 ordinal: compare it only within the country and the option set it came from, never as a measure of size. Equal scores tie and
 go to the owner (clause 7). A column the owner did not weight is shown, not scored.
 
-**Method (C), table without a total.** Recommend an option only if it is no worse than every other option on every column.
+**Method (C), table without a total.** Recommend an option only if it is no worse than every other option on every column
+(time by midpoint, with any close call flagged).
 Where two options are equal on every column, they tie and go to the owner. Where no option is no worse on every column, the
 options are incomparable: recommend none, state the trade-off in `rationale` and ask the owner which drivers rank first.
 
@@ -118,7 +135,9 @@ One sheet per engagement, written by D-F5-01 and re-issued when the rule is re-r
 | Ranked drivers or weights | The owner's order (method A), the owner's weights (method B), or "none: table only" (method C). For method (B), also the owner's strict order of at least the top two drivers, or "no strict order", which decides the clause 9 fallback |
 | Hard limits | Time and cost limits the owner states, each marked hard or soft |
 | Materiality thresholds | Money threshold and tie-break order, or "not set: any known money difference counts", labelled an assumption |
+| Close-call share | The owner's share of the wider time range within which two unequal midpoints are a close call (clause 5), or "not set: overlapping estimates are flagged close", labelled an assumption |
+| ADR threshold | The owner's values for D-F5-03 D2 (a), per project, each with its basis, or "not set" for each. Ask: what money makes a decision need an ADR, and on which period (one-off, monthly or yearly), currency and country; which risk rating; what effort (effort-scale size) or elapsed weeks to undo it once built; how many design decisions of later S3 steps resting on it (F5's own records never count). Never write a number the owner did not give; while a measure is not set, D-F5-03 uses its stand-in, labelled a proposal; against a set value, an unknown measure is an open question, not the stand-in |
 | Unknown | "Never scored (D4, D5, tested at each appraisal on its own options table): an unknown weighted column, or weighted cost columns in different currencies with no conversion source, removes the weighted score for that appraisal, which then uses (A) if the owner gave a strict order, otherwise (C), as clause 9 says; when that fallback is (C) and a ranked result is required (D6), escalate; a comparison that needs an unknown figure becomes an open question. The sheet itself is not changed" |
 | Effort scale | The table above, labelled an assumption |
 | Priorities source | The owner's statement, or the D-F4-02 record once F4 exists; label an owner-supplied order |
-| Re-run when | A change to the owner's priorities, the D-F4-02 record or the client's method, or a ranked or scored result newly required |
+| Re-run when | A change to the owner's priorities, the D-F4-02 record or the client's method, or a ranked or scored result newly required. Reissue the sheet, without re-taking D-F5-01, when the owner sets or changes the close-call share or an ADR threshold value; then reassess the appraisals that compared time and the D-F5-03 dispositions the change affects |

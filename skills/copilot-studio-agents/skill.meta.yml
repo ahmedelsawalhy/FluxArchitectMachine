@@ -326,7 +326,7 @@ rule_triggers:
   - {decision: D-P5-06, rule: D6, trigger_input: "A plugin type documented as preview and no written preview acceptance."}
   - {decision: D-P5-06, rule: S1, trigger_input: "The Copilot Studio agent from D-P5-01 is built and tested and Microsoft 365 Copilot is its channel."}
   - {decision: D-P5-06, rule: S2, trigger_input: "An HR system lookup by licensed staff from inside Microsoft 365 Copilot, with no Copilot Studio agent, an endpoint in the country that enforces the user's identity, and read-only actions."}
-  - {decision: D-P5-06, rule: S3, trigger_input: "A policy library in a third-party system that Microsoft 365 Copilot must ground on, with no Copilot Studio agent and no API call."}
+  - {decision: D-P5-06, rule: S3, trigger_input: "A policy library in a third-party system that Microsoft 365 Copilot must ground on, with no Copilot Studio agent and no API call; a federated connector and a synced one both fulfil the need and a copy is permitted, so the federated connector is chosen."}
   - {decision: D-P5-06, rule: S4, trigger_input: "Licensed staff need an HR system lookup from inside Microsoft 365 Copilot, no Copilot Studio agent exists, and the HR endpoint accepts only a single shared key, so D3 removes the declarative agent with actions and no other option makes the call."}
   - {decision: D-P5-06, rule: default, trigger_input: "Microsoft 365 Copilot is the channel and the need is instructions over Microsoft 365 knowledge only."}
   # D-P5-07 generative settings (per-decision reference)

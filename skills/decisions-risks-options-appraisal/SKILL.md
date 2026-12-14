@@ -22,6 +22,7 @@ references.
 | Time and budget envelope (D-F1-03) | D-F5-01 clause 2 | Ask. If absent, label the envelope unknown and raise no overrun. |
 | Client's prescribed evaluation method | D-F5-01 D2, D3, D9, S2, S3 | Ask. If none, use the library method and label that no client method was given. |
 | Materiality thresholds for money, and any tie-break order | D-F5-01 clauses 6 and 7 | Ask. If absent, use the proposal in clause 6, label it an assumption and count any known money difference. |
+| Close-call share for time estimates, and the ADR threshold (cost with its period, currency and country; risk; reversal with its unit; dependent design decisions of later steps): per-project values for the rule sheet | Clause 5; D-F5-03 D2 (a) | Ask at step 1a. Never invent a value. Until set, flag overlapping time estimates as close calls, and D-F5-03 uses its stand-ins, labelled proposals. A later value or change reissues the rule sheet and reassesses the appraisals and ADR dispositions it affects. |
 | Surviving options per decision, with their records and options tables | D-F5-01 D1, D4, D5 and clause 9, at each appraisal | Not needed to choose the method at step 1a. At an appraisal, stop: there is nothing to appraise. |
 | Residency requirement per country: `facets_in_scope`, verdict and `meets_requirement` of each option record | D-F5-01 D1, clause 1, at each appraisal | Assume nothing. Mark residency fit open. F5 runs at step 1a and F7 at step 1b, so F5 reads the option records, not D-F7-01. Facets and countries are never assumed: stop when a record has none. |
 | Countries in scope and the workload in each | All decisions | Stop. |
@@ -102,7 +103,15 @@ order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights 
    be.
 4. Money comes only from price cells and is shown per country, side by side. A total with any unknown is incomplete. Nothing
    is summed across currencies or countries.
-5. Effort and time are assumptions until the effort scale is calibrated and are compared by size step and by range overlap.
+5. Effort and time are assumptions until the effort scale is calibrated. Effort is compared by size step. Under (A) to (C),
+   and (F) keeping one of them, time is ranked on the midpoint of each estimate, with the range shown beside it (OD36 item
+   2). Test equality first: equal midpoints tie. For unequal midpoints the earlier ranks first, and two estimates whose
+   midpoints differ by no more than the close-call share of the wider range (a per-project value on the rule sheet; until
+   the owner sets one, any two estimates that overlap) are flagged as a close call, which keeps its rank. Overlap alone never
+   creates a tie. A range includes its lower end but not its upper end, so a range that ends where another starts does not
+   overlap it; a single figure is a point that overlaps any range containing it. Under (D) and (E) keep the client's time
+   calculation and show the midpoint and any close call beside it. A change to the close-call share reissues the rule sheet
+   and the appraisals that compared time are reassessed. `appraisal-table.md` gives the arithmetic.
 6. For the full-appraisal trigger (appraisal template v1.3; library-common, section 4), options differ materially when
    benefit or risk letters differ, effort sizes differ by at least one step, a country's verdict or `meets_requirement`
    differs, or money differs by more than the owner's threshold (a proposal, labelled an assumption; with no threshold set,
@@ -146,6 +155,13 @@ open question for its owning skill.
 - A KSA value appears only where an option record gives one. Otherwise it is `unknown` with an open question, and D-F5-02
   carries it as a risk with a named owner, never as an assumption. The KSA scope that depends on it is held back until it is
   answered or a named client owner accepts it in writing (D-F5-02 S2, D2).
+- A client rule that accepts exceptions in general (for example "the exceptions Microsoft lists") is no acceptance: an
+  exception with no controlling setting and no stated destination leaves its facet `unknown` and the country open
+  (library-common, section 2, item 5). An acceptance counts only when it names the specific exceptions, the named customer
+  person and the date (OD36 item 1). It accepts an unknown fact; it never changes the facet value derived under section 2,
+  the verdict or `meets_requirement`. It counts only in the rules that test for a current, matching acceptance: D-F5-02 D2,
+  D7 and D8 (which then leave accept standing), S1 and S4 to S6 (which need one) and S2 and S3 (which need none on file);
+  D-F5-03 D3 and D4 (each acceptance clears only the items it names) and so S2.
 - D1 of D-F5-01 applies to every facet in scope. A known `leaves-the-country` result keeps precedence over `unknown`
   (library-common, section 2, item 7); `unknown` is only for a facet no record evidences. A facet in scope that is `unknown`
   becomes a D-F5-02 risk. Backup-or-dr is bounded by D-F4-01 and D-A9-02 and is not decided here.
@@ -178,8 +194,8 @@ and main risk in a D-F5-02 record, otherwise `n/a` with its reason.
 2. The **appraisal pack**: the options table and per-country residency table (`appraisal-table.md`), and the ADR log of
    recommendation records, with an `overrides` entry wherever an override, waiver or dispensation occurs (`adr-template.md`).
 3. The **appraisal rule sheet** from D-F5-01: method (for (F), the method it keeps), disqualifiers, ranked drivers or
-   weights, whether the owner gave a strict order, hard limits, materiality thresholds, how unknown is handled (with the
-   clause 9 fallback and its D6 escalation), effort scale.
+   weights, whether the owner gave a strict order, hard limits, materiality thresholds, the close-call share for time, the
+   ADR threshold that D-F5-03 reads, how unknown is handled (with the clause 9 fallback and its D6 escalation), effort scale.
 4. The **risk and assumption register** (`risk-register.md`): owner, treatment, rating, trigger, due date and status; for a
    proof of concept its scope, success measure, owner, date and the records it re-opens; for a derived figure its method,
    ratios, confirmer and acceptance state.
@@ -196,7 +212,8 @@ Feeds, by record field:
 Common done check, then:
 
 - [ ] D-F5-01: the rule sheet names the method, disqualifiers, drivers or weights, hard limits, thresholds and how unknown is
-  handled; no unknown is scored; all seven columns are shown; nothing is summed across currencies or countries.
+  handled; no unknown is scored; all seven columns are shown; time is ranked on midpoints under (A) to (C) with each range
+  shown, equal midpoints tied and close calls flagged, never tied by overlap alone; nothing is summed across currencies or countries.
 - [ ] Every appraisal under a weighted rule tested D4 and D5 on its own options table, and a design record that fell back
   under clause 9 states the method actually used in `rationale`.
 - [ ] D-F5-02 and D-F5-03: the done checks in their per-decision references.
