@@ -33,6 +33,8 @@ inputs:
   - Which knowledge sources apply the asking user's permissions
   - Corpora each agent needs and which are mandatory, existing Copilot connectors, and whether uploading supplied files is permitted
   - Operator, terms and region of each third-party MCP server or custom connector
+  - Tenant isolation setting, its connection types and directions and whether its allow-list is confirmed (D-P6-06); the originating, agent and authentication tenants and the authentication type of each tool
+  - Mandatory requirements per corpus and whether tool-based retrieval is permitted; real-time Power Platform connectors to a corpus's system; capabilities the requirements state for the agent's answers
   - Authentication methods each tool supports
   - Required publishing targets per audience population
   - Whether each tool call runs with a user present, and whether it writes data
@@ -52,6 +54,7 @@ assumptions:
   - Where D-F2-01 is missing, no entitlement is assumed and costs are unknown
   - The licensing guides' terms apply to both countries, region not confirmed
 fact_ids:
+  - F-PP-092
   - F-AZ-097
   - F-AZ-229
   - F-AZ-230
@@ -253,6 +256,7 @@ rule_triggers:
   - {decision: D-P5-02, rule: S7, trigger_input: "The agent of the S5 witness also needs its product catalogue, which D-P2-07 places in Dataverse table storage, so a second D-P5-02 record for that corpus chooses Dataverse in place beside the SharePoint record, and the aggregate check passes."}
   - {decision: D-P5-02, rule: S8, trigger_input: "A public information assistant over three public websites the requirements name, with processed not in scope and cross-geography movement on."}
   - {decision: D-P5-02, rule: S9, trigger_input: "The requirements name a fixed set of supplied PDF guides held in no SharePoint, OneDrive, Dataverse or external system, the D-F6-01 and D-F7-01 records permit uploading them, and each file is within the web app size limit (F-PP-434)."}
+  - {decision: D-P5-02, rule: S10, trigger_input: "Case records in a line-of-business system must be current to the minute; a synced Copilot connector exists but refreshes on a schedule that misses that, so it does not cover the corpus and S4 does not choose it; there is no federated connector, the corpus is not in SharePoint, OneDrive or Dataverse, not public and not supplied files; the requirements mandate knowledge grounding, so no tool route counts; a real-time Power Platform connector covers the corpus and survives D1 to D8 (no facet in scope with meets_requirement no, the class cleared, no per-user permissions, no copy prohibition, a named person at the customer's dated written acceptance of its preview F-PP-408, no Arabic required, within limits), so it is chosen; scope line: where tool-based retrieval is permitted and a permitted MCP tool reads the records with the asking user's permissions, the default names that tool need instead."}
   - {decision: D-P5-02, rule: default, trigger_input: "The requirements name a mandatory corpus but the owner has not said where it lives, and no supplied files or public websites are named."}
   # D-P5-03 part A: tool path (per-decision reference)
   - {decision: D-P5-03, part: A, rule: D1, trigger_input: "A KSA workload and a custom connector to an API hosted in a UAE region."}
@@ -261,6 +265,7 @@ rule_triggers:
   - {decision: D-P5-03, part: A, rule: D4, trigger_input: "A public MCP server with no stated host, operator or terms."}
   - {decision: D-P5-03, part: A, rule: D5, trigger_input: "The tool is an agent-to-agent call to a Foundry agent documented as preview (F-PP-403) and no written preview acceptance exists."}
   - {decision: D-P5-03, part: A, rule: D6, trigger_input: "A custom connector to an API that accepts only one shared API key writes payment approvals where D-F6-03 requires accountable human oversight, so B.D1 removes end-user sign-in and non-human identity, B.D5 removes the shared credential and no authentication, and no method is left."}
+  - {decision: D-P5-03, part: A, rule: D7, trigger_input: "The D-P6-06 record sets tenant isolation on with a confirmed empty allow-list, and the only route to a partner's claims API (hosted in the workload's country, allowed by the data policy, with a named operator, terms and region) is a custom connector authenticated with Microsoft Entra to the partner's own tenant, so it is out until D-P6-06 is re-opened, with the open question to P6; scope lines: with the allow-list not available, or the API called with an API key, it stays."}
   - {decision: D-P5-03, part: A, rule: S1, trigger_input: "A legacy screen-only system with no API, for which D-P4-02 chose agent computer use, on a standard harness agent where computer use is generally available (F-PP-404)."}
   - {decision: D-P5-03, part: A, rule: S2, trigger_input: "D-A4-04 chose a custom connector through API Management for the Azure API, which supports end-user sign-in."}
   - {decision: D-P5-03, part: A, rule: S3, trigger_input: "A Dataverse MCP server the organisation owns already exposes the capability, the data policy allows it, it runs in the workload's country and supports per-user OAuth 2.0."}
@@ -336,5 +341,6 @@ rule_triggers:
   - {decision: D-P5-07, rule: D4, trigger_input: "An experimental model (F-PP-390) proposed with no written preview acceptance."}
   - {decision: D-P5-07, rule: S1, trigger_input: "D-F7-01 puts processed in scope for the UAE and a model-availability record lists a model as processing in the UAE, with no rule removing it."}
   - {decision: D-P5-07, rule: S2, trigger_input: "A citizen-facing advice use case rated high risk at D-F6-03, with processed not in scope, named knowledge sources from D-P5-02 and a human handover channel."}
-  - {decision: D-P5-07, rule: S3, trigger_input: "The requirements confirm that an internal helper agent needs no knowledge corpus, so it has no D-P5-02 record serving one and none unserved, with processed not in scope and D-F6-03 risk not high."}
+  - {decision: D-P5-07, rule: S3, trigger_input: "The requirements confirm that an internal helper agent needs no knowledge corpus and state no web or other capability that only an exception-only candidate provides, so it has no D-P5-02 record serving one and none unserved, with processed not in scope and D-F6-03 risk not high."}
+  - {decision: D-P5-07, rule: S4, trigger_input: "The requirements state that an internal research assistant must answer both from current public news and regulator pages not known in advance and from the internal policy library, processed is not in scope for either country, D-P6-03 leaves cross-geography movement on, D-P5-02 did not remove web search, no candidate uses a preview feature, the D-F6-03 risk is not high and the D-P5-02 records serve the policy library, so no ordinary candidate covers both needs on its own and the web-search-on candidate grounded in the library is chosen, with a recommendation record naming why each ordinary candidate fails; scope line: with cross-geography movement off no web-search candidate is built, nothing covers the set, and the record escalates with unknown (OQ-n) in chosen and rule_fired instead of taking the default."}
   - {decision: D-P5-07, rule: default, trigger_input: "Processed not in scope, D-F6-03 risk not high, and D-P5-02 chose named knowledge sources."}

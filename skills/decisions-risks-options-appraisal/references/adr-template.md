@@ -38,8 +38,8 @@ context to `context` and `drivers`; options considered to `rejected` and the opt
 `rationale`; trade-offs to `consequences`; confidence level to `rationale`, because the record has no field for it.
 
 - Scope of an ADR: {{F:F-FND-004}} D-F5-03 D2 sets the library's policy (OD36 item 3): above the project's threshold,
-  reasonably critical, or an implementation change after approval or action; the threshold values are set per project by
-  the owner and kept on the rule sheet.
+  reasonably critical, or an implementation change after approval or action; each threshold measure has a library
+  starting value, proposed for owner review, which a project value the owner sets replaces, kept on the rule sheet.
 - Status values: {{F:F-FND-003}} The library uses proposed, accepted and superseded.
 - Change: {{F:F-FND-002}}
 - Diagrams: {{F:F-FND-030}}
@@ -147,8 +147,8 @@ The separate D-F5-03 record for this ADR (the other required fields follow libra
 {decision: D-F5-03, chosen: "ADR proposed: D-XX-00", rule_fired: default}
 ```
 
-D2 removed the result no ADR (a full appraisal, the cost stand-in of (a) while the owner has set no threshold; and an open
-country, reasonably critical under (b)), S1 found no accepted successor naming it, S2 found no
+D2 removed the result no ADR (an open country, reasonably critical under (b); (a) is not tested on cost, because both costs
+are unknown, which is an open question, not a count), S1 found no accepted successor naming it, S2 found no
 acceptance, and S3 found no earlier ADR. D4
 removes accepted for both countries until the open questions are answered or a named client owner accepts them in writing, and
 D-F5-02 carries each as a risk with a named owner.

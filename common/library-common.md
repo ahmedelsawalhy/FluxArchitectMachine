@@ -5,15 +5,39 @@ record shape; this is its working summary.
 
 ## 1. Applying a skill's rules
 
-1. **Disqualify (apply all, in order).** Run every disqualify rule. One that fires removes the option, for the country it
-   names or for all. Name the rule in `rejected`.
+1. **Disqualify (apply all, in order).** Run every disqualify rule, with the residency check (section 2), the floors
+   (section 10) and the owner's hard limits (below). One that fires removes the option, for the country it names or for
+   all. Name the rule in `rejected`.
 2. **Select (first match wins).** Run the select rules in order. The first rule whose condition holds and whose option is
    still standing chooses that option.
 3. **Default.** If no select rule chooses, take the default and say so.
 
-`rule_fired` is the select rule (S1, S2 ...) or `default`; for a decision written in parts it is one per part (section 4).
+**Owner hard limits** (owner decision OD39: every decision runs them, one-line records included). Read them from the
+D-F5-01 rule sheet. With no rule sheet (step 1a not run, or a task outside an S3 run), ask the owner; until the
+owner answers, assume none stated, label that in the record, raise an open question and treat the recommendation as
+provisional; an owner who states none means none apply. Each limit records its measure and unit, its operator (a maximum
+or a minimum), whether the boundary value is allowed, and its scope (the countries, components or decisions it binds; for
+cost, the period and currency). A limit binds only the options in its scope; outside it, it is not tested and raises
+nothing. D-F5-01 D10 runs each limit with every decision's disqualify rules, before the surviving options are counted and
+before the full-appraisal test (section 4), so it binds a one-line record exactly as a full appraisal. A known breach is a
+figure every value of which violates the limit (a range includes its lower end and not its upper end, D-F5-01 clause 5); it
+removes the option, and `rejected` reads `"D-F5-01 D10: <limit> against <figure>"`. A figure that is unknown, or on another
+basis than the limit (period, currency, unit), or a range with values on both sides of the limit leaves the option
+standing with an open question, and a selection that rests on it is provisional (`<option>, subject to OQ-<n>`). Such an
+option ranks below an otherwise equal option that is clear of the limit: a select rule or default whose condition both meet
+chooses the clear one, and the other is `rejected` as `not selected: <limit> not shown to be met (OQ-<n>)`. No select rule,
+default or one-line record ever chooses an option with a known breach. Only the owner changes a hard limit, on the rule
+sheet; an `overrides` entry never sets one aside (section 8). Adding, changing or removing a limit re-takes D-F5-01 and
+reassesses every decision it binds, one-line records and the records that depend on them included.
+
+`rule_fired` is the select rule (S1, S2 ...) or `default`, or `unknown (OQ-<n>)` when nothing is chosen (below); for a
+decision written in parts it is one per part (section 4).
 Escalate when the disqualify rules leave no option (for a country or a part), or when no select rule chooses and the default
-is disqualified. A disqualified default does not matter when a select rule has chosen a surviving option.
+is disqualified. A disqualified default does not matter when a select rule has chosen a surviving option. A decision that
+chooses nothing writes `unknown (OQ-<n>)` in `chosen` and `rule_fired`, the open question naming what would let it choose,
+with the escalation; nothing is invented to fill the gap. This is a clarification, not a new record form: template 5.1's
+general rule allows `unknown (OQ-n)` in any required field, `rule_fired` included, beside the select rule and `default`
+values the vocabulary lists.
 
 ## 2. Residency check
 
@@ -55,8 +79,8 @@ question, who can answer it, what it blocks and when it is needed. `n/a` needs a
 
 ## 4. Appraisal and record
 
-**Full appraisal** (options table and recommendation record) only when two or more options survive the disqualify rules and
-differ materially: in benefit, effort, risk, a country's verdict or `meets_requirement`, or a cost difference that F5's
+**Full appraisal** (options table and recommendation record) only when two or more options survive the disqualify rules
+(the residency check, floors and owner hard limits included, section 1) and differ materially: in benefit, effort, risk, a country's verdict or `meets_requirement`, or a cost difference that F5's
 scoring rule (D-F5-01) counts. Otherwise write the one-line record. An accepted override, waiver or dispensation needs the
 recommendation record with an `overrides` entry (an interim floor waiver on a not-applicable record excepted, section 10); a
 request is an open question (section 8).
@@ -81,9 +105,9 @@ request is an open question (section 8).
   question), and every derived workload figure (section 9), runtime duration, service performance, recovery target,
   commercial figure and externally imposed date: none is a delivery estimate, and approving the estimate accepts none of
   them. "(assumption)" on the two fields is the calibration label until the effort scale is calibrated; it never makes a
-  delivery estimate an assumption under section 8. A provisional effort or time estimate alone does not stop an ADR being
-  accepted; any wider planning or readiness consequence belongs to the owning decision, and D-F5-01's hard limits apply
-  whatever the approval state. The development manager's and project manager's names may be recorded as an acceptor's are
+  delivery estimate an assumption under section 8. A provisional effort or time estimate only flags an open item for the
+  development manager and the project manager (owner decision OD39): it is not one of the design's open questions and never
+  blocks an ADR being accepted or the design being ready for build (D-S3-04), and D-F5-01's hard limits (section 1) apply to it whatever its approval state. The development manager's and project manager's names may be recorded as an acceptor's are
   (section 9, personal data); this gives them, and a project manager who is also the delivery lead, no acceptance authority
   under section 8.
 - `run_cost`, `licence_cost`: per country. Each is a register fact marker with quantity and period,
@@ -176,6 +200,8 @@ legal or regulatory constraint set aside). On an interim floor waiver both optio
   that hosts nothing, `n/a: <reason>`.
 - [ ] No status, limit, price, date or residency behaviour without a fact marker.
 - [ ] `depends_on` names only earlier decisions.
+- [ ] Every owner hard limit was tested with the disqualify rules, one-line records included; no chosen option has a known
+  breach, and a selection that rests on an unknown or crossing figure is marked provisional.
 
 ## 7. Common escalations
 
@@ -254,8 +280,11 @@ run, release tag, practice IDs), and from M2b.1 the lesson log; their owners, pl
 - **Handling:** when the source material's handling rules are unknown, nothing is processed outside the client's own
   environment. The record is client data, classified under D-F6-01, and never sits in the library repository, its snapshot
   or the KB instruction folders.
-- **Personal data:** acceptors' names and nothing else; `decision_owner` and every confirmer is a role or an opaque
-  reference, never a personal name unless that person is an acceptor; contact details stay in the customer's own directory.
+- **Personal data:** two kinds of personal name and nothing else: acceptors' names, and the names of the development
+  manager and the project manager, who are people recorded with their confirmations, acceptances and approvals of delivery
+  estimates (section 4) and only there; this changes no customer acceptance rule (section 8). `decision_owner` and every
+  other confirmer (for example of a derived figure) is a role or an opaque reference, never a personal name unless that
+  person is an acceptor; contact details stay in the customer's own directory.
 - **Unattended runs** write open questions and stop at intake; they never infer countries or data classes and never create
   lesson-log entries (they record an open question for the next owner review).
 

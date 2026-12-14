@@ -21,6 +21,7 @@ Load `common/library-common.md` first if this task has not loaded it. This body 
 | Which sources apply the asking user's permissions | D-P5-02 D4 | Ask; else one open question per source. |
 | Tools each agent needs and the systems they reach (D-S2-01, D-P4-01, D-P4-02, D-A4-04); integration choices (D-A3 and D-P4 records) | D-P5-03 part A | Ask. |
 | Operator, terms and region of each third-party MCP server or custom connector | D-P5-03 A.D1, A.D4 | Ask; with none stated, A.D4 removes it. |
+| Cross-tenant setting of the D-P6-06 record (on, on with named tenants allowed, or off), the connection types and directions it covers and whether its allow-list is confirmed; each tool's originating, agent and authentication tenants and authentication type | D-P5-03 A.D7 | Ask. Unknown removes nothing: an open question to P6 per tool that may cross tenants, and the selection is provisional. |
 | Authentication methods each tool supports | D-P5-03 B.D1, A.D6 | Ask; else an open question per tool, and the selection is provisional. |
 | Non-human identity (D-A2-03) | D-P5-03 B.D3, B.S3 | Assume end-user sign-in where possible and label it; D-A2-03 runs at step 3 and reads later components. |
 | Identity provider per audience, authentication strength, national digital identity federation (D-A2-01, D-A2-02, D-A2-05); groups (D-A2-04) | D-P5-03 B.S2; D-P5-04 D3; D-P5-05 parts A and B | Ask. |
@@ -33,7 +34,8 @@ Load `common/library-common.md` first if this task has not loaded it. This body 
 | Human handover or escalation channel (D-S2-01, D-F6-03) | D-P5-07 D3, S2 | Ask. |
 | Existing written acceptances by a named person at the customer: preview risk, unconfirmed Saudi processing (tolerance from D-F4-01) | Every preview rule; D-P5-04 D1 | Read what exists at step 7; D-F5-02 registers it at step 12. Ask. A tolerance is not an acceptance; without one the preview option is out and Saudi data stays held back. |
 | Usage profile: conversations per month, concurrency, peak | Run cost | Ask; else consumption and run cost are unknown with an open question. |
-| Existing agents, Copilot connectors, licences and tenant estate | D-P5-01 B.S1; D-P5-02 S1, S3, S4; D-P5-06 S1 | Ask. |
+| Existing agents, Copilot connectors, real-time Power Platform connectors, licences and tenant estate | D-P5-01 B.S1; D-P5-02 S1, S3, S4, S10; D-P5-06 S1 | Ask. |
+| Mandatory requirements per corpus (freshness, permissions, languages), whether tool-based retrieval is permitted, and every capability the requirements state for the agent's answers | D-P5-02 and D-P5-07 coverage, D-P5-02 S10, D-P5-07 S4 | Ask; until known, coverage is an open question and a selection resting on it is provisional. |
 | Contract prices (Copilot Credits, Microsoft 365 Copilot add-on) | Costs | Register list prices with their checked date, else unknown with an open question. |
 
 ## Decisions

@@ -16,13 +16,13 @@ references.
 
 | Input | Used for | If missing |
 |---|---|---|
-| Owner priorities: ranked drivers, any weights, any hard limit on time or cost | D-F5-01 D3, D7, S4, S5, default, clauses 2 and 9 | Stop and ask. Never assume weights or an order. |
+| Owner priorities: ranked drivers, any weights, any hard limit on time, cost or another measure, with its basis | D-F5-01 D3, D7, D10, S4, S5, default, clauses 2 and 9 | Stop and ask. Never assume weights or an order. |
 | Trade-off priority when targets conflict (D-F4-02) | D-F5-01 D8, S1 | Assume from the owner's priorities and label it, then raise an open question. F4 is built after F5, so the owner supplies the order until F4 is released. |
 | Outcome measures that define the benefit drivers (D-F1-02) | D-F5-01, benefit column | Ask. If absent, take the drivers from the brief and label them as assumptions. |
 | Time and budget envelope (D-F1-03) | D-F5-01 clause 2 | Ask. If absent, label the envelope unknown and raise no overrun. |
 | Client's prescribed evaluation method | D-F5-01 D2, D3, D9, S2, S3 | Ask. If none, use the library method and label that no client method was given. |
 | Materiality thresholds for money, and any tie-break order | D-F5-01 clauses 6 and 7 | Ask. If absent, use the proposal in clause 6, label it an assumption and count any known money difference. |
-| Close-call share for time estimates, and the ADR threshold (cost with its period, currency and country; risk; reversal with its unit; dependent design decisions of later steps): per-project values for the rule sheet | Clause 5; D-F5-03 D2 (a) | Ask at step 1a. Never invent a value. Until set, flag overlapping time estimates as close calls, and D-F5-03 uses its stand-ins, labelled proposals. A later value or change reissues the rule sheet and reassesses the appraisals and ADR dispositions it affects. |
+| Close-call share for time estimates, and the ADR threshold (cost with its period, currency and country; risk; reversal with its unit; dependent design decisions of later steps): per-project values for the rule sheet | Clause 5; D-F5-03 D2 (a) | Ask at step 1a. Until the owner sets a project value, use the library starting values, each labelled proposed for owner review (owner decision OD39): close call, a quarter (25%) of the wider range; ADR threshold, 5% of the budget envelope, an M risk, an M-sized effort to undo, three dependent design decisions. A project value or a later change reissues the rule sheet and reassesses the appraisals and ADR dispositions it affects. |
 | Surviving options per decision, with their records and options tables | D-F5-01 D1, D4, D5 and clause 9, at each appraisal | Not needed to choose the method at step 1a. At an appraisal, stop: there is nothing to appraise. |
 | Residency requirement per country: `facets_in_scope`, verdict and `meets_requirement` of each option record | D-F5-01 D1, clause 1, at each appraisal | Assume nothing. Mark residency fit open. F5 runs at step 1a and F7 at step 1b, so F5 reads the option records, not D-F7-01. Facets and countries are never assumed: stop when a record has none. |
 | Countries in scope and the workload in each | All decisions | Stop. |
@@ -35,12 +35,15 @@ references.
 ### D-F5-01 Choose the appraisal scoring rule and disqualifiers
 
 Run once per engagement at S3 step 1a (after D-F4-02, in the same row), and again when the owner's priorities, the D-F4-02
-record or the client's required method change, or when a ranked or scored result becomes required. The options are six
+record or the client's required method change, or when a ranked or scored result becomes required. Adding, changing or
+removing a hard limit is a change to the owner's priorities: the method is re-taken (D8, so D3 and the others are tested
+again), and every decision the limit binds is reassessed under D10, one-line records and their dependent records included. The options are six
 methods. At step 1a, run D2, D3 and D6 to D9 and the select rules; S4 then tests only that the owner gave weights. A kept
 rule (F) is revalidated against every rule that would remove the method it keeps: D2, D3, D6, D7 and D9 at step 1a, D4 and
 D5 at each appraisal. D1, D4 and D5 are tested at each appraisal of an options table,
-on that table, a kept rule (F) included, with the fallback of clause 9 (OD35 item 4, owner decision 2026-12-14). The standing
-clauses follow the Options table and apply to every method.
+on that table, a kept rule (F) included, with the fallback of clause 9 (OD35 item 4, owner decision 2026-12-14). D10 runs in
+every decision with that decision's own disqualify rules, one-line records included (library-common, section 1; owner
+decision OD39). The standing clauses follow the Options table and apply to every method.
 
 **Disqualify (apply all, in order)**
 
@@ -48,8 +51,8 @@ clauses follow the Options table and apply to every method.
   D-F7-01 for a country in scope is out for that country, under every method. Clause 1 says how `open` is treated.
 - **D2.** Residency gate on the method. Remove (D), and (F) keeping (D), when the client's method has no pass or fail residency test, because a
   score could then offset `meets_requirement: no` for a country in scope.
-- **D3.** Hard limits. Remove (D), and (F) keeping (D), when the owner states a hard limit on time or cost that the client's
-  method does not enforce as a pass or fail limit, because it scores the limit softly or omits it.
+- **D3.** Hard limits. Remove (D), and (F) keeping (D), when the owner states a hard limit on time, cost or another measure
+  that the client's method does not enforce as a pass or fail limit, because it scores the limit softly or omits it.
 - **D4.** Unknown is never scored (at each appraisal, on its options table; clause 9). Remove (B), and (F) when the rule it
   keeps is (B), for that appraisal when any weighted column is unknown for any surviving option in a country being compared,
   because a neutral score would be a guess.
@@ -60,10 +63,22 @@ clauses follow the Options table and apply to every method.
 - **D6.** Ranked output required. Remove (C), and (F) keeping (C), when the owner, the client or the design authority requires a ranked or scored
   result on file.
 - **D7.** No strict order. Remove (A), and (F) keeping (A), when the owner's drivers have no strict order for at least the top two.
-- **D8.** Stale rule. Remove (F) when the owner's priorities, the D-F4-02 record or the client's method changed since the rule
-  was agreed, or no rule was agreed.
+- **D8.** Stale rule. Remove (F) when the owner's priorities (a hard limit added, changed or removed included), the D-F4-02
+  record or the client's method changed since the rule was agreed, or no rule was agreed.
 - **D9.** No client method. Remove (D) and (E), and (F) keeping either, when the client prescribes no evaluation method: each only applies a prescribed
   method.
+- **D10.** Owner hard limits (input: every hard limit on the rule sheet, time, cost or another measure, each with its unit,
+  operator (maximum or minimum), whether the boundary value is allowed, and scope; owner decision OD39). A design option with
+  a known breach of a hard limit is out, in every decision in the limit's scope and under every method. D10 runs with that
+  decision's own disqualify rules, before the surviving options are counted and before the full-appraisal test (clause 6),
+  so it binds a one-line record as it binds a full appraisal (library-common, section 1). A known breach is a figure every
+  value of which violates the limit (a range includes its lower end and not its upper end): against a maximum of 6 weeks,
+  8 to 10 weeks is a breach; against a minimum of 100 transactions a second, 60 to 90 is. A figure that is unknown or on
+  another basis than the limit (period, currency, unit), or a range with values on both sides of it (5 to 7 weeks; 90 to
+  120 transactions), stays with an open question, a selection that rests on it is provisional, and it ranks below an
+  otherwise equal option clear of the limit: a select rule or default whose condition both meet chooses the clear one.
+  `rejected` reads `"D-F5-01 D10: <limit> against <figure>"`. Only the owner changes a limit, on the rule sheet (D8); an
+  `overrides` entry never sets one aside.
 
 If D2 to D9 leave no method that a select rule or the default can take (for example no client method, no weights, no strict
 order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights or a method.
@@ -98,19 +113,22 @@ order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights 
 1. A design option with `meets_requirement: no` for a country in scope is out for that country, and out for both when one
    option must serve both. `open` is neither yes nor no: the option stays, ranks below an otherwise equal option with yes for
    that country, carries its open question and is never called compliant.
-2. A known breach of an owner hard limit removes the option. An unknown figure stays, with an open question.
+2. A known breach of an owner hard limit removes the option (D10, in every decision, one-line records included). An unknown
+   figure, a figure on another basis or a range that crosses the limit stays, with an open question, and ranks below an
+   otherwise equal option clear of the limit (D10).
 3. All seven columns are always shown. A column with no difference says so. An XL option is split before scoring where it can
    be.
 4. Money comes only from price cells and is shown per country, side by side. A total with any unknown is incomplete. Nothing
    is summed across currencies or countries.
 5. Effort and time are delivery estimates (library-common, section 4; OD37, OD38): labelled "(assumption)" until the
    effort scale is calibrated, provisional until approved as section 4 says, never accepted by the customer, and not
-   assumptions for D-F5-02 or D-F5-03. Clause 2 and D3 apply hard limits whatever their approval state. Effort is compared
+   assumptions for D-F5-02 or D-F5-03. D10, clause 2 and D3 apply hard limits whatever their approval state. Effort is compared
    by size step. Under (A) to (C),
    and (F) keeping one of them, time is ranked on the midpoint of each estimate, with the range shown beside it (OD36 item
    2). Test equality first: equal midpoints tie. For unequal midpoints the earlier ranks first, and two estimates whose
-   midpoints differ by no more than the close-call share of the wider range (a per-project value on the rule sheet; until
-   the owner sets one, any two estimates that overlap) are flagged as a close call, which keeps its rank. Overlap alone never
+   midpoints differ by no more than the close-call share of the wider range are flagged as a close call, which keeps its
+   rank. The share starts at a quarter (25%) of the wider range, a library starting value proposed for owner review and
+   tuned later (owner decision OD39); a per-project value the owner sets on the rule sheet replaces it. Overlap alone never
    creates a tie. A range includes its lower end but not its upper end, so a range that ends where another starts does not
    overlap it; a single figure is a point that overlaps any range containing it. Under (D) and (E) keep the client's time
    calculation and show the midpoint and any close call beside it. A change to the close-call share reissues the rule sheet
@@ -119,7 +137,8 @@ order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights 
    benefit or risk letters differ, effort sizes differ by at least one step, a country's verdict or `meets_requirement`
    differs, or money differs by more than the owner's threshold (a proposal, labelled an assumption; with no threshold set,
    any known money difference counts). A difference in time alone is not a trigger, because template v1.3 does not list time;
-   time ranges are still shown and compared within an appraisal.
+   time ranges are still shown and compared within an appraisal. D1 and D10 run before the surviving options are counted,
+   so the one-line path never selects an option that breaks residency or an owner hard limit.
 7. No tie-break is assumed. A tie goes to the owner with the trade-off stated.
 8. When the countries need different options, score and rank per country.
 9. At each appraisal of an options table, test D1, D4 and D5 on that table. When D4 or D5 removes the method on the rule sheet
@@ -198,8 +217,9 @@ and main risk in a D-F5-02 record, otherwise `n/a` with its reason.
 2. The **appraisal pack**: the options table and per-country residency table (`appraisal-table.md`), and the ADR log of
    recommendation records, with an `overrides` entry wherever an override, waiver or dispensation occurs (`adr-template.md`).
 3. The **appraisal rule sheet** from D-F5-01: method (for (F), the method it keeps), disqualifiers, ranked drivers or
-   weights, whether the owner gave a strict order, hard limits, materiality thresholds, the close-call share for time, the
-   ADR threshold that D-F5-03 reads, how unknown is handled (with the clause 9 fallback and its D6 escalation), effort scale.
+   weights, whether the owner gave a strict order, hard limits (time, cost or another measure, each with its basis, which
+   D10 tests in every decision), materiality thresholds, the close-call share for time and the ADR threshold that D-F5-03
+   reads (each the owner's project value or the library starting value, labelled proposed for owner review), how unknown is handled (with the clause 9 fallback and its D6 escalation), effort scale.
 4. The **risk and assumption register** (`risk-register.md`): owner, treatment, rating, trigger, due date and status; for a
    proof of concept its scope, success measure, owner, date and the records it re-opens; for a derived figure its method,
    ratios, confirmer and acceptance state.
@@ -218,6 +238,7 @@ Common done check, then:
 - [ ] D-F5-01: the rule sheet names the method, disqualifiers, drivers or weights, hard limits, thresholds and how unknown is
   handled; no unknown is scored; all seven columns are shown; time is ranked on midpoints under (A) to (C) with each range
   shown, equal midpoints tied and close calls flagged, never tied by overlap alone; nothing is summed across currencies or countries.
+- [ ] Every decision tested the owner's hard limits (D10) with its disqualify rules, one-line records included.
 - [ ] Every appraisal under a weighted rule tested D4 and D5 on its own options table, and a design record that fell back
   under clause 9 states the method actually used in `rationale`.
 - [ ] D-F5-02 and D-F5-03: the done checks in their per-decision references.
