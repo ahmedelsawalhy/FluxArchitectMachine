@@ -1,0 +1,340 @@
+# Sidecar metadata for P5 (spec/skill-meta.schema.json). Read by the linter; never shipped in dist/.
+id: P5
+title: Copilot Studio and agents
+decisions_owned:
+  - D-P5-01
+  - D-P5-02
+  - D-P5-03
+  - D-P5-04
+  - D-P5-05
+  - D-P5-06
+  - D-P5-07
+inputs:
+  - Agent platform per use case (D-P1-03)
+  - Countries in scope and the workload in each (S2 requirements)
+  - Residency requirement per data class, country and facets in scope (D-F7-01)
+  - Target region per country for each environment (D-F7-02)
+  - Deployment model per country (D-F7-05)
+  - Data policies (D-P6-02) and cross-geography and AI settings (D-P6-03)
+  - AI risk level (D-F6-03) and data classes (D-F6-01)
+  - Use cases, audiences per country and channels wanted (D-S2-01)
+  - Where documents and content live (D-P2-07)
+  - Dataverse security model (D-P2-02)
+  - Tools each agent needs and the systems they reach (D-S2-01, D-P4-01, D-P4-02, D-A4-04)
+  - Non-human identity (D-A2-03)
+  - Identity provider, authentication strength and national digital identity federation per audience (D-A2-01, D-A2-02, D-A2-05)
+  - Authorisation model and groups (D-A2-04)
+  - Model deployment type (D-A5-01, D-A5-02) and index location (D-A5-03, A6 record)
+  - Language and localisation per channel (D-P1-07)
+  - Licence model (D-F2-01)
+  - Governing body and decision rights (D-F3-01)
+  - Human handover or escalation channel for customer-facing agents (D-S2-01, D-F6-03)
+  - Existing written acceptances by a named person at the customer, for preview risk and unconfirmed Saudi processing (read at step 7; D-F5-02 registers them at step 12)
+  - Which knowledge sources apply the asking user's permissions
+  - Corpora each agent needs and which are mandatory, existing Copilot connectors, and whether uploading supplied files is permitted
+  - Operator, terms and region of each third-party MCP server or custom connector
+  - Authentication methods each tool supports
+  - Required publishing targets per audience population
+  - Whether each tool call runs with a user present, and whether it writes data
+  - Evidence of where each model processes prompts, per country
+  - Integration choices from earlier steps (D-A3 and D-P4 records)
+  - Usage profile, conversations per month, concurrency and peak (owner, S2 requirements)
+  - Existing agents, licences and tenant estate (owner)
+  - Contract prices for Copilot Credits and the Microsoft 365 Copilot add-on (owner input)
+outputs:
+  - Decision record per decision, scoped per agent, tool need or audience population (common/library-common.md, section 4)
+  - Agent design sheet, one table per agent, with per-country residency verdicts and open questions
+  - Open question list for the agent design, passed to S3 step 13 and to F7 for D-F7-04
+assumptions:
+  - Effort sizes are assumptions until the effort scale is calibrated in M2
+  - D-P1-03 has given the use case to Copilot Studio before this skill runs; otherwise every P5 record is not-applicable
+  - Where D-A2-03 is thin, end-user sign-in is assumed where possible and labelled
+  - Where D-F2-01 is missing, no entitlement is assumed and costs are unknown
+  - The licensing guides' terms apply to both countries, region not confirmed
+fact_ids:
+  - F-AZ-097
+  - F-AZ-229
+  - F-AZ-230
+  - F-AZ-268
+  - F-PP-017
+  - F-PP-018
+  - F-PP-019
+  - F-PP-020
+  - F-PP-028
+  - F-PP-029
+  - F-PP-030
+  - F-PP-031
+  - F-PP-032
+  - F-PP-137
+  - F-PP-138
+  - F-PP-141
+  - F-PP-157
+  - F-PP-158
+  - F-PP-164
+  - F-PP-166
+  - F-PP-167
+  - F-PP-194
+  - F-PP-197
+  - F-PP-202
+  - F-PP-204
+  - F-PP-205
+  - F-PP-206
+  - F-PP-207
+  - F-PP-208
+  - F-PP-209
+  - F-PP-210
+  - F-PP-213
+  - F-PP-216
+  - F-PP-217
+  - F-PP-219
+  - F-PP-220
+  - F-PP-229
+  - F-PP-238
+  - F-PP-241
+  - F-PP-244
+  - F-PP-245
+  - F-PP-246
+  - F-PP-254
+  - F-PP-267
+  - F-PP-270
+  - F-PP-287
+  - F-PP-301
+  - F-PP-377
+  - F-PP-378
+  - F-PP-379
+  - F-PP-380
+  - F-PP-381
+  - F-PP-382
+  - F-PP-383
+  - F-PP-384
+  - F-PP-385
+  - F-PP-386
+  - F-PP-387
+  - F-PP-388
+  - F-PP-389
+  - F-PP-390
+  - F-PP-391
+  - F-PP-392
+  - F-PP-393
+  - F-PP-394
+  - F-PP-395
+  - F-PP-396
+  - F-PP-397
+  - F-PP-398
+  - F-PP-400
+  - F-PP-403
+  - F-PP-404
+  - F-PP-405
+  - F-PP-406
+  - F-PP-408
+  - F-PP-409
+  - F-PP-410
+  - F-PP-411
+  - F-PP-412
+  - F-PP-413
+  - F-PP-414
+  - F-PP-415
+  - F-PP-416
+  - F-PP-417
+  - F-PP-418
+  - F-PP-419
+  - F-PP-420
+  - F-PP-421
+  - F-PP-422
+  - F-PP-423
+  - F-PP-424
+  - F-PP-426
+  - F-PP-427
+  - F-PP-429
+  - F-PP-430
+  - F-PP-431
+  - F-PP-432
+  - F-PP-433
+  - F-PP-434
+  - F-PP-435
+  - F-PP-436
+  - F-PP-437
+  - F-PP-439
+  - F-PP-440
+  - F-PP-441
+  - F-PP-442
+  - F-PP-443
+  - F-PP-444
+  - F-PP-445
+  - F-PP-446
+  - F-PP-447
+  - F-PP-448
+  - F-PP-449
+  - F-PP-450
+  - F-PP-451
+  - F-PP-452
+  - F-PP-455
+  - F-PP-456
+  - F-PP-457
+  - F-PP-458
+  - F-PP-459
+  - F-PP-460
+  - F-PP-461
+  - F-PP-464
+  - F-PP-465
+  - F-PP-466
+  - F-PP-467
+  - F-PP-468
+  - F-PP-469
+  - F-PP-475
+  - F-PP-476
+  - F-PP-477
+  - F-PP-480
+  - F-PP-482
+  - F-PP-483
+  - F-PP-488
+  - F-PP-489
+  - F-PP-494
+  - F-PP-495
+  - F-PP-496
+  - F-PP-497
+  - F-PP-498
+  - F-PP-499
+  - F-PP-501
+  - F-PP-502
+  - F-PP-503
+  - F-PP-504
+  - F-PP-505
+  - F-PP-506
+  - F-PP-507
+  - F-PP-508
+  - F-PP-509
+  - F-PP-510
+source:
+  - Copilot Studio documentation (Microsoft Learn)
+  - Microsoft 365 Copilot extensibility documentation (Microsoft Learn)
+  - Power Platform data movement and data location documentation (Microsoft Learn)
+  - Microsoft Copilot Studio Licensing Guide and Copilot Credits Guide
+owner: library maintainer (Power Platform and AI agents)
+reviewed: "2026-12-14"
+load_tier: body
+references:
+  - harness-comparison.md
+  - dataverse-business-skills.md
+rule_triggers:
+  # D-P5-01 part A: harness
+  - {decision: D-P5-01, part: A, rule: D1, trigger_input: "D-F7-01 puts processed in scope for KSA and the design places the KSA workload's environment in UAE North, the only listed region for the Customer Conversation harness, so processed is leaves-the-country for KSA (common file section 2 item 4) and meets_requirement is no."}
+  - {decision: D-P5-01, part: A, rule: D2, trigger_input: "The environment geography from D-F7-02 is one the Customer Conversation harness geography table omits (F-PP-499), so that harness is out until Microsoft confirms it."}
+  - {decision: D-P5-01, part: A, rule: D3, trigger_input: "The design cannot work without natural-language authoring on the Microsoft Copilot harness, documented as preview (F-PP-410), and no named person at the customer has accepted the preview in writing, so that harness is out."}
+  - {decision: D-P5-01, part: A, rule: D4, trigger_input: "D-P1-07 requires Arabic and right-to-left on a customer voice channel and the harness's supported-language list omits Arabic."}
+  - {decision: D-P5-01, part: A, rule: S1, trigger_input: "A UAE customer service agent on web chat in a UAE North environment that answers questions and resolves customers' issues, with no residency, preview or language rule removing the Customer Conversation harness."}
+  - {decision: D-P5-01, part: A, rule: S2, trigger_input: "An internal UAE agent that must reason across several steps and tools to complete a procurement process, needing no preview feature, so the Microsoft Copilot harness survives part A's disqualify rules."}
+  - {decision: D-P5-01, part: A, rule: S3, trigger_input: "A scripted conversation with predictable paths that hands off to an agent flow."}
+  - {decision: D-P5-01, part: A, rule: default, trigger_input: "An internal assistant whose requirements state no reasoning-heavy, scripted or customer-conversation need."}
+  # D-P5-01 part B: structure
+  - {decision: D-P5-01, part: B, rule: D1, trigger_input: "D-F7-01 puts processed in scope for KSA and a connected agent's connection runs in a UAE region, a known placement, so processed is leaves-the-country for KSA and meets_requirement is no."}
+  - {decision: D-P5-01, part: B, rule: D2, trigger_input: "The reused Foundry agent is deployed in a region of the other country, so its host region leaves the country."}
+  - {decision: D-P5-01, part: B, rule: D3, trigger_input: "No written preview acceptance exists and the structure needs a connection to a Foundry agent, documented as public preview (F-PP-403)."}
+  - {decision: D-P5-01, part: B, rule: D4, trigger_input: "The D-P6-02 data policy blocks the connection type that connected agents need."}
+  - {decision: D-P5-01, part: B, rule: S1, trigger_input: "A Foundry agent in the same country already exists and must be reused, the data policy allows the connection, and a named person at the customer has accepted the preview connection (F-PP-403) in writing."}
+  - {decision: D-P5-01, part: B, rule: S2, trigger_input: "Two teams own parts of the use case, each with its own release cycle, no agent on another platform is reused, the data policy allows agent-to-agent connections and the main agent is on the standard harness."}
+  - {decision: D-P5-01, part: B, rule: S3, trigger_input: "One team owns the agent and it has three specialist topics that each need their own instructions."}
+  - {decision: D-P5-01, part: B, rule: default, trigger_input: "One team, one lifecycle and no distinct sub-roles."}
+  # D-P5-02 knowledge sources (per-decision reference)
+  - {decision: D-P5-02, rule: D1, trigger_input: "D-F7-01 puts stored in scope for KSA and a source copies content into an index held outside Saudi Arabia."}
+  - {decision: D-P5-02, rule: D2, trigger_input: "The D-P6-03 record leaves cross-geography movement off, so web search through Bing, and a named public website source that uses it, are out."}
+  - {decision: D-P5-02, rule: D3, trigger_input: "An anonymous web audience and a source holding an internal-only class."}
+  - {decision: D-P5-02, rule: D4, trigger_input: "Dataverse row-level security (D-P2-02) and an agent that reads the tables through a shared maker connection."}
+  - {decision: D-P5-02, rule: D5, trigger_input: "D-F6-01 forbids copying the HR case files out of OneDrive, their system of record, so OneDrive files, which Copilot Studio stores and indexes in Dataverse (F-PP-379), are out."}
+  - {decision: D-P5-02, rule: D6, trigger_input: "The design relies on the business skills setup page documented as preview (F-PP-420) and no named person at the customer has accepted the preview in writing."}
+  - {decision: D-P5-02, rule: D7, trigger_input: "Arabic content is in scope (D-P1-07) and a source type has a fact showing no Arabic support."}
+  - {decision: D-P5-02, rule: D8, trigger_input: "D-P2-07 records content spread over more SharePoint sites than the documented per-agent limit (F-PP-435)."}
+  - {decision: D-P5-02, rule: S1, trigger_input: "D-F7-01 forbids a copy of the case records and a federated Copilot connector to the case system exists, with no residency, class or permission rule removing it."}
+  - {decision: D-P5-02, rule: S2, trigger_input: "D-A5-03 names a customer-owned index for the corpus, needed for per-country index location, and copying is allowed."}
+  - {decision: D-P5-02, rule: S3, trigger_input: "Contract records live in a third-party contract system, copying is allowed, no customer-owned index is named, and a federated Copilot connector to that system exists."}
+  - {decision: D-P5-02, rule: S4, trigger_input: "Product manuals live in a third-party document store, copying is allowed, no index is named, no federated connector exists and a synced Copilot connector does."}
+  - {decision: D-P5-02, rule: S5, trigger_input: "D-P2-07 chose SharePoint for the policy documents and no customer-owned index is named."}
+  - {decision: D-P5-02, rule: S6, trigger_input: "D-P2-07 places the team's working files in OneDrive, copying is allowed and no customer-owned index is named."}
+  - {decision: D-P5-02, rule: S7, trigger_input: "The agent of the S5 witness also needs its product catalogue, which D-P2-07 places in Dataverse table storage, so a second D-P5-02 record for that corpus chooses Dataverse in place beside the SharePoint record, and the aggregate check passes."}
+  - {decision: D-P5-02, rule: S8, trigger_input: "A public information assistant over three public websites the requirements name, with processed not in scope and cross-geography movement on."}
+  - {decision: D-P5-02, rule: S9, trigger_input: "The requirements name a fixed set of supplied PDF guides held in no SharePoint, OneDrive, Dataverse or external system, the D-F6-01 and D-F7-01 records permit uploading them, and each file is within the web app size limit (F-PP-434)."}
+  - {decision: D-P5-02, rule: default, trigger_input: "The requirements name a mandatory corpus but the owner has not said where it lives, and no supplied files or public websites are named."}
+  # D-P5-03 part A: tool path (per-decision reference)
+  - {decision: D-P5-03, part: A, rule: D1, trigger_input: "A KSA workload and a custom connector to an API hosted in a UAE region."}
+  - {decision: D-P5-03, part: A, rule: D2, trigger_input: "The D-P6-02 policy puts the connector in a group that cannot combine with the agent's Dataverse connector."}
+  - {decision: D-P5-03, part: A, rule: D3, trigger_input: "D-P4-02 chose a desktop flow for the target, so computer use is out."}
+  - {decision: D-P5-03, part: A, rule: D4, trigger_input: "A public MCP server with no stated host, operator or terms."}
+  - {decision: D-P5-03, part: A, rule: D5, trigger_input: "The tool is an agent-to-agent call to a Foundry agent documented as preview (F-PP-403) and no written preview acceptance exists."}
+  - {decision: D-P5-03, part: A, rule: D6, trigger_input: "A custom connector to an API that accepts only one shared API key writes payment approvals where D-F6-03 requires accountable human oversight, so B.D1 removes end-user sign-in and non-human identity, B.D5 removes the shared credential and no authentication, and no method is left."}
+  - {decision: D-P5-03, part: A, rule: S1, trigger_input: "A legacy screen-only system with no API, for which D-P4-02 chose agent computer use, on a standard harness agent where computer use is generally available (F-PP-404)."}
+  - {decision: D-P5-03, part: A, rule: S2, trigger_input: "D-A4-04 chose a custom connector through API Management for the Azure API, which supports end-user sign-in."}
+  - {decision: D-P5-03, part: A, rule: S3, trigger_input: "A Dataverse MCP server the organisation owns already exposes the capability, the data policy allows it, it runs in the workload's country and supports per-user OAuth 2.0."}
+  - {decision: D-P5-03, part: A, rule: S4, trigger_input: "An approval chain across systems with deterministic steps."}
+  - {decision: D-P5-03, part: A, rule: S5, trigger_input: "A standard connector covers the line-of-business system and the data policy allows it."}
+  - {decision: D-P5-03, part: A, rule: S6, trigger_input: "The agent must ask the claims agent that D-P5-01 part B connected (a Copilot Studio agent in the same environment), and no computer-use, API, MCP, flow or connector route is recorded for the need."}
+  - {decision: D-P5-03, part: A, rule: default, trigger_input: "The needed system has no connector, MCP server, flow, API route or connected agent recorded."}
+  # D-P5-03 part B: authentication
+  - {decision: D-P5-03, part: B, rule: D1, trigger_input: "The chosen MCP server supports only per-user OAuth 2.0 sign-in, so a non-human identity and a shared connection are out for it."}
+  - {decision: D-P5-03, part: B, rule: D2, trigger_input: "A scheduled report run with no user present, so end-user sign-in is out."}
+  - {decision: D-P5-03, part: B, rule: D3, trigger_input: "The tool supports a managed identity and a service principal, and D-A2-03 chose only the managed identity for the workload, so the service principal is out."}
+  - {decision: D-P5-03, part: B, rule: D4, trigger_input: "D-P2-02 row-level security on the data, so a maker connection, a non-human identity and no authentication are out for the tool."}
+  - {decision: D-P5-03, part: B, rule: D5, trigger_input: "A payment approval write action where D-F6-03 requires accountable human oversight, so a shared credential, a non-human identity and no authentication are out."}
+  - {decision: D-P5-03, part: B, rule: S1, trigger_input: "Part A took its default, no tool, for the need, so part B records no method."}
+  - {decision: D-P5-03, part: B, rule: S2, trigger_input: "An interactive tool that reads Dataverse rows under row-level security and supports end-user sign-in."}
+  - {decision: D-P5-03, part: B, rule: S3, trigger_input: "A scheduled report agent calls a read-only tool over internal data with no per-user permissions and no user present, using the managed identity that D-A2-03 chose."}
+  - {decision: D-P5-03, part: B, rule: S4, trigger_input: "An interactive tool, with a user present, that serves public reference data only and supports both end-user sign-in and calls with no authentication."}
+  - {decision: D-P5-03, part: B, rule: S5, trigger_input: "An interactive, read-only tool over an internal price list that supports only maker-provided credentials, so end-user sign-in and a non-human identity are out, and the records confirm the price list is a shared resource, maker access is authorised for this audience and no per-user permissions apply."}
+  - {decision: D-P5-03, part: B, rule: default, trigger_input: "An interactive tool over internal data for which the D-P2-02 record confirms there are no per-user permissions, which supports end-user sign-in and is not public."}
+  # D-P5-04 channels (per-decision reference)
+  - {decision: D-P5-04, rule: D1, trigger_input: "D-F7-01 puts processed in scope for KSA and the KSA audience would be served from an environment in a UAE region, so channel processing is leaves-the-country for KSA (common file section 2 item 4) and meets_requirement is no."}
+  - {decision: D-P5-04, rule: D2, trigger_input: "The D-F2-01 record shows the audience without the Microsoft 365 Copilot licence and the Microsoft 365 Copilot channel is proposed."}
+  - {decision: D-P5-04, rule: D3, trigger_input: "External citizens sign in with a national digital identity (D-A2-05) and the channel supports only workforce sign-in."}
+  - {decision: D-P5-04, rule: D4, trigger_input: "D-P1-07 requires Arabic voice and the voice channel has a fact showing no Arabic."}
+  - {decision: D-P5-04, rule: D5, trigger_input: "KSA numbers are needed and the voice region list does not include Saudi Arabia (F-PP-504)."}
+  - {decision: D-P5-04, rule: D6, trigger_input: "Anonymous web chat over a D-P5-02 source holding an internal-only class."}
+  - {decision: D-P5-04, rule: D7, trigger_input: "A documented harness-by-channel list shows the D-P5-01 harness cannot publish to the wanted channel."}
+  - {decision: D-P5-04, rule: D8, trigger_input: "A publishing channel documented as preview is wanted and no named person at the customer has accepted the preview in writing."}
+  - {decision: D-P5-04, rule: S1, trigger_input: "Licensed knowledge workers (D-F2-01 shows the Microsoft 365 Copilot entitlement) whose requirements name Microsoft 365 Copilot as a publishing target, with no rule removing it."}
+  - {decision: D-P5-04, rule: S2, trigger_input: "A staff-facing assistant for a workforce that works in Teams and holds no Microsoft 365 Copilot licence, signing in with Microsoft Entra, with no publishing target recorded and no rule removing Teams."}
+  - {decision: D-P5-04, rule: S3, trigger_input: "Citizen enquiries by text, with the public website as the required target."}
+  - {decision: D-P5-04, rule: S4, trigger_input: "Contact-centre scope with UAE telephone customers only (the UAE is a listed voice region, F-PP-504), no target recorded and Arabic not required."}
+  - {decision: D-P5-04, rule: default, trigger_input: "Field inspectors, an internal audience that does not work in Teams and holds no Microsoft 365 Copilot licence, whose required target is a messaging platform that no select rule chooses."}
+  # D-P5-05 part A: authentication mode
+  - {decision: D-P5-05, part: A, rule: D1, trigger_input: "D-F7-01 puts logged in scope and the external identity provider holding sign-in logs is hosted outside the country."}
+  - {decision: D-P5-05, part: A, rule: D2, trigger_input: "An authenticated per-user tool in the D-P5-03 record and a no-authentication agent proposed."}
+  - {decision: D-P5-05, part: A, rule: D3, trigger_input: "The design depends on the Authentication for agents setting documented as preview (F-PP-406) and no written preview acceptance exists."}
+  - {decision: D-P5-05, part: A, rule: S1, trigger_input: "D-A2-05 chose federation with a national digital identity for external users, and the identity provider keeps assertions and sign-in logs in the country."}
+  - {decision: D-P5-05, part: A, rule: S2, trigger_input: "Citizen portal accounts at the external identity provider chosen at D-A2-01, with no national identity federation."}
+  - {decision: D-P5-05, part: A, rule: S3, trigger_input: "A staff-facing agent."}
+  - {decision: D-P5-05, part: A, rule: S4, trigger_input: "A public information agent over public content only, with an anonymous audience."}
+  - {decision: D-P5-05, part: A, rule: default, trigger_input: "The audience type is not recorded and no source carries per-user data."}
+  # D-P5-05 part B: sharing
+  - {decision: D-P5-05, part: B, rule: D1, trigger_input: "D-F6-03 limits use of the agent to trained staff in a pilot group and whole-organisation sharing is proposed."}
+  - {decision: D-P5-05, part: B, rule: D2, trigger_input: "A restricted class limited to one group and whole-organisation sharing proposed."}
+  - {decision: D-P5-05, part: B, rule: D3, trigger_input: "A sharing setting documented as preview and no written preview acceptance."}
+  - {decision: D-P5-05, part: B, rule: D4, trigger_input: "Part A chose a custom identity provider for citizens, so owner-and-test, security-group and whole-organisation sharing cannot be enforced (F-PP-449) and are out."}
+  - {decision: D-P5-05, part: B, rule: S1, trigger_input: "Part A chose no authentication for a public information agent over public content; D-F6-03 sets no audience limit, no class is restricted to a group, and the requirements permit unrestricted access."}
+  - {decision: D-P5-05, part: B, rule: S2, trigger_input: "A department-limited staff agent with part A tenant sign-in, whose audience is a group from D-A2-04."}
+  - {decision: D-P5-05, part: B, rule: S3, trigger_input: "An intranet assistant for the whole organisation over non-restricted content, with part A tenant sign-in."}
+  - {decision: D-P5-05, part: B, rule: default, trigger_input: "Part A chose tenant sign-in and the audience is not yet confirmed."}
+  # D-P5-05 part C: maker restrictions
+  - {decision: D-P5-05, part: C, rule: D1, trigger_input: "D-P6-02 is deny-by-default and open maker access is proposed."}
+  - {decision: D-P5-05, part: C, rule: D2, trigger_input: "Open maker access is proposed with oversight only through the agent inventory, whose documentation carries a preview notice (F-PP-488), and no named person at the customer has accepted the preview in writing."}
+  - {decision: D-P5-05, part: C, rule: S1, trigger_input: "A centre of excellence exists as the governing body in D-F3-01."}
+  - {decision: D-P5-05, part: C, rule: default, trigger_input: "D-F3-01 defines no governing body."}
+  # D-P5-06 extension for Microsoft 365 Copilot (per-decision reference)
+  - {decision: D-P5-06, rule: D1, trigger_input: "A KSA workload and an MCP plugin endpoint hosted in a UAE region."}
+  - {decision: D-P5-06, rule: D2, trigger_input: "After D-P5-04 chose Microsoft 365 Copilot, the D-F2-01 record is updated and shows the contractors in the audience without the Microsoft 365 Copilot entitlement."}
+  - {decision: D-P5-06, rule: D3, trigger_input: "A plugin endpoint secured by a single shared key that cannot enforce the user's identity."}
+  - {decision: D-P5-06, rule: D4, trigger_input: "D-F7-01 forbids a copy of the external content and a synced connector is proposed."}
+  - {decision: D-P5-06, rule: D5, trigger_input: "A write action without user confirmation on a high-risk use case under D-F6-03."}
+  - {decision: D-P5-06, rule: D6, trigger_input: "A plugin type documented as preview and no written preview acceptance."}
+  - {decision: D-P5-06, rule: S1, trigger_input: "The Copilot Studio agent from D-P5-01 is built and tested and Microsoft 365 Copilot is its channel."}
+  - {decision: D-P5-06, rule: S2, trigger_input: "An HR system lookup by licensed staff from inside Microsoft 365 Copilot, with no Copilot Studio agent, an endpoint in the country that enforces the user's identity, and read-only actions."}
+  - {decision: D-P5-06, rule: S3, trigger_input: "A policy library in a third-party system that Microsoft 365 Copilot must ground on, with no Copilot Studio agent and no API call."}
+  - {decision: D-P5-06, rule: S4, trigger_input: "Licensed staff need an HR system lookup from inside Microsoft 365 Copilot, no Copilot Studio agent exists, and the HR endpoint accepts only a single shared key, so D3 removes the declarative agent with actions and no other option makes the call."}
+  - {decision: D-P5-06, rule: default, trigger_input: "Microsoft 365 Copilot is the channel and the need is instructions over Microsoft 365 knowledge only."}
+  # D-P5-07 generative settings (per-decision reference)
+  - {decision: D-P5-07, rule: D1, trigger_input: "D-F7-01 puts processed in scope for the UAE and the design turns Move data across regions on for a generative feature, which then processes in the United States (F-PP-030), so meets_requirement is no."}
+  - {decision: D-P5-07, rule: D2, trigger_input: "Cross-geography movement is restricted and the model is one a register fact lists as processing outside the geography regardless."}
+  - {decision: D-P5-07, rule: D3, trigger_input: "D-F6-03 requires human handover and the generative option has no escalation path."}
+  - {decision: D-P5-07, rule: D4, trigger_input: "An experimental model (F-PP-390) proposed with no written preview acceptance."}
+  - {decision: D-P5-07, rule: S1, trigger_input: "D-F7-01 puts processed in scope for the UAE and a model-availability record lists a model as processing in the UAE, with no rule removing it."}
+  - {decision: D-P5-07, rule: S2, trigger_input: "A citizen-facing advice use case rated high risk at D-F6-03, with processed not in scope, named knowledge sources from D-P5-02 and a human handover channel."}
+  - {decision: D-P5-07, rule: S3, trigger_input: "The requirements confirm that an internal helper agent needs no knowledge corpus, so it has no D-P5-02 record serving one and none unserved, with processed not in scope and D-F6-03 risk not high."}
+  - {decision: D-P5-07, rule: default, trigger_input: "Processed not in scope, D-F6-03 risk not high, and D-P5-02 chose named knowledge sources."}

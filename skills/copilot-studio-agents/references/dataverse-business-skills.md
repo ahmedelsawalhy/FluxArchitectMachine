@@ -1,0 +1,24 @@
+# Dataverse business skills
+
+Reference of P5 (Copilot Studio and agents). D-P5-02 (its per-decision reference) loads it when the design proposes Dataverse business skills. It owns no decision and adds no rule: D-P5-02 D1, D3, D5 and D6 apply.
+
+## What the register says
+
+- Business skills are natural-language instructions that capture how an organisation gets work done, not executable code ({{F:F-PP-416}}).
+- Agents use them through Business Applications in Work IQ or the Dataverse MCP server ({{F:F-PP-417}}).
+- With a Copilot Studio agent, only text-based resource files are read, and only their first part ({{F:F-PP-419}}).
+- Skill learning (learn from your system) is preview ({{F:F-PP-418}}); the Sales agent setup page for business skills is preview, prerelease documentation ({{F:F-PP-420}}).
+
+## How D-P5-02 treats it
+
+- Option: listed in D-P5-02 as "Dataverse business skills", exception only: no select rule chooses it, so it enters a design only through an accepted override by a named person at the customer (common file, section 8). The register describes an instruction feature, so whether it is a knowledge source at all is open; such an override names the instructions it adds and the open question.
+- D3 and D5: the instructions and resource files are tested for their class and for copying like any other content.
+- D6 (preview): the Sales agent setup page and skill learning are preview ({{F:F-PP-420}}, {{F:F-PP-418}}), so they are out unless a named person at the customer has accepted the preview risk in writing (common file, section 8). The core feature's status is an open question, as in the D-P5-02 reference.
+- D1 (residency): no register record gives where business skills are stored or processed, so every facet is unknown for the UAE and KSA, with one open question.
+- If the agent reaches business skills through the Dataverse MCP server, D-P5-03 also takes a tool record for that server.
+
+## Open questions
+
+- Which page is authoritative for the feature in Copilot Studio, and is it usable beyond prerelease?
+- Does the feature belong in D-P5-02, D-P5-03 or the agent instructions? The register points to an instruction feature reached through an MCP server.
+- Where are business skills stored and processed for a UAE and a KSA environment?

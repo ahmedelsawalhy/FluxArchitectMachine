@@ -12,7 +12,8 @@ record shape; this is its working summary.
 3. **Default.** If no select rule chooses, take the default and say so.
 
 `rule_fired` is the select rule (S1, S2 ...) or `default`; for a decision written in parts it is one per part (section 4).
-If every option, or the default, is disqualified, escalate.
+Escalate when the disqualify rules leave no option (for a country or a part), or when no select rule chooses and the default
+is disqualified. A disqualified default does not matter when a select rule has chosen a surviving option.
 
 ## 2. Residency check
 
@@ -26,7 +27,12 @@ Run it for every option still standing, before the appraisal, including for a on
 4. **Anything outside the country is `leaves-the-country`**: a region in the other country, a geography or data zone
    spanning more than one country, or a global service. A KSA workload in a UAE region leaves KSA, and the reverse.
 5. `in-country-with-exceptions`: in the country except for named exceptions, each with its controlling setting (for
-   example a geo-replication target). An exception no recorded setting keeps in is `leaves-the-country`.
+   example a geo-replication target). An exception whose stated destination is outside the country, and that no recorded setting applied in the design keeps
+   in, is `leaves-the-country`. An exception with no recorded controlling setting and no stated destination (for example
+   "global, no destination stated") makes that facet `unknown`, not `leaves-the-country`; a named customer person may
+   accept it in writing (section 8). An exception whose recorded setting the design does not apply, and whose destination is not stated, is likewise
+   `unknown`. Item 4 applies to a service that is itself global, not to a documented exception to an otherwise
+   in-country facet.
 6. An option with no residency fact is `unknown` on every facet, with one open question.
    A register facet that is `unknown` may carry a `likelihood` (the assistant's judgement, with the page or record it rests on). Show it as
    "unconfirmed, likelihood only" beside the open question. It never changes the value, the verdict or `meets_requirement`, and it is never an answer.
@@ -35,8 +41,8 @@ Run it for every option still standing, before the appraisal, including for a on
 8. **meets_requirement** per country is `yes`, `no` or `open` (with an open question), judged on the facets in scope only.
 9. **D1 of every decision:** an option with `meets_requirement: no` for a country is out for that country.
 
-A country with no workload is written `not-in-scope` in place of its residency entry and its costs. The floors (section 10)
-apply beside this check.
+A country with no workload is written `not-in-scope` in place of its residency entry and its costs; a decision that hosts
+nothing writes `n/a: <reason>` instead (section 4). The floors (section 10) apply beside this check.
 
 ## 3. Unknown values
 
@@ -55,7 +61,12 @@ request is an open question (section 8).
 - `effort`: a size from the effort scale (XS to XL), marked "(assumption)" until M2.
 - `time`: elapsed weeks as a range, marked "(assumption)", naming the critical-path item.
 - `run_cost`, `licence_cost`: per country. Each is a register fact marker with quantity and period,
-  `owner-contract: <reference>` (the owner's amount, currency, unit and date), or `unknown (OQ-<n>)`. Nothing else.
+  `owner-contract: <reference>` (the owner's amount, currency, unit and date), or `unknown (OQ-<n>)`. Nothing else, except
+  for a decision that hosts nothing (below).
+- **A decision that hosts nothing** (a method or administrative decision whose options neither hold data nor carry a price,
+  for example the appraisal scoring rule or the ADR disposition) writes `n/a: <reason>` per country in `run_cost`,
+  `licence_cost` and `residency`, for example `residency: {uae: "n/a: method decision, hosts nothing", ksa: "n/a: method
+  decision, hosts nothing"}`. The reason is required. The test is per record and per field: a cost field takes a price cell when the record's chosen option has a priced action (for example a D-F5-02 mitigation that buys a service), and `residency` takes the normal per-country entry when its skill copies the residency of the record the decision concerns (D-F5-02 for a residency item). A decision whose options can hold data never writes `n/a` in `residency`.
 - `risk`: H, M or L and the main risk.
 - `depends_on`: decisions whose records this one used, only from earlier S3 steps or earlier in the same skill.
 - `satisfies` (optional): what the decision serves: `REQ-nnn` or `CON-nnn` (D-S2-01 record), `QAS-nn` (D-F4-01 record),
@@ -96,11 +107,31 @@ allowed. This holds for parts and one-line records; a not-applicable record adds
 
 **Decision with parts** (`spec/skill-format.md` section 5): the record is still one record. `chosen` and `rule_fired` hold
 one entry per part, keyed by the part letter, for example `rule_fired: {A: S2, B: default}`; a rejected option names its
-part in the optional key `part`.
+part in the optional key `part`. `residency` keeps one entry per country: the aggregate over the parts' chosen options under
+section 2, worst value first, with `facets_in_scope` from D-F7-01 (a known `leaves-the-country` in any part decides; `unknown`
+stands only for facets no fact evidences; `meets_requirement` likewise, `no` before `open` before `yes`). A part that touches
+no hosted data adds nothing. With or without parts, a country held back is recorded as an open question
+naming what is needed and an escalation (section 7); `residency` stays as section 2 derives it and a hold-back never changes it. A provisional choice is written `<option>, subject to OQ-<n>` in
+`chosen`.
 A not-applicable decision with parts takes a single `not-applicable` in `chosen` and in `rule_fired`, not one per part.
 
-**One-line form:** the same fields as one YAML flow mapping, `{decision: ..., chosen: ..., ..., open_questions: []}`. The
-recommendation record adds the appraisal template's ADR fields and, when needed, the `overrides` list, never one-line.
+**One-line form:** the same fields as one YAML flow mapping, `{decision: ..., chosen: ..., ..., open_questions: []}`.
+
+**Recommendation record** (never one-line; rationale in template 5.3): every decision record field, then `skill` (ID and
+slug), `date` (YYYY-MM-DD), `status` (proposed, accepted or superseded; section 8), `supersedes` (earlier record or `none`),
+`context` (two or three sentences), `drivers` (in priority order), `rationale`, `facts` (IDs with checked dates),
+`assumptions` (each labelled), `open_question_details` (one per `open_questions` ID: `id`, `question`, `answer_from`,
+`blocks`, `needed_by`), `consequences`, `revisit_when`, `escalations`, and `overrides` only when an exception is accepted.
+An `overrides` entry (fields in section 8) always has `id` (`OV-<n>`, never reused), `subtype`, `status`, `reason`,
+`option_recommended` (`"none: every option disqualified"` when none survived), `option_chosen`, `original_verdict`, `scope`,
+`acceptor`, `acceptor_role`, `authority`, `accepted_on`, `evidence`, `residual_risk` (with H, M or L) and
+`compensating_controls` (an empty list says why in `residual_risk`). It has the rest only when they apply: `part` (decision
+with parts); `replaces` (when its selection takes effect, naming the earlier selecting entries for that part); `criterion`
+(waiver or dispensation); `exception_record` (residency finding); `expiry` (required for a dispensation, a waiver of a
+go-live, test-exit, rehearsal or hypercare criterion, or a waiver with a stated time limit, optional otherwise; a floor waiver
+without one names its re-check trigger in `revisit_when`, or in `scope` on a not-applicable record); `legal_referral` (a
+legal or regulatory constraint set aside). On an interim floor waiver both option fields read
+`n/a: decision skipped (<reason>)`.
 
 ## 5. Capability switch
 
@@ -112,9 +143,11 @@ recommendation record adds the appraisal template's ADR fields and, when needed,
 
 - [ ] Every input has a value, a labelled assumption or an open question.
 - [ ] `rule_fired` is set (one per part for a decision with parts); each rejected option has its reason.
-- [ ] One residency row per option per country, five facets each, no blank cell.
+- [ ] One residency row per option per country, five facets each, no blank cell (a decision that hosts nothing:
+  `n/a: <reason>` per country instead).
 - [ ] Required record fields filled, optional ones absent or well formed, no other key; in a design run `satisfies` is set
-  on every record but a not-applicable one; every price is a marker, `owner-contract` or `unknown (OQ-n)`.
+  on every record but a not-applicable one; every price is a marker, `owner-contract`, `unknown (OQ-n)` or, for a decision
+  that hosts nothing, `n/a: <reason>`.
 - [ ] No status, limit, price, date or residency behaviour without a fact marker.
 - [ ] `depends_on` names only earlier decisions.
 
@@ -241,7 +274,7 @@ A floor-bound decision is never not-applicable while its condition holds; this t
 gate D at M2b.1. Until then `spec/s3-flow.md` "Steps that do not apply" stands, and when it skips a floor-bound decision
 whose condition holds, the run records "floor evidence missing: <floor ID>" as an open question for D-S3-04, never as passed.
 It is resolved only by the floor's record or a written waiver, never by accepting the open question; such a waiver is an
-`overrides` entry on the skipped decision's not-applicable record (its option fields read `n/a: decision skipped`), which the
+`overrides` entry on the skipped decision's not-applicable record (its option fields read `n/a: decision skipped (<reason>)`), which the
 roll-up lists for D-S3-04; it needs no recommendation record or ADR until the skipped decision is taken at M2b.1. Unknown
 applicability (for example whether a component is internet-facing) stays an open question. A floor is set aside only by a
 written waiver from a named person at the customer (section 8, OD33 (3)), never by a profile or a depth; a waiver with a

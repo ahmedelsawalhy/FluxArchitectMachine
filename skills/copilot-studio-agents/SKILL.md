@@ -1,0 +1,187 @@
+---
+name: copilot-studio-agents
+description: "Use when designing a Copilot Studio agent for a UAE or KSA solution: harness and decomposition, knowledge, tools and MCP, channels, agent controls, and extending Microsoft 365 Copilot."
+---
+
+# Copilot Studio and agents
+
+Load `common/library-common.md` first if this task has not loaded it. This body adds only what is specific to P5. The residency check, unknown values, the record, and who may accept a preview feature, a risk or an unconfirmed residency fact are in its sections 2, 3, 4 and 8.
+
+## Inputs
+
+| Input | Used for | If missing |
+|---|---|---|
+| Agent platform per use case (D-P1-03) | Every decision; another platform makes every P5 record not-applicable | Stop. |
+| Countries in scope and the workload in each; requirement per data class, country and facets in scope (D-F7-01); target region per environment (D-F7-02) | Residency check; D1 of every decision; D-P5-01 A.D2 | Stop. Never assumed. |
+| Deployment model per country (D-F7-05) | Residency check | Ask. |
+| Data policies (D-P6-02); cross-geography and AI settings (D-P6-03) | D-P5-01 B.D4; D-P5-02 D2; D-P5-03 A.D2; D-P5-05 B.D2, C.D1; D-P5-07 | Stop. Whether D-P6-03 may be assumed off is an open question. |
+| AI risk level and oversight scope (D-F6-03); data classes (D-F6-01) | D-P5-02 D3, D5; D-P5-03 B.D4, B.D5; D-P5-05 A.D2, B.D1, B.D2; D-P5-06 D4, D5; D-P5-07 D3, S2 | Ask; then assume high risk and the most sensitive class in use, and label both. |
+| Use cases, audiences per country, channels wanted (D-S2-01) | D-P5-01 part A; D-P5-04 | Ask. |
+| Corpora each agent needs, which are mandatory, where each lives and its volume (D-P2-07); Dataverse security model (D-P2-02) | D-P5-02 scope, D4, D8, S5 to S9, aggregate check; D-P5-03 B.D4, B.S2 | Ask. D-P5-03 part B's default needs a confirmed absence of per-user permissions. |
+| Which sources apply the asking user's permissions | D-P5-02 D4 | Ask; else one open question per source. |
+| Tools each agent needs and the systems they reach (D-S2-01, D-P4-01, D-P4-02, D-A4-04); integration choices (D-A3 and D-P4 records) | D-P5-03 part A | Ask. |
+| Operator, terms and region of each third-party MCP server or custom connector | D-P5-03 A.D1, A.D4 | Ask; with none stated, A.D4 removes it. |
+| Authentication methods each tool supports | D-P5-03 B.D1, A.D6 | Ask; else an open question per tool, and the selection is provisional. |
+| Non-human identity (D-A2-03) | D-P5-03 B.D3, B.S3 | Assume end-user sign-in where possible and label it; D-A2-03 runs at step 3 and reads later components. |
+| Identity provider per audience, authentication strength, national digital identity federation (D-A2-01, D-A2-02, D-A2-05); groups (D-A2-04) | D-P5-03 B.S2; D-P5-04 D3; D-P5-05 parts A and B | Ask. |
+| Required publishing targets per audience population | D-P5-04 scope, S1 to S4 | Ask; with none recorded, D-P5-04 runs once per population. |
+| Model deployment type (D-A5-01, D-A5-02); index location (D-A5-03, A6 record) | D-P5-07; D-P5-02 S2 | Ask. |
+| Evidence of where each model processes prompts, per country | D-P5-07 D1, D2, S1 | Ask; else an open question: S1 does not fire and the generative features for that country are held. |
+| Language and localisation per channel (D-P1-07) | D-P5-01 A.D4; D-P5-02 D7; D-P5-04 D4 | Ask. Never assume Arabic is required or excluded. |
+| Licence model (D-F2-01) | D-P5-04 D2; D-P5-06 D2; costs | Assume no entitlement and label it; costs unknown with an open question; an unknown licence never fires D2. |
+| Governing body and decision rights (D-F3-01) | D-P5-05 C.S1 | Assume makers limited to named individuals and label it. |
+| Human handover or escalation channel (D-S2-01, D-F6-03) | D-P5-07 D3, S2 | Ask. |
+| Existing written acceptances by a named person at the customer: preview risk, unconfirmed Saudi processing (tolerance from D-F4-01) | Every preview rule; D-P5-04 D1 | Read what exists at step 7; D-F5-02 registers it at step 12. Ask. A tolerance is not an acceptance; without one the preview option is out and Saudi data stays held back. |
+| Usage profile: conversations per month, concurrency, peak | Run cost | Ask; else consumption and run cost are unknown with an open question. |
+| Existing agents, Copilot connectors, licences and tenant estate | D-P5-01 B.S1; D-P5-02 S1, S3, S4; D-P5-06 S1 | Ask. |
+| Contract prices (Copilot Credits, Microsoft 365 Copilot add-on) | Costs | Register list prices with their checked date, else unknown with an open question. |
+
+## Decisions
+
+### D-P5-01 Choose the harness and agent decomposition
+
+Run once per agent or use case that D-P1-03 gives to Copilot Studio; for any other platform the record is not-applicable. The record names one harness (part A) and one structure (part B); the parts are independent. Load `harness-comparison.md` when two or more harnesses survive part A.
+
+#### Part A: Harness
+
+Run once per agent.
+
+**Disqualify (apply all, in order)**
+
+- **D1.** Residency (harness feature processing): a harness or feature whose processing or storage gives `meets_requirement: no` on a facet in scope is out for that country (common file, section 2). A KSA workload placed in a UAE region is `leaves-the-country` for KSA (common file, section 2 item 4). The Customer Conversation harness is listed for UAE North only ({{F:F-PP-207}}) with every facet unknown ({{F:F-PP-377}}), so where no placement is known its KSA verdict is `unknown` and `meets_requirement: open`, not `no`.
+- **D2.** Geography availability: a harness that a complete, dated supported-geography list for the environment geography (D-F7-02) does not include is out until Microsoft confirms it (draft proposal, OD13 hold-back). Customer Conversation harness: {{F:F-PP-499}}. An unlisted geography is not confirmed, not a `no`, and the product availability page creates no residency commitment ({{F:F-PP-229}}), so availability is never read as residency.
+- **D3.** Preview: a harness or feature documented as preview is out unless a named person at the customer has accepted the preview risk in writing (D-F5-02; common file, section 8). A preview feature leaves the design; the harness itself is removed only when it is documented as preview or the design cannot work without that feature. Preview features: upgrading an agent to the Microsoft Copilot harness ({{F:F-PP-409}}), natural-language authoring on it ({{F:F-PP-410}}), computer use on it ({{F:F-PP-404}}). The status of each harness is an open question: the register holds only a dated blog statement that the harness, then under its previous name, was generally available ({{F:F-PP-398}}; rename: {{F:F-PP-397}}).
+- **D4.** Language: a harness or model that does not support a language D-P1-07 requires for the channel is out; it does not fire when D-P1-07 says not in scope. Arabic is listed for generative answers, orchestration and user language ({{F:F-PP-460}}); no per-harness or per-model list is registered, so a harness with no language fact stays, with an open question.
+
+**Select (first match wins)**
+
+- **S1.** A customer-facing voice or chat agent that answers questions and resolves customers' issues: **Customer Conversation harness**.
+- **S2.** A reasoning-heavy agent completing a complex multi-step business process: **Microsoft Copilot harness**.
+- **S3.** A rule-based agent with predictable paths, or agent flows: **standard harness**.
+- **Default.** **Standard harness**: no stated need calls for reasoning-heavy or customer-conversation behaviour; reconfirm it when the use case is detailed.
+
+**Options**
+
+| Option | Fit criteria | Disqualifiers |
+|---|---|---|
+| Standard harness | Predictable paths, topics, agent flows | A.D1 to A.D4 |
+| Microsoft Copilot harness | Reasoning across steps and tools; current name per the overview page ({{F:F-PP-396}}); not in Dataverse for Teams environments ({{F:F-PP-413}}); no move back to the standard harness ({{F:F-PP-414}}) | A.D1 to A.D4 |
+| Customer Conversation harness | Customer service on voice or chat; the agent is a Customer Assist Agent ({{F:F-PP-400}}) | A.D1 to A.D4 |
+
+#### Part B: Structure
+
+Run once per agent, after part A.
+
+**Disqualify (apply all, in order)**
+
+- **D1.** Residency (connections): a structure whose connections give `meets_requirement: no` on a facet in scope is out for that country (common file, section 2).
+- **D2.** Connected target region: a connected agent on another platform whose host region leaves the country is out for that country; treat Fabric data agent responses as able to leave Fabric's geography unless the record shows otherwise, because they may be sent outside Fabric's compliance boundary or region ({{F:F-PP-194}}). No register record gives where a given Foundry agent is hosted (Foundry Agent Service regional availability, {{F:F-AZ-229}}, is not residency): take it from the A5 record, else to find, with an open question.
+- **D3.** Preview: a connection type documented as preview is out unless a named person at the customer has accepted the preview risk in writing (D-F5-02; common file, section 8). Preview: connections to Foundry, Fabric and Microsoft 365 Agents SDK agents ({{F:F-PP-403}}); connected agents on the Microsoft Copilot harness, per a dated blog statement ({{F:F-PP-411}}).
+- **D4.** Data policy: a structure whose agent-to-agent connections a D-P6-02 data policy blocks is out.
+
+**Select (first match wins)**
+
+- **S1.** An existing agent on another platform must be reused: **connected agents** to that platform's agents.
+- **S2.** A part needs its own owner, release cycle or publication, or one agent can no longer tell its tools apart by name and description (degradation range: {{F:F-PP-442}}): **connected agents** (other Copilot Studio agents).
+- **S3.** One owner and one lifecycle, but distinct sub-roles that need their own instructions: **child agents**.
+- **Default.** **Single agent**.
+
+**Options**
+
+| Option | Fit criteria | Disqualifiers |
+|---|---|---|
+| Single agent | One owner, one lifecycle | B.D1 |
+| Child agents | Lightweight agents inside one agent, one owner | B.D1 |
+| Connected Copilot Studio agents | Own owners or releases; no nesting ({{F:F-PP-441}}); a connected agent that needs sign-in cannot be called from a Generic OAuth 2.0 main agent ({{F:F-PP-457}}) | B.D1, B.D3, B.D4 |
+| Connected Foundry, Fabric data or Microsoft 365 Agents SDK agents | Reuse of an existing agent | B.D1 to B.D4 |
+
+**Residency facts** (both parts; common file, section 2)
+
+- UAE, standard and Microsoft Copilot harness agents: stored `unknown` (the support and compliance transfer and global-services exceptions of {{F:F-PP-031}} have no setting and no stated destination, common item 5; an open question, which a named person at the customer may accept in writing), processed `leaves-the-country` for generative features with Move data across regions on ({{F:F-PP-030}}), and some models ignore the setting ({{F:F-PP-017}}); logged, backup-or-dr and support-access unknown ({{F:F-PP-392}}, {{F:F-PP-505}}, {{F:F-PP-506}}).
+- UAE, Customer Conversation harness: every facet unknown ({{F:F-PP-377}}). Fabric data agent responses: {{F:F-PP-194}}. Foundry agents: no record gives where a given agent is hosted; Foundry Agent Service lists UAE North as a supported region ({{F:F-AZ-229}}), an availability record, not residency.
+- KSA: no record gives a value; each facet is `unknown` unless a known placement outside KSA makes it `leaves-the-country`.
+
+### Decisions in per-decision references
+
+Load each only when its decision is taken (S3 row 7 order: D-P5-02, D-P5-03, D-P5-04, D-P5-05, D-P5-07, D-P5-06). Each holds its own inputs and missing-input handling, preceding records, rules, options, residency facts and record instructions, so a step that loads only one has what it needs:
+
+- D-P5-02 knowledge sources and grounding, once per agent and content store: `references/copilot-studio-agents/D-P5-02.md`
+- D-P5-03 tools and their authentication, parts A and B, once per tool need: `references/copilot-studio-agents/D-P5-03.md`
+- D-P5-04 channels and publishing targets, once per audience population and required target: `references/copilot-studio-agents/D-P5-04.md`
+- D-P5-05 agent-level controls, parts A to C: `references/copilot-studio-agents/D-P5-05.md`
+- D-P5-07 generative settings: `references/copilot-studio-agents/D-P5-07.md`
+- D-P5-06 Microsoft 365 Copilot extension, once per agent when a D-P5-04 record chose that channel: `references/copilot-studio-agents/D-P5-06.md`
+
+## Residency check
+
+Per common file section 2, UAE and KSA separately, five facets per option. Every cited record is verified, but many facets in them are `unknown`. Judge each facet from its record or a known placement: a facet in scope that is `leaves-the-country` sets the verdict and gives `meets_requirement: no`, even when other facets are unknown; `unknown` is only for a facet nothing evidences, and with no known breach it gives `meets_requirement: open` with an open question, labelled "not confirmed" (common file, sections 2, 3 and 8). A likelihood shows as "unconfirmed, likelihood only" and changes nothing.
+
+**UAE**
+
+- Standard and Microsoft Copilot harness agents: stored `unknown` (the exceptions of {{F:F-PP-031}} have no setting and no stated destination, common item 5; an open question, which a named person at the customer may accept in writing); processed `leaves-the-country` for generative features when Move data across regions is on ({{F:F-PP-030}}, {{F:F-PP-301}}); with it off nothing leaves ({{F:F-PP-391}}), but some models ignore the setting ({{F:F-PP-017}}, {{F:F-PP-220}}) and OpenAI-operated models are outside in-country commitments ({{F:F-PP-216}}). Settings: environment region, Move data across regions ({{F:F-PP-391}}), the Bing search checkbox ({{F:F-PP-197}}), the OpenAI subprocessor setting ({{F:F-PP-468}}). Dataverse data at rest: {{F:F-PP-029}}, whose globally stored exceptions have no controlling setting and no stated destination, so stored stays `unknown` under item 5.
+- Logged, unknown: activity data follows each user's Exchange mailbox region ({{F:F-PP-392}}, {{F:F-PP-208}}), conversation logs included ({{F:F-PP-206}}), and Microsoft 365 storage of it can be turned off ({{F:F-PP-209}}); transcripts are Dataverse rows ({{F:F-PP-210}}), and transcript data is also kept for a limited time in Copilot Studio storage of unstated location ({{F:F-PP-393}}).
+- Backup-or-dr, unknown: {{F:F-PP-505}}; runtime: {{F:F-PP-241}}; UAE self-service disaster recovery: {{F:F-PP-238}}; backup location: {{F:F-PP-254}}.
+- Support-access, unknown: {{F:F-PP-506}}; access location: {{F:F-PP-205}}; Customer Lockbox scope: {{F:F-PP-244}}, {{F:F-PP-245}}, {{F:F-PP-246}}.
+- Customer Conversation harness: {{F:F-PP-377}}, every facet unknown.
+- Knowledge: uploaded files ({{F:F-PP-378}}), OneDrive ({{F:F-PP-379}}) and Dataverse tables ({{F:F-PP-381}}): stored `unknown` under item 5, since they carry the same unset, destination-free exceptions as {{F:F-PP-031}}; processed unknown. SharePoint ({{F:F-PP-380}}), public websites ({{F:F-PP-382}}), real-time connectors ({{F:F-PP-383}}), Copilot connectors ({{F:F-PP-384}}) and a customer-owned index (location from A5 or A6), every facet unknown. Facts and copy behaviour: the D-P5-02 reference.
+- Tools: flows ({{F:F-PP-386}}), MCP servers ({{F:F-PP-501}}), computer use ({{F:F-PP-502}}), every facet unknown; a connector endpoint takes the verdict of where its target runs, from the owning record, else unknown.
+- Connected agents on another platform: Fabric data agent responses may leave Fabric's boundary ({{F:F-PP-194}}); Foundry, no hosting record (availability only, {{F:F-AZ-229}}; Bing grounding with private networking lists UAE North, {{F:F-AZ-230}}).
+- The per-decision references list their own facts: knowledge (D-P5-02), tools (D-P5-03), channels (D-P5-04), Microsoft 365 Copilot (D-P5-06) and models (D-P5-07).
+
+**KSA**
+
+- No record gives any facet a value for Saudi Arabia: each facet is `unknown` ("not confirmed") unless a known placement outside KSA makes it `leaves-the-country`, which then decides the verdict (common file, section 2 items 4 and 7). The D-P5-04 hold-back applies to Saudi data until a named person at the customer accepts in writing (common file, section 8).
+- The data-locations page says data for a tenant location it does not list is stored in the United States ({{F:F-PP-020}}). The register does not say whether a KSA tenant location triggers that rule, so it is not a KSA record: stored stays unknown, with an open question.
+- Availability is not residency: {{F:F-PP-287}}; unlisted geography: {{F:F-PP-270}}; no residency commitment: {{F:F-PP-267}}. The standard harness model table has a Saudi Arabia column, availability only ({{F:F-PP-213}}). Azure Saudi Arabia East exists ({{F:F-AZ-097}}); no agent record names it.
+- A KSA workload in a UAE environment is `leaves-the-country` for KSA (common file, section 2 item 4).
+
+## Appraisal
+
+Follow common file section 4. Benefit drivers: grounded and correct answers, the asking user's permissions applied, data kept in each country, human oversight, reuse of existing agents, maker governance, operational load. Usual critical path: KSA availability and residency answers, written preview acceptance, data policy changes (D-P6-02), Microsoft 365 Copilot licences, identity federation (D-A2-05).
+
+No Copilot Credits or add-on list price is registered: write `unknown (OQ-n)` naming the price, region and unit. The licensing guides' terms are taken to apply to both countries, region not confirmed, and no credit price or rate is taken from them. Consumption drivers for D-F2-02: per-prompt features ({{F:F-PP-421}}), voice minutes ({{F:F-PP-422}}), reasoning tokens ({{F:F-PP-423}}), computer use ({{F:F-PP-424}}), preview features ({{F:F-PP-429}}), Microsoft Copilot harness authoring and testing ({{F:F-PP-431}}), the Teams channel ({{F:F-PP-427}}). Not billed: usage by Microsoft 365 Copilot licensed users in Copilot Chat, Teams or SharePoint when the agent runs as that user, except Microsoft Copilot harness agents and within fair usage ({{F:F-PP-426}}). Capacity enforcement threshold, not a consumption driver: {{F:F-PP-432}}.
+
+## Output
+
+1. One decision record per decision, as scoped above; D-P5-01, D-P5-03 and D-P5-05 key `chosen` and `rule_fired` by part. For a decision with parts, `residency` follows the fill rule of common file section 4: per country, the worst verdict over the chosen options of the parts that have a data location; per-part verdicts go in the design sheet. A hold-back is recorded as an open question naming what is needed (a written acceptance, evidence or a licence) and an escalation (in a recommendation record, its `escalations` field; with a one-line record, which allows no other key, in the step's escalation list; common file, section 4); it never changes `residency`, which comes only from common file section 2, so a known breach stays `leaves-the-country` and `no`; a provisional choice is written `chosen: <option>, subject to OQ-n`. No record invents an option, an authentication method or a per-part not-applicable to fill a gap: the per-decision references say how a decision records "nothing survives".
+2. The **agent design sheet**, one table per agent: harness, structure, knowledge sources, tools with authentication, channels, agent controls, generative settings and extension approach, each with its per-country residency verdict for the five facets and its open questions.
+3. The open question list (unknown facets, unconfirmed availability, preview dependencies) for S3 step 13 and for F7 (D-F7-04).
+
+Record fields the receivers use:
+
+| Decision | Receivers | Fields |
+|---|---|---|
+| D-P5-01 | A2, F2 | `chosen` (agents and connected agents needing identities), `licence_cost`, `run_cost`, `residency` |
+| D-P5-02 | A5, A6, F6 | `chosen` (sources and classes exposed), `residency` (index and query location), `depends_on` |
+| D-P5-03 | A4, A2, A8 | `chosen` (tool path and authentication), `depends_on`, `residency` (endpoint region), `risk` |
+| D-P5-04 | A2, F2 | `chosen` (channels and audiences), `residency`, `licence_cost`, `run_cost` |
+| D-P5-05 | A8, S4 | `chosen` (authentication, sharing, maker restrictions), `risk`, `rule_fired` |
+| D-P5-07 | A8, S4, F7 | `chosen` (model and provider, web search, named sources only, cross-geography use), `residency` (where prompts are processed), `risk`, `rule_fired` |
+| D-P5-06 | A4, A8, F2 | `chosen` (extension approach), `residency` (Microsoft 365 Copilot processing and endpoints), `licence_cost`, `risk` |
+
+## Done check
+
+Common done check, then:
+
+- [ ] Each agent has records for D-P5-01, D-P5-05 and D-P5-07, a D-P5-02 record per content store with the aggregate check done, and an escalation for any mandatory corpus left unserved; each tool need a D-P5-03 record; each audience population and required publishing target a D-P5-04 record; D-P5-06 is taken or not-applicable.
+- [ ] Every preview dependency has a named person at the customer's written acceptance, or its option is out.
+- [ ] Saudi data stays held back until written acceptance by a named person at the customer.
+- [ ] Web search and cross-geography settings match the D-P6-03 record.
+
+## Escalate when
+
+Common escalations, and when:
+
+- every harness or channel is out for a country and the use case cannot wait;
+- the design depends on a preview feature with no written acceptance and no generally available alternative;
+- Saudi data must go live and no named person at the customer has accepted in writing;
+- per-user permissions must hold and no surviving source or sign-in combination is shown to apply them;
+- a mandatory tool need has no tool with a valid authentication method (D-P5-03 A.D6, then the default);
+- a mandatory corpus is left unserved, or the agent's source set breaks a per-agent limit (D-P5-02 default and aggregate check);
+- no surviving option meets a mandatory Microsoft 365 Copilot extension capability (D-P5-06 S4);
+- sharing cannot respect the audience or class restriction under part A's provider (D-P5-05 B.D1);
+- a high-risk agent keeps no generative configuration, or its generative features are held for a country (D-P5-07).
+
+## Capability switch
+
+Follow common file section 5. Always re-verify F-PP-031, F-PP-030, F-PP-301 and F-PP-017 (processing and storage), and the status facts behind each preview rule the design relies on.

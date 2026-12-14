@@ -1,0 +1,129 @@
+# Sidecar metadata for F5 (spec/skill-meta.schema.json). Read by the linter; never shipped in dist/.
+id: F5
+title: Decisions, risks and options appraisal
+decisions_owned:
+  - D-F5-01
+  - D-F5-02
+  - D-F5-03
+inputs:
+  - Owner priorities (ranked drivers, any weights, any hard limit on time or cost)
+  - Trade-off priority when targets conflict (D-F4-02)
+  - Outcome measures that define the benefit drivers (D-F1-02)
+  - Time and budget envelope (D-F1-03)
+  - Scope boundary (D-F1-01)
+  - Client's prescribed evaluation method, risk register standard or ADR standard
+  - Materiality thresholds for money and any tie-break order
+  - Surviving options per decision, with their decision records and options tables
+  - Step records with risks and open questions
+  - Residency requirement per country (facets in scope, verdict and meets_requirement of each option record)
+  - Countries in scope and the workload in each
+  - Client's tolerance for preview features in production (D-F4-01)
+  - Cross-border exception status and sign-off (D-F7-03)
+  - Cost basis (list or contract price, currency, region) (D-F2-03)
+  - Contract prices (owner input)
+  - Who may accept a risk or an assumption, or sign off an exception, with authority (a named person at the customer)
+  - Existing decision log, earlier ADRs and their statuses, and loaded ADRs as candidates for supersession
+  - Workload figures marked derived, with method, ratios and a confirmer (D-S2-01 record)
+  - Overrides, waivers and dispensations (request, reason, written acceptance, acceptor's authority, D-F7-03 record)
+  - Treatment owner (a named role)
+  - Mitigation action and its date
+  - Counterparty evidence for a transfer, and client legal's confirmation for a legal or regulatory obligation
+  - Sponsor's agreement where avoiding drops a must-have or breaks the envelope
+  - Acceptable effort for an avoiding alternative
+  - Proof of concept scope, success measure, owner, date and records re-opened
+  - Rating of each risk (H, M or L, with likelihood and consequence)
+  - ADR acceptance (named person, role, date) and the written acceptance of each item the ADR relies on
+  - Run date
+  - Audience for the ADRs
+  - Facts used in any record, with checked dates
+outputs:
+  - Decision record per decision (common/library-common.md, section 4)
+  - Appraisal pack (options table, per-country residency table, ADR log of recommendation records)
+  - Appraisal rule sheet from D-F5-01
+  - Risk and assumption register
+assumptions:
+  - Effort sizes and time ranges are assumptions until the effort scale is calibrated
+  - The materiality rules of D-F5-01 clause 6 (one size step, owner's money threshold; time alone is not a trigger under template v1.3) are proposals labelled as assumptions
+  - The ADR triggers of D-F5-03 D2 are derived and their threshold is to be confirmed by the owner
+  - D-F5-03 applies the threshold scope policy (a minimal reading, a departure until the owner chooses among the three scope policies)
+  - Owners are named roles on the client or delivery side; owning or treating a risk is never accepting it
+  - Until F4 and F1 are released, the owner supplies the priorities and drivers, labelled
+fact_ids:
+  - F-FND-001
+  - F-FND-002
+  - F-FND-003
+  - F-FND-004
+  - F-FND-005
+  - F-FND-006
+  - F-FND-007
+  - F-FND-008
+  - F-FND-010
+  - F-FND-011
+  - F-FND-015
+  - F-FND-016
+  - F-FND-017
+  - F-FND-018
+  - F-FND-030
+  - F-AZ-359
+  - F-PP-029
+source:
+  - Azure Well-Architected Framework, architecture decision record (Microsoft Learn)
+  - Azure and Power Platform Well-Architected pillars and trade-offs (Microsoft Learn)
+  - Dynamics 365 Implementation Guide, Success by Design and classic project governance (Microsoft Learn)
+  - Orange Book, Management of Risk, Principles and Concepts (HM Treasury)
+owner: library maintainer (foundations, decisions and risk)
+reviewed: "2026-12-14"
+load_tier: body
+references:
+  - appraisal-table.md
+  - risk-register.md
+  - adr-template.md
+rule_triggers:
+  - {decision: D-F5-01, rule: D1, trigger_input: "A design option whose record shows meets_requirement no for KSA, a country in scope, whatever its benefit or cost."}
+  - {decision: D-F5-01, rule: D2, trigger_input: "A tender scorecard that weights price, time and quality and has no residency line, so method D is removed."}
+  - {decision: D-F5-01, rule: D3, trigger_input: "The sponsor fixes a go-live date as a limit and the client's scorecard gives partial marks for lateness."}
+  - {decision: D-F5-01, rule: D4, trigger_input: "At an appraisal of an options table under weighted method B on the rule sheet, run cost is unknown (OQ-n) for one of two surviving options and the owner has weighted run cost, so B is removed for that appraisal and clause 9 falls back to A or C."}
+  - {decision: D-F5-01, rule: D5, trigger_input: "At an appraisal under weighted method B kept by F on a re-run, one option is priced from a register list price in one currency and the other from an owner contract price in another, with no conversion source, so F keeping B is removed for that appraisal."}
+  - {decision: D-F5-01, rule: D6, trigger_input: "A design authority procedure that requires a ranked shortlist, so an unweighted table with no total is not enough."}
+  - {decision: D-F5-01, rule: D7, trigger_input: "The owner says speed, cost and quality are equally important, so the drivers have no strict order."}
+  - {decision: D-F5-01, rule: D8, trigger_input: "The owner moves cost above the delivery date after the rule was agreed."}
+  - {decision: D-F5-01, rule: D9, trigger_input: "The client gives no evaluation method and the owner gives weights, so methods D and E are removed."}
+  - {decision: D-F5-01, rule: S1, trigger_input: "A late fact change re-opens records on a later run, a rule was agreed, and the owner's priorities, the D-F4-02 record and the client's method are unchanged, so D8 leaves method F standing."}
+  - {decision: D-F5-01, rule: S2, trigger_input: "First run with a client tender sheet that has residency compliance and the go-live date as pass or fail items, so D2 and D3 leave method D standing and S1 does not apply."}
+  - {decision: D-F5-01, rule: S3, trigger_input: "First run with a client scorecard of price, time and quality only, which D2 removes as written, so S2 does not apply and the library gates go in front of it."}
+  - {decision: D-F5-01, rule: S4, trigger_input: "First run, no client method (D9 removes D and E), and the owner gives weights of 40, 30 and 30 for benefit, time and cost, so B is chosen at step 1a and D4 and D5 are left to each appraisal."}
+  - {decision: D-F5-01, rule: S5, trigger_input: "First run, no client method, the owner says delivery date first, then residency fit, then cost, and gives no weights, so S4 does not apply and D7 leaves method A standing."}
+  - {decision: D-F5-01, rule: default, trigger_input: "First run, no client method (D9 removes D and E), no weights, no strict order for the top two drivers (D7 removes A), no ranked result required, and the owner has given priorities, so no select rule chooses and C is taken."}
+  - {decision: D-F5-02, rule: D1, trigger_input: "The assumption that the service is offered in the KSA region, which is unknown residency and so cannot be accepted as an assumption."}
+  - {decision: D-F5-02, rule: D2, trigger_input: "An open KSA logging item with no written acceptance on file."}
+  - {decision: D-F5-02, rule: D3, trigger_input: "A risk raised by a step record with no owner given by the owner or the client."}
+  - {decision: D-F5-02, rule: D4, trigger_input: "A note that says the vendor will cover the risk, with no contract term."}
+  - {decision: D-F5-02, rule: D5, trigger_input: "Avoiding a KSA risk by dropping the KSA entity that the D-F1-01 scope record lists as in scope."}
+  - {decision: D-F5-02, rule: D6, trigger_input: "A mitigation that says to turn on the setting that keeps data in the country, with no register fact for that setting."}
+  - {decision: D-F5-02, rule: D7, trigger_input: "A must-have depends on a preview agent feature and no written acceptance of the preview risk is on file."}
+  - {decision: D-F5-02, rule: D8, trigger_input: "A low-rated delay risk that the delivery lead offers to accept; or the assumption that the user count stays at the brief's figure with no written acceptance on file; or a peak message rate derived from the stated user count with a stated ratio and no written acceptance on file; or a derived peak of four messages a second accepted in a dated client email that names the figure but not its method or ratios."}
+  - {decision: D-F5-02, rule: D9, trigger_input: "A mitigation that says to run a proof of concept on the KSA region first, with no success measure and no records named."}
+  - {decision: D-F5-02, rule: S1, trigger_input: "A dated email from a named client person accepting an open KSA support-access item with its exact scope, and a named owner for the item, so D2 and D3 leave accept standing."}
+  - {decision: D-F5-02, rule: S2, trigger_input: "KSA verdict unknown, no acceptance on file, the client or Microsoft can answer before the build step, and a named owner holds a mitigation action with a date (so D3 and D6 leave mitigate standing)."}
+  - {decision: D-F5-02, rule: S3, trigger_input: "KSA verdict unknown, no acceptance on file, no first-party page names a region or offering for the country so no source can answer in time, a named owner, and dropping the dependent scope removes no in-scope must-have and breaks no envelope (so D3 and D5 leave avoid standing)."}
+  - {decision: D-F5-02, rule: S4, trigger_input: "A medium-rated risk from a preview agent feature, not a residency item, with a named owner and a dated email from a named client person accepting the preview risk for that feature and the UAE with its exact scope, so D7 and D8 leave accept standing."}
+  - {decision: D-F5-02, rule: S5, trigger_input: "A derived peak of four messages a second (an assumption, not a residency or preview item) with a named owner and a dated client email accepting that figure, its method and its ratios with their exact scope."}
+  - {decision: D-F5-02, rule: S6, trigger_input: "An H-rated vendor delivery risk, not a residency, preview or derived-figure item, with a named owner, a dated email from a named client person accepting it with its exact scope, and a partner warranty that would also allow transfer, so accept wins and transfer is named in rejected as not selected."}
+  - {decision: D-F5-02, rule: S7, trigger_input: "An integration delivery risk, not a residency item or a legal obligation, with a named owner, no written acceptance on file, and a partner contract with a warranty clause naming the party that took the risk in writing, so D4 leaves transfer standing."}
+  - {decision: D-F5-02, rule: S8, trigger_input: "An H risk from a preview feature, not a residency item, with a named owner, no party that took it in writing, no written acceptance on file (D7 removes accept), and a generally available alternative that removes the cause at acceptable effort without dropping a must-have."}
+  - {decision: D-F5-02, rule: default, trigger_input: "A medium-rated delay risk with a named delivery-side owner, a stated mitigation action and a date (so D6 leaves mitigate standing), no acceptance on file, no named party and no alternative, so no select rule chooses and mitigate is taken."}
+  - {decision: D-F5-03, rule: D1, trigger_input: "A draft ADR that gives one verdict for both countries."}
+  - {decision: D-F5-03, rule: D2, trigger_input: "A one-line record whose KSA residency is open; or an archetype record that chose the external portal card over the internal workflow card; or a record whose client-chosen option the rules out-scored, with a written acceptance on file."}
+  - {decision: D-F5-03, rule: D3, trigger_input: "A record marked accepted with no name or date; or an architect-accepted ADR that relies on a preview agent feature in production with no written acceptance by a named customer person; or an architect-accepted ADR whose service tier rests on a derived peak rate no named customer person has accepted."}
+  - {decision: D-F5-03, rule: D4, trigger_input: "A KSA facet in scope that is unknown, with no written client acceptance of that country's open items on file."}
+  - {decision: D-F5-03, rule: D5, trigger_input: "A cited fact whose checked date is past its re-check date."}
+  - {decision: D-F5-03, rule: D6, trigger_input: "A record with a chosen option and no rejected options."}
+  - {decision: D-F5-03, rule: D7, trigger_input: "An old ADR marked superseded with no replacement record naming it in supersedes."}
+  - {decision: D-F5-03, rule: D8, trigger_input: "A request to add the KSA verdict to an accepted UAE ADR."}
+  - {decision: D-F5-03, rule: D9, trigger_input: "An override record whose KSA verdict was rewritten from leaves-the-country to in-country-with-exceptions (b); an override the client asked for but has not accepted in writing, entered with chosen already changed (c); OV-2 accepting option C while the estate-standard finding against C is still a request and OV-1, which selected B, is marked replaced (d and e); two effective overrides choosing different queues for part A (e); a D-F7-03 record that chose (E) hold and escalate, cited as the exception record (f); an exemption from the client's integration standard accepted by a project sponsor with no design-authority rights (h); an accepted override of a disqualified option while the estate-standard finding against it is still an open request (i); an interim floor waiver on a not-applicable record with no acceptor and no evidence (a), escalated although no ADR is required."}
+  - {decision: D-F5-03, rule: D10, trigger_input: "A migration engagement loads twelve existing ADRs and a draft marks the three that conflict with the new design as superseded with no successor records."}
+  - {decision: D-F5-03, rule: S1, trigger_input: "An accepted UAE ADR whose successor record, which adds the KSA entity and names it in supersedes, has been accepted, so the earlier ADR is superseded; scope lines: an earlier ADR whose successor is only proposed gets no D-F5-03 record and keeps its status, and if that accepted successor later loses accepted on a re-run (a cited fact past its re-check date) the earlier ADR stays superseded."}
+  - {decision: D-F5-03, rule: S2, trigger_input: "A fully appraised UAE-only record (so D2 removes the result no ADR) with current facts, meets_requirement yes, no successor naming it, a rejected alternative, nothing accepted or relied on in it, and a dated acceptance by the architect or a named client person."}
+  - {decision: D-F5-03, rule: S3, trigger_input: "A KSA entity is added after a UAE decision was accepted, so the new record changes a country's verdict, names the earlier ADR in supersedes, keeps both country verdicts, lists a rejected alternative and has no acceptance yet, so S2 does not choose accepted."}
+  - {decision: D-F5-03, rule: S4, trigger_input: "A one-line record whose benefit, risk and residency results are all clear, with no earlier ADR to change, no ADR of its own in the log and no successor naming it, so no threshold trigger fires and D2 leaves the result no ADR standing; an acceptance on file does not make it an ADR, because S2 needs D2 to have fired."}
+  - {decision: D-F5-03, rule: default, trigger_input: "A fully appraised record (so D2 removes the result no ADR) that lists a rejected alternative and both country verdicts, with no successor naming it, no earlier ADR to change and no named-person acceptance on file, so ADR proposed is taken."}

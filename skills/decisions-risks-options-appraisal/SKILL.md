@@ -1,0 +1,217 @@
+---
+name: decisions-risks-options-appraisal
+description: Use when a design step must compare options on the shared appraisal table, record each risk and assumption with a treatment and owner, or decide which decisions become ADRs and in what status.
+---
+
+# Decisions, risks and options appraisal
+
+Load `common/library-common.md` first if this task has not loaded it. This body adds only what is specific to F5. F5 takes
+three decisions at three S3 steps: D-F5-01 at step 1a (in this body), D-F5-02 at step 12 and D-F5-03 at step 13 (each in its
+own per-decision reference, listed under Decisions). Load only the subsection or reference of the decision being taken.
+
+## Inputs
+
+These are the inputs of D-F5-01 and of the shared sections. D-F5-02 and D-F5-03 list their own inputs in their per-decision
+references.
+
+| Input | Used for | If missing |
+|---|---|---|
+| Owner priorities: ranked drivers, any weights, any hard limit on time or cost | D-F5-01 D3, D7, S4, S5, default, clauses 2 and 9 | Stop and ask. Never assume weights or an order. |
+| Trade-off priority when targets conflict (D-F4-02) | D-F5-01 D8, S1 | Assume from the owner's priorities and label it, then raise an open question. F4 is built after F5, so the owner supplies the order until F4 is released. |
+| Outcome measures that define the benefit drivers (D-F1-02) | D-F5-01, benefit column | Ask. If absent, take the drivers from the brief and label them as assumptions. |
+| Time and budget envelope (D-F1-03) | D-F5-01 clause 2 | Ask. If absent, label the envelope unknown and raise no overrun. |
+| Client's prescribed evaluation method | D-F5-01 D2, D3, D9, S2, S3 | Ask. If none, use the library method and label that no client method was given. |
+| Materiality thresholds for money, and any tie-break order | D-F5-01 clauses 6 and 7 | Ask. If absent, use the proposal in clause 6, label it an assumption and count any known money difference. |
+| Surviving options per decision, with their records and options tables | D-F5-01 D1, D4, D5 and clause 9, at each appraisal | Not needed to choose the method at step 1a. At an appraisal, stop: there is nothing to appraise. |
+| Residency requirement per country: `facets_in_scope`, verdict and `meets_requirement` of each option record | D-F5-01 D1, clause 1, at each appraisal | Assume nothing. Mark residency fit open. F5 runs at step 1a and F7 at step 1b, so F5 reads the option records, not D-F7-01. Facets and countries are never assumed: stop when a record has none. |
+| Countries in scope and the workload in each | All decisions | Stop. |
+| Cost basis: list or contract price, currency, region (D-F2-03) | D-F5-01 D5, clause 4 | Write `unknown (OQ-n)` in price cells. Never estimate. |
+| Contract prices | D-F5-01 D5, clause 9 | Ask. Otherwise use register list prices and label them; otherwise `unknown (OQ-n)`. |
+| Facts used in any record, with checked dates | Capability switch | Stop using a fact whose excerpt cannot be confirmed. Escalate. |
+
+## Decisions
+
+### D-F5-01 Choose the appraisal scoring rule and disqualifiers
+
+Run once per engagement at S3 step 1a (after D-F4-02, in the same row), and again when the owner's priorities, the D-F4-02
+record or the client's required method change, or when a ranked or scored result becomes required. The options are six
+methods. At step 1a, run D2, D3 and D6 to D9 and the select rules; S4 then tests only that the owner gave weights. A kept
+rule (F) is revalidated against every rule that would remove the method it keeps: D2, D3, D6, D7 and D9 at step 1a, D4 and
+D5 at each appraisal. D1, D4 and D5 are tested at each appraisal of an options table,
+on that table, a kept rule (F) included, with the fallback of clause 9 (OD35 item 4, owner decision 2026-12-14). The standing
+clauses follow the Options table and apply to every method.
+
+**Disqualify (apply all, in order)**
+
+- **D1.** Residency (input: `meets_requirement` of each option record, at each appraisal). A design option whose result breaks
+  D-F7-01 for a country in scope is out for that country, under every method. Clause 1 says how `open` is treated.
+- **D2.** Residency gate on the method. Remove (D), and (F) keeping (D), when the client's method has no pass or fail residency test, because a
+  score could then offset `meets_requirement: no` for a country in scope.
+- **D3.** Hard limits. Remove (D), and (F) keeping (D), when the owner states a hard limit on time or cost that the client's
+  method does not enforce as a pass or fail limit, because it scores the limit softly or omits it.
+- **D4.** Unknown is never scored (at each appraisal, on its options table; clause 9). Remove (B), and (F) when the rule it
+  keeps is (B), for that appraisal when any weighted column is unknown for any surviving option in a country being compared,
+  because a neutral score would be a guess.
+- **D5.** No money across currencies (at each appraisal, on its options table; clause 9). Remove (B), and (F) when the rule it
+  keeps is (B), for that appraisal when the cost columns to be weighed are in different currencies and no conversion source
+  exists. A converted value is comparable only with its conversion source, rate basis and date stated; otherwise that cost
+  stays unknown and D4 applies.
+- **D6.** Ranked output required. Remove (C), and (F) keeping (C), when the owner, the client or the design authority requires a ranked or scored
+  result on file.
+- **D7.** No strict order. Remove (A), and (F) keeping (A), when the owner's drivers have no strict order for at least the top two.
+- **D8.** Stale rule. Remove (F) when the owner's priorities, the D-F4-02 record or the client's method changed since the rule
+  was agreed, or no rule was agreed.
+- **D9.** No client method. Remove (D) and (E), and (F) keeping either, when the client prescribes no evaluation method: each only applies a prescribed
+  method.
+
+If D2 to D9 leave no method that a select rule or the default can take (for example no client method, no weights, no strict
+order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights or a method.
+
+**Select (first match wins)**
+
+- **S1.** A re-run with nothing changed: choose (F).
+- **S2.** The client prescribes a method that has a pass or fail residency test and honours the owner's hard limits: choose (D).
+- **S3.** The client prescribes a method that D2 or D3 removed: choose (E), so the gates run before the client's scorecard and
+  leave it unchanged.
+- **S4.** The owner gave weights: choose (B). Whether every weighted column is known, in one currency, for every surviving
+  option is tested at each appraisal (clause 9), not at step 1a.
+- **S5.** The owner gave a strict order for at least the top two drivers: choose (A).
+- **Default.** (C), because with no prescribed method, no weights and no strict order a combined result cannot be justified.
+  Show the table and the gate result, limit the recommendation to dominance and ask the owner which drivers rank first. The
+  default applies only when the owner has given priorities; with none at all, stop and ask, and never assume an order or
+  weights.
+
+**Options**
+
+| Option | Fit criteria | Disqualifiers |
+|---|---|---|
+| (A) Gate, then rank on the owner's ranked drivers | Strict order for at least the top two drivers; no combined number | D7 |
+| (B) Gate, then weighted ordinal score per country | Owner weights; at each appraisal, every weighted column known and in one currency (clause 9) | D4; D5 |
+| (C) Gate, then unweighted table, no total | No method, weights or strict order; recommends only an option no worse on every column | D6 |
+| (D) Client's method as written | Method with a pass or fail residency test that honours the owner's hard limits | D2; D3; D9 |
+| (E) Client's method with the library gates in front | Method that D2 or D3 removed as written; gates run first, scorecard unchanged | D9 |
+| (F) Keep the rule already agreed | Re-run with priorities, D-F4-02 record and client's method unchanged, and the kept method still standing | D2 to D7 and D9 when they would remove the method it keeps; D8 |
+
+**Standing clauses (every method)**
+
+1. A design option with `meets_requirement: no` for a country in scope is out for that country, and out for both when one
+   option must serve both. `open` is neither yes nor no: the option stays, ranks below an otherwise equal option with yes for
+   that country, carries its open question and is never called compliant.
+2. A known breach of an owner hard limit removes the option. An unknown figure stays, with an open question.
+3. All seven columns are always shown. A column with no difference says so. An XL option is split before scoring where it can
+   be.
+4. Money comes only from price cells and is shown per country, side by side. A total with any unknown is incomplete. Nothing
+   is summed across currencies or countries.
+5. Effort and time are assumptions until the effort scale is calibrated and are compared by size step and by range overlap.
+6. For the full-appraisal trigger (appraisal template v1.3; library-common, section 4), options differ materially when
+   benefit or risk letters differ, effort sizes differ by at least one step, a country's verdict or `meets_requirement`
+   differs, or money differs by more than the owner's threshold (a proposal, labelled an assumption; with no threshold set,
+   any known money difference counts). A difference in time alone is not a trigger, because template v1.3 does not list time;
+   time ranges are still shown and compared within an appraisal.
+7. No tie-break is assumed. A tie goes to the owner with the trade-off stated.
+8. When the countries need different options, score and rank per country.
+9. At each appraisal of an options table, test D1, D4 and D5 on that table. When D4 or D5 removes the method on the rule sheet
+   ((B), or (F) keeping (B)), that appraisal uses (A) if the owner gave a strict order for at least the top two drivers,
+   otherwise (C). The design decision's record states in `rationale` the method actually used and why. The rule sheet and
+   the D-F5-01 record are unchanged. When the fallback is (C) and D6 requires a ranked result, escalate as above.
+
+Load `appraisal-table.md` when this decision is taken, and when a design step needs the options table, price cells or the
+rule sheet. Record: library-common, section 4. `chosen` is the method letter and name chosen at step 1a; for (F) it names the
+method it keeps, for example `(F) keep the agreed rule: (B) weighted score`. `rule_fired` is the select rule or `default`; each
+rejected method names its D rule or `not selected`. Under (F) the rule sheet keeps the underlying method, its ranked drivers,
+weights, strict-order flag and fallback unchanged. A fallback under clause 9 is written in
+the design decision's record, never in this one. `residency` reads `n/a: method decision, no hosted option` for each country
+and the cost fields `n/a: method decision, not priced` (the form library-common, section 4 allows for a decision that hosts
+nothing). `satisfies`, in a design run: `"derived: D-S3-01"` (D-F5-01 follows D-S3-01 in row 1a), with D-S3-01 in
+`depends_on`. `benefit`, `effort` and `time` read `n/a: method record`, and `risk` reads `n/a: method record` unless the owner
+names a risk of the method itself. D-F4-02 goes in `depends_on` only when a D-F4-02 record exists; otherwise label the owner-supplied order and
+leave it out.
+
+### Decisions in per-decision references
+
+Load each only when its decision is taken, with `common/library-common.md`. Each stands alone: its inputs, the records it
+needs, its residency handling and its record instructions are in the file.
+
+- D-F5-02 treatment and owner of each risk and assumption, at S3 step 12: `references/decisions-risks-options-appraisal/D-F5-02.md`
+- D-F5-03 which decisions become ADRs, and their status, at S3 step 13: `references/decisions-risks-options-appraisal/D-F5-03.md`
+
+## Residency check
+
+F5 carries no residency check of its own: it points to F7 residency-sovereignty. Confirm that each option record carries the
+section 2 check (five facets per country, verdict, `meets_requirement`). Copy it, never recompute it; a record without it is an
+open question for its owning skill.
+
+- Verdicts, `facets_in_scope` and `meets_requirement` are copied from the option records of the design skills and F7, UAE and
+  KSA separately. F5 never sets or assumes them. Library-common, section 2, item 4 says what leaves a country.
+- A KSA value appears only where an option record gives one. Otherwise it is `unknown` with an open question, and D-F5-02
+  carries it as a risk with a named owner, never as an assumption. The KSA scope that depends on it is held back until it is
+  answered or a named client owner accepts it in writing (D-F5-02 S2, D2).
+- D1 of D-F5-01 applies to every facet in scope. A known `leaves-the-country` result keeps precedence over `unknown`
+  (library-common, section 2, item 7); `unknown` is only for a facet no record evidences. A facet in scope that is `unknown`
+  becomes a D-F5-02 risk. Backup-or-dr is bounded by D-F4-01 and D-A9-02 and is not decided here.
+  Support-access has no owning decision yet (an open question in the F7 spec).
+- F5 holds no residency fact of its own and no controlling setting: the option record names them. The ADR log and the risk
+  register are engagement data (library-common, section 9) and can hold acceptor names, commercial references and control
+  weaknesses. Their classification under D-F6-01, storage requirement and residency facets are left to the owning decisions
+  (an open question for F6 and F7).
+
+## Appraisal
+
+Follow library-common, section 4. The options table, price cells and residency fit table are in `appraisal-table.md`. F5's own
+records are usually one-line records: a method, a treatment or an ADR result rarely differs materially in effort or cost. Their
+cost fields read `n/a: <reason>` where the options are not priced services (library-common, section 4), and a price cell where
+a treatment has a priced action. Residency in a D-F5-01 record reads `n/a: method decision, no hosted option` per country; in
+a D-F5-02 or D-F5-03 record it follows the Record section of that decision's reference. `benefit`, `effort` and `time` read
+`n/a: <method | disposition> record` in D-F5-01 and D-F5-03 records; a D-F5-02 record writes `n/a` only where the treatment
+has no delivery measure, and records effort, time and benefit for a substantive treatment action. `risk` is the item's rating
+and main risk in a D-F5-02 record, otherwise `n/a` with its reason.
+
+- Benefit drivers: a result two reviewers can reproduce; no unknown scored as a number; the residency gate before any ranking;
+  every risk owned; every acceptance traced to a named customer person; ADRs a reader can reopen.
+- Usual critical path: the owner's ranked order, weights or method; written acceptances from named customer people; answers
+  from Microsoft or the client's legal function; calibration of the effort scale.
+
+## Output
+
+1. One decision record per decision: D-F5-01 once per engagement, D-F5-02 once per item, D-F5-03 once per step record and
+   once per earlier ADR that S1 of D-F5-03 supersedes. `satisfies` and `decision_owner` follow library-common, section 4.
+2. The **appraisal pack**: the options table and per-country residency table (`appraisal-table.md`), and the ADR log of
+   recommendation records, with an `overrides` entry wherever an override, waiver or dispensation occurs (`adr-template.md`).
+3. The **appraisal rule sheet** from D-F5-01: method (for (F), the method it keeps), disqualifiers, ranked drivers or
+   weights, whether the owner gave a strict order, hard limits, materiality thresholds, how unknown is handled (with the
+   clause 9 fallback and its D6 escalation), effort scale.
+4. The **risk and assumption register** (`risk-register.md`): owner, treatment, rating, trigger, due date and status; for a
+   proof of concept its scope, success measure, owner, date and the records it re-opens; for a derived figure its method,
+   ratios, confirmer and acceptance state.
+
+Feeds, by record field:
+
+- D-F5-01 to every design skill and S3: the scoring rule, disqualifier list and effort scale; `chosen`, `rule_fired`,
+  `depends_on`, and from the recommendation record the drivers and assumptions (ranked drivers, weights, hard limits,
+  thresholds).
+- D-F5-02 to F1, S3, S6 and A6, and D-F5-03 to S3 and S6: the fields listed in each per-decision reference.
+
+## Done check
+
+Common done check, then:
+
+- [ ] D-F5-01: the rule sheet names the method, disqualifiers, drivers or weights, hard limits, thresholds and how unknown is
+  handled; no unknown is scored; all seven columns are shown; nothing is summed across currencies or countries.
+- [ ] Every appraisal under a weighted rule tested D4 and D5 on its own options table, and a design record that fell back
+  under clause 9 states the method actually used in `rationale`.
+- [ ] D-F5-02 and D-F5-03: the done checks in their per-decision references.
+
+## Escalate when
+
+Common escalations, and when:
+
+- D2 to D9 of D-F5-01 leave no method that a select rule or the default can take, or a clause 9 fallback to (C) meets a
+  required ranked result (ask the owner for a ranked order, weights or a method);
+- a known breach of an owner hard limit leaves no option;
+- two options tie after the rules (the tie goes to the owner with the trade-off stated);
+- a D-F5-02 or D-F5-03 escalation listed in its per-decision reference applies.
+
+## Capability switch
+
+Follow library-common, section 5. Always re-verify F-FND-001 to F-FND-004 before an ADR enters the client's log, and every
+fact a record cites under D-F5-03 D5.
