@@ -13,16 +13,16 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 | B-05 | Power Platform and Dynamics 365 | Power Pages | 11 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-06 | Power Platform and Dynamics 365 | Power Automate (cloud, desktop and agent flows) | 26 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-07 | Power Platform and Dynamics 365 | AI Builder | 7 / 0 | F-PP-227<br>F-PP-228 | F-PP-227<br>F-PP-228 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 91 / 0 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions)<br>F-PP-388 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-08 | Power Platform and Dynamics 365 | Copilot Studio (agents, harness, models, channels, analytics) | 92 / 0 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031<br>F-PP-207<br>F-PP-213 | F-PP-031 (in-country-with-exceptions)<br>F-PP-388 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-09 | Power Platform and Dynamics 365 | Generative AI features in Power Platform and Dynamics 365 (cross-geography Copilot processing) | 10 / 0 | F-PP-030 | unknown | unknown | F-PP-030 (leaves-the-country)<br>F-PP-301 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-10 | Power Platform and Dynamics 365 | Dynamics 365 customer engagement apps (Sales, Customer Service, Field Service, Contact Center) | 35 / 0 | F-PP-274<br>F-PP-276<br>F-PP-277<br>F-PP-278<br>F-PP-283<br>F-PP-298 | F-PP-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-11 | Power Platform and Dynamics 365 | Power BI and Microsoft Fabric (home region, Multi-Geo, Copilot in Fabric, Link to Fabric) | 39 / 0 | F-PP-171<br>F-PP-190 | unknown | unknown | F-PP-190 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-12 | Microsoft 365 | Microsoft 365 data location, Advanced Data Residency and Multi-Geo (including Teams, SharePoint, OneDrive) | 31 / 0 | F-PP-022<br>F-PP-024<br>F-PP-032<br>F-PP-129 | F-PP-022<br>F-PP-024<br>F-PP-032 | F-PP-032 (in-country)<br>F-PP-379 (in-country-with-exceptions)<br>F-PP-526 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 28 / 0 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-033 (in-country)<br>F-PP-137 (in-country)<br>F-PP-140 (in-country)<br>F-PP-141 (in-country-with-exceptions)<br>F-PP-507 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-13 | Microsoft 365 | Microsoft 365 Copilot, Agent 365 and Copilot extensibility (declarative agents, plugins, connectors) | 29 / 0 | F-PP-137<br>F-PP-138 | F-PP-138 | F-PP-033 (in-country)<br>F-PP-137 (in-country)<br>F-PP-140 (in-country)<br>F-PP-141 (in-country-with-exceptions)<br>F-PP-507 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-14 | Microsoft 365 | Microsoft Copilot (Chat, web search, model routing, third-party models) | 31 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-15 | Power Platform and Dynamics 365 | Backup, disaster recovery, support access and Customer Lockbox for Power Platform | 9 / 0 | F-PP-238 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-20 | Azure platform | Azure regions, geographies, region pairs and availability zones (UAE North, UAE Central, Saudi Arabia East) | 25 / 0 | F-AZ-095<br>F-AZ-096<br>F-AZ-101<br>F-AZ-170<br>F-AZ-171 | F-AZ-097<br>F-AZ-098<br>F-AZ-102<br>F-AZ-142<br>F-AZ-169 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-21 | Azure integration | Service Bus, Event Grid, Event Hubs, Logic Apps | 188 / 0 | unknown | unknown | F-AZ-546 (in-country)<br>F-AZ-548 (in-country-with-exceptions)<br>F-AZ-549 (in-country-with-exceptions)<br>F-AZ-551 (in-country)<br>F-AZ-552 (in-country-with-exceptions)<br>F-AZ-553 (in-country-with-exceptions)<br>F-AZ-554 (in-country-with-exceptions)<br>F-AZ-557 (in-country)<br>F-AZ-617 (in-country) | F-AZ-551 (in-country)<br>F-AZ-617 (in-country) | unknown | F-AZ-548 (in-country-with-exceptions)<br>F-AZ-549 (in-country-with-exceptions)<br>F-AZ-552 (in-country-with-exceptions)<br>F-AZ-553 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-21 | Azure integration | Service Bus, Event Grid, Event Hubs, Logic Apps | 188 / 0 | unknown | unknown | F-AZ-546 (in-country)<br>F-AZ-548 (in-country-with-exceptions)<br>F-AZ-549 (in-country-with-exceptions)<br>F-AZ-551 (in-country)<br>F-AZ-552 (in-country-with-exceptions)<br>F-AZ-553 (in-country-with-exceptions)<br>F-AZ-554 (in-country)<br>F-AZ-617 (in-country) | F-AZ-551 (in-country)<br>F-AZ-617 (in-country) | unknown | F-AZ-548 (in-country-with-exceptions)<br>F-AZ-549 (in-country-with-exceptions)<br>F-AZ-552 (in-country-with-exceptions)<br>F-AZ-553 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-22 | Azure integration | API Management | 7 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-23 | Azure compute | Functions, App Service, Container Apps | 36 / 0 | F-AZ-305<br>F-AZ-296<br>F-AZ-297<br>F-AZ-298<br>F-AZ-299 | F-AZ-305<br>F-AZ-298<br>F-AZ-299 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-24 | Azure data | Azure Data Factory, Synapse Analytics and Microsoft Purview | 29 / 0 | unknown | unknown | F-AZ-614 (in-country) | F-AZ-614 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
@@ -31,7 +31,7 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 | B-27 | Azure AI | Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator) | 25 / 0 | F-AZ-263<br>F-AZ-252<br>F-AZ-268<br>F-AZ-269 | F-AZ-263<br>F-AZ-268<br>F-AZ-269 | F-AZ-268 (in-country)<br>F-AZ-270 (in-country) | F-AZ-268 (in-country-with-exceptions)<br>F-AZ-269 (in-country-with-exceptions)<br>F-AZ-270 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-28 | Azure AI | Foundry IQ and Azure AI Search (agentic retrieval) | 11 / 0 | F-AZ-239<br>F-AZ-240<br>F-AZ-241<br>F-AZ-288 | F-AZ-239<br>F-AZ-241<br>F-AZ-288 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-29 | Azure security and identity | Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity) | 15 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
-| B-30 | Azure security and identity | Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark | 17 / 0 | unknown | unknown | F-AZ-290 (in-country) | F-AZ-291 (leaves-the-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
+| B-30 | Azure security and identity | Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark | 17 / 0 | unknown | unknown | F-AZ-290 (in-country) | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-31 | Azure operations | Monitoring (Azure Monitor, Application Insights, Log Analytics) | 13 / 0 | F-AZ-292<br>F-AZ-293 | F-AZ-292 | F-AZ-293 (in-country-with-exceptions) | F-AZ-293 (in-country-with-exceptions) | unknown | F-AZ-293 (in-country-with-exceptions) | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-32 | Azure networking | Networking (Front Door, Application Gateway, WAF, Virtual Network, Private Link, ExpressRoute) | 19 / 0 | F-AZ-329<br>F-AZ-336<br>F-AZ-337<br>F-AZ-338<br>F-AZ-341 | F-AZ-329<br>F-AZ-339<br>F-AZ-340 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
 | B-33 | Azure platform | Support access, Customer Lockbox, sovereign cloud and Azure Local | 60 / 0 | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown | unknown |
@@ -41,7 +41,7 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 
 - Items: 30.
 - Verified residency records matched to an item: 83 (a record that gives no facet a value still appears in the list of records below).
-- UAE: 20 of 150 facet cells have a verified value; 130 are unknown.
+- UAE: 19 of 150 facet cells have a verified value; 131 are unknown.
 - KSA: 0 of 150 facet cells have a verified value; 150 are unknown.
 - Re-check load: residency facts expire after 60 days; the 83 verified records here need 61 page fetches (one fetch re-checks every excerpt on a page). Earliest `recheck_by`: 2027-02-07.
 
@@ -49,7 +49,7 @@ A facet cell holds the verified residency fact that gives the facet a value for 
 
 A likelihood is the assistant's judgement of how an unknown facet is likely to resolve, with the page or record it rests on. It is not a source statement, it does not change the value and it is not counted in the verified cells above. Skills show it as "unconfirmed, likelihood only" and never as an answer. A cell shows the assessments above `none` on the verified records matched to the item; `none` means no assessment or no evidence either way.
 
-- UAE: 37 of 130 unknown facet cells carry a likelihood assessment above none (high 3, medium 29, low 5).
+- UAE: 38 of 131 unknown facet cells carry a likelihood assessment above none (high 4, medium 29, low 5).
 - KSA: 43 of 150 unknown facet cells carry a likelihood assessment above none (high 6, medium 36, low 1).
 
 | Item | UAE stored | UAE processed | UAE logged | UAE backup-or-dr | UAE support-access | KSA stored | KSA processed | KSA logged | KSA backup-or-dr | KSA support-access |
@@ -79,7 +79,7 @@ A likelihood is the assistant's judgement of how an unknown facet is likely to r
 | Azure AI services (Speech, Language, Content Safety, Document Intelligence, Translator) (B-27) | none | none | none | none | none | none | none | none | none | none |
 | Foundry IQ and Azure AI Search (agentic retrieval) (B-28) | none | none | none | none | none | none | none | none | none | none |
 | Identity (Microsoft Entra, managed identities, RBAC, PIM, workload identity) (B-29) | F-AZ-361 leaves-the-country (medium)<br>F-AZ-374 leaves-the-country (medium)<br>F-PP-552 leaves-the-country (medium) | none | F-AZ-361 leaves-the-country (medium)<br>F-AZ-374 leaves-the-country (medium)<br>F-PP-552 leaves-the-country (medium) | F-AZ-374 leaves-the-country (medium)<br>F-PP-552 leaves-the-country (medium) | none | F-AZ-361 leaves-the-country (medium)<br>F-AZ-374 leaves-the-country (medium)<br>F-PP-552 leaves-the-country (medium) | none | F-AZ-361 leaves-the-country (medium)<br>F-AZ-374 leaves-the-country (medium)<br>F-PP-552 leaves-the-country (medium) | F-AZ-374 leaves-the-country (medium)<br>F-PP-552 leaves-the-country (medium) | none |
-| Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark (B-30) | none | none | F-AZ-375 mixed (medium) | F-AZ-371 in-country (medium) | none | none | F-AZ-290 leaves-the-country (medium)<br>F-AZ-291 leaves-the-country (medium) | none | F-AZ-371 in-country (medium) | none |
+| Key Vault, Defender for Cloud, Sentinel, Azure Policy, security benchmark (B-30) | none | F-AZ-290 leaves-the-country (high)<br>F-AZ-291 leaves-the-country (high) | F-AZ-375 mixed (medium) | F-AZ-371 in-country (medium) | none | none | F-AZ-290 leaves-the-country (medium)<br>F-AZ-291 leaves-the-country (medium) | none | F-AZ-371 in-country (medium) | none |
 | Monitoring (Azure Monitor, Application Insights, Log Analytics) (B-31) | none | none | none | none | none | none | none | none | none | none |
 | Networking (Front Door, Application Gateway, WAF, Virtual Network, Private Link, ExpressRoute) (B-32) | none | none | none | none | none | none | none | none | none | none |
 | Support access, Customer Lockbox, sovereign cloud and Azure Local (B-33) | F-AZ-393 in-country (medium) | none | F-AZ-392 leaves-the-country (low) | none | none | F-AZ-393 in-country (medium) | none | F-AZ-392 leaves-the-country (low) | none | none |
@@ -120,7 +120,7 @@ A facet value holds only under the configuration its record states; the table sh
 | F-AZ-551 | Azure Event Hubs | Event Hubs Standard, Premium or Dedicated namespace in a UAE or Saudi Arabia region, no geo features. Deployment type: regional. |
 | F-AZ-552 | Azure Event Hubs | Event Hubs Standard, Premium or Dedicated namespace with its primary in a UAE region (UAE block) or Saudi Arabia East (KSA block) paired for geo-disaster recovery. Deployment type: regional, metadata copy. |
 | F-AZ-553 | Azure Event Hubs | Event Hubs Premium or Dedicated namespace with its primary in a UAE region (UAE block) or Saudi Arabia East (KSA block) and geo-replication to customer-chosen secondary regions. Deployment type: regional primary with replica. |
-| F-AZ-554 | Azure Event Hubs | Event Hubs Standard, Premium or Dedicated event hub with Capture enabled to a storage account. Deployment type: customer-chosen storage region. |
+| F-AZ-554 | Azure Event Hubs | Event Hubs Standard, Premium or Dedicated event hub with Capture enabled to a storage account. Deployment type: customer-chosen storage region; the storage account is in UAE North (a UAE region). |
 | F-AZ-555 | Azure Event Hubs | Event Hubs namespace with a diagnostic setting. Deployment type: customer-chosen destination. |
 | F-AZ-556 | Azure Event Grid | Event Grid custom topic or domain in a UAE or Saudi Arabia region with the default replication to a paired region. Deployment type: regional with a paired-region copy. |
 | F-AZ-557 | Azure Event Grid | Event Grid custom topic or domain in a UAE or Saudi Arabia region with the Regional option. Deployment type: regional, no replica. |
@@ -178,6 +178,12 @@ A facet value holds only under the configuration its record states; the table sh
 ## Register subjects that no item covers
 
 - API plugins and MCP tools for Microsoft 365 Copilot (declarative agent actions)
+- Agent Builder SharePoint auto sharing
+- Agent Builder SharePoint file size
+- Agent Builder SharePoint files limit
+- Agent Builder SharePoint knowledge
+- Agent Builder SharePoint knowledge permissions
+- Agent Builder versus Copilot Studio
 - Agent access channels
 - Agent tool and topic count guidance
 - Allow flex routing during periods of peak load checkbox
@@ -195,6 +201,7 @@ A facet value holds only under the configuration its record states; the table sh
 - Claude Opus 4.8, Claude Opus 5, Claude Sonnet 5 and GPT-6 Sol on the Microsoft Copilot harness
 - Claude Sonnet 4.6 on the Microsoft Copilot harness
 - ClickSend connector
+- Declarative agent SharePoint knowledge
 - Durable Commitment on Data Location
 - Dynamics 365 Core Services Product Terms location commitment
 - Dynamics 365 ERP in Work IQ

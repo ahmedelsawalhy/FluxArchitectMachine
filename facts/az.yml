@@ -5122,11 +5122,11 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/sentinel/geographical-availability-data-residency
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Microsoft Sentinel stores data used by the service, including customer data, in the same region as the associated Azure Log Analytics workspace.
   status: verified
   volatility: residency
-  recheck_by: '2027-02-07'
+  recheck_by: '2027-02-12'
   residency:
     configuration: Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal (Defender portal onboarding changes where processed and configuration data go).
     uae:
@@ -5135,7 +5135,8 @@
       - UAE Central
       stored:
         value: in-country
-        note: Stored in the workspace region; in-country only if the workspace is in UAE North or UAE Central (region-to-country mapping rests on the regions list, not on this page).
+        note: Stored in the region of the associated Log Analytics workspace (page sentence). The same page's supported-regions table puts UAE Central and UAE North in its UAE row (F-AZ-289), so a workspace in either region is in the UAE.
+        see_fact: F-AZ-289
       processed:
         value: unknown
         note: 'See b4-sentinel-res-02: the page says processing for workspaces outside Europe and Israel is in a US region.'
@@ -5143,7 +5144,7 @@
         likelihood:
           outcome: leaves-the-country
           level: high
-          basis: The Sentinel geographical availability page, in the sibling record F-AZ-291, says workspaces outside Europe and Israel are processed in a US region, a general rule that includes UAE workspaces.
+          basis: The Sentinel geographical availability page, in the sibling record F-AZ-291, says workspaces outside Europe and Israel are processed in a US region, a general rule that the page does not apply by name to the UAE.
           judgement: true
       logged:
         value: unknown
@@ -5210,24 +5211,29 @@
       cross_border_exceptions: []
       controlling_setting: Log Analytics workspace region
     evidence:
-      confidence: medium
-      note: Stored facet rests on the excerpt plus the assumption that UAE North and UAE Central are UAE regions (regions list). Processing is in the sibling record.
+      confidence: low
+      note: Stored rests on the excerpt plus F-AZ-289 (the page's UAE row lists UAE Central and UAE North). Processing is in the sibling record F-AZ-291, where it is unknown with a likelihood. Logging, DR and support are open questions.
+  reviewed:
+    key: v1:602afdcd7e09b9049868401a958d6abf
+    reviewer: support-check agent f290 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent triage (Sonnet, independent of the researcher), 2026-12-14). Verified on a second check on 2026-12-14 (support verdict by support-check agent f290 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-AZ-291
   kind: residency
   subject:
     name: Microsoft Sentinel
     type: service
   claim: Microsoft Sentinel processes customer data in a US region for Log Analytics workspaces located outside Europe and Israel.
-  value: Processed in a US region for workspaces in locations other than Europe and Israel (this includes UAE workspaces by the page rule)
+  value: Processed in a US region for workspaces in any location other than Europe and Israel (page rule); the page does not name the UAE or Saudi Arabia in that rule, so their processing location is unconfirmed.
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/sentinel/geographical-availability-data-residency
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: For workspaces located in any other location, Microsoft Sentinel processes customer data in a US region.
   status: verified
   volatility: residency
-  recheck_by: '2027-02-07'
+  recheck_by: '2027-02-12'
   residency:
     configuration: Sentinel enabled on a Log Analytics workspace in a UAE region; Sentinel onboarded through the Azure portal.
     uae:
@@ -5244,8 +5250,13 @@
           basis: The Sentinel data residency page, in the sibling record F-AZ-290, says customer data is stored in the Log Analytics workspace region, and this configuration places that workspace in a UAE region.
           judgement: true
       processed:
-        value: leaves-the-country
-        note: The page names Europe and Israel as the only in-geography processing locations; any other workspace location is processed in a US region. The UAE is not named, so this applies the general rule.
+        value: unknown
+        note: 'Open question: where does Sentinel process customer data for a Log Analytics workspace in UAE North or UAE Central? The page gives Europe and Israel their own processing locations and sends any other location to a US region, but does not name the UAE.'
+        likelihood:
+          outcome: leaves-the-country
+          level: high
+          basis: The Sentinel geographical availability and data residency page (learn.microsoft.com) processes customer data in a US region for workspaces in any location other than Europe and Israel, and its supported-regions table lists UAE Central and UAE North in a separate UAE row (F-AZ-289).
+          judgement: true
       logged:
         value: unknown
         note: 'Open question: where are Sentinel service logs held?'
@@ -5267,11 +5278,7 @@
           level: none
           basis: no evidence either way
           judgement: true
-      cross_border_exceptions:
-      - facet: processed
-        what: Customer data processed by Sentinel
-        destination: A US region
-        controlling_setting: none
+      cross_border_exceptions: []
       controlling_setting: none
     ksa:
       regions_available: unknown
@@ -5315,8 +5322,13 @@
       cross_border_exceptions: []
       controlling_setting: none
     evidence:
-      confidence: medium
-      note: Processed facet for the UAE applies the page general rule to a location the page does not name.
+      confidence: low
+      note: All UAE facets are unknown. Processed - the page's catch-all rule (workspaces outside Europe and Israel are processed in a US region) does not name the UAE, so it is recorded as a likelihood, not a value. Stored is in the sibling record F-AZ-290.
+  reviewed:
+    key: v1:ce9ee9378498c55a6e6cff5f5eca2ec8
+    reviewer: support-check agent triage (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent triage (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-AZ-292
   kind: capability
   subject:
@@ -5344,11 +5356,11 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-replication
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Azure Monitor processes and stores logs in the primary and secondary regions that you choose.
   status: verified
   volatility: residency
-  recheck_by: '2027-02-07'
+  recheck_by: '2027-02-12'
   residency:
     configuration: Log Analytics workspace in UAE North or UAE Central with workspace replication to a secondary region in the Middle East region group.
     uae:
@@ -5357,10 +5369,12 @@
       - UAE Central
       stored:
         value: in-country-with-exceptions
-        note: Stored in the chosen primary and secondary regions; in-country only if both are UAE regions (region-to-country mapping rests on the regions list). The Middle East group also lists Qatar Central.
+        note: Stored in the chosen primary and secondary regions (page sentence). In-country when both are UAE North or UAE Central, which are in the UAE geography (F-AZ-095, F-AZ-096); the Middle East group also allows Qatar Central as the secondary (F-AZ-292).
+        see_fact: F-AZ-095
       processed:
         value: in-country-with-exceptions
-        note: Processed in the chosen primary and secondary regions; in-country only if both are UAE regions.
+        note: Processed in the chosen primary and secondary regions (page sentence). In-country when both are UAE North or UAE Central, which are in the UAE geography (F-AZ-095, F-AZ-096); Qatar Central is possible as the secondary (F-AZ-292).
+        see_fact: F-AZ-095
       logged:
         value: unknown
         note: 'Open question: where are platform logs about the workspace itself held?'
@@ -5434,7 +5448,12 @@
       controlling_setting: Workspace region
     evidence:
       confidence: medium
-      note: Stored and processed rest on the excerpt plus the assumption that UAE regions are in the UAE; the Qatar Central secondary is the exception. backup-or-dr rests on the region group table in the replication page. Applies when replication is enabled.
+      note: Stored and processed rest on the excerpt plus F-AZ-095 and F-AZ-096 (UAE North and UAE Central are in the UAE geography); a Qatar Central secondary, allowed by the Middle East group (F-AZ-292), is the exception. Backup-or-dr rests on F-AZ-292. Applies when replication is enabled.
+  reviewed:
+    key: v1:a1f9a942d3a281bd3d0a34409ae02212
+    reviewer: support-check agent triage (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent triage (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-AZ-294
   kind: capability
   subject:
@@ -12048,19 +12067,20 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: These accounts can reside in the same region as your event hub or in another region, which adds flexibility.
   status: verified
   volatility: residency
-  recheck_by: '2027-02-10'
-  note: Capture is not available in Basic (see capability record).
+  recheck_by: '2027-02-12'
+  note: Capture is not available in Basic (see capability record). Verified on a second check on 2026-12-14 (support verdict by support-check agent f554 (Sonnet, independent of the researcher), 2026-12-14).
   residency:
-    configuration: 'Event Hubs Standard, Premium or Dedicated event hub with Capture enabled to a storage account. Deployment type: customer-chosen storage region.'
+    configuration: 'Event Hubs Standard, Premium or Dedicated event hub with Capture enabled to a storage account. Deployment type: customer-chosen storage region; the storage account is in UAE North (a UAE region).'
     uae:
       regions_available: unknown
       stored:
-        value: in-country-with-exceptions
-        note: Captured copies sit in the storage account the customer picks; in-country if that account is in a UAE region.
+        value: in-country
+        note: Captured copies sit in the storage account the customer picks; for a storage account in UAE North, which is in the UAE geography (F-AZ-095), they are stored in the UAE.
+        see_fact: F-AZ-095
       processed:
         value: unknown
         note: 'Open question: where does the capture process run?'
@@ -12090,11 +12110,7 @@
           level: none
           basis: no evidence either way
           judgement: true
-      cross_border_exceptions:
-      - facet: stored
-        what: Captured event data in Avro or Parquet files
-        destination: A storage account in another region if the customer chooses one
-        controlling_setting: Region of the capture storage account
+      cross_border_exceptions: []
       controlling_setting: Region of the capture storage account
     ksa:
       regions_available: unknown
@@ -12138,8 +12154,12 @@
       cross_border_exceptions: []
       controlling_setting: none
     evidence:
-      confidence: medium
-      note: Stored rests on the page sentence; the other facets are unknown.
+      confidence: low
+      note: Stored rests on the page sentence (the customer picks the capture storage account's region) plus F-AZ-095 (UAE North is in the UAE geography); the other facets are unknown.
+  reviewed:
+    key: v1:1cbf08fe529425db06e354652f3e97c7
+    reviewer: support-check agent f554 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-AZ-555
   kind: residency
   subject:
@@ -12358,20 +12378,24 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/event-grid/faq
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: or can opt to keep your data in the region selected without any kind of data replication by choosing Regional option.
   status: verified
   volatility: residency
-  recheck_by: '2027-02-10'
-  note: 'Open question: are Event Grid topics offered in UAE North, UAE Central and Saudi Arabia East?'
+  recheck_by: '2027-02-12'
+  note: 'Open question: are Event Grid topics offered in UAE North, UAE Central and Saudi Arabia East? Verified on a second check on 2026-12-14 (support verdict by support-check agent fix2 (Sonnet, independent of the researcher), 2026-12-14).'
   residency:
     configuration: 'Event Grid custom topic or domain in a UAE or Saudi Arabia region with the Regional option. Deployment type: regional, no replica.'
     uae:
       regions_available: unknown
       stored:
-        value: in-country
-        note: Kept in the selected region without replication. Region-to-country mapping rests on the regions list in the register (F-AZ-095, F-AZ-096).
-        see_fact: F-AZ-095
+        value: unknown
+        note: 'Open question: is Event Grid offered in a UAE region for custom topics and domains? The page says the Regional option keeps data in the selected region without replication, and UAE North is in the UAE geography, but no verified record shows these topics and domains offered in a UAE region.'
+        likelihood:
+          outcome: in-country
+          level: medium
+          basis: The Event Grid FAQ says the Regional option keeps data in the selected region with no replication, and F-AZ-095 places UAE North in the UAE geography; availability of custom topics and domains in a UAE region is not shown by a verified record.
+          judgement: true
       processed:
         value: unknown
         note: 'Open question: is processing also pinned to the region? The FAQ says the customer can choose where data is stored and processed but the sentence for the Regional option names storage and replication only.'
@@ -12447,8 +12471,12 @@
       cross_border_exceptions: []
       controlling_setting: none
     evidence:
-      confidence: medium
-      note: Stored rests on the FAQ sentence plus the register's region-to-country mapping.
+      confidence: low
+      note: 'Stored is unknown with a likelihood: the region rule is on the page, but no verified record shows custom topics and domains offered in a UAE region.'
+  reviewed:
+    key: v1:2586a9a3393cc0a149e397b864516956
+    reviewer: support-check agent fix2 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-AZ-558
   kind: residency
   subject:
@@ -14093,23 +14121,23 @@
     name: Azure Logic Apps Standard (single-tenant workflows)
     type: service
   claim: Standard logic apps in single-tenant Azure Logic Apps do not store, process or replicate workflow data outside the region where the logic app resource is deployed.
-  value: 'Standard (single-tenant): workflow data stays in the deployment region. UAE: in-country if deployed in a UAE region.'
+  value: 'Standard (single-tenant): workflow data is not stored, processed or replicated outside the deployment region. UAE: in-country when the logic app and its storage account are in a UAE region; managed connectors and diagnostic logs are not covered.'
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/logic-apps/single-tenant-overview-compare
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: which doesn't store, process, or replicate data outside the region where you deploy these logic app resources
   status: verified
   volatility: residency
-  recheck_by: '2027-02-10'
+  recheck_by: '2027-02-12'
   residency:
     configuration: Standard logic app in single-tenant Azure Logic Apps (Workflow Service Plan) deployed in UAE North, with its storage account in UAE North. Managed connector (API connection) runtime and diagnostic logs are not covered by the sentence.
     uae:
       regions_available: unknown
       stored:
         value: in-country
-        note: 'Page: data in workflows stays in the region where the parent resources are created; UAE North is a UAE region (register record). The storage account used by stateful workflows (F-AZ-601) is a customer resource; this value assumes it is in UAE North.'
+        note: The page says single-tenant Azure Logic Apps does not store data outside the region where the logic app is deployed; UAE North is in the UAE geography (F-AZ-095). The configuration places the storage account used by stateful workflows (F-AZ-601) in UAE North.
         see_fact: F-AZ-095
       processed:
         value: in-country
@@ -14181,6 +14209,11 @@
     evidence:
       confidence: medium
       note: Stored and processed rest on one first-party sentence and are conditional on deployment in UAE North (register record F-AZ-095). Backup-or-dr, logged and support-access are open questions. The same page makes the same region statement for App Service Environment v3 and hybrid hosting; those are not recorded.
+  reviewed:
+    key: v1:e4b54b2ac3e5bf033f2a036beba34912
+    reviewer: support-check agent triage (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent triage (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-AZ-618
   kind: residency
   subject:
@@ -15452,18 +15485,22 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/pstn-pricing
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Toll-free N/A USD 0.2632/min South Africa telephony offers
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-12'
+  recheck_by: '2027-03-14'
   price:
     amount: 0.2632
     currency: USD
     unit: per minute, receive calls on toll-free number
     region: United Arab Emirates (telephony offer)
     as_of: '2026-12-12'
-  note: Country telephony offer, not an Azure region price. Page footer dated 2024-04-02; re-check.
+  note: Country telephony offer, not an Azure region price. Page footer dated 2024-04-02; re-check. Verified on a second check on 2026-12-14 (support verdict by support-check agent triage (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:ef12ca29cb081d51505c56f038d19dd0
+    reviewer: support-check agent triage (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-AZ-682
   kind: list-price
   subject:
@@ -15498,18 +15535,22 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/pstn-pricing
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Toll-free N/A USD 0.5408/min Malaysia telephony offers
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-12'
+  recheck_by: '2027-03-14'
   price:
     amount: 0.5408
     currency: USD
     unit: per minute, receive calls on toll-free number
     region: Saudi Arabia (telephony offer)
     as_of: '2026-12-12'
-  note: Country telephony offer, not an Azure region price. Page footer dated 2024-04-02; re-check.
+  note: Country telephony offer, not an Azure region price. Page footer dated 2024-04-02; re-check. Verified on a second check on 2026-12-14 (support verdict by support-check agent triage (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:103968d36864711b051952957ecdbdb4
+    reviewer: support-check agent triage (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-AZ-684
   kind: residency
   subject:

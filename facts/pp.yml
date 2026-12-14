@@ -662,16 +662,16 @@
     name: Copilot Studio
     type: service
   claim: Copilot Studio lists the United Arab Emirates as a Dataverse region with Azure regions UAE North and UAE Central (Dubai, Abu Dhabi); Saudi Arabia is not in the table.
-  value: 'UAE: data stored in UAE North and UAE Central with documented exceptions (support and compliance transfers, global services); AI model processing can vary by model. KSA: not in the table (page rule: unlisted tenant location is stored in the US).'
+  value: 'UAE: for an environment provisioned in the UAE Dataverse region (choosing that region needs eligibility for Advanced Data Residency), data stored in UAE North and UAE Central with documented exceptions (support and compliance transfers, global services); AI model processing can vary by model. KSA: not in the table, so where KSA data is stored is not confirmed (the page stores data for unlisted tenant locations in the United States).'
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-location
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: United Arab Emirates (UAE) UAE North, UAE Central Dubai, Abu Dhabi
   status: verified
   volatility: residency
-  recheck_by: '2027-02-07'
+  recheck_by: '2027-02-12'
   residency:
     configuration: Agent built on the Microsoft Copilot harness or the standard harness in Copilot Studio, with the environment in the UAE Dataverse region. The Customer Conversation harness has different supported geographies.
     uae:
@@ -773,6 +773,11 @@
     evidence:
       confidence: medium
       note: The excerpt (table row) names the UAE regions. Stored rests on see_fact pp-cap-18; exceptions on pp-cap-19 and the page text. All KSA facets are unknown because the table does not name Saudi Arabia.
+  reviewed:
+    key: v1:0e35791f3659a4084386e28b7555ef2f
+    reviewer: support-check agent fix2 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent triage (Sonnet, independent of the researcher), 2026-12-14). Verified on a second check on 2026-12-14 (support verdict by support-check agent fix2 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-PP-032
   kind: residency
   subject:
@@ -9075,22 +9080,6 @@
   volatility: semi-stable
   recheck_by: '2027-06-09'
   note: The authentication page adds that with Generic OAuth 2 you cannot control who chats by sharing, and that with No authentication anyone with the link can chat.
-- id: F-PP-450
-  kind: limit
-  subject:
-    name: Copilot Studio agent sharing
-    type: feature
-  claim: An agent can only be shared with users who have a Microsoft Copilot Studio per user licence.
-  value: Sharing for chat requires a Copilot Studio per user licence
-  source:
-    type: microsoft
-    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots
-    publisher: Microsoft
-  accessed: '2026-12-11'
-  excerpt: You can only share an agent with users who have a Microsoft Copilot Studio per user license.
-  status: verified
-  volatility: semi-stable
-  recheck_by: '2027-06-09'
 - id: F-PP-451
   kind: capability
   subject:
@@ -13104,3 +13093,230 @@
   status: verified
   volatility: semi-stable
   recheck_by: '2027-06-10'
+- id: F-PP-629
+  kind: capability
+  subject:
+    name: Declarative agent SharePoint knowledge
+    type: feature
+  claim: SharePoint and OneDrive knowledge sources require the signed-in user to have an active Microsoft 365 Copilot licence.
+  value: Requires an active Microsoft 365 Copilot licence for the signed-in user
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/knowledge-sources
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: SharePoint and OneDrive knowledge sources require the signed-in user to have an active Microsoft 365 Copilot license.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-12'
+  note: The page's knowledge-sources table lists SharePoint and OneDrive as Yes under License or metered usage required (Email, People and Teams are Yes, license only), so the table allows metered usage for SharePoint and OneDrive; the excerpt, a note on the same page, says an active Microsoft 365 Copilot licence is required. The two statements differ and the page does not reconcile them.
+  reviewed:
+    key: v1:ae3078506ad962ea94b3001bb00037f1
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-630
+  kind: capability
+  subject:
+    name: Declarative agent SharePoint knowledge
+    type: feature
+  claim: When SharePoint and OneDrive content is configured as knowledge, Copilot searches the files, folders or sites that the user has access to.
+  value: Searches content the user has access to
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/knowledge-sources
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: Copilot searches SharePoint and OneDrive files, folders, or sites that a user has access to for grounding information.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:2e6c0f51de151934120bd364b99ac86d
+    reviewer: support-check agent r16 pass 2 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-631
+  kind: capability
+  subject:
+    name: Agent Builder SharePoint knowledge permissions
+    type: feature
+  claim: An agent built in Agent Builder respects existing permissions and sensitivity labels on SharePoint and OneDrive files.
+  value: Respects existing permissions and sensitivity labels
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: The agent respects existing permissions and sensitivity labels for files already uploaded to SharePoint or OneDrive.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:8d25166e8eaacaa29fd747013699b938
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-632
+  kind: limit
+  subject:
+    name: Agent Builder SharePoint files limit
+    type: feature
+  claim: Agent Builder allows up to 100 SharePoint files for each agent.
+  value: Up to 100 SharePoint files per agent
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: Select up to 100 SharePoint files for each agent.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-14'
+  note: The same page allows one SharePoint list and 50 OneDrive files per agent, and accepts a SharePoint site, folder or file URL.
+  reviewed:
+    key: v1:70dd070685c04c1f7d9350cde5e56cc0
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-633
+  kind: limit
+  subject:
+    name: Agent Builder SharePoint file size
+    type: feature
+  claim: Agent Builder sets no direct file size limit on selected knowledge files, but the agent can only reason over specific file types.
+  value: No direct file size limit; supported file types only
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: there isn't a direct file size limit on the knowledge files you select, the agent can only reason over specific file types.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:967667c12f7d2d4152da9f57f01a8e93
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-634
+  kind: limit
+  subject:
+    name: Agent Builder SharePoint knowledge
+    type: feature
+  claim: When Restricted SharePoint Search is enabled, SharePoint cannot be used as a knowledge source in Agent Builder.
+  value: Not usable if Restricted SharePoint Search is enabled
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: If Restricted SharePoint Search is enabled, you can't use SharePoint as a knowledge source.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:0a7d8c1d55b7da09c8d2f13f02c41242
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-635
+  kind: limit
+  subject:
+    name: Agent Builder SharePoint auto sharing
+    type: feature
+  claim: Agent Builder auto-shares SharePoint files and folders only when sharing with specific security groups, not everyone in the organisation.
+  value: Auto sharing of knowledge files only for specific security groups
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copilot-studio-lite
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: Auto sharing SharePoint files and folders is only supported when sharing with specific security groups and not everyone in the organization.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-14'
+  note: The page says the file and folder permissions must otherwise be updated manually for the intended users.
+  reviewed:
+    key: v1:864b26b843a6bda61038821879c955ba
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-636
+  kind: capability
+  subject:
+    name: Agent Builder versus Copilot Studio
+    type: feature
+  claim: Agent Builder does not author actions that integrate external services; low-code actions, connectors or workflows need the agent copied to Copilot Studio.
+  value: No custom actions in Agent Builder; copy to Copilot Studio for them
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copilot-studio-lite
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: Agent Builder doesn't support authoring actions that integrate external services.
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-12'
+  note: The page says to copy the agent to Microsoft Copilot Studio to add low-code actions, connectors or workflows.
+  reviewed:
+    key: v1:3701584f640567a14cc5aab339ecad40
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-637
+  kind: status
+  subject:
+    name: Declarative agents in government clouds
+    type: feature
+  claim: 'Declarative agent support in Microsoft 365 Government tenants varies by cloud: full in GCC; pro-code and Agent Builder in GCCH.'
+  value: GCC full; GCCH pro-code and Agent Builder
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: 'Government Community Cloud (GCC): Full declarative agent support is available.'
+  status: verified
+  volatility: semi-stable
+  recheck_by: '2027-06-12'
+  note: The page gives support by government cloud only; it gives no country or region availability.
+  reviewed:
+    key: v1:4ae93ea30b8d31e81a12d060cae7a20e
+    reviewer: support-check agent r16 pass 2 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-638
+  kind: limit
+  subject:
+    name: Copilot Studio agent sharing
+    type: feature
+  claim: The sharing page states that an agent can only be shared with users who have a Microsoft Copilot Studio per user licence.
+  value: For standard-harness agents, the sharing page requires recipients to have a Microsoft Copilot Studio per user licence.
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: You can only share an agent with users who have a Microsoft Copilot Studio per user license.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-14'
+  note: The page header says the article describes agents powered by the standard harness. The same note adds that users without a licence can sign up for a trial. It states no exception for Microsoft 365 Copilot licence holders, Teams or pay-as-you-go. Replaces F-PP-450, whose value was narrower than the page. Verified on a second check on 2026-12-14 (support verdict by support-check agent fix2 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:d3dd757507c6e8db8d033e610e2eb6bc
+    reviewer: support-check agent fix2 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+- id: F-PP-639
+  kind: limit
+  subject:
+    name: Copilot Studio agent sharing trial
+    type: feature
+  claim: Users without a Copilot Studio licence can sign up for a trial, according to the sharing page note.
+  value: Users without a licence can sign up for a trial
+  source:
+    type: microsoft
+    url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots
+    publisher: Microsoft
+  accessed: '2026-12-14'
+  excerpt: Users who don't have a license can sign up for a trial.
+  status: verified
+  volatility: volatile
+  recheck_by: '2027-03-14'
+  note: The licensing page says a trial licence can create and test agents but cannot publish them.
+  reviewed:
+    key: v1:0d58149c1635a684d86a3258bad52f49
+    reviewer: support-check agent r16 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
