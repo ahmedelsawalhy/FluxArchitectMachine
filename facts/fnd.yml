@@ -9,11 +9,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Problem statement with context Options considered Decision outcome Include important tradeoffs made with this decision Record the confidence level of the decision.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:414f0528941feb9b5489392b97cf52d1
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-002
   kind: capability
   subject:
@@ -25,11 +30,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Don't go back and edit accepted records. If a decision changes, write a new record that supersedes the original and link the two together.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:612c272f19a11b82b009d0f5273b3b94
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-003
   kind: capability
   subject:
@@ -41,12 +51,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Status, such as Proposed, Accepted, or Superseded.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
-  note: Worded "such as", so the page gives examples and does not fix a closed list.
+  recheck_by: '2027-06-12'
+  note: Worded "such as", so the page gives examples and does not fix a closed list. Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:823dc6bb1cd07ad93b49de71725af95b
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-FND-004
   kind: capability
   subject:
@@ -58,11 +72,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Only include choices that affect the system's structure, key quality attributes, or are difficult to reverse.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:432058d3943149752560326dd398073c
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-005
   kind: capability
   subject:
@@ -74,11 +93,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: 'They are: Reliability, Security, Cost Optimization, Operational Excellence, and Performance Efficiency. Each pillar provides recommended practices, risk considerations, and tradeoffs.'
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:b31c1f93d80a5f8f46563cb04bda2fce
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-006
   kind: capability
   subject:
@@ -90,11 +114,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: 'Understand tradeoffs and risks: The framework helps you understand that adopting the recommendations might require making choices against the other pillars.'
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:e8558716325322b34d38526f48efc502
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-007
   kind: capability
   subject:
@@ -106,28 +135,37 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/power-platform/well-architected/pillars
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Experience Optimization Usability, relevance, composition Create seamless, intuitive, and meaningful experiences. Design principles Tradeoffs
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
-  note: The pillars matrix on this page lists Reliability, Security, Operational Excellence, Performance Efficiency and Experience Optimization; the page text read for this record did not show a Cost Optimization row (not confirmed beyond the pillars named in the excerpt). Each row links to Design principles and Tradeoffs.
+  recheck_by: '2027-06-12'
+  note: The pillars matrix on this page lists Reliability, Security, Operational Excellence, Performance Efficiency and Experience Optimization; the page text read for this record did not show a Cost Optimization row (not confirmed beyond the pillars named in the excerpt). Each row links to Design principles and Tradeoffs. Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:da06a5c8a29a151f1668632196ca967b
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-FND-008
   kind: capability
   subject:
     name: Success by Design
     type: guidance
   claim: 'Success by Design reviews record findings of three types: assertions, risks and issues; a risk could negatively affect the implementation if not mitigated.'
-  value: 'Findings: assertions; risks (could affect the implementation negatively if not mitigated); issues (already affecting it).'
+  value: 'Findings: assertions; risks (could affect the implementation negatively if not mitigated); issues (currently impacting the implementation negatively, or will do so if not resolved).'
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Risks - Findings that could potentially influence the implementation negatively if not mitigated. Issues - Findings that are currently impacting implementation negatively
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:bab63e0834c71613c382bd9da3ed8f4d
+    reviewer: support-check agent p3-a (Sonnet, third pass, independent of the researcher and the fixer), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent p3-a (Sonnet, third pass, independent of the researcher and the fixer), 2026-12-14).
 - id: F-FND-009
   kind: capability
   subject:
@@ -139,11 +177,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/project-governance
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: 'Classic structures: How to evaluate and improve the effectiveness of the most common governance processes such as change management, risk management, and issue management.'
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:5cf613e4d91a362da1f9bb3899d0c7e8
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-010
   kind: capability
   subject:
@@ -155,11 +198,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/project-governance-classic-structures
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: A risk register is a tool that helps you identify, prioritize, monitor, and mitigate risks that could affect your project.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:9e41ef6ee0f9f17c8b944c5fe863f04c
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-011
   kind: capability
   subject:
@@ -171,11 +219,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/project-governance-classic-structures
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Communicate your risks clearly and concisely to the relevant stakeholders and assign clear owners and actions for each risk.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:2ce4e8184eaeac012b532a0b1fcbfb90
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-012
   kind: capability
   subject:
@@ -187,11 +240,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/overview
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Governance How to govern usage of Azure? Security How to secure our estate on Azure? Management How to manage and grow with Azure?
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:0f3413cdd80475f86b3bd33fac5d07bb
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-013
   kind: status
   subject:
@@ -203,11 +261,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/whats-new
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: 'Foundation: The Foundation provides guidance that every organization adopting Azure should consider. It covers strategy, organizational planning, architecture, governance, security, and management.'
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:4b157216385377dff9beec5d35e74c81
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-014
   kind: capability
   subject:
@@ -219,12 +282,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/
     publisher: Microsoft
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: Assess cloud risks. The cloud governance team must oversee the identification and evaluation of cloud-related risks.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-09'
-  note: The page at this URL is headed "Build a cloud governance team" and lists "Assess cloud risks" as a bullet under the team's function. The URL of that next article was not found (govern/assess-risks, govern/risk-assessment, govern/cloud-risk and govern/risk-compliance all returned 404 on 2026-12-11). The URL govern/governance-disciplines returned the same page text.
+  recheck_by: '2027-06-12'
+  note: The page at this URL is headed "Build a cloud governance team" and lists "Assess cloud risks" as a bullet under the team's function. The URL of that next article was not found (govern/assess-risks, govern/risk-assessment, govern/cloud-risk and govern/risk-compliance all returned 404 on 2026-12-11). The URL govern/governance-disciplines returned the same page text. Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:12508afdbbdaa9a504a3ece74a2c3cc4
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-FND-015
   kind: capability
   subject:
@@ -236,12 +303,16 @@
     type: official-issuer
     url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
     publisher: HM Treasury and Government Finance Function (UK)
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: avoiding the risk, if feasible, by deciding not to start or continue with the activity that gives rise to the risk
   status: verified
   volatility: stable
-  recheck_by: '2027-12-11'
-  note: 'HM Treasury guidance, not an ISO or NIST standard (ISO 31000 and NIST pages did not fetch). The Orange Book does not use the exact words accept, mitigate, transfer and avoid: it lists avoid, retain by informed decision, change likelihood or consequences, and share.'
+  recheck_by: '2027-12-14'
+  note: 'HM Treasury guidance, not an ISO or NIST standard (ISO 31000 and NIST pages did not fetch). The Orange Book does not use the exact words accept, mitigate, transfer and avoid: it lists avoid, retain by informed decision, change likelihood or consequences, and share. Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).'
+  reviewed:
+    key: v1:a4c73ec2aca47e93685fa3a2110ee3db
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-FND-016
   kind: capability
   subject:
@@ -253,12 +324,16 @@
     type: official-issuer
     url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
     publisher: HM Treasury and Government Finance Function (UK)
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: retaining the risk by informed decision changing the likelihood, where possible changing the consequences, including planning contingency activities
   status: verified
   volatility: stable
-  recheck_by: '2027-12-11'
-  note: Closest Orange Book wording to accept (retain by informed decision) and mitigate (change likelihood or consequences). Mapping to the library words accept and mitigate is an inference.
+  recheck_by: '2027-12-14'
+  note: Closest Orange Book wording to accept (retain by informed decision) and mitigate (change likelihood or consequences). Mapping to the library words accept and mitigate is an inference. Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:8d4a2a87c65b8af4c9430aa912386f69
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-FND-017
   kind: capability
   subject:
@@ -270,12 +345,16 @@
     type: official-issuer
     url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
     publisher: HM Treasury and Government Finance Function (UK)
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: sharing the risk (e.g. through commercial contracts[footnote 12])
   status: verified
   volatility: stable
-  recheck_by: '2027-12-11'
-  note: Closest Orange Book wording to transfer. The page does not use the word transfer. Whether a legal or regulatory obligation can be shared is not addressed.
+  recheck_by: '2027-12-14'
+  note: Closest Orange Book wording to transfer. The page does not use the word transfer. Whether a legal or regulatory obligation can be shared is not addressed. Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:99d8b15007e10f5e17a0ccba4e4cc22c
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-FND-018
   kind: capability
   subject:
@@ -287,12 +366,16 @@
     type: official-issuer
     url: https://www.gov.uk/government/publications/orange-book/the-orange-book-management-of-risk-principles-and-concepts
     publisher: HM Treasury and Government Finance Function (UK)
-  accessed: '2026-12-11'
+  accessed: '2026-12-14'
   excerpt: defining the level of risk, based on the assessment of the likelihood of the risk occurring and the consequences should the event happen
   status: verified
   volatility: stable
-  recheck_by: '2027-12-11'
-  note: The sentence points to Annex 5 for criteria; the Annex was not read for a grid.
+  recheck_by: '2027-12-14'
+  note: The sentence points to Annex 5 for criteria; the Annex was not read for a grid. Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:97189d8f64489ce91f750715fcc7d3cc
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-FND-019
   kind: capability
   subject:
@@ -304,11 +387,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: 'Success by Design maps the Dynamics 365 implementation lifecycle into five methodology-agnostic phases: Discover, Initiate, Implement, Prepare, and Operate.'
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:6f875143fb3737c5fe0dd84d896d633e
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-020
   kind: capability
   subject:
@@ -320,11 +408,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: The Solution Blueprint Review (SBR) begins in the Discover phase.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:07badd419a0357f3569b746823649e6e
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-021
   kind: capability
   subject:
@@ -336,11 +429,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Make the Solution Blueprint Review a mandatory review for the project because findings that come from it lead to Implementation Reviews.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:a8df0c01533982c3a6fe2fb9e9c81034
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-022
   kind: capability
   subject:
@@ -352,11 +450,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Go live Readiness Review, which is also a mandatory review, is the last stop for assessing any remaining risks before go live.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:9ae1b8dd315ec2fe760be5d928ee4779
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-023
   kind: capability
   subject:
@@ -368,11 +471,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: meant to fully address the risks identified during or after the Solution Blueprint Review but before the solution build is too far along.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:7865321cbdae78bf7accce7d2f3aa63e
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-024
   kind: capability
   subject:
@@ -384,11 +492,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/success-by-design-initiate
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Success by Design begins with the Solution Blueprint.
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:cebd9c29767dcfe52bbc18b5cb8e2cd5
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-025
   kind: status
   subject:
@@ -400,11 +513,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: 'The Azure Well-Architected Framework is a design framework that can improve the quality of a workload by helping it to:'
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:e4ad70484eec9f2bbac642e211b38826
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-026
   kind: status
   subject:
@@ -416,11 +534,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/architecture/
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: help cloud architects and engineers build workloads aligned with the Azure Well-Architected Framework and the Cloud Adoption Framework for Azure
   status: verified
   volatility: semi-stable
-  recheck_by: '2027-06-10'
+  recheck_by: '2027-06-12'
+  reviewed:
+    key: v1:da8c948f95e964b1f9a81d587b0cef6d
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-027
   kind: capability
   subject:
@@ -432,11 +555,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Expect to maintain multiple diagrams across envisioning, design elaboration, threat modeling, implementation, operations, and governance.
   status: verified
   volatility: stable
-  recheck_by: '2027-12-12'
+  recheck_by: '2027-12-14'
+  reviewed:
+    key: v1:343bee35e713a7f067e10df871d16520
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-028
   kind: capability
   subject:
@@ -448,11 +576,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: a context diagram leads to a container diagram, which leads to a focused component or sequence diagram for a critical use case.
   status: verified
   volatility: stable
-  recheck_by: '2027-12-12'
+  recheck_by: '2027-12-14'
+  reviewed:
+    key: v1:2d701b26c72972063f7a53123ecbc65b
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-029
   kind: capability
   subject:
@@ -464,11 +597,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Compliance data residency map Regulated workloads Show data location, replication, classification, retention.
   status: verified
   volatility: stable
-  recheck_by: '2027-12-12'
+  recheck_by: '2027-12-14'
+  reviewed:
+    key: v1:90d0728a733fb75be6cb046490d27382
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-030
   kind: capability
   subject:
@@ -480,11 +618,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Your architecture decision records reference these diagrams to visualize the decision.
   status: verified
   volatility: stable
-  recheck_by: '2027-12-12'
+  recheck_by: '2027-12-14'
+  reviewed:
+    key: v1:46fd04e28cb6b0bf868dbf2c67a91884
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-031
   kind: capability
   subject:
@@ -496,11 +639,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: A deployment diagram focuses on how infrastructure, commercial off-the-shelf (COTS) software, and custom code are deployed into the hosting environment.
   status: verified
   volatility: stable
-  recheck_by: '2027-12-12'
+  recheck_by: '2027-12-14'
+  reviewed:
+    key: v1:b5b4203c3869dbd927067a3ef7e03e64
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-032
   kind: capability
   subject:
@@ -512,11 +660,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Emphasize sources, sinks, transformation stages, classification (public, confidential, regulated), and whether movement is batch, streaming, or near real time.
   status: verified
   volatility: stable
-  recheck_by: '2027-12-12'
+  recheck_by: '2027-12-14'
+  reviewed:
+    key: v1:f659b9cce881c0459c865deaaf73a401
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-FND-033
   kind: capability
   subject:
@@ -528,8 +681,13 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams
     publisher: Microsoft
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: Identity & access flow diagram Security and compliance reviews Show authentication and authorization flows.
   status: verified
   volatility: stable
-  recheck_by: '2027-12-12'
+  recheck_by: '2027-12-14'
+  reviewed:
+    key: v1:2323ed7042a918636663f55529858dc2
+    reviewer: support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent fnd-01 (Sonnet, independent of the researcher), 2026-12-14).

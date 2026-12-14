@@ -9,12 +9,16 @@
     type: official-issuer
     url: https://www.dge.gov.ae/en/news/microsoft-g42
     publisher: Department of Government Enablement - Abu Dhabi
-  accessed: '2026-12-12'
+  accessed: '2026-12-14'
   excerpt: The agreement will create a unified, high-performance sovereign cloud computing environment capable of processing more than 11 million daily digital interactions
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-12'
-  note: Describes an agreement and a target ('will create'), not a delivered service. Verified on a second check on 2026-12-12 (support verdict by support-check agent recheck2 (Sonnet, independent of the researcher), 2026-12-12).
+  recheck_by: '2027-03-14'
+  note: Describes an agreement and a target ('will create'), not a delivered service. Verified on a second check on 2026-12-12 (support verdict by support-check agent recheck2 (Sonnet, independent of the researcher), 2026-12-12). Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:bd06277ef09cc61e5f3683bdbd9f9c17
+    reviewer: support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-002
   kind: capability
   subject:
@@ -26,12 +30,16 @@
     type: official-issuer
     url: https://www.dge.gov.ae/en/news/microsoft-g42
     publisher: Department of Government Enablement - Abu Dhabi
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Core42's Sovereign Public Cloud, powered by Azure and enhanced by our sovereign controls platform, Insight, enables government entities to maintain data sovereignty
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: Vendor quotation inside a government release; it is not a statement by the regulator about data location.
+  recheck_by: '2027-03-14'
+  note: Vendor quotation inside a government release; it is not a statement by the regulator about data location. Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:07ddeac6c1b27fa919199beca0a89608
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-003
   kind: status
   subject:
@@ -43,12 +51,16 @@
     type: official-issuer
     url: https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/pif-site-and-microsoft-sign-mou-to-explore-sovereign-cloud-services-in-saudi-arabia/
     publisher: Public Investment Fund (PIF)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: memorandum of understanding (MoU) to explore the delivery of Microsoft's sovereign-cloud services in Saudi Arabia
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: PIF is a state investment fund; its gov.sa site is used as the official-issuer source for this announcement.
+  recheck_by: '2027-03-14'
+  note: PIF is a state investment fund; its gov.sa site is used as the official-issuer source for this announcement. Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:bc226f796efeffcbcf8206ce8a600edb
+    reviewer: support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-004
   kind: status
   subject:
@@ -60,11 +72,16 @@
     type: official-issuer
     url: https://www.pif.gov.sa/en/news-and-insights/press-releases/2025/pif-site-and-microsoft-sign-mou-to-explore-sovereign-cloud-services-in-saudi-arabia/
     publisher: Public Investment Fund (PIF)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: The non-binding MoU is subject to satisfying certain necessary requirements and regulatory approvals, as applicable.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:74080d2a8da2243df20520d61eb08acb
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-005
   kind: capability
   subject:
@@ -76,12 +93,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: By setting up federation with a custom-configured OpenID Connect (OIDC) identity provider, you enable users to sign up and sign in to your applications
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: 'Searched this page, the External ID identity providers page and the customer authentication methods page for UAE PASS, Nafath, Absher and national ID: no match. No Microsoft page read names these schemes.'
+  recheck_by: '2027-03-14'
+  note: 'Searched this page, the External ID identity providers page and the customer authentication methods page for UAE PASS, Nafath, Absher and national ID: no match. No Microsoft page read names these schemes. Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14).'
+  reviewed:
+    key: v1:c3e9ec15dfed4b34cefa841cf16d7bf6
+    reviewer: support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-006
   kind: limit
   subject:
@@ -93,11 +114,16 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers
     publisher: Microsoft
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Well-known endpoint Issuer URI Client ID Client Authentication Method Client Secret Scope Response Type Claims mapping
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:4c02b2b0db23874e3ee35c77c3c0c6c1
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-007
   kind: capability
   subject:
@@ -109,11 +135,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/overview
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: a Nationwide Digital Identity and Digital Signature platform using the OAuth 2.0 framework
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:e25d88fe258682277e2e50d2909032e0
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-008
   kind: status
   subject:
@@ -125,11 +156,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: managed by Digital Dubai (DDA), Telecommunications and Digital Government Regulatory Authority (TDRA), & Abu Dhabi Digital Authority (ADDA)
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:99f6117aa8015bf3ef152d55d017f540
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-009
   kind: status
   subject:
@@ -141,11 +177,16 @@
     type: official-issuer
     url: https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government
     publisher: Telecommunications and Digital Government Regulatory Authority (TDRA)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: was developed and implemented in collaboration with Digital Dubai to provide a unified digital identity that enables secure access to government services
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:17825ccba694e9c77784a3bf44156c4a
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-010
   kind: capability
   subject:
@@ -157,11 +198,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Authentication (Available for Government Entities and Private Organizations)
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:ee39f1a748fdfcc55e5241b9e57b68b9
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-011
   kind: limit
   subject:
@@ -173,11 +219,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Data & Document Sharing (Available for Private Organizations Only)
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:53381cee0ab0a19682301acc7b250d33
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-012
   kind: capability
   subject:
@@ -189,12 +240,16 @@
     type: official-issuer
     url: https://dgov.tdra.gov.ae/services/uae-pass
     publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: UAE Pass enables immediate and secure login for citizens, residents and visitors in the UAE
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: The FAQ on the same DGOV page describes UAE Pass as an identity for citizens and residents; the developer FAQ marks visitor support as upcoming in one line and describes visitor registration in another. See b5-47 and b5-48.
+  recheck_by: '2027-03-14'
+  note: The FAQ on the same DGOV page describes UAE Pass as an identity for citizens and residents; the developer FAQ marks visitor support as upcoming in one line and describes visitor registration in another. See b5-47 and b5-48. Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:82ffa98e327eeed8ff59c0d6d0edf603
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-013
   kind: limit
   subject:
@@ -206,11 +261,16 @@
     type: official-issuer
     url: https://dgov.tdra.gov.ae/services/uae-pass
     publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: For UAE citizens and residents, you must have a valid Emirates ID and an active UAE mobile number.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:cc14cf907a735a68096a9e870d1c2b39
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-014
   kind: limit
   subject:
@@ -222,11 +282,16 @@
     type: official-issuer
     url: https://dgov.tdra.gov.ae/services/uae-pass
     publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Visitors can use the app by authenticating their information through other official identity documents, including passports
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:01c1d5af81affcd895fd53dc302b55ad
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-015
   kind: status
   subject:
@@ -238,12 +303,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/faq
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: UAE PASS is the first national digital identity for all citizens, residents, and visitors (upcoming).
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: Another FAQ line on the same page says visitors can register with a passport or GCC ID (b5-50). The FAQ pages are undated; the DGOV page (b5-46, b5-48) is the more recent-looking statement.
+  recheck_by: '2027-03-14'
+  note: Another FAQ line on the same page says visitors can register with a passport or GCC ID (b5-50). The FAQ pages are undated; the DGOV page (b5-46, b5-48) is the more recent-looking statement. Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:0f8c398f1cc646a09ce95d5517e08eff
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-016
   kind: capability
   subject:
@@ -255,11 +324,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/faq
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Visitor can register and upgrade their account using Passport or GCC ID on UAE PASS.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:26012d81b6c55090dceb5dd4879b402f
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-017
   kind: capability
   subject:
@@ -271,12 +345,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/feature-guides/authentication/web-application/endpoints
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Since the integration is based on OAuth 2.0, below are the standard endpoints of UAE PASS for Staging and Production environment.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: The page lists the four endpoints but no OpenID Connect discovery (well-known) URL. Whether one exists is not established by any page read.
+  recheck_by: '2027-03-14'
+  note: The page lists the four endpoints but no OpenID Connect discovery (well-known) URL. Whether one exists is not established by any page read. Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:e1e3d06958ab4ad76ea4c06d3a36ac4a
+    reviewer: support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-018
   kind: capability
   subject:
@@ -288,27 +366,37 @@
     type: official-issuer
     url: https://docs.uaepass.ae/feature-guides/authentication/web-application/2.-obtaining-the-access-token
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: JSON object containing the access token, associated information and (if the scope was openid requested) an ID token.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:89d5445318fc4608b19cf7d99cdeb24f
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-019
   kind: capability
   subject:
     name: UAE PASS
     type: service
   claim: UAE PASS mobile integration documentation says an app starts OAuth 2.0 authorization or OpenID Connect authentication with UAE PASS in a web view.
-  value: 'Mobile apps: OAuth 2.0 or OpenID Connect in a WebView, with app-to-app hand-off to the UAE PASS app'
+  value: 'Mobile apps: OAuth 2.0 or OpenID Connect in a WebView; the app intercepts the Mobile ID URI scheme (by default mobileid://) and launches the Mobile ID application'
   source:
     type: official-issuer
     url: https://docs.uaepass.ae/feature-guides/authentication/mobile-application/requirements
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Start OAuth 2.0 authorization (or OpenID Connect authentication) with UAEPass in the WebView.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:2eb721aa9188423bacc52a0ac4f393da
+    reviewer: support-check agent p3-a (Sonnet, third pass, independent of the researcher and the fixer), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent p3-a (Sonnet, third pass, independent of the researcher and the fixer), 2026-12-14).
 - id: F-CTX-020
   kind: capability
   subject:
@@ -320,11 +408,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/feature-guides/authentication/web-application/1.-obtaining-the-oauth2-access-code
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Defines conditions for authenticating the user (minimum levels or specific flows) who must authorize the access.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:6debb6770d8368e2fe50a8f7805bdd8b
+    reviewer: support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14).
 - id: F-CTX-021
   kind: capability
   subject:
@@ -336,11 +429,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/resources/attributes-list
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: User Type userType Level of assurance.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:90adef21952b6cb8a14fcb20bdea5897
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-022
   kind: capability
   subject:
@@ -352,11 +450,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: This account type is unverified. Email and mobile number are both verified using OTP.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:f86b8eca407e640f64212430d1045601
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-023
   kind: capability
   subject:
@@ -368,11 +471,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: choose to continue with verification either by SmartPass or Dubai ID previous accounts OR Emirates ID PIN Registration
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:3695bf279149683e7cde72b4976ee260
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-024
   kind: capability
   subject:
@@ -384,11 +492,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/quick-start-guide-uae-pass-staging-environment/user-account-types
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: User can create this account with Emirates ID, and choose to continue with verification either by finger biometrics or face biometrics
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:d84dd6a911aa56aa11a0a4b0bea4ef2f
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-025
   kind: capability
   subject:
@@ -400,11 +513,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/initiation-phase
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Service provider to initiate the request for integration with UAEPASS through the Developer Portal
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:f0c4d4780490d23ccc3daf34f3b62b26
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-026
   kind: limit
   subject:
@@ -416,11 +534,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/initiation-phase
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Acknowledge and request for valid UAE Trade license for private entities.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:acb19e251210ecb78aba86ba4635ce7b
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-027
   kind: capability
   subject:
@@ -432,11 +555,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/development-phase
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Initiate the SPA/MOU signing process (For private entities-Service Provider Agreement, MOU for Government entities).
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:31930db264a3aeaaa879e67d6f1be4a3
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-028
   kind: capability
   subject:
@@ -448,11 +576,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/getting-onboarded-with-uae-pass/onboarding-process-for-uae-pass-service-providers/go-live-phase
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Service Provider to share the relevant Go Live form based on the feature integrated.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:6115cfd8ca3e0b5e78705097d4a9202a
+    reviewer: support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-other (Sonnet, second pass, independent of the researcher), 2026-12-14).
 - id: F-CTX-029
   kind: capability
   subject:
@@ -464,11 +597,16 @@
     type: official-issuer
     url: https://dgov.tdra.gov.ae/services/uae-pass
     publisher: Telecommunications and Digital Government Regulatory Authority (TDRA), Digital Government
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Step 4 Sign a UAE Pass MOU Step 5 Pass the preparation test Step 6 Pass the preparation evaluation
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:39ed081c6bd126711e069610c77a00a1
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-030
   kind: status
   subject:
@@ -480,12 +618,16 @@
     type: official-issuer
     url: https://docs.uaepass.ae/faq
     publisher: UAE PASS (Digital Dubai, TDRA and Abu Dhabi Digital Authority)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: There are currently no charges for integrating with UAE PASS.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
-  note: The same FAQ line adds that a review would be done in 2021, so the statement may be out of date. Treat as unconfirmed.
+  recheck_by: '2027-03-14'
+  note: The same FAQ line adds that a review would be done in 2021, so the statement may be out of date. Treat as unconfirmed. Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
+  reviewed:
+    key: v1:1f9f8e55b5c87c1e889b789ac1481d3d
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
 - id: F-CTX-031
   kind: capability
   subject:
@@ -497,11 +639,16 @@
     type: official-issuer
     url: https://www.absher.sa
     publisher: Absher (Saudi Arabia)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: E-Services for citizens, residents and visitors
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:b36510389840a64c23bd30668f85777c
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-032
   kind: capability
   subject:
@@ -513,11 +660,16 @@
     type: official-issuer
     url: https://www.absher.sa/wps/portal/business/Home
     publisher: Absher (Saudi Arabia)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Choose one of the following methods to Login to Absher Login with Nafath Login with Absher
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:7f8c7e101f5f010689d90e85c6a08337
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-033
   kind: capability
   subject:
@@ -529,11 +681,16 @@
     type: official-issuer
     url: https://www.absher.sa/wps/portal/business/Home
     publisher: Absher (Saudi Arabia)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: If you already have an Absher account, please use the same login credentials to login in Absher Business.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:d59c82a04f4d5bddaa069aa7ff1fd2bd
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-034
   kind: status
   subject:
@@ -545,11 +702,16 @@
     type: official-issuer
     url: https://www.absher.sa/wps/portal/business/Home
     publisher: Absher (Saudi Arabia)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Powered by National Information Center
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:2dfdc89f2e7b5ea113a35c0883427ef5
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
 - id: F-CTX-035
   kind: capability
   subject:
@@ -561,8 +723,13 @@
     type: official-issuer
     url: https://www.absher.sa/wps/portal/business/Home/homepublic/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi3QM8PN0N3A18LDyDTAwcnfxMTSxdnIwM_A30C7IdFQHA0d9H/?uri=nm:oid:absher.about
     publisher: Absher (Saudi Arabia)
-  accessed: '2026-12-09'
+  accessed: '2026-12-14'
   excerpt: Absher Business e-Platform serves the owners of companies and establishments in the kingdom, enabling them to carry out their worker's e-transactions quickly and safely.
   status: verified
   volatility: volatile
-  recheck_by: '2027-03-09'
+  recheck_by: '2027-03-14'
+  reviewed:
+    key: v1:38114a12efb172fc15b591dfac5fbdcb
+    reviewer: support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14
+    date: '2026-12-14'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent ctx-01 (Sonnet, independent of the researcher), 2026-12-14).
