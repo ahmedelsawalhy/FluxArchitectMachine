@@ -103,7 +103,10 @@ order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights 
    be.
 4. Money comes only from price cells and is shown per country, side by side. A total with any unknown is incomplete. Nothing
    is summed across currencies or countries.
-5. Effort and time are assumptions until the effort scale is calibrated. Effort is compared by size step. Under (A) to (C),
+5. Effort and time are delivery estimates (library-common, section 4; OD37, OD38): labelled "(assumption)" until the
+   effort scale is calibrated, provisional until approved as section 4 says, never accepted by the customer, and not
+   assumptions for D-F5-02 or D-F5-03. Clause 2 and D3 apply hard limits whatever their approval state. Effort is compared
+   by size step. Under (A) to (C),
    and (F) keeping one of them, time is ranked on the midpoint of each estimate, with the range shown beside it (OD36 item
    2). Test equality first: equal midpoints tie. For unequal midpoints the earlier ranks first, and two estimates whose
    midpoints differ by no more than the close-call share of the wider range (a per-project value on the rule sheet; until
@@ -183,7 +186,8 @@ has no delivery measure, and records effort, time and benefit for a substantive 
 and main risk in a D-F5-02 record, otherwise `n/a` with its reason.
 
 - Benefit drivers: a result two reviewers can reproduce; no unknown scored as a number; the residency gate before any ranking;
-  every risk owned; every acceptance traced to a named customer person; ADRs a reader can reopen.
+  every risk owned; each item that needs customer acceptance under library-common, section 8 traced to a named customer
+  person (delivery estimates excluded, their approval state reported); ADRs a reader can reopen.
 - Usual critical path: the owner's ranked order, weights or method; written acceptances from named customer people; answers
   from Microsoft or the client's legal function; calibration of the effort scale.
 

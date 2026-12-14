@@ -6,7 +6,8 @@ of choice are in `references/decisions-risks-options-appraisal/D-F5-02.md`.
 ## Register line
 
 One line per item: a risk, an assumption, an open question, a request for an override, waiver or dispensation, or a derived
-workload figure. A step or the owner may add one at any time.
+workload figure. A step or the owner may add one at any time. A delivery estimate is not a register item; an assumption,
+dependency or risk it rests on is (library-common, section 4).
 
 | Field | Content |
 |---|---|

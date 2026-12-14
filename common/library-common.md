@@ -64,6 +64,28 @@ request is an open question (section 8).
 - `benefit`: H, M or L against the decision's drivers, then the drivers met.
 - `effort`: a size from the effort scale (XS to XL), marked "(assumption)" until M2.
 - `time`: elapsed weeks as a range, marked "(assumption)", naming the critical-path item.
+- **Delivery estimates** (OD37, OD38; other files point here). Only `effort` and `time` are delivery estimates: the
+  implementing development team's estimate of the build effort, or the elapsed delivery time, of a design option or
+  treatment action. The development team (section 8's build team), its development manager and the project manager are on
+  the delivery side, never the customer. Assess effort and time separately: each is provisional until the development
+  manager confirms and accepts it (a confirmation that withholds acceptance leaves it provisional) and the project manager
+  approves it. Record each confirmation and acceptance and each approval when given, with role, name, date and the estimate
+  it covers, and keep partial evidence; a revised estimate is provisional again unless both approvals explicitly cover the
+  revision. A recommendation record states in `rationale` each estimate's approval state as it stands when the record is
+  issued; a later confirmation, approval or revision never amends an issued record and is not a change under D-F5-03 S3,
+  and is kept in the development team's planning or estimating record. That record, citing the decision ID, also holds the
+  evidence for a one-line record, which has no key for it. A revision that changes the chosen option, a verdict or a fact goes
+  through S3. The customer is never asked to accept an effort or time figure; it accepts only the overall plan and keeps its
+  section 8 acceptances. Classify separately, under its owning rule and with its acceptance rule, anything an estimate rests
+  on that the customer or a third party must provide or confirm (an assumption, dependency, constraint, risk or open
+  question), and every derived workload figure (section 9), runtime duration, service performance, recovery target,
+  commercial figure and externally imposed date: none is a delivery estimate, and approving the estimate accepts none of
+  them. "(assumption)" on the two fields is the calibration label until the effort scale is calibrated; it never makes a
+  delivery estimate an assumption under section 8. A provisional effort or time estimate alone does not stop an ADR being
+  accepted; any wider planning or readiness consequence belongs to the owning decision, and D-F5-01's hard limits apply
+  whatever the approval state. The development manager's and project manager's names may be recorded as an acceptor's are
+  (section 9, personal data); this gives them, and a project manager who is also the delivery lead, no acceptance authority
+  under section 8.
 - `run_cost`, `licence_cost`: per country. Each is a register fact marker with quantity and period,
   `owner-contract: <reference>` (the owner's amount, currency, unit and date), or `unknown (OQ-<n>)`. Nothing else, except
   for a decision that hosts nothing (below).
@@ -166,10 +188,12 @@ legal or regulatory constraint set aside). On an interim floor waiver both optio
 
 An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named person at the
 customer can accept it, in writing, for that country, stating the date and exactly what is accepted; more generally, only a
-named person at the customer, in writing, can accept a risk, an assumption kept as a labelled assumption, an unconfirmed
+named person at the customer, in writing, can accept a risk, an assumption kept as a labelled assumption (never a delivery
+estimate, section 4), an unconfirmed
 residency fact or a preview feature, or waive or override a criterion or rule, and the solution architect, the build team,
 the vendor and the delivery lead never can (owning or treating a risk is not the same as accepting it); the solution
-architect may accept an ADR itself (status accepted), but a risk, an assumption (a derived figure included), an unconfirmed
+architect may accept an ADR itself (status accepted), but a risk, an assumption (a derived figure included; a delivery
+estimate is none, section 4), an unconfirmed
 residency fact, a preview feature, a waiver, an override or a dispensation that the ADR records or relies on still needs a
 named person at the customer to accept it in writing, and that acceptance must match the item and be current. An acceptance
 covers only the facts it names (a general rule accepting exceptions names none; section 2, item 5), and is re-checked when Microsoft confirms or changes a named fact or its re-check date

@@ -46,7 +46,7 @@ outputs:
   - Agent design sheet, one table per agent, with per-country residency verdicts and open questions
   - Open question list for the agent design, passed to S3 step 13 and to F7 for D-F7-04
 assumptions:
-  - Effort sizes are assumptions until the effort scale is calibrated in M2
+  - Effort sizes and time ranges carry the (assumption) calibration label until the effort scale is calibrated in M2; they are delivery estimates (common/library-common.md, section 4), never accepted by the customer
   - D-P1-03 has given the use case to Copilot Studio before this skill runs; otherwise every P5 record is not-applicable
   - Where D-A2-03 is thin, end-user sign-in is assumed where possible and labelled
   - Where D-F2-01 is missing, no entitlement is assumed and costs are unknown

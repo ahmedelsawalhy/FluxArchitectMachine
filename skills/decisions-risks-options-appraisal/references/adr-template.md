@@ -50,6 +50,10 @@ context to `context` and `drivers`; options considered to `rejected` and the opt
 not accept what the ADR records: every risk, assumption, unconfirmed residency fact, preview feature, waiver, override or
 dispensation in it needs its own written acceptance by a named person at the customer (library-common, section 8; D-F5-03 D3).
 A role in `decision_owner`, a confirmer of a derived figure or a proof-of-concept plan confers no acceptance authority.
+Effort and time are delivery estimates (library-common, section 4): `rationale` reports the approval state of each as it
+stands at issue, and a later confirmation, approval or revision is kept outside the ADR. The customer is never asked to
+accept them, and their approval state alone never stops accepted (D-F5-03 D3); an assumption or dependency an estimate
+rests on goes in `assumptions` and needs its own acceptance.
 
 The new record names the earlier ADR in `supersedes` (S3) and keeps that entry when it is accepted (S2); the earlier ADR
 becomes superseded once the new one is accepted (S1). Do not edit the
@@ -112,9 +116,9 @@ status: proposed
 supersedes: none
 context: <two or three sentences>
 drivers: [<driver 1>, <driver 2>]
-rationale: <two or three sentences, with the confidence in the decision>
+rationale: <two or three sentences, with the confidence in the decision; effort and time provisional: development manager's confirmation and acceptance and project manager's approval pending>
 facts: ["<fact ID> checked <date>"]
-assumptions: ["Effort sizes are assumptions until the scale is calibrated"]
+assumptions: ["<each assumption the decision relies on, labelled and checkable, including a customer or third-party action behind the time estimate; never the estimate itself>"]
 open_question_details:
   - {id: OQ-1, question: "<list price, region and unit for the run cost>", answer_from: register research, blocks: run cost, needed_by: <date>}
   - {id: OQ-2, question: "<any licence needed, and its price>", answer_from: register research, blocks: licence cost, needed_by: <date>}

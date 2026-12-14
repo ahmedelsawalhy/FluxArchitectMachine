@@ -17,6 +17,9 @@ removed it. Show all seven columns (D-F5-01 clause 3).
 | Risk | H, M or L and the main risk in a few words (delivery, operational, vendor status, skills). |
 | Residency fit | The per-country verdicts from the residency table, UAE and KSA separately. |
 
+Effort and time are delivery estimates (library-common, section 4): the customer never accepts them. A customer or
+third-party action on the critical path is an assumption, dependency or risk under its own rule, not part of the estimate.
+
 Comparing two options (clauses 5 and 6 of D-F5-01). A material difference in any row but time calls for the full appraisal
 (appraisal template v1.3; library-common, section 4):
 
@@ -79,7 +82,8 @@ one; until the owner names one, D5 applies. A converted value is comparable only
 
 ## Effort scale
 
-An assumption until it is calibrated against measured effort.
+An assumption until it is calibrated against measured effort. The label marks calibration only: it never makes an estimate
+an assumption that a customer must accept.
 
 | Size | Meaning |
 |---|---|

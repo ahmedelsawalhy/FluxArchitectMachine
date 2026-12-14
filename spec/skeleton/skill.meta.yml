@@ -20,7 +20,7 @@ outputs:
   - Decision record per decision per interface (common/library-common.md, section 4)
   - Integration design note
 assumptions:
-  - Effort sizes are assumptions until the effort scale is calibrated in M2
+  - Effort sizes and time ranges carry the (assumption) calibration label until the effort scale is calibrated in M2; they are delivery estimates (common/library-common.md, section 4), never accepted by the customer
   - D-A3-01 has set the integration style of each interface before this skill runs
 fact_ids:
   - F-AZ-001
