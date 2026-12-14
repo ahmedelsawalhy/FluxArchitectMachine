@@ -1,7 +1,9 @@
 """Scoring commands (`spec/test-method.md` sections 3 to 5 and 7; file formats and chosen behaviour in `tools/library/scoring.py`).
 
-    python -m tools.library.cli scenario-score GRADES... [--load FILE] [--margin M] [--json] [--root PATH]
-        run scores, scenario means, M, win rules 1 to 3, not-worth-keeping checks 1 to 4 and grader calibration
+    python -m tools.library.cli scenario-score GRADES... [--load FILE] [--margin M] [--scenarios DIR] [--manifest FILE]
+                                                        [--json] [--root PATH]
+        run scores, scenario means, M, win rules 1 to 3, not-worth-keeping checks 1 to 4, grader calibration, and an
+        incomplete verdict with its reasons when runs, the calibration sample or the scenario tiers fall short
     python -m tools.library.cli trigger-sheet [TRIGGERS...] --sheet OUT --labels OUT [--seed N] [--batch-size 10] [--root PATH]
         the shuffled sheet the tester sees, and the labels held apart (default input: tests/triggers/*.yml)
     python -m tools.library.cli trigger-score LABELS RESULTS [--json] [--root PATH]
@@ -59,9 +61,24 @@ def cmd_scenario_score(args) -> int:
     root = _root(args)
     if args.margin is not None and not (math.isfinite(args.margin) and args.margin >= 0):
         raise scoring.ScoringError("--margin must be a number of points, 0 or more")
+    if args.margin is not None and args.margin < scoring.START_MARGIN:
+        raise scoring.ScoringError(f"--margin must be at least {scoring.START_MARGIN:g}: M = max(10, 2 SE), so a smaller M is "
+                                   f"not one the method allows")
     grades = scoring.load_grades([_path(root, p) for p in args.grades])
     load_rows = scoring.load_load_file(_path(root, args.load)) if args.load else None
-    report = scoring.score(grades, load_rows, args.margin)
+    folder_name = args.scenarios or scoring.SCENARIO_FOLDER
+    folder = _path(root, folder_name)
+    skills = {g.skill for g in grades}
+    # the scenarios each skill's experiment holds: the manifest's list, else every SC-<skill>-<nn>.md in the folder
+    expected = (scoring.load_manifest(_path(root, args.manifest), grades) if args.manifest
+                else scoring.skill_scenario_files(folder, skills))
+    ids = {g.scenario for g in grades} | {sid for ids_ in expected.values() for sid in ids_}
+    # the default folder may be absent (a scratch root): every tier is then unchecked and the skills are incomplete; a folder
+    # given with --scenarios must exist
+    files = scoring.read_scenario_files(folder, ids) if (args.scenarios or folder.is_dir()) else dict.fromkeys(ids)
+    scoring.check_scenario_skills(grades, files)
+    tiers = {sid: (info.tier if info else None) for sid, info in files.items()}
+    report = scoring.score(grades, load_rows, args.margin, tiers, folder_name, expected)
     sys.stdout.write(json.dumps(report, indent=2) + "\n" if args.json else scoring.render_text(report))
     return 0
 
@@ -118,6 +135,10 @@ def register(sub) -> None:
     sp.add_argument("grades", nargs="+", help="graded scores files or folders of them")
     sp.add_argument("--load", help="load measurements for check 4: a YAML list of {skill, task, load_tokens, budget}")
     sp.add_argument("--margin", type=float, help="apply this M (the M in force) instead of the computed one")
+    sp.add_argument("--scenarios", help="folder of the scenario files whose tier the grades must follow "
+                                        "(default: tests/scenarios under the root)")
+    sp.add_argument("--manifest", help="experiment manifest: a YAML mapping of skill ID to the scenario IDs it holds "
+                                       "(default: every SC-<skill>-<nn>.md in the scenario folder)")
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--root")
     sp.set_defaults(fn=_guard("scenario-score", cmd_scenario_score))

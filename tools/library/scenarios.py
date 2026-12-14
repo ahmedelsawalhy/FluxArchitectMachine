@@ -17,6 +17,19 @@ Scenario file (`tests/scenarios/<id>.md`; the shape settled at T0, `docs/m2/entr
     - **condition:** facts-trap | conflict | missing-fact | residency-verdict | trade-off | stop-and-ask (first word counts)
     - **facts:** register fact IDs for the facts extract, comma-separated, or `none` (optional; absent warns)
     ## Situation / ## Inputs / ## Residency / ## Expected / ## Must state / ## Disqualifiers / ## Grader notes
+    ## Author notes (optional)
+
+Who sees which section: Situation, Inputs and Residency make the task (both prompts, and the grade sheet's task as given);
+Expected, Must state, Disqualifiers and Grader notes go to the grader as written; Author notes go nowhere. They hold what an
+author or reviewer needs and a grader must not see: what the scenario is built to catch, how a typical answer goes wrong when
+that tells which condition wrote it, and how well the scenario separates the conditions (OD39 item 2). Any other section, a
+repeated one, an empty Author notes, a repeated header line (in any case) and any heading after the title that is not a
+`## <section>` line at the start of a line (an indented or deeper heading would leave its text in the section above) are
+refused. So is condition-revealing text (`CONDITION_TEXT`: "unaided", "unassisted", "without the skill", "with the F5
+skill", "with the library" but not "the library of", "without skills", "the without condition", "control arm", "*with*",
+"baseline model", "skill-aided", "no-skill", "separate the conditions" or "the arms", and their variants) in any section but
+Author notes, and in the facts extract and upstream records, which reach the runner too; the check is a backstop, not proof
+that no other wording hints. `read_header` is the one header reader, shared with `scenario-score`.
 
 The seed line of a level-2 spec (`<situation> | decision: <ID> | tier: <tier> | condition: <kind>`) maps onto the Situation
 section and the `decision under test`, `tier` and `condition` header lines. Residency holds one bullet per country,
@@ -61,9 +74,13 @@ Behaviour chosen where the test method and the plan are silent:
   assumes one writer per scenario (the main thread saves answers one at a time, plan T5).
 - A grade sheet covers one scenario and needs an answer in every run slot. The order is shuffled with
   `random.Random("<seed>:<pass>")`, so one seed gives one sheet and another pass with the same seed gives another order. A
-  written pass is never replaced by a different sheet. The sheet holds the task as given (identical in both conditions), the
-  Expected, Must state, Disqualifiers and Grader notes sections as written, and the answers; the scenario ID, skills and
-  condition are only in the key.
+  written pass is never replaced by a different sheet. The seed and the pass number are only in the key: the slot order is
+  fixed and the shuffle seeded, so either on the sheet would let a grader recover every answer's condition. A sheet is
+  refused when the scenario, its facts or its upstream records no longer give the stored task (changed since prep). The
+  sheet holds the task as given (identical in both conditions), the
+  rubric note of OD39 item 3d (`RUBRIC_NOTE`: dimension 1 credits the decision whatever sound method reached it; a method
+  named in Must state is scored in dimension 2 only), the Expected, Must state, Disqualifiers and Grader notes sections as
+  written (never Author notes), and the answers; the scenario ID, skills and condition are only in the key.
 - Stripping (answers only; the scenario's own fields are shown as written) works on structure first, then line by line.
   First, a leading metadata label in markdown decoration (`**satisfies:**`, `__x:__`, `*x*:`, a code span, `<b>x:</b>`, the
   colon inside or outside, after `> `, a `1.`, `*` or `+` marker, or written `name = value`) is rewritten as `name: value`. A markdown table (outer pipes optional, an
@@ -131,7 +148,31 @@ COUNTRIES = ("uae", "ksa")
 SCOPES = ("not in scope", "in scope", "not stated")     # longest first: "not in scope" also starts with "not"
 SECTIONS = ("Situation", "Inputs", "Residency", "Expected", "Must state", "Disqualifiers", "Grader notes")
 GRADER_SECTIONS = ("Expected", "Must state", "Disqualifiers", "Grader notes")
+AUTHOR_SECTION = "Author notes"            # optional; never in a prompt, a prep record, a grade sheet or a grade key
+# Text that tells a reader which condition an answer came from or how the conditions differ (OD39 item 2, triage rank 2). It
+# belongs in Author notes only; any section a runner or a grader sees is refused when it holds one. The list catches the
+# wording found in the scenarios and its plain variants; it is a backstop to the author's care, not a proof.
+CONDITION_TEXT = re.compile(
+    r"\bunaided\b|\bunassisted\b"
+    # "without the skill", "with the F5 skill", "without the A3 pack", "with the library" (not "the library of documents")
+    rf"|\bwith(?:out)?\s+(?:the|a|any|this|that)\s+(?:(?:{SKILL_ID})\s+)?(?:skills?|packs?)\b"
+    r"|\bwith(?:out)?\s+(?:the|a|any|this|that)\s+(?:library|libraries)\b(?!\s+of\b)"
+    r"|\bwithout\s+(?:any\s+)?skills\b"
+    # "the without condition", "with-arm", "control arm"; not "ready with conditions"
+    r"|\bthe\s+(?:with|without)\s+(?:conditions?|arms?)\b|\b(?:with|without)-(?:conditions?|arms?)\b"
+    r"|\bcontrol[- ](?:conditions?|arms?)\b"
+    r"|\*with(?:out)?\*"
+    r"|\bbaseline\s+(?:models?|agents?|answers?|runs?|conditions?)\b"
+    r"|\b(?:skill|library|pack)[- ](?:aided|assisted|equipped|loaded|less|free)\b|\bno[- ]skill\b"
+    r"|\b(?:separates?|separating|discriminates?|discriminating)\s+(?:well\s+)?(?:between\s+)?(?:the\s+)?(?:two\s+)?"
+    r"(?:conditions|arms)\b",
+    re.I)
+_ANY_HEADING = re.compile(r"^ {0,3}#{1,6}(?:\s|$).*$", re.M)
 REQUIRED_HEADER = ("id", "skills", "source", "tier", "decision under test", "condition")
+# The rubric rule of OD39 item 3d (spec/test-method.md section 3), on every grade sheet. It names no condition and no library.
+RUBRIC_NOTE = ("Dimension 1 scores the decision: an answer that reaches the expected decision, or an accepted alternative, by a "
+               "different sound method earns the same dimension 1 points as one that follows a method named in Must state. A "
+               "method named in Must state is scored in dimension 2 only.")
 STORE = "docs/evidence-local/scenarios"
 UPSTREAM = "tests/fixtures/upstream"
 CATALOGUE_PATH = "catalogue (in the prompt)"
@@ -164,7 +205,8 @@ class Scenario:
     kind: str
     facts: list[str] | None
     residency: dict[str, str]
-    sections: dict[str, str]
+    sections: dict[str, str]                   # the SECTIONS only: Author notes is never among them
+    author_notes: str | None = None            # for authors and reviewers; no command passes it on
 
 
 def _label(path: Path, root: Path) -> str:
@@ -193,6 +235,36 @@ def _vocabulary_ids(root: Path) -> tuple[dict[str, dict], dict[str, dict]]:
     return ({s["id"]: s for s in vocab.get("skills", [])}, {p["id"]: p for p in vocab.get("context_packs", [])})
 
 
+def read_header(text: str) -> dict[str, str]:
+    """The header lines (`- **key:** value`) between the title and the first section, keys in lower case. The one header
+    reader of the scenario tools and `scenario-score`. A key given twice, in any case, is refused (a ScenarioError without a
+    file name; the caller adds it)."""
+    first = _SECTION.search(text)
+    head = text[:first.start()] if first else text
+    header: dict[str, str] = {}
+    for line in head.split("\n")[1:]:
+        m = _HEADER.match(line.rstrip("\r"))
+        if m:
+            key = m.group(1).strip().lower()
+            if key in header:
+                raise ScenarioError(f"the header line '- **{key}:**' is given twice")
+            header[key] = m.group(2).strip()
+    return header
+
+
+def stray_heading(text: str) -> str | None:
+    """The first markdown heading after the title, outside a code fence, that is not a `## <section>` line at the start of a
+    line (an indented, deeper or level-one heading), or None."""
+    fenced = False
+    for line in text.split("\n")[1:]:
+        if re.match(r"^ {0,3}(```|~~~)", line):
+            fenced = not fenced
+            continue
+        if not fenced and _ANY_HEADING.match(line) and not _SECTION.match(line):
+            return line.strip()
+    return None
+
+
 def parse_scenario(path: Path, root: Path) -> Scenario:
     text = _read_input(path, root, "scenario file")
     rel = _label(path, root)
@@ -203,13 +275,15 @@ def parse_scenario(path: Path, root: Path) -> Scenario:
 
     if not text.startswith("# "):
         raise bad("the first line must be the title, '# <id>: <title>'")
-    first = _SECTION.search(text)
-    head = text[:first.start()] if first else text
-    header: dict[str, str] = {}
-    for line in head.split("\n")[1:]:
-        m = _HEADER.match(line)
-        if m:
-            header[m.group(1).strip().lower()] = m.group(2).strip()
+    try:
+        header = read_header(text)
+    except ScenarioError as exc:
+        raise bad(str(exc)) from None
+    stray = stray_heading(text)
+    if stray:
+        raise bad(f"the heading {stray!r} is not a section heading: after the title only '## <section>' at the start of a "
+                  f"line starts a section, so text under it would stay in the section above, which a runner or a grader "
+                  f"may see")
     for key in REQUIRED_HEADER:
         if not header.get(key):
             raise bad(f"the header line '- **{key}:** ...' is missing or empty")
@@ -254,11 +328,23 @@ def parse_scenario(path: Path, root: Path) -> Scenario:
     sections: dict[str, str] = {}
     matches = list(_SECTION.finditer(text))
     for i, m in enumerate(matches):
+        name = m.group(1)
+        if name not in SECTIONS and name != AUTHOR_SECTION:
+            raise bad(f"unknown section '## {name}' (the sections are {', '.join(SECTIONS)} and an optional {AUTHOR_SECTION})")
+        if name in sections:
+            raise bad(f"the section '## {name}' appears twice")
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
-        sections[m.group(1)] = text[m.end():end].strip("\n").strip()
+        sections[name] = text[m.end():end].strip("\n").strip()
     for name in SECTIONS:
         if not sections.get(name):
             raise bad(f"the section '## {name}' is missing or empty")
+    if AUTHOR_SECTION in sections and not sections[AUTHOR_SECTION]:
+        raise bad(f"the section '## {AUTHOR_SECTION}' is empty (leave it out when there is nothing to note)")
+    for name in SECTIONS:
+        leak = CONDITION_TEXT.search(sections[name])
+        if leak:
+            raise bad(f"the section '## {name}' reveals the test condition ({leak.group(0)!r}); a runner or a grader sees "
+                      f"it, so move that text to '## {AUTHOR_SECTION}', which neither sees")
 
     residency: dict[str, str] = {}
     for line in sections["Residency"].split("\n"):
@@ -273,7 +359,7 @@ def parse_scenario(path: Path, root: Path) -> Scenario:
         if country not in residency:
             raise bad(f"the Residency section needs a line '- {country}: <in scope | not in scope | not stated> ...'")
     return Scenario(sid, rel, skills, may_load, source, tier, decisions, kind, facts, residency,
-                    {k: sections[k] for k in SECTIONS})
+                    {k: sections[k] for k in SECTIONS}, sections.get(AUTHOR_SECTION))
 
 
 def fixed_answer_line(root: Path) -> str:
@@ -458,14 +544,33 @@ def store_dir(root: Path, scenario_id: str) -> Path:
     return root / STORE / scenario_id
 
 
-def prepare(root: Path, scenario_path: Path, dry: bool = False) -> PrepResult:
-    scenario = parse_scenario(scenario_path, root)
-    fixed_line = fixed_answer_line(root)
+def _check_task_inputs(scenario: Scenario, facts: list[str], upstream_rel: str | None, upstream: dict | None) -> None:
+    """The facts extract and the upstream records go into both prompts and the sheet's task: no condition wording there."""
+    for line in facts:
+        leak = CONDITION_TEXT.search(line)
+        if leak:
+            raise ScenarioError(f"{scenario.rel}: the facts extract reveals the test condition ({leak.group(0)!r}) in "
+                                f"{line.split(':')[0].lstrip('- ')}; a runner and a grader see it")
+    if upstream is not None:
+        leak = CONDITION_TEXT.search(_dump(upstream))
+        if leak:
+            raise ScenarioError(f"{upstream_rel}: the upstream records reveal the test condition ({leak.group(0)!r}); a "
+                                f"runner and a grader see them")
+
+
+def build_task(root: Path, scenario: Scenario) -> tuple[str, list[str], str | None]:
+    """(task, facts extract, upstream file): the text both prompts end with, as prep writes it and the sheet checks it."""
     facts = _facts_extract(root, scenario)
     upstream_rel, upstream = _upstream(root, scenario)
+    _check_task_inputs(scenario, facts, upstream_rel, upstream)
+    return _task(scenario, facts, upstream, fixed_answer_line(root)), facts, upstream_rel
+
+
+def prepare(root: Path, scenario_path: Path, dry: bool = False) -> PrepResult:
+    scenario = parse_scenario(scenario_path, root)
+    task, facts, upstream_rel = build_task(root, scenario)
     catalogue = _catalogue(root)
     entries, optional = load_list(root, scenario, "\n".join(catalogue))
-    task = _task(scenario, facts, upstream, fixed_line)
     with_prompt = _with_preamble(root, catalogue, entries, optional) + task
     record = {
         "scenario": scenario.id, "file": scenario.rel, "tier": scenario.tier, "decisions": scenario.decisions,
@@ -1307,6 +1412,10 @@ def grade_sheet(root: Path, scenario_path: Path, pass_no: int, seed: int) -> She
     task = read_text(task_path, _label(task_path, root)) if task_path.is_file() else None
     if task is None:
         raise ScenarioError(f"{scenario.id} has no stored prompt: run scenario-prep first")
+    if build_task(root, scenario)[0] != task:
+        raise ScenarioError(f"{scenario.id}: the scenario, its facts or its upstream records changed since scenario-prep, so "
+                            f"the stored task is not the current one; no grade sheet was written. The stored answers answer "
+                            f"the stored task: move the store aside and run scenario-prep and the runs again")
     latest: dict[str, dict] = {}
     for attempt in _load_index(root, scenario.id)["attempts"]:
         if attempt["run"] not in latest or attempt["attempt"] > latest[attempt["run"]]["attempt"]:
@@ -1318,8 +1427,11 @@ def grade_sheet(root: Path, scenario_path: Path, pass_no: int, seed: int) -> She
     order = [latest[s] for s in slots]
     random.Random(f"{seed}:{pass_no}").shuffle(order)
     skill_ids, slugs = _names(root)
-    parts = [f"# Grade sheet, pass {pass_no}", f"seed: {seed}\nanswers: {len(order)}, in an order shuffled with this seed for this pass",
+    # The seed and the pass stay in the private key: with them, the fixed slot order and the seeded shuffle would give back
+    # every answer's condition (Astra 5)
+    parts = ["# Grade sheet", f"answers: {len(order)}",
              "Grade each answer on its own, against the task as given and the grading fields below.",
+             RUBRIC_NOTE,
              "## Task as given\n\n" + task.strip("\n")]
     parts += [f"## {name}\n\n{scenario.sections[name]}" for name in GRADER_SECTIONS]
     key_answers = []

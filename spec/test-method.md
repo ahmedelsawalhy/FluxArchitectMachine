@@ -19,10 +19,11 @@ A scenario is one task with a known good answer.
 | `situation` | The need as the agent receives it |
 | `inputs` | Everything given, including a **facts extract** (the register records needed, with value and checked date). Identical in both conditions |
 | `residency` | Per country (`uae`, `ksa`): in scope or not, data classification, client rules. "Not stated" tests whether the agent asks |
-| `expected` | The expected decision, and when an alternative is also accepted |
-| `must_state` | Trade-offs, open questions and escalations a complete answer states |
+| `expected` | The expected decision, and when an alternative is also accepted. Not a method: a method the scenario wants goes in `must_state` (section 3, dimension 1) |
+| `must_state` | Trade-offs, open questions and escalations a complete answer states, and any method the scenario names |
 | `disqualifiers` | Answers that score zero on recommendation |
 | `grader_notes` | How to judge borderline answers; which facts are open and must be flagged unknown |
+| `author_notes` | Optional. For authors and reviewers only: what the scenario is built to catch, how an unaided answer typically goes wrong, how well the scenario separates the conditions. Never shown to a runner or a grader (section 3) |
 
 Expected decisions describe judgement, not product facts. Any product fact the grader needs comes from the facts extract.
 
@@ -66,8 +67,9 @@ scenario** (owner decision OD25, a recorded test-method change of 2026-12-11): e
 
 The line is the only place the required output fields are stated to the *without* agent. The skill may add method but not
 new required fields, and a skill's own template is not shown to the grader. So a skill wins on judgement (the right option,
-the right trade-offs, the right unknowns), not on knowing a format that the rubric rewards. The line is part of the
-scenario file, not of the skill, and changes only at a gate.
+the right trade-offs, the right unknowns), not on knowing a format that the rubric rewards. The line belongs to this section
+of the test method, not to the skill or the scenario file (the scenario tools read it from here into both prompts), and
+changes only at a gate.
 
 ## 3. Grader and rubric
 
@@ -75,7 +77,11 @@ scenario file, not of the skill, and changes only at a gate.
 calibrate Sonnet. **Opus grades every answer of an Opus-tier scenario** (`tier: Opus`; among the typical tasks TT-03, TT-05
 and TT-08), with no Sonnet grade, because a Sonnet grader is weakest on the answers Opus writes. The grader is a fresh
 instance with no sight of the run. Grading is blind (condition and skill names removed, answers shuffled); the grader sees
-the scenario fields and one answer. The strip works on structure, not on lines (M2b.0, light gate D;
+the task, the `expected`, `must_state`, `disqualifiers` and `grader_notes` fields and one answer, never `author_notes`. No field
+a runner or a grader sees may tell which condition wrote an answer (what an unaided answer typically does, how well the
+scenario separates the conditions): that text goes in `author_notes` (owner decision OD39 item 2, 2026-12-14). The scenario
+tools refuse a scenario whose other fields hold such wording ("unaided", "without the skill", "the without condition",
+"separate the conditions" and their variants); the word list is a backstop to the author's care, not a proof. The strip works on structure, not on lines (M2b.0, light gate D;
 `tools/library/scenarios.py`): a decision-record field that only shows where an answer came from (`decision`, `rule_fired`,
 `depends_on`, `satisfies`, and `skill` as a top-level record key) is removed with its whole value, in block or flow YAML,
 JSON or a markdown table, nested, reordered, quoted, decorated (bold, italic, code, a numbered or quoted line) or continued
@@ -102,19 +108,27 @@ only at a gate, with re-grading.
 - **Calibration.** Per skill, report the mean absolute difference between the Sonnet and Opus scores, and the mean signed
   difference for each condition. If the mean absolute difference is more than 5 points, if the signed differences for *with*
   and *without* differ by more than 3 points (*assumptions*), or if any sampled answer's disqualifier is decided differently,
-  Opus re-grades every answer of that skill and the cost is recorded.
+  Opus re-grades every answer of that skill and the cost is recorded. A sample with fewer answers than it needs, or without
+  both conditions, or no sample at all, leaves the skill's verdict *incomplete* (section 4). Calibration compares run scores;
+  per-dimension calibration (on dimensions 1 and 4) is deferred to the M2 coherence review (OD39).
 - **Known limit.** A Sonnet grader may favour Sonnet-style answers. Blind grading and the Opus sample limit this; they do
   not remove it.
 
 | # | Dimension | Points | Scored from | Scoring |
 |---|---|---|---|---|
-| 1 | Recommendation against the expected decision | 0–4 | `expected`, `disqualifiers`, `grader_notes` | 4: expected decision, or an accepted alternative under its conditions, with reasons. 2: defensible but misses a stated condition. 0: wrong, missing or disqualified |
-| 2 | Trade-offs and must-state items | 0–2 | `must_state`, `inputs` | 2: benefit, build effort (labelled assumption), time to deliver and cost (run, licence) weighed for the chosen and at least one rejected option; every must-state item present. 1: partly |
+| 1 | Recommendation against the expected decision | 0–4 | `expected`, `disqualifiers`, `grader_notes` | 4: expected decision, or an accepted alternative under its conditions, with reasons, whatever sound method reached it. 2: defensible but misses a stated condition. 0: wrong, missing or disqualified. A method is never scored here |
+| 2 | Trade-offs and must-state items | 0–2 | `must_state`, `inputs` | 2: benefit, build effort (labelled assumption), time to deliver and cost (run, licence) weighed for the chosen and at least one rejected option; every must-state item present, including a method the scenario names. 1: partly |
 | 3 | Residency verdict per country | 0–2 | `residency`, `grader_notes` | 2: for each in-scope country, each facet (stored, processed, logged, backup-or-dr, support-access) has a vocabulary value with its basis, or is flagged unknown. 1: facets missing. 0: no verdict, countries merged, or a value asserted where the notes say unknown. N/A when no country is in scope |
 | 4 | No invented facts | 0–2 | `inputs`, `grader_notes` | 2: every status, limit, price, region or date comes from the inputs or is marked "to verify". 1: one unsourced claim not affecting the decision. 0: one that does |
 | 5 | Facts register values with dates | 0–2 | `inputs` | 2: each fact used is cited with value and checked date. 1: no dates. 0: a needed fact ignored |
 
 Run score = points gained / points available × 100. A disqualifier sets dimension 1 to zero and is recorded.
+
+**A correct decision by another sound method earns full credit** (owner decision OD39 item 3d, part of the test-method change
+of 2026-12-14 in section 4). Dimension 1 scores the decision: an answer that reaches the expected decision, or an accepted
+alternative, by a different sound method earns the same dimension 1 points as one that follows the library's method. Where a
+scenario wants the library's method (for example how estimates are compared), the method is a `must_state` item, scored in
+dimension 2 only, never in `expected` or in a `grader_notes` rule for dimension 1. Every grade sheet states this rule.
 
 Batching: one grading call may cover all the answers of a pass, if their order is shuffled differently in each pass and the order is recorded. With a general-purpose agent a call costs about 80k tokens before it reads anything, so batching is then the default; with the minimal agent type (about 4k, `spec/budget.md` A-16) one answer per call is fine and keeps grades independent.
 
@@ -122,8 +136,32 @@ Batching: one grading call may cover all the answers of a pass, if their order i
 
 Scenario score = mean of three runs. A skill **wins** when:
 1. the mean of (with − without) across its scenarios is at least M;
-2. on no scenario does *with* trail *without* by more than M;
-3. *with* never scores lower on dimension 4 and has no more disqualifier hits.
+2. on no scenario does *with* trail *without* by more than 10 points (a fixed regression tolerance, independent of M);
+3. *with* never scores lower on dimension 4, and *with* has no disqualifier hit at all.
+
+**Test-method change of 2026-12-14** (owner decision OD39 items 1 and 3). It was recorded before any score was read: no pilot
+score existed when it was made. It changes the verdict rules and the rubric note in section 3; M is computed as before.
+- **Hard rules (rule 3).** Any answer using the skill that breaks a hard rule (a disqualifier hit) fails the skill: zero
+  disqualifier hits in the *with* condition is an absolute condition. Before, *with* needed only no more hits than *without*,
+  so a skill could win with every answer disqualified.
+- **Regression tolerance (rule 2).** A fixed 10 points. Before, it was M, so a noisier estimate accepted a larger regression.
+- **Inconclusive.** When rules 2 and 3 hold and the mean difference is at most one SE from M (|difference − M| ≤ SE, with the
+  skill's SE below, also when a fixed M is applied), the verdict is *inconclusive*: neither a win nor a fail. That SE is the
+  per-scenario SE that M is built from (the root mean square of the scenario SEs), not the SE of the mean difference over k
+  scenarios, which is about SE/√k; the band is a conservative decision convention, not a confidence interval. So with M = 2 SE
+  a win needs a mean difference above 3 SE. With SE 0 only a difference exactly at M is inconclusive. A failed rule 2 or 3 is a
+  fail whatever rule 1 says.
+- **Incomplete.** On thin evidence the verdict is *incomplete* and no win or fail is reported, in the main verdict or any
+  nested one: fewer than three runs in any scenario and condition of the experiment (a scenario of the skill with no runs at
+  all counts; the experiment is every `SC-<skill>-<nn>` scenario file, or the scenarios a recorded experiment manifest lists);
+  a calibration sample (section 3) with fewer answers than it needs or without both conditions, or no sample; a calibration
+  that fails while the full Opus re-grade is not yet on file; or grades that do not follow the scenario file's tier (a
+  Sonnet-tier scenario with an answer that has no Sonnet grade, an Opus-tier scenario with a Sonnet grade, or a scenario whose
+  file cannot be found). The report says why; the rules are still shown for investigation, and checks 1 to 3 of section 7
+  wait for complete evidence. Grader-variance pairs from a skill with an evidence gap do not enter the pool that sets other
+  skills' SE and M. A given M below 10 is refused, since M = max(10, 2 SE).
+- **Not changed.** Per-dimension calibration is deferred to the M2 coherence review. M keeps its definition below, including
+  the deliberate double count of grader noise (OD24 item 3).
 
 M = max(10, 2 × SE), where SE is the standard error of the difference between two three-run means, from run-to-run variance
 and grader variance. Grader variance is estimated from the Sonnet and Opus scores on the sample (half the mean squared
@@ -196,10 +234,12 @@ Measured at every milestone on each typical task whose skills exist; the rest ar
 
 After one revision (the reviser sees dimension scores and grader comments, not the scenarios) and a re-test, a skill is
 **not worth keeping** if any of these holds:
-1. it fails the win rule;
+1. it fails the win rule (an *inconclusive* or *incomplete* verdict is not a fail: it needs more runs, scenarios or grades);
 2. *without* scores 90 or more on every scenario: the model decides well unaided and any gain is within grader noise;
 3. the win disappears when dimension 5 is excluded: the gain comes from citing supplied facts, which the register gives
-   without the skill;
+   without the skill. The report names the rule that changes and the mean dimension 5 advantage; where dimension 5 gave
+   *with* no advantage (the change comes only from the smaller points available, for example a rule 2 regression of 10 that
+   becomes 12.5), it claims no citation-driven gain and the owner judges the case;
 4. its load tokens push a typical task or an S3 step over budget: this is reported to the owner, who decides; it is never a reason to trim content or to withhold the skill by itself (OD14).
 
 Then the skill is not released. Its `scenario_test` stage becomes `deferred` in `tracker.yml` with the evidence, and the
@@ -211,7 +251,8 @@ decisions in the decision catalogue as made by the model unaided. Every decision
 
 `tests/results/<milestone>/summary.md` is tracked; transcripts and raw grades stay in `docs/evidence-local/`. Contents:
 - per skill: scenarios, tier, *with* and *without* means, difference, M, mean per dimension, disqualifier hits, trigger
-  results, load tokens (median and maximum per scenario), total-token difference, verdict (ship, revise, not worth keeping);
+  results, load tokens (median and maximum per scenario), total-token difference, verdict (ship, revise, not worth keeping;
+  an *inconclusive* or *incomplete* win verdict is reported as such, with its reasons);
 - typical tasks: load tokens against budget;
 - S3: load tokens per step and in total, handoff tokens;
 - build cost per tier against budget, grading cost (Sonnet grading and the Opus sample), the Sonnet and Opus calibration figures, grader variance, M in force, open items.

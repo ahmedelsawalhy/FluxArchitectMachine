@@ -28,6 +28,7 @@ SKILL_RENDERED = (f"---\nname: {SLUG}\ndescription: {BUILT_DESCRIPTION}\n---\n# 
 SIDECAR = "id: A3\ntitle: Azure integration and messaging\nreferences:\n  - messaging-comparison.md\n  - azure-services/service-bus.md\n"
 FIELDS = ("recommended option", "rejected options", "residency values per country", "facts used", "open questions")
 FIXED_LINE_START = "Answer must include: the recommended option;"
+AUTHOR_MARKER = "Author-only marker"          # in the fixture's Author notes, which no runner or grader may see
 
 
 def stub_answer() -> str:
@@ -248,6 +249,9 @@ class PrepErrors(ScenarioCase):
             "no residency country": (lambda s: s.replace("- ksa: in scope. The client's in-country rule is not stated.\n", ""), "ksa"),
             "bad residency scope": (lambda s: s.replace("- uae: in scope.", "- uae: maybe."), "uae"),
             "missing header": (lambda s: s.replace("- **source:** synthetic\n", ""), "source"),
+            "empty author notes": (lambda s: s.split("## Author notes")[0] + "## Author notes\n\n", "Author notes"),
+            "unknown section": (lambda s: s.replace("## Author notes", "## Notes for authors"), "Notes for authors"),
+            "repeated section": (lambda s: s + "\n## Grader notes\n\nA second copy.\n", "Grader notes"),
         }
         original = self.scenario.read_text(encoding="utf-8")
         for name, (fn, word) in cases.items():
@@ -255,6 +259,142 @@ class PrepErrors(ScenarioCase):
                 self.scenario.write_text(fn(original), encoding="utf-8", newline="\n")
                 self.assert_refused(self.prep(), word)
                 self.assertFalse(self.store.exists())
+
+
+class ScenarioSections(ScenarioCase):
+    """The scenario format: which sections a runner, a grader and only an author sees (OD39 item 2, triage rank 2)."""
+
+    def test_each_section_reaches_exactly_its_readers(self):
+        # a marker in every section, traced through every file the commands write: task sections reach both prompts and the
+        # sheet's task; grading sections reach the sheet only; Author notes reach nothing
+        readers = {"Situation": "task", "Inputs": "task", "Residency": "task", "Expected": "grader", "Must state": "grader",
+                   "Disqualifiers": "grader", "Grader notes": "grader", "Author notes": "nobody"}
+
+        def mark(text):
+            for name in readers:
+                text = text.replace(f"## {name}\n\n", f"## {name}\n\nMarker{name.replace(' ', '')}Zq.\n\n", 1)
+            return text
+        self.edit_scenario(mark)
+        self.assertEqual(self.prep()[0], 0)
+        self.fill_all_slots()
+        self.assertEqual(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "3")[0], 0)
+        with_prompt, without_prompt = self.prompts()
+        sheet = (self.store / "grade-sheet-pass1.md").read_text(encoding="utf-8")
+        others = "".join(p.read_text(encoding="utf-8") for p in self.store.rglob("*.yml"))
+        for name, reader in readers.items():
+            marker = f"Marker{name.replace(' ', '')}Zq"
+            with self.subTest(name):
+                self.assertEqual(marker in without_prompt, reader == "task")
+                self.assertEqual(marker in with_prompt, reader == "task")
+                self.assertEqual(marker in sheet, reader in ("task", "grader"))
+                self.assertNotIn(marker, others)
+
+    def test_author_notes_are_parsed_apart_from_every_other_section(self):
+        from tools.library import scenarios
+        scenario = scenarios.parse_scenario(self.scenario, self.src)
+        self.assertIn(AUTHOR_MARKER, scenario.author_notes)
+        self.assertNotIn("Author notes", scenario.sections)
+        self.assertFalse(any(AUTHOR_MARKER in text for text in scenario.sections.values()))
+
+    def test_author_notes_are_optional(self):
+        from tools.library import scenarios
+        self.edit_scenario(lambda s: s.split("\n## Author notes")[0].rstrip("\n") + "\n")
+        self.assertIsNone(scenarios.parse_scenario(self.scenario, self.src).author_notes)
+        self.assertEqual(self.prep()[0], 0)
+
+    def test_author_notes_never_reach_a_runner_or_a_grader(self):
+        self.assertEqual(self.prep()[0], 0)
+        self.fill_all_slots()
+        code, out, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "3")
+        self.assertEqual(code, 0, out + err)
+        written = sorted(p for p in self.store.rglob("*") if p.is_file())
+        self.assertTrue({"prompt-with.md", "prompt-without.md", "prep.yml", "grade-sheet-pass1.md",
+                         "grade-key-pass1.yml"} <= {p.name for p in written})
+        for path in written:
+            text = path.read_text(encoding="utf-8")
+            for leak in (AUTHOR_MARKER, "unaided", "Author notes", "calls the finance system directly"):
+                self.assertNotIn(leak, text, f"{path.name} carries author-only text")
+
+    def test_author_notes_may_hold_condition_revealing_text(self):
+        self.edit_scenario(lambda s: s + "A typical unaided model, without the skill, invents a limit.\n")
+        self.assertEqual(self.prep()[0], 0)
+
+    def test_condition_revealing_text_in_a_section_a_runner_or_grader_sees_is_refused(self):
+        phrases = ("The typical unaided failure is to call directly.",
+                   "An answer written without the skill tends to skip the retry.",
+                   "Answers with the library name the retry.",
+                   "In the without condition the retry is often missing.",
+                   "The *without* answers skip the retry.",
+                   "A baseline model skips the retry.",
+                   "This trap may not separate the conditions strongly.",
+                   "A skill-aided answer names the retry.")
+        for section in ("Situation", "Inputs", "Residency", "Expected", "Must state", "Disqualifiers", "Grader notes"):
+            for phrase in phrases:
+                with self.subTest(section=section, phrase=phrase):
+                    self.edit_scenario(lambda s: (FIX / f"{SCENARIO_ID}.md").read_text(encoding="utf-8")
+                                       .replace(f"## {section}\n\n", f"## {section}\n\n{phrase}\n\n", 1))
+                    result = self.prep()
+                    self.assert_refused(result, section, "Author notes")
+                    self.assertFalse(self.store.exists())
+
+    def test_more_condition_phrasings_are_refused(self):
+        # review A-m4: wording the first list missed
+        phrases = ("Without the F5 skill the answer invents weights.", "Without skills, the model guesses.",
+                   "An unassisted model guesses.", "The control arm guesses.", "In the control condition it guesses.",
+                   "A no-skill answer guesses.", "A skill-less answer guesses.", "A library-free answer guesses.",
+                   "This trap may not separate the arms.", "It discriminates well between conditions.",
+                   "With the A3 skill loaded the answer names the retry.")
+        for phrase in phrases:
+            with self.subTest(phrase):
+                self.edit_scenario(lambda s: (FIX / f"{SCENARIO_ID}.md").read_text(encoding="utf-8")
+                                   .replace("## Grader notes\n\n", f"## Grader notes\n\n{phrase}\n\n", 1))
+                self.assert_refused(self.prep(), "Grader notes", "Author notes")
+
+    def test_ordinary_scenario_wording_is_not_mistaken_for_condition_text(self):
+        ordinary = ("An accepted alternative under its conditions, with reasons. A design without the retry fails. The "
+                    "discriminating condition is the ordering need. A model-driven app is out of scope. Both options keep "
+                    "the order; the skills of the team are limited. Score the method in dimension 2. The agent answers "
+                    "with the library of documents in SharePoint, or with the document library as the source. The UAE side "
+                    "is ready with conditions; the design is ready without conditions only when both are met.")
+        self.edit_scenario(lambda s: s.replace("## Grader notes\n\n", f"## Grader notes\n\n{ordinary}\n\n", 1))
+        self.assertEqual(self.prep()[0], 0)
+
+    def test_condition_text_in_the_facts_extract_or_upstream_records_is_refused(self):
+        # review A-m4: both reach the runner's prompt and the sheet's task as given
+        self.put(f"tests/fixtures/upstream/{SCENARIO_ID}.yml", (FIX / f"upstream-{SCENARIO_ID}.yml").read_text(encoding="utf-8")
+                 + "note: an unaided model skips the retry\n")
+        self.assert_refused(self.prep(), "upstream", "unaided")
+        self.assertFalse(self.store.exists())
+        self.put(f"tests/fixtures/upstream/{SCENARIO_ID}.yml", (FIX / f"upstream-{SCENARIO_ID}.yml").read_text(encoding="utf-8"))
+        facts = self.src / "facts" / "az.yml"
+        facts.write_text(facts.read_text(encoding="utf-8").replace("Current and fully managed",
+                                                                   "Current, as a baseline model says"), encoding="utf-8")
+        self.assert_refused(self.prep(), "facts extract", "baseline model")
+
+    def test_a_heading_that_could_hide_author_text_is_refused(self):
+        # Astra 12: an indented or deeper heading is not a section, so its text would stay inside the grader's section
+        author = "\n## Author notes\n\nAuthor-only marker: the scenario is built to catch an unaided model that calls the finance system directly.\n"
+        for heading in ("  ## Author notes", "### Author notes", "## author notes", "#### Notes for the author"):
+            with self.subTest(heading):
+                self.edit_scenario(lambda s: (FIX / f"{SCENARIO_ID}.md").read_text(encoding="utf-8")
+                                   .replace(author, f"\n{heading}\n\nModels from the prompt alone invent a price.\n"))
+                self.assert_refused(self.prep(), heading.strip())
+
+    def test_a_repeated_header_line_is_refused(self):
+        for extra in ("- **tier:** Opus\n", "- **Tier:** Sonnet\n", "- **skills:** A3\n"):
+            with self.subTest(extra):
+                self.edit_scenario(lambda s: (FIX / f"{SCENARIO_ID}.md").read_text(encoding="utf-8")
+                                   .replace("- **tier:** Sonnet\n", "- **tier:** Sonnet\n" + extra))
+                self.assert_refused(self.prep(), "twice")
+
+    def test_every_scenario_in_the_repository_parses_and_keeps_condition_text_out_of_grader_fields(self):
+        from tools.library import scenarios
+        files = sorted((REPO / "tests" / "scenarios").glob("SC-*.md")) + sorted((REPO / "tests" / "scenarios").glob("TT-*.md"))
+        self.assertGreater(len(files), 0)
+        for path in files:
+            with self.subTest(path.name):
+                scenario = scenarios.parse_scenario(path, REPO)   # refuses condition text outside the optional Author notes
+                scenarios.build_task(REPO, scenario)              # and in the facts extract and upstream records
 
 
 class Collect(ScenarioCase):
@@ -421,7 +561,7 @@ class GradeSheet(ScenarioCase):
         code, out, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "4242")
         self.assertEqual(code, 0, out + err)
         first = self.sheet()
-        self.assertIn("seed: 4242", first.splitlines()[:6])
+        self.assertNotIn("4242", first)                       # the seed is in the private key only (Astra 5)
         self.assertEqual(sorted(self.order(first)), ["O1", "O2", "O3", "W1", "W2", "W3"])
         code, out, _ = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "4242")
         self.assertEqual(code, 0)
@@ -491,6 +631,40 @@ class GradeSheet(ScenarioCase):
                      "A residency value asserted", "Unsourced claims to watch for", "F-AZ-001: "):
             self.assertIn(text, sheet)
         self.assertNotIn("dist/", sheet)
+
+    def test_the_sheet_gives_the_grader_nothing_to_recover_the_order_from(self):
+        # Astra 5: with the seed and the pass, the fixed slot order and the seeded shuffle give back every answer's condition.
+        # The sheet carries neither; two sheets of other passes and seeds differ only in the order of the answers.
+        self.fill_numbered()
+        for pass_no, seed in ((7, 987654321), (8, 123456789)):
+            self.assertEqual(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", str(pass_no), "--seed",
+                                          str(seed))[0], 0)
+            sheet = self.sheet(pass_no)
+            for leak in (str(seed), "seed", f"pass {pass_no}", f"pass{pass_no}", "shuffled"):
+                self.assertNotIn(leak, sheet.lower(), leak)
+            key = self.key(pass_no)
+            self.assertEqual((key["pass"], key["seed"]), (pass_no, seed))
+        head = [self.sheet(p).split("## Answer 1")[0] for p in (7, 8)]
+        self.assertEqual(head[0], head[1])
+        self.assertNotEqual(self.order(self.sheet(7)), self.order(self.sheet(8)))
+
+    def test_a_scenario_changed_since_prep_gets_no_sheet(self):
+        # Astra 12: the sheet's task is the stored prompt; text moved out of a task section after prep must not reach it
+        self.fill_numbered()
+        self.edit_scenario(lambda s: s.replace("About 2,000 invoices", "About 2,500 invoices"))
+        self.assert_refused(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "5"),
+                            "changed since", "scenario-prep")
+        self.assertFalse((self.store / "grade-sheet-pass1.md").exists())
+
+    def test_the_sheet_tells_the_grader_to_credit_a_sound_method_in_dimension_1(self):
+        # OD39 item 3d: dimension 1 scores the decision, whatever sound method reached it; a method named in Must state is
+        # scored in dimension 2 only
+        self.fill_numbered()
+        self.assertEqual(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "5")[0], 0)
+        head = self.sheet().split("## Task as given")[0]
+        self.assertIn("Dimension 1 scores the decision", head)
+        self.assertIn("different sound method", head)
+        self.assertIn("dimension 2 only", head)
 
 
 # A recommendation record with every metadata field of appraisal template v1.3 (5.1 and the 5.3 `overrides` list), in block

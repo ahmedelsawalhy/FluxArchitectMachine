@@ -24,22 +24,59 @@ file, held apart, is `{seed, batch_size, sources, items: {<id>: {skill, label, p
 `should-trigger` or `should-not-trigger`. The tester's results file (input of `trigger-score`) maps each sheet ID to the one
 skill or context pack ID the tester would load, or `none`: `{TP-001: P5, TP-002: none}`.
 
+Scenario files (`--scenarios`, default `tests/scenarios` under the root): `<scenario ID>.md` is read for its `id`, `skills`
+and `tier` header lines with the scenario tools' own reader (`scenarios.read_header`; a repeated line is refused). A tier
+other than Sonnet or Opus, a file whose `id` names another scenario, or a graded typical task whose `skills` line does not list
+the grade's skill is bad input; a missing file leaves the tier unchecked, which makes the skill incomplete. A grade's
+`scenario` must be a scenario ID (checked before it names a file), and an `SC-<skill>-<nn>` scenario belongs to its skill.
+
+The experiment (which scenarios each scored skill's verdict needs): with `--manifest FILE`, a YAML mapping of skill ID to the
+scenario IDs it holds (every graded skill and scenario must be listed); otherwise every `SC-<skill>-<nn>.md` in the scenario
+folder. A listed scenario with no runs makes the skill incomplete, so leaving out a losing scenario cannot give a win.
+
+Verdicts (the test-method change of 2026-12-14, owner decision OD39 items 1 and 3, section 4 of the method). A skill's `win` is
+one of:
+
+- `incomplete` when the evidence is thin, whatever the figures say: fewer than three runs (`RUNS_NEEDED`) in any scenario and
+  condition of the experiment, none included; a calibration sample with fewer answers than it needs or without both
+  conditions (Sonnet-graded skills only; no sample at all counts); a scenario whose grades do not follow its file's tier (a
+  Sonnet-tier scenario needs a Sonnet grade on every run; an Opus-tier scenario takes no Sonnet grade; a scenario with no file
+  cannot be checked); or a calibration that fails while Opus has not re-graded every answer (section 3 requires that
+  re-grade before a verdict). The report lists every reason. The rules are still computed and shown, for investigation, but no
+  win and no fail is reported: `win` and `without_d5.win` are `incomplete`, and checks 1 to 3 are `incomplete` (check 4 does
+  not depend on grades and is reported as usual). A cell with no runs has no mean; the rules use the scenarios that have both
+  conditions, and with none rule 1 is undecided.
+- `no` when any rule fails; `inconclusive` when no rule fails and rule 1 is within one SE of M; `undecided` when rule 1 has no
+  M (no SE and no `--margin`); otherwise `yes`.
+
+Rule 1: the mean difference is at least M, except that a mean difference whose distance from M is at most one SE (|difference
+- M| <= SE, the skill's SE as below, also when `--margin` gives M) is `inconclusive`, neither a pass nor a fail. That SE is the
+per-scenario SE that M is built from (the root mean square of the scenario SEs), not the SE of the mean over k scenarios
+(about SE / sqrt(k)); the band is a conservative decision convention, not a confidence interval. With SE 0 only a difference
+exactly at M is inconclusive; a given M (`--margin`) below 10 is refused. Rule 2: on no scenario does with trail without by more than `REGRESSION_TOLERANCE`
+(10 points, fixed, independent of M). Rule 3: dimension 4 is never lower with than without (per scenario), and the with
+condition has no disqualifier hit at all (an absolute condition: one hit fails, however many without has).
+
 Behaviour chosen where the method is silent (each is the smallest reading consistent with sections 3 to 7):
 
 - Run score. Points gained / points available x 100; d3 n/a leaves 10 points. When one grader graded a run in several passes,
   the run score is the mean of those grades. Every grade of one scenario must agree on whether d3 is n/a.
-- Scoring grader, per skill. A run is scored by its Sonnet grades; a run with no Sonnet grade (an Opus-tier scenario) by its
-  Opus grades. When every Sonnet-graded run of the skill also has an Opus grade (the full Opus re-grade of section 3), the
+- Scoring grader, per skill. A run is scored by its Sonnet grades; a run with no Sonnet grade (an Opus-tier scenario; in a
+  Sonnet-tier scenario that makes the skill incomplete) by its Opus grades. When every Sonnet-graded run of the skill also has an Opus grade (the full Opus re-grade of section 3), the
   Opus grades score every run. A run is a disqualifier hit when any of its scoring grades records one.
 - Grader variance is pooled across skills (plan T1): half the mean of (Sonnet run score - Opus run score) squared over every
-  run, of any skill, that has both grades. With no such run it is not available, and SE uses run-to-run variance alone.
+  run that has both grades, of any skill whose evidence is complete. The pairs of a skill with an evidence gap (runs,
+  scenarios, sample, tiers) stay out, so they cannot move another skill's SE and M; a skill awaiting its full re-grade stays in
+  (its disagreement is grader noise, and leaving it out would narrow other margins). The report names the skills used and left
+  out. With no such run it is not available, and SE uses run-to-run variance alone.
 - Run-to-run variance, per skill: the within-condition sample variance pooled over every scenario and condition of the skill,
   weighted by degrees of freedom (n - 1 per scenario and condition). A single-run condition adds nothing and borrows the pooled
-  value. With no degrees of freedom at all SE cannot be computed and rules 1 and 2 are undecided, unless `--margin` is given.
+  value. With no degrees of freedom at all SE cannot be computed and rule 1 is undecided, unless `--margin` is given (rule 2
+  needs no SE).
 - SE. For one scenario, SE^2 = (run variance + grader variance) x (1/n_with + 1/n_without), the standard error of the
   difference between two run means whose single-run variance has both parts. The skill's SE is the root mean square of its
   scenario SEs (with three runs per condition everywhere it is the SE of the difference between two three-run means). One
-  M = max(10, 2 SE) per skill is used in rules 1 and 2. Adding the run-to-run variance and the pooled grader variance may
+  M = max(10, 2 SE) per skill is used in rule 1 (rule 2 has its own fixed tolerance). Adding the run-to-run variance and the pooled grader variance may
   count grader noise twice, because the run-to-run variance already contains whatever the grader contributes, and so it gives
   a wider margin than the M0b trial (20.4 against 18.8 on that trial's figures). That is the owner's deliberate choice (owner
   decision OD24 item 3), recorded as a test-method change in `spec/test-method.md` section 4; it is not to be corrected
@@ -48,13 +85,21 @@ Behaviour chosen where the method is silent (each is the smallest reading consis
 - Win rule 1 compares the unweighted mean over scenarios of (with mean - without mean) with M. Rule 3 is applied per scenario
   for dimension 4 (the with mean of d4 is never below the without mean) and over the skill for disqualifier hits.
 - Check 3 re-scores every run without d5 (points available drop by 2), recomputes the grader variance, SE and M the same way
-  (or keeps a given M) and re-applies the win rule; it applies only when the skill wins with d5.
+  (or keeps a given M) and re-applies the win rule; it applies only when the skill wins with d5, and is `inconclusive` when
+  the win without d5 is. When it fires it names the rules that changed and the mean d5 advantage of with; where d5 gave with no
+  advantage (the change comes from the smaller points available, for example a rule 2 regression growing from -10 to -12.5)
+  it says so and claims no citation-driven gain, for the owner to judge.
+- Calibration status: `not applicable` (no Sonnet-graded answer), `no sample`, `fails` (a limit is broken, even on a short
+  sample: Opus re-grades every answer either way), `incomplete` (no limit broken, but the sample is short or lacks a
+  condition), or `passes`. Per-dimension calibration (on d1 and d4) is deferred to the M2 coherence review (OD39).
 - Check 4 compares each `--load` row for the skill with its budget (above the budget fires). It is reported for the owner to
   decide and is never by itself a reason to trim or withhold (OD14). Without `--load` it is "not checked".
 - Calibration, per skill, on the runs that have both grades. The sample needs 25% of the skill's Sonnet-graded runs, rounded
   up, with both conditions present; a shortfall is noted. Signed differences are Sonnet minus Opus. A grader's disqualifier
   decision for a run is "any of its grades records one". A failed calibration without the full Opus re-grade marks the skill
-  provisional. The same figures pooled across skills are reported, and decide nothing.
+  provisional and withholds its verdict (`incomplete`) until the re-grade is on file. Every paired run counts as the sample:
+  the grades carry no record of which answers were drawn, so a later partial re-grade can change the outcome (a known limit
+  until the drawn sample is recorded). The same figures pooled across skills are reported, and decide nothing.
 - Trigger pass rule for a skill with other than 10 and 10 prompts: at least 90% of positives (rounded up) and at most 10% of
   negatives (rounded down) load the skill; a count other than 10, or fewer than 6 near misses, is warned by `trigger-sheet`.
   A negative that loads its `near_miss_of` owner, or none, is correct. A prompt of another skill that chose this skill is
@@ -75,9 +120,14 @@ import yaml
 
 from .loaders import LoadError, load_yaml_text, read_text
 from .patterns import SKILL_ID, VOCABULARY
+from .scenarios import RUNS_PER_CONDITION, SCENARIO_ID, ScenarioError, read_header
+from .specs import HAIKU_MESSAGE, TIERS
 
 EPS = 1e-9
 START_MARGIN = 10.0
+REGRESSION_TOLERANCE = 10.0                # rule 2, fixed and independent of M (OD39 item 3b)
+RUNS_NEEDED = RUNS_PER_CONDITION           # per scenario and condition (section 2)
+SCENARIO_FOLDER = "tests/scenarios"
 MAX_POINTS = {"d1": 4, "d2": 2, "d3": 2, "d4": 2, "d5": 2}
 DIMENSIONS = tuple(MAX_POINTS)
 CONDITIONS = ("with", "without")
@@ -190,7 +240,13 @@ def _grade(rec, where: str) -> Grade:
     skill = _text(rec, "skill", where)
     if not SKILL_RE.match(skill):
         raise ScoringError(f"{where}: `skill` {skill!r} is not a skill ID")
-    return Grade(run, _text(rec, "scenario", where), skill, condition, rec["pass"], grader, clean, rec["disqualified"], where)
+    scenario = _text(rec, "scenario", where)
+    if not SCENARIO_ID.match(scenario):
+        raise ScoringError(f"{where}: `scenario` {scenario!r} is not a scenario ID (SC-<skill>-<nn>, TT-<nn> or TR-<nn>)")
+    owner = scenario.split("-")[1] if scenario.startswith("SC-") else None
+    if owner is not None and owner != skill:
+        raise ScoringError(f"{where}: scenario {scenario} belongs to skill {owner}, not to {skill}")
+    return Grade(run, scenario, skill, condition, rec["pass"], grader, clean, rec["disqualified"], where)
 
 
 def load_grades(paths: list[Path]) -> list[Grade]:
@@ -210,10 +266,11 @@ def load_grades(paths: list[Path]) -> list[Grade]:
 
 
 def _check_consistent(grades: list[Grade]) -> None:
+    """One answer per run ID (across every scenario), one grade per run, grader and pass, and one d3 reading per scenario.
+    A scenario with no runs in a condition is not bad input: it makes the skill incomplete."""
     answer: dict[str, tuple] = {}
     seen: set[tuple] = set()
     applicable: dict[tuple, bool] = {}
-    conditions: dict[tuple, set] = {}
     for g in grades:
         key = (g.scenario, g.skill, g.condition)
         if answer.setdefault(g.run, key) != key:
@@ -224,11 +281,6 @@ def _check_consistent(grades: list[Grade]) -> None:
         na = g.scores["d3"] == NOT_APPLICABLE
         if applicable.setdefault((g.skill, g.scenario), na) != na:
             raise ScoringError(f"{g.where}: {g.scenario} has d3 n/a in some grades and scored in others")
-        conditions.setdefault((g.skill, g.scenario), set()).add(g.condition)
-    for (skill, scenario), present in sorted(conditions.items()):
-        for c in CONDITIONS:
-            if c not in present:
-                raise ScoringError(f"{skill} {scenario}: no {c} runs (a scenario needs both conditions)")
 
 
 @dataclass(frozen=True)
@@ -255,6 +307,90 @@ def load_load_file(path: Path) -> list[LoadRow]:
     return rows
 
 
+@dataclass(frozen=True)
+class ScenarioFile:
+    tier: str
+    skills: tuple[str, ...]
+
+
+def _check_tier(value: str, where: str) -> str:
+    if value == "Haiku":
+        raise ScoringError(f"{where}: tier: {HAIKU_MESSAGE}")
+    if value not in TIERS:
+        raise ScoringError(f"{where}: the header needs a '- **tier:** Sonnet or Opus' line" + (f", not {value!r}" if value else ""))
+    return value
+
+
+def read_scenario_files(folder: Path, scenario_ids) -> dict[str, ScenarioFile | None]:
+    """The tier and skills of each scenario from `<folder>/<id>.md`, read with the scenario tools' own header reader
+    (`scenarios.read_header`), or None when there is no such file. A repeated header line, a file whose `id` names another
+    scenario, or a tier other than Sonnet or Opus is bad input."""
+    if not folder.is_dir():
+        raise ScoringError(f"scenario folder {folder.name!r} does not exist (--scenarios)")
+    out: dict[str, ScenarioFile | None] = {}
+    for sid in sorted(set(scenario_ids)):
+        if not SCENARIO_ID.match(sid):                         # never a path built from an unchecked ID
+            raise ScoringError(f"{sid!r} is not a scenario ID")
+        path = folder / f"{sid}.md"
+        if not path.is_file():
+            out[sid] = None
+            continue
+        try:
+            header = read_header(read_text(path, path.name))
+        except ScenarioError as exc:
+            raise ScoringError(f"{path.name}: {exc}") from None
+        file_id = (header.get("id") or "").split()[:1]
+        if file_id != [sid]:
+            raise ScoringError(f"{path.name}: its id line names {file_id[0] if file_id else 'no scenario'}, not {sid}")
+        tier = _check_tier((header.get("tier") or "").split()[0] if (header.get("tier") or "").split() else "", path.name)
+        skills = tuple(item.split()[0] for item in (part.strip() for part in header.get("skills", "").split(",")) if item)
+        out[sid] = ScenarioFile(tier, skills)
+    return out
+
+
+def skill_scenario_files(folder: Path, skills) -> dict[str, list[str]]:
+    """The scenarios each skill expects by default: `SC-<skill>-<nn>.md` in the folder (an absent folder expects none)."""
+    out = {}
+    for skill in sorted(set(skills)):
+        found = sorted(p.stem for p in folder.glob(f"SC-{skill}-*.md")) if folder.is_dir() else []
+        out[skill] = [sid for sid in found if SCENARIO_ID.match(sid)]
+    return out
+
+
+def load_manifest(path: Path, grades: list[Grade]) -> dict[str, list[str]]:
+    """An experiment manifest: a YAML mapping of each scored skill to the scenario IDs its experiment holds. Every graded
+    scenario must be listed under its skill, and every scored skill must be in it."""
+    data = read_yaml(path)
+    if not isinstance(data, dict) or not data:
+        raise ScoringError(f"{path.name}: a manifest is a YAML mapping of skill ID to a list of scenario IDs")
+    out: dict[str, list[str]] = {}
+    for skill, ids in data.items():
+        skill = str(skill)
+        if not SKILL_RE.match(skill):
+            raise ScoringError(f"{path.name}: {skill!r} is not a skill ID")
+        if not isinstance(ids, list) or not ids or not all(isinstance(i, str) and SCENARIO_ID.match(i) for i in ids):
+            raise ScoringError(f"{path.name}: {skill} needs a non-empty list of scenario IDs")
+        wrong = [i for i in ids if i.startswith("SC-") and i.split("-")[1] != skill]
+        if wrong:
+            raise ScoringError(f"{path.name}: {', '.join(wrong)} belong to another skill, not {skill}")
+        out[skill] = sorted(set(ids))
+    for skill in sorted({g.skill for g in grades}):
+        if skill not in out:
+            raise ScoringError(f"{path.name}: graded skill {skill} is not in the manifest")
+    for g in grades:
+        if g.scenario not in out[g.skill]:
+            raise ScoringError(f"{path.name}: graded scenario {g.scenario} is not in the manifest for {g.skill}")
+    return out
+
+
+def check_scenario_skills(grades: list[Grade], files: dict[str, ScenarioFile | None]) -> None:
+    """A grade's skill must be one the scenario file tests (it matters for typical tasks, which name no skill in their ID)."""
+    for g in grades:
+        info = files.get(g.scenario)
+        if info is not None and g.skill not in info.skills:
+            raise ScoringError(f"{g.where}: {g.scenario} tests {', '.join(info.skills) or 'no skill'}, not {g.skill}")
+
+
 # ---------------------------------------------------------------- rules (pure)
 
 def run_score(scores: dict, exclude: tuple = ()) -> float:
@@ -271,14 +407,20 @@ def rule_1(mean_difference: float, m: float) -> bool:
     return mean_difference >= m - EPS
 
 
-def rule_2(differences: list[float], m: float) -> bool:
-    """On no scenario does with trail without by more than M."""
-    return all(-d <= m + EPS for d in differences)
+def within_one_se(mean_difference: float, m: float, se: float | None) -> bool:
+    """Rule 1 is inconclusive: the mean difference lies at most one SE from M (no SE, no band)."""
+    return se is not None and abs(mean_difference - m) <= se + EPS
+
+
+def rule_2(differences: list[float]) -> bool:
+    """On no scenario does with trail without by more than the regression tolerance (a fixed 10 points, independent of M)."""
+    return all(-d <= REGRESSION_TOLERANCE + EPS for d in differences)
 
 
 def rule_3(d4_means: list[tuple[float, float]], dq_with: int, dq_without: int) -> bool:
-    """With never scores lower on dimension 4 (per scenario: (with mean, without mean)) and has no more disqualifier hits."""
-    return all(w >= wo - EPS for w, wo in d4_means) and dq_with <= dq_without
+    """With never scores lower on dimension 4 (per scenario: (with mean, without mean)) and has no disqualifier hit at all.
+    `dq_without` is reported beside it but no longer decides: zero hits with the skill is an absolute condition (OD39)."""
+    return all(w >= wo - EPS for w, wo in d4_means) and dq_with == 0
 
 
 def check_2(without_means: list[float]) -> bool:
@@ -381,8 +523,24 @@ def calibration(runs: list[Run], needed: int | None = None) -> dict:
         out["notes"].append(f"the sample has {len(pairs)} of the {out['needed']} answers it needs (25% of the "
                             f"Sonnet-graded answers, rounded up per skill)")
     out["reasons"] = calibration_reasons(out["mean_absolute_difference"], out["signed_gap"], out["disqualifier_disagreements"])
-    out["status"] = "fails" if out["reasons"] else "passes"
+    short = len(pairs) < out["needed"] or out["signed_with"] is None or out["signed_without"] is None
+    out["status"] = "fails" if out["reasons"] else ("incomplete" if short else "passes")
     return out
+
+
+def calibration_gaps(cal: dict) -> list[str]:
+    """Why a calibration sample is not enough for a verdict: short, missing, or without one condition. Empty when no sample
+    is needed (no Sonnet-graded answer) or the sample is complete."""
+    if cal["status"] == "not applicable":
+        return []
+    gaps = []
+    if cal["pairs"] < cal["needed"]:
+        gaps.append(f"the calibration sample has {cal['pairs']} of the {cal['needed']} answers it needs (25% of the "
+                    f"Sonnet-graded answers, rounded up)")
+    if cal["pairs"]:
+        gaps += [f"the calibration sample has no {c} answer (both conditions must be present)"
+                 for c in CONDITIONS if cal[f"signed_{c}"] is None]
+    return gaps
 
 
 # ---------------------------------------------------------------- one skill
@@ -404,51 +562,64 @@ def _decide(runs: list[Run], grader_of, gvar: float | None, given_margin: float 
     for name in sorted(by_scenario):
         cells = by_scenario[name]
         row = {"scenario": name}
-        for c in CONDITIONS:
+        for c in CONDITIONS:                    # an empty cell (no runs) has no mean: the skill is incomplete anyway
             scores = [r.score(grader_of(r), exclude) for r in cells[c]]
-            mean = statistics.fmean(scores)
-            squares += sum((x - mean) ** 2 for x in scores)
-            df += len(scores) - 1
+            mean = statistics.fmean(scores) if scores else None
+            if scores:
+                squares += sum((x - mean) ** 2 for x in scores)
+                df += len(scores) - 1
             d4 = [r.mean_dim(grader_of(r), "d4") for r in cells[c]]
-            row.update({f"{c}_mean": mean, f"{c}_runs": len(scores), f"d4_{c}": statistics.fmean(d4),
+            row.update({f"{c}_mean": mean, f"{c}_runs": len(scores), f"d4_{c}": statistics.fmean(d4) if d4 else None,
                         f"disqualifiers_{c}": sum(1 for r in cells[c] if r.dq(grader_of(r)))})
-        row["difference"] = row["with_mean"] - row["without_mean"]
-        inverse_sums.append(1 / row["with_runs"] + 1 / row["without_runs"])
+        both = row["with_runs"] and row["without_runs"]
+        row["difference"] = row["with_mean"] - row["without_mean"] if both else None
+        if both:
+            inverse_sums.append(1 / row["with_runs"] + 1 / row["without_runs"])
         scenarios.append(row)
+    complete = [s for s in scenarios if s["difference"] is not None]
     run_var = squares / df if df else None
     se = None
-    if run_var is not None:
+    if run_var is not None and inverse_sums:
         se = math.sqrt((run_var + (gvar or 0.0)) * statistics.fmean(inverse_sums))
     computed = margin(se) if se is not None else None
     m = given_margin if given_margin is not None else computed
-    diffs = [s["difference"] for s in scenarios]
-    mean_diff = statistics.fmean(diffs)
+    diffs = [s["difference"] for s in complete]
+    mean_diff = statistics.fmean(diffs) if diffs else None
     dq_with = sum(s["disqualifiers_with"] for s in scenarios)
     dq_without = sum(s["disqualifiers_without"] for s in scenarios)
     rules = {}
-    if m is None:
-        why = "SE cannot be computed: no condition of any scenario has two runs, and no --margin was given"
-        rules["1"] = {"result": "undecided", "why": why}
-        rules["2"] = {"result": "undecided", "why": why}
+    if mean_diff is None:
+        rules["1"] = {"result": "undecided", "why": "no scenario has runs in both conditions"}
+    elif m is None:
+        rules["1"] = {"result": "undecided",
+                      "why": "SE cannot be computed: no condition of any scenario has two runs, and no --margin was given"}
+    elif within_one_se(mean_diff, m, se):
+        rules["1"] = {"result": "inconclusive",
+                      "why": f"mean difference {mean_diff:+.2f} is within one SE ({se:.2f}) of M {m:.2f}: neither a pass "
+                             f"nor a fail"}
     else:
         ok = rule_1(mean_diff, m)
         rules["1"] = {"result": "pass" if ok else "fail",
-                      "why": f"mean difference {mean_diff:+.2f} is {'at least' if ok else 'below'} M {m:.2f}"}
-        trailing = [s["scenario"] for s in scenarios if not rule_2([s["difference"]], m)]
-        rules["2"] = {"result": "fail" if trailing else "pass",
-                      "why": (f"with trails without by more than M {m:.2f} on {', '.join(trailing)}" if trailing
-                              else f"with trails without by more than M {m:.2f} on no scenario")}
-    lower = [s["scenario"] for s in scenarios if not rule_3([(s["d4_with"], s["d4_without"])], 0, 0)]
+                      "why": f"mean difference {mean_diff:+.2f} is {'at least' if ok else 'below'} M {m:.2f}"
+                             + (f" by more than one SE ({se:.2f})" if se is not None else "")}
+    tol = REGRESSION_TOLERANCE
+    trailing = [s["scenario"] for s in complete if not rule_2([s["difference"]])]
+    rules["2"] = {"result": "fail" if trailing else "pass",
+                  "why": (f"with trails without by more than {tol:g} points on {', '.join(trailing)}" if trailing
+                          else f"with trails without by more than {tol:g} points on no scenario")
+                         + " (fixed tolerance, independent of M)"}
+    lower = [s["scenario"] for s in complete if not rule_3([(s["d4_with"], s["d4_without"])], 0, 0)]
     reasons = []
     if lower:
         reasons.append(f"with scores lower on dimension 4 on {', '.join(lower)}")
-    if dq_with > dq_without:
-        reasons.append(f"with has more disqualifier hits ({dq_with} against {dq_without})")
+    if dq_with:
+        reasons.append(f"with has {dq_with} disqualifier hit(s) ({dq_without} without); zero is required")
     rules["3"] = {"result": "fail" if reasons else "pass",
-                  "why": "; ".join(reasons) or (f"dimension 4 never lower with; disqualifier hits {dq_with} with, "
-                                                f"{dq_without} without")}
+                  "why": "; ".join(reasons) or (f"dimension 4 never lower with; no disqualifier hit with "
+                                                f"({dq_without} without)")}
     results = [r["result"] for r in rules.values()]
-    win = "no" if "fail" in results else ("undecided" if "undecided" in results else "yes")
+    win = ("no" if "fail" in results else "inconclusive" if "inconclusive" in results
+           else "undecided" if "undecided" in results else "yes")
     return {"scenarios": scenarios, "run_variance": run_var, "run_variance_df": df, "se": se, "margin_computed": computed,
             "margin": m, "margin_source": "given" if given_margin is not None else ("computed" if computed is not None else "none"),
             "mean_difference": mean_diff, "rules": rules, "win": win}
@@ -465,7 +636,67 @@ def _dimension_means(runs: list[Run], grader_of) -> dict:
     return out
 
 
-def score_skill(skill: str, runs: list[Run], gvar, gvar_no_d5, given_margin, load_rows: list[LoadRow] | None) -> dict:
+def tier_gaps(runs: list[Run], tiers: dict[str, str | None] | None, folder: str = SCENARIO_FOLDER) -> list[str]:
+    """Scenarios whose grades do not follow the tier in their scenario file, or whose tier cannot be checked."""
+    gaps = []
+    for sc in sorted({r.scenario for r in runs}):
+        mine = sorted((r for r in runs if r.scenario == sc), key=lambda r: r.id)
+        tier = (tiers or {}).get(sc)
+        if tier is None:
+            gaps.append(f"{sc}: no scenario file {folder}/{sc}.md, so its tier cannot be checked against its grades")
+        elif tier == "Sonnet":
+            lacking = [r.id for r in mine if not r.grades["sonnet"]]
+            if len(lacking) == len(mine):
+                gaps.append(f"{sc} is Sonnet-tier but has no Sonnet grade (graded as an Opus-tier scenario); Sonnet grades "
+                            f"every answer of a Sonnet-tier scenario")
+            elif lacking:
+                gaps.append(f"{sc} is Sonnet-tier but run(s) {', '.join(lacking)} have no Sonnet grade; Sonnet grades every "
+                            f"answer of a Sonnet-tier scenario")
+        elif any(r.grades["sonnet"] for r in mine):
+            gaps.append(f"{sc} is Opus-tier but has Sonnet grades; Opus grades every answer of an Opus-tier scenario, with no "
+                        f"Sonnet grade")
+    return gaps
+
+
+def run_gaps(runs: list[Run], expected=()) -> list[str]:
+    """Scenario and condition cells with fewer runs than the method needs, an expected scenario with no runs included."""
+    gaps = []
+    for sc in sorted({r.scenario for r in runs} | set(expected)):
+        counts = {c: sum(1 for r in runs if r.scenario == sc and r.condition == c) for c in CONDITIONS}
+        short = [f"{n} {c} run{'s' if n != 1 else ''}" for c, n in counts.items() if n < RUNS_NEEDED]
+        if short:
+            gaps.append(f"{sc}: {' and '.join(short)} (three per condition are needed, section 2)")
+    return gaps
+
+
+def skill_gaps(runs: list[Run], tiers, folder: str, expected=()) -> tuple[list[str], list[str]]:
+    """(evidence gaps, re-grade gap) of one skill. Evidence gaps: runs, scenarios, calibration sample, tiers. The re-grade gap:
+    calibration fails and Opus has not re-graded every answer (section 3), so no verdict until that re-grade is on file."""
+    name, _ = _scoring_grader(runs)
+    cal = calibration(runs)
+    evidence = run_gaps(runs, expected) + calibration_gaps(cal) + tier_gaps(runs, tiers, folder)
+    regrade = []
+    if cal["status"] == "fails" and name != "opus":
+        regrade.append("calibration fails (" + "; ".join(cal["reasons"]) + ") and Opus has not re-graded every answer: "
+                       "section 3 requires the full re-grade before a verdict")
+    return evidence, regrade
+
+
+def _d5_reading(result: dict, no_d5: dict) -> str:
+    """Which rules change when dimension 5 is left out, and whether dimension 5 gave with any advantage at all."""
+    changed = [f"rule {k} {v['result']} -> {no_d5['rules'][k]['result']}" for k, v in result["rules"].items()
+               if v["result"] != no_d5["rules"][k]["result"]]
+    dm = result["dimension_means"]
+    w, wo = dm["with"]["d5"], dm["without"]["d5"]
+    text = "; ".join(changed) or "no rule changes"
+    if w is None or wo is None or w - wo <= EPS:
+        return (f"{text}. Dimension 5 gives with no advantage (mean d5 with {_f(w, '.2f')}, without {_f(wo, '.2f')}): the "
+                f"change comes from the smaller points available, not from citing facts; reported for the owner to judge")
+    return f"{text}. Dimension 5 gives with {w - wo:+.2f} points on average (mean d5 with {w:.2f}, without {wo:.2f})"
+
+
+def score_skill(skill: str, runs: list[Run], gvar, gvar_no_d5, given_margin, load_rows: list[LoadRow] | None,
+                tiers: dict[str, str | None] | None = None, folder: str = SCENARIO_FOLDER, expected=()) -> dict:
     name, grader_of = _scoring_grader(runs)
     result = {"skill": skill, "scoring_grader": name}
     result.update(_decide(runs, grader_of, gvar, given_margin, ()))
@@ -473,6 +704,11 @@ def score_skill(skill: str, runs: list[Run], gvar, gvar_no_d5, given_margin, loa
     cal = calibration(runs)
     result["calibration"] = cal
     result["provisional"] = cal["status"] == "fails" and name != "opus"
+    evidence, regrade = skill_gaps(runs, tiers, folder, expected)
+    result["incomplete"] = evidence + regrade
+    win = result["win"]                         # what the rules say; never reported as the verdict when incomplete
+    if result["incomplete"]:
+        result["win"] = "incomplete"            # the rules stay in the report for investigation; no win and no fail
     notes = _pass_notes(runs, grader_of)
     for s in result["scenarios"]:
         if s["with_runs"] != s["without_runs"]:
@@ -486,13 +722,14 @@ def score_skill(skill: str, runs: list[Run], gvar, gvar_no_d5, given_margin, loa
     result["notes"] = notes
 
     checks = {}
-    win = result["win"]
     checks["1"] = ({"result": "fires", "why": "fails the win rule (rule " + ", ".join(
                        k for k, v in result["rules"].items() if v["result"] == "fail") + ")"} if win == "no"
                    else {"result": "undecided", "why": "the win rule is undecided"} if win == "undecided"
+                   else {"result": "inconclusive", "why": "rule 1 is within one SE of M: neither a win nor a fail"}
+                   if win == "inconclusive"
                    else {"result": "does not fire", "why": "the win rule holds"})
-    without = [(s["scenario"], s["without_mean"]) for s in result["scenarios"]]
-    if check_2([m for _, m in without]):
+    without = [(s["scenario"], s["without_mean"]) for s in result["scenarios"] if s["without_mean"] is not None]
+    if without and check_2([m for _, m in without]):
         checks["2"] = {"result": "fires", "why": "without scores 90 or more on every scenario"}
     else:
         low = [f"{n} ({m:.1f})" for n, m in without if m < WITHOUT_HIGH - EPS]
@@ -500,15 +737,20 @@ def score_skill(skill: str, runs: list[Run], gvar, gvar_no_d5, given_margin, loa
     no_d5 = _decide(runs, grader_of, gvar_no_d5, given_margin, ("d5",))
     result["without_d5"] = {k: no_d5[k] for k in ("mean_difference", "se", "margin", "win")}
     result["without_d5"]["rules"] = no_d5["rules"]
+    if result["incomplete"]:
+        result["without_d5"]["win"] = "incomplete"          # never a win in a nested verdict either
     if win != "yes":
         checks["3"] = {"result": "does not apply", "why": "no win to lose"}
     elif no_d5["win"] == "yes":
         checks["3"] = {"result": "does not fire",
                        "why": f"without dimension 5 the win holds (difference {no_d5['mean_difference']:+.1f}, M {no_d5['margin']:.1f})"}
+    elif no_d5["win"] == "inconclusive":
+        checks["3"] = {"result": "inconclusive",
+                       "why": f"without dimension 5 the difference {no_d5['mean_difference']:+.1f} is within one SE of M "
+                              f"{no_d5['margin']:.1f}: " + _d5_reading(result, no_d5)}
     else:
-        failed = ", ".join(k for k, v in no_d5["rules"].items() if v["result"] != "pass")
         checks["3"] = {"result": "fires", "why": f"without dimension 5 the win disappears (difference "
-                       f"{no_d5['mean_difference']:+.1f}, rule {failed} not met)"}
+                       f"{no_d5['mean_difference']:+.1f}): " + _d5_reading(result, no_d5)}
     if load_rows is None:
         checks["4"] = {"result": "not checked", "why": "no load measurements given (--load)"}
     else:
@@ -522,28 +764,55 @@ def score_skill(skill: str, runs: list[Run], gvar, gvar_no_d5, given_margin, loa
                            + ": reported to the owner, who decides; never by itself a reason to trim or withhold (OD14)"}
         else:
             checks["4"] = {"result": "does not fire", "why": "; ".join(f"{r.task} {r.load_tokens} within {r.budget}" for r in mine)}
+    if result["incomplete"]:
+        not_decided = "not decided: the evidence is incomplete (see the reasons listed)"
+        checks["1"] = {"result": "incomplete", "why": not_decided}
+        checks["2"] = {"result": "incomplete", "why": f"{not_decided}; on this evidence {checks['2']['why']}"}
+        checks["3"] = {"result": "incomplete", "why": not_decided}
     result["checks"] = checks
     return result
 
 
 # ---------------------------------------------------------------- the whole report
 
-def score(grades: list[Grade], load_rows: list[LoadRow] | None = None, given_margin: float | None = None) -> dict:
+def score(grades: list[Grade], load_rows: list[LoadRow] | None = None, given_margin: float | None = None,
+          tiers: dict[str, str | None] | None = None, folder: str = SCENARIO_FOLDER,
+          expected: dict[str, list[str]] | None = None) -> dict:
+    """The whole report. `tiers` maps each scenario ID to the tier in its scenario file (None: no file); a scenario missing
+    from it cannot be checked, which makes its skill incomplete. `folder` only names where the files were looked for.
+    `expected` maps a skill to the scenarios its experiment holds; one with no runs makes the skill incomplete. The input
+    is checked here as well as when it is read, so the Python entry point keeps the same invariants as the command."""
+    _check_consistent(grades)
+    for sid, tier in (tiers or {}).items():
+        if tier is not None:
+            _check_tier(tier, sid)
+    expected = expected or {}
     runs = build_runs(grades)
     all_runs = list(runs.values())
-    gvar, pairs = grader_variance(all_runs)
-    gvar_no_d5, _ = grader_variance(all_runs, ("d5",))
+    by_skill = {skill: [r for r in all_runs if r.skill == skill] for skill in sorted({r.skill for r in all_runs})}
+    # the grader variance pool takes only skills whose evidence is complete (a skill awaiting its full re-grade stays in:
+    # its disagreement is evidence of grader noise, and leaving it out would narrow every other skill's margin)
+    eligible = [s for s, rs in by_skill.items() if not skill_gaps(rs, tiers, folder, expected.get(s, ()))[0]]
+    pool = [r for s in eligible for r in by_skill[s]]
+    gvar, pairs = grader_variance(pool)
+    gvar_no_d5, _ = grader_variance(pool, ("d5",))
     notes = []
+    excluded = sorted(s for s, rs in by_skill.items() if s not in eligible and any(r.paired for r in rs))
+    if excluded:
+        notes.append(f"grader variance leaves out the Sonnet and Opus pairs of {', '.join(excluded)}, whose evidence is "
+                     f"incomplete")
     if gvar is None:
-        notes.append("grader variance not available: no answer has both a Sonnet and an Opus grade, so SE uses "
-                     "run-to-run variance only")
+        notes.append("grader variance not available: no answer of a complete skill has both a Sonnet and an Opus grade, so "
+                     "SE uses run-to-run variance only")
     skills = []
-    for skill in sorted({r.skill for r in all_runs}):
-        skills.append(score_skill(skill, [r for r in all_runs if r.skill == skill], gvar, gvar_no_d5, given_margin, load_rows))
+    for skill, rs in by_skill.items():
+        skills.append(score_skill(skill, rs, gvar, gvar_no_d5, given_margin, load_rows, tiers, folder, expected.get(skill, ())))
     pooled = calibration(all_runs, needed=sum(s["calibration"]["needed"] for s in skills))
     pooled["note"] = "pooled across skills; reported only (the re-grade decision is per skill)"
     return {"grader_variance": {"value": gvar, "pairs": pairs, "method": "half the mean squared Sonnet - Opus difference, "
-                                "pooled across skills"},
+                                "pooled across the skills whose evidence is complete",
+                                "skills": sorted(s for s in eligible if any(r.paired for r in by_skill[s])),
+                                "excluded": excluded},
             "calibration_pooled": pooled, "given_margin": given_margin, "skills": skills, "notes": notes,
             "counts": {"grades": len(grades), "runs": len(all_runs), "skills": len(skills),
                        "scenarios": len({(r.skill, r.scenario) for r in all_runs})}}
@@ -587,9 +856,9 @@ def render_text(report: dict) -> str:
         lines += ["", f"Skill {s['skill']}" + ("  (provisional)" if s["provisional"] else ""),
                   f"  Scoring grader: {s['scoring_grader']}"]
         for sc in s["scenarios"]:
-            lines.append(f"  {sc['scenario']}: with {sc['with_mean']:.1f} ({sc['with_runs']} runs), without "
-                         f"{sc['without_mean']:.1f} ({sc['without_runs']} runs), difference {sc['difference']:+.1f}; "
-                         f"d4 with {sc['d4_with']:.2f}, without {sc['d4_without']:.2f}; disqualifiers with "
+            lines.append(f"  {sc['scenario']}: with {_f(sc['with_mean'])} ({sc['with_runs']} runs), without "
+                         f"{_f(sc['without_mean'])} ({sc['without_runs']} runs), difference {_f(sc['difference'], '+.1f')}; "
+                         f"d4 with {_f(sc['d4_with'], '.2f')}, without {_f(sc['d4_without'], '.2f')}; disqualifiers with "
                          f"{sc['disqualifiers_with']}, without {sc['disqualifiers_without']}")
         lines.append(f"  Run-to-run variance {_f(s['run_variance'])} ({s['run_variance_df']} degrees of freedom); SE {_f(s['se'])}")
         if s["margin_computed"] is not None:
@@ -597,10 +866,17 @@ def render_text(report: dict) -> str:
                          + (f"; applied: {s['margin']:.1f} (given)" if s["margin_source"] == "given" else ""))
         else:
             lines.append("  M = not computed" + (f"; applied: {s['margin']:.1f} (given)" if s["margin"] is not None else ""))
-        lines.append(f"  Mean difference {s['mean_difference']:+.1f}")
+        lines.append(f"  Mean difference {_f(s['mean_difference'], '+.1f')}")
+        for reason in s["incomplete"]:
+            lines.append(f"  Incomplete: {reason}")
+        if s["incomplete"]:
+            lines.append("  The rules below are shown for investigation only; they give no verdict until the evidence is "
+                         "complete.")
         for k, v in s["rules"].items():
             lines.append(f"  Win rule {k}: {v['result']}: {v['why']}")
-        lines.append(f"  Win: {s['win']}")
+        lines.append(f"  Win: {s['win']}" + (" (no verdict on incomplete evidence)" if s["win"] == "incomplete" else
+                                             " (within one SE of M: neither a win nor a fail)" if s["win"] == "inconclusive"
+                                             else ""))
         lines.append("  Not worth keeping (section 7):")
         for k, v in s["checks"].items():
             lines.append(f"    Check {k} {v['result']}: {v['why']}")

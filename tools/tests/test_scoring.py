@@ -41,6 +41,27 @@ def runs(skill, scenario, condition, points_list, grader="opus", prefix=None, **
             for i, p in enumerate(points_list, 1)]
 
 
+def scenario_stub(scenario, tier, skills=None, file_id=None):
+    """The header of a scenario file, as far as scenario-score reads it (id, skills and tier lines)."""
+    skills = skills or (scenario.split("-")[1] if scenario.startswith("SC-") else "P5")
+    return (f"# {file_id or scenario}: stub for a scoring test\n\n- **id:** {file_id or scenario}\n- **skills:** {skills}\n"
+            f"- **tier:** {tier}\n\n## Situation\n\nNot used by the scorer.\n")
+
+
+def verdicts(node, path=""):
+    """Every (path, value) of a `win` or check `result` field anywhere in a JSON report."""
+    out = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in ("win", "result") and isinstance(v, str):
+                out.append((f"{path}/{k}", v))
+            out += verdicts(v, f"{path}/{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            out += verdicts(v, f"{path}/{i}")
+    return out
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="scoring-"))
@@ -59,11 +80,32 @@ class Base(unittest.TestCase):
             code = cli.main([*map(str, argv), "--root", str(self.tmp)])
         return code, out.getvalue(), err.getvalue()
 
-    def score(self, records, *extra):
+    def scenario_files(self, records, tiers=None):
+        """Write tests/scenarios/<id>.md under the root for each scenario in `records`. A tier not given in `tiers` is the one
+        the grades follow (Sonnet when any grade of the scenario is a Sonnet grade, else Opus), so only tests of the tier
+        check see a mismatch; a tier of None writes no file."""
+        tiers = tiers or {}
+        for sc in {r["scenario"] for r in records}:
+            tier = tiers.get(sc, "Sonnet" if any(r["grader"] == "sonnet" for r in records if r["scenario"] == sc) else "Opus")
+            path = self.tmp / "tests" / "scenarios" / f"{sc}.md"
+            if tier is None:
+                path.unlink(missing_ok=True)
+            else:
+                self.write(f"tests/scenarios/{sc}.md", scenario_stub(sc, tier))
+
+    def score(self, records, *extra, tiers=None):
+        self.scenario_files(records, tiers)
         path = self.write("grades.yml", records)
         code, out, err = self.cli("scenario-score", path, "--json", *extra)
         self.assertEqual(code, 0, err)
         return json.loads(out)
+
+    def text(self, records, *extra, tiers=None):
+        self.scenario_files(records, tiers)
+        path = self.write("grades.yml", records)
+        code, out, err = self.cli("scenario-score", path, *extra)
+        self.assertEqual(code, 0, err)
+        return out
 
     def skill(self, report, skill_id):
         return next(s for s in report["skills"] if s["skill"] == skill_id)
@@ -163,8 +205,20 @@ class BadInput(Base):
         records = self.ok() + [grade("R1", "SC-P5-01", "P5", "with", 7)]
         self.bad(records, "R1", "pass 1")
 
-    def test_scenario_without_one_condition(self):
-        self.bad([grade("R1", "SC-P5-01", "P5", "with", 8)], "SC-P5-01", "without")
+    def test_a_run_id_reused_in_another_scenario(self):
+        records = self.ok() + [grade("R1", "SC-P5-02", "P5", "with", 8)]
+        self.bad(records, "R1", "SC-P5-01")
+
+    def test_a_scenario_of_another_skill(self):
+        records = self.ok() + [grade("R3", "SC-F5-01", "P5", "with", 8), grade("R4", "SC-F5-01", "P5", "without", 6)]
+        self.bad(records, "SC-F5-01", "F5", "P5")
+
+    def test_a_scenario_id_that_is_not_one(self):
+        for bad_id in ("../SC-P5-01", "SC-P5-1", "notes"):
+            with self.subTest(bad_id):
+                records = self.ok()
+                records[0]["scenario"] = records[1]["scenario"] = bad_id
+                self.bad(records, "scenario", repr(bad_id))
 
     def test_residency_applicable_in_one_grade_and_not_another(self):
         records = self.ok()
@@ -190,6 +244,17 @@ class BadInput(Base):
         code, _, err = self.cli("scenario-score", grades, "--margin", "-1")
         self.assertEqual(code, 2)
         self.assertIn("--margin", err)
+
+    def test_a_margin_below_ten_is_refused(self):
+        # review A-m1: M = max(10, 2 SE), so a given M below 10 is not one the method allows
+        grades = self.write("grades.yml", self.ok())
+        for value in ("0", "9.99"):
+            with self.subTest(value):
+                code, _, err = self.cli("scenario-score", grades, "--margin", value)
+                self.assertEqual(code, 2)
+                self.assertEqual(len(err.strip().splitlines()), 1, err)
+                self.assertIn("at least 10", err)
+        self.assertEqual(self.cli("scenario-score", grades, "--margin", "10")[0], 0)
 
 
 # ---------------------------------------------------------------- margin and standard error
@@ -240,27 +305,32 @@ class Margin(Base):
         # SE = sqrt(100 * ((2/3 + 2) / 2)) = sqrt(133.33) = 11.547; M = 23.094
         self.assertAlmostEqual(p5["se"], math.sqrt(100 * 4 / 3))
         self.assertAlmostEqual(p5["margin"], 2 * math.sqrt(100 * 4 / 3))
-        # mean difference = ((90 - 60) + (90 - 80)) / 2 = 20 < 23.094: rule 1 fails
+        # mean difference = ((90 - 60) + (90 - 80)) / 2 = 20 < 23.094, but only 3.09 from M, within one SE (11.547): rule 1 is
+        # inconclusive (OD39 item 3c); SC-P5-02 has one run per condition, so the skill is also incomplete
         self.assertAlmostEqual(p5["mean_difference"], 20.0)
-        self.assertEqual(p5["rules"]["1"]["result"], "fail")
+        self.assertEqual(p5["rules"]["1"]["result"], "inconclusive")
+        self.assertEqual(p5["win"], "incomplete")
         self.assertTrue(any("grader variance" in n for n in p5["notes"] + self.score(records)["notes"]))
 
-    def test_only_single_runs_leave_the_win_undecided(self):
+    def test_only_single_runs_leave_rule_1_undecided_and_the_skill_incomplete(self):
         records = runs("P5", "SC-P5-01", "with", [9]) + runs("P5", "SC-P5-01", "without", [5])
         p5 = self.skill(self.score(records), "P5")
         self.assertIsNone(p5["se"])
         self.assertIsNone(p5["margin"])
         self.assertEqual(p5["rules"]["1"]["result"], "undecided")
-        self.assertEqual(p5["rules"]["2"]["result"], "undecided")
-        self.assertEqual(p5["win"], "undecided")
-        self.assertEqual(p5["checks"]["1"]["result"], "undecided")
+        self.assertEqual(p5["rules"]["2"]["result"], "pass")         # the fixed tolerance needs no SE: +40 trails by nothing
+        self.assertEqual(p5["win"], "incomplete")
+        self.assertEqual(p5["checks"]["1"]["result"], "incomplete")
 
-    def test_a_given_margin_decides_single_runs(self):
+    def test_a_given_margin_never_gives_a_win_on_single_runs(self):
+        # triage rank 1 witness: one run per condition (90 against 50) with --margin 10 used to report win: yes
         records = runs("P5", "SC-P5-01", "with", [9]) + runs("P5", "SC-P5-01", "without", [5])
         p5 = self.skill(self.score(records, "--margin", "10"), "P5")
         self.assertEqual(p5["margin"], 10.0)
         self.assertEqual(p5["margin_source"], "given")
-        self.assertEqual(p5["win"], "yes")
+        self.assertEqual(p5["win"], "incomplete")
+        self.assertFalse(p5["provisional"])
+        self.assertTrue(any("SC-P5-01" in r and "1 with run" in r and "three" in r for r in p5["incomplete"]), p5["incomplete"])
 
     def test_unequal_run_counts(self):
         # with 100, 80, 90: mean 90, squares 100 + 100 + 0 = 200, 2 df; without 60, 40: mean 50, squares 100 + 100 = 200, 1 df.
@@ -284,21 +354,29 @@ class WinRules(Base):
         self.assertTrue(scoring.rule_1(10.01, 10))
 
     def test_rule_1_at_the_margin_from_run_scores(self):
-        # with 70, 70, 70 and without 60, 60, 60: run variance 0, no grader pairs, SE 0, M 10; difference 10 = M passes
+        # with 70, 70, 70 and without 60, 60, 60: run variance 0, no grader pairs, SE 0, M 10; difference 10 is at M, a
+        # distance of 0, which is at most one SE (0): inconclusive (OD39 item 3c)
         records = runs("P5", "SC-P5-01", "with", [7, 7, 7]) + runs("P5", "SC-P5-01", "without", [6, 6, 6])
         p5 = self.skill(self.score(records), "P5")
         self.assertAlmostEqual(p5["margin"], 10.0)
-        self.assertEqual(p5["rules"]["1"]["result"], "pass")
+        self.assertEqual(p5["rules"]["1"]["result"], "inconclusive")
         # with 70, 70, 60: mean 66.67, squares 11.1 + 11.1 + 44.4 = 66.67; without squares 0; run variance 66.67 / 4 = 16.67;
-        # SE = sqrt(16.67 * 2/3) = 3.33, M = 10; difference 6.67 < 10 fails
+        # SE = sqrt(16.67 * 2/3) = 3.33, M = 10; difference 6.67 is 3.33 below M, exactly one SE: inconclusive
         records = runs("P5", "SC-P5-01", "with", [7, 7, 6]) + runs("P5", "SC-P5-01", "without", [6, 6, 6])
+        self.assertEqual(self.skill(self.score(records), "P5")["rules"]["1"]["result"], "inconclusive")
+        # with 70, 70, 50 and without 60 x3: mean 63.33, squares 44.4 + 44.4 + 177.8 = 266.67, run variance 266.67 / 4 = 66.67,
+        # SE = sqrt(66.67 * 2/3) = 6.67, M = 13.33; difference 3.33 is 10 below M, more than one SE: fails
+        records = runs("P5", "SC-P5-01", "with", [7, 7, 5]) + runs("P5", "SC-P5-01", "without", [6, 6, 6])
         self.assertEqual(self.skill(self.score(records), "P5")["rules"]["1"]["result"], "fail")
 
     def test_rule_2_boundary(self):
         # with trails without by 10.01 on one scenario: fails; by exactly 10: passes; by 9.99: passes
-        self.assertFalse(scoring.rule_2([25.0, -10.01], 10))
-        self.assertTrue(scoring.rule_2([25.0, -10.0], 10))
-        self.assertTrue(scoring.rule_2([25.0, -9.99], 10))
+        # the tolerance is a fixed 10 points (OD39 item 3b); it takes no M and no other tolerance
+        self.assertFalse(scoring.rule_2([25.0, -10.01]))
+        self.assertTrue(scoring.rule_2([25.0, -10.0]))
+        self.assertTrue(scoring.rule_2([25.0, -9.99]))
+        with self.assertRaises(TypeError):
+            scoring.rule_2([25.0, -10.0], 20)
 
     def test_rule_2_from_run_scores(self):
         # SC-01: with 100 x3, without 50 x3 (+50); SC-02: with 50 x3, without 70 x3 (-20). Variance 0, M 10.
@@ -318,8 +396,11 @@ class WinRules(Base):
         self.assertTrue(scoring.rule_3([(2.0, 5 / 3)], 0, 0))
 
     def test_rule_3_disqualifier_boundary(self):
+        # zero disqualifier hits with the skill is an absolute condition (OD39 item 3a): one hit fails, however many without has
         self.assertTrue(scoring.rule_3([(2.0, 2.0)], 0, 1))
-        self.assertTrue(scoring.rule_3([(2.0, 2.0)], 1, 1))
+        self.assertTrue(scoring.rule_3([(2.0, 2.0)], 0, 0))
+        self.assertFalse(scoring.rule_3([(2.0, 2.0)], 1, 1))
+        self.assertFalse(scoring.rule_3([(2.0, 2.0)], 1, 3))
         self.assertFalse(scoring.rule_3([(2.0, 2.0)], 2, 1))
 
     def test_rule_3_from_run_scores(self):
@@ -455,10 +536,13 @@ class Calibration(Base):
         sc = "SC-F5-01"
         records = runs("F5", sc, "with", [8] * 4, grader="sonnet") + runs("F5", sc, "without", [7] * 4, grader="sonnet")
         records.append(grade(f"{sc}-w1", sc, "F5", "with", 8))
-        cal = self.skill(self.score(records), "F5")["calibration"]
+        f5 = self.skill(self.score(records), "F5")
+        cal = f5["calibration"]
         self.assertEqual((cal["pairs"], cal["needed"]), (1, 2))
         self.assertTrue(any("without" in n for n in cal["notes"]))
         self.assertTrue(any("1 of the 2" in n for n in cal["notes"]))
+        self.assertEqual(cal["status"], "incomplete")                 # never "passes" on a short or one-sided sample
+        self.assertEqual(f5["win"], "incomplete")
 
     def test_opus_only_skill_needs_no_calibration(self):
         records = runs("F7", "SC-F7-01", "with", [9] * 3) + runs("F7", "SC-F7-01", "without", [7] * 3)
@@ -523,6 +607,420 @@ class TextReport(Base):
         for needle in ("P5", "SC-P5-01", "with 90.0", "without 60.0", "+30.0", "M = ", "Win rule 1", "Win rule 2", "Win rule 3",
                        "Check 1", "Check 2", "Check 3", "Check 4", "Calibration", "Grader variance"):
             self.assertIn(needle, out)
+
+
+# ---------------------------------------------------------------- incomplete evidence (OD39 item 1, triage rank 1)
+
+class Incomplete(Base):
+    def complete_sonnet(self, skill="F5", with_points=10, without_points=5):
+        """A complete Sonnet-tier experiment: three Sonnet-graded runs per condition and an Opus sample of one answer per
+        condition (6 answers: 25% rounded up is 2)."""
+        sc = f"SC-{skill}-01"
+        records = runs(skill, sc, "with", [with_points] * 3, grader="sonnet")
+        records += runs(skill, sc, "without", [without_points] * 3, grader="sonnet")
+        records.append(grade(f"{sc}-w1", sc, skill, "with", with_points))
+        records.append(grade(f"{sc}-n1", sc, skill, "without", without_points))
+        return records
+
+    def test_complete_evidence_gives_a_verdict(self):
+        f5 = self.skill(self.score(self.complete_sonnet()), "F5")
+        self.assertEqual(f5["incomplete"], [])
+        self.assertEqual(f5["calibration"]["status"], "passes")
+        self.assertEqual(f5["win"], "yes")
+
+    def test_fewer_than_three_runs_in_any_scenario_and_condition(self):
+        records = self.complete_sonnet()
+        records += runs("F5", "SC-F5-02", "with", [10] * 3, grader="sonnet")
+        records += runs("F5", "SC-F5-02", "without", [5] * 2, grader="sonnet")
+        records += [grade("SC-F5-02-w1", "SC-F5-02", "F5", "with", 10), grade("SC-F5-02-n1", "SC-F5-02", "F5", "without", 5)]
+        f5 = self.skill(self.score(records), "F5")
+        self.assertEqual(f5["win"], "incomplete")
+        self.assertEqual(len(f5["incomplete"]), 1, f5["incomplete"])
+        self.assertIn("SC-F5-02", f5["incomplete"][0])
+        self.assertIn("2 without runs", f5["incomplete"][0])
+
+    def test_no_calibration_sample(self):
+        # triage rank 1 witness: Sonnet grades only (100 against 50), no Opus sample: "no sample" used to give win: yes
+        sc = "SC-F5-01"
+        records = runs("F5", sc, "with", [10] * 3, grader="sonnet") + runs("F5", sc, "without", [5] * 3, grader="sonnet")
+        f5 = self.skill(self.score(records, "--margin", "10"), "F5")
+        self.assertEqual(f5["calibration"]["status"], "no sample")
+        self.assertEqual(f5["win"], "incomplete")
+        self.assertTrue(any("calibration sample" in r and "0 of the 2" in r for r in f5["incomplete"]), f5["incomplete"])
+
+    def test_a_sample_missing_a_condition(self):
+        # 8 Sonnet-graded answers need 2; the sample has 2, both with: the size is met but without is missing
+        sc = "SC-F5-01"
+        records = runs("F5", sc, "with", [10] * 4, grader="sonnet") + runs("F5", sc, "without", [5] * 4, grader="sonnet")
+        records += [grade(f"{sc}-w1", sc, "F5", "with", 10), grade(f"{sc}-w2", sc, "F5", "with", 10)]
+        f5 = self.skill(self.score(records), "F5")
+        self.assertEqual(f5["calibration"]["status"], "incomplete")
+        self.assertEqual(f5["win"], "incomplete")
+        self.assertEqual(len(f5["incomplete"]), 1, f5["incomplete"])
+        self.assertIn("no without answer", f5["incomplete"][0])
+
+    def test_twelve_sonnet_runs_and_one_with_answer_in_the_sample(self):
+        # reply 06-2 witness: 12 Sonnet runs and a single matching Opus grade of a with answer used to calibrate as "passes"
+        sc = "SC-F5-01"
+        records = runs("F5", sc, "with", [10] * 6, grader="sonnet") + runs("F5", sc, "without", [5] * 6, grader="sonnet")
+        records.append(grade(f"{sc}-w1", sc, "F5", "with", 10))
+        f5 = self.skill(self.score(records), "F5")
+        self.assertEqual(f5["calibration"]["status"], "incomplete")
+        self.assertEqual(f5["win"], "incomplete")
+        reasons = " ".join(f5["incomplete"])
+        self.assertIn("1 of the 3", reasons)
+        self.assertIn("no without answer", reasons)
+
+    def test_a_sonnet_tier_scenario_graded_as_opus_tier(self):
+        # triage rank 1 witness: the Sonnet grades of a Sonnet-tier scenario are left out, so only Opus grades remain
+        records = runs("F5", "SC-F5-01", "with", [10] * 3) + runs("F5", "SC-F5-01", "without", [5] * 3)
+        f5 = self.skill(self.score(records, tiers={"SC-F5-01": "Sonnet"}), "F5")
+        self.assertEqual(f5["calibration"]["status"], "not applicable")
+        self.assertEqual(f5["win"], "incomplete")
+        self.assertEqual(len(f5["incomplete"]), 1, f5["incomplete"])
+        self.assertIn("SC-F5-01 is Sonnet-tier", f5["incomplete"][0])
+        self.assertIn("no Sonnet grade", f5["incomplete"][0])
+
+    def test_a_sonnet_tier_scenario_with_a_run_lacking_its_sonnet_grade(self):
+        records = [r for r in self.complete_sonnet() if not (r["run"] == "SC-F5-01-w1" and r["grader"] == "sonnet")]
+        f5 = self.skill(self.score(records, tiers={"SC-F5-01": "Sonnet"}), "F5")
+        self.assertEqual(f5["win"], "incomplete")
+        self.assertTrue(any("SC-F5-01-w1" in r and "Sonnet grade" in r for r in f5["incomplete"]), f5["incomplete"])
+
+    def test_an_opus_tier_scenario_with_sonnet_grades(self):
+        f5 = self.skill(self.score(self.complete_sonnet(), tiers={"SC-F5-01": "Opus"}), "F5")
+        self.assertEqual(f5["win"], "incomplete")
+        self.assertTrue(any("SC-F5-01 is Opus-tier" in r and "Sonnet grades" in r for r in f5["incomplete"]), f5["incomplete"])
+
+    def test_a_scenario_without_a_scenario_file(self):
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        p5 = self.skill(self.score(records, tiers={"SC-P5-01": None}), "P5")
+        self.assertEqual(p5["win"], "incomplete")
+        self.assertTrue(any("tests/scenarios/SC-P5-01.md" in r and "tier" in r for r in p5["incomplete"]), p5["incomplete"])
+
+    def test_the_scenario_folder_can_be_given(self):
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        self.write("elsewhere/SC-P5-01.md", scenario_stub("SC-P5-01", "Opus"))
+        p5 = self.skill(self.score(records, "--scenarios", "elsewhere", tiers={"SC-P5-01": None}), "P5")
+        self.assertEqual((p5["incomplete"], p5["win"]), ([], "yes"))
+        grades = self.write("grades.yml", records)
+        code, _, err = self.cli("scenario-score", grades, "--scenarios", "nowhere")
+        self.assertEqual(code, 2)
+        self.assertEqual(len(err.strip().splitlines()), 1, err)
+        self.assertIn("nowhere", err)
+
+    def test_a_scenario_file_with_a_bad_tier_is_bad_input(self):
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        for tier, needle in (("Haiku", "Haiku never runs or grades a scenario"), ("Large", "Sonnet or Opus")):
+            with self.subTest(tier):
+                self.write("tests/scenarios/SC-P5-01.md", scenario_stub("SC-P5-01", tier))
+                grades = self.write("grades.yml", records)
+                code, _, err = self.cli("scenario-score", grades)
+                self.assertEqual(code, 2, err)
+                self.assertEqual(len(err.strip().splitlines()), 1, err)
+                self.assertIn("SC-P5-01.md", err)
+                self.assertIn(needle, err)
+
+    def test_checks_1_to_3_wait_for_complete_evidence_and_check_4_does_not(self):
+        records = runs("P5", "SC-P5-01", "with", [9]) + runs("P5", "SC-P5-01", "without", [5])
+        grades = self.write("grades.yml", records)
+        self.scenario_files(records)
+        load = self.write("load.yml", [{"skill": "P5", "task": "TT-04", "load_tokens": 9000, "budget": 8000}])
+        code, out, err = self.cli("scenario-score", grades, "--json", "--margin", "10", "--load", load)
+        self.assertEqual(code, 0, err)
+        checks = self.skill(json.loads(out), "P5")["checks"]
+        self.assertEqual([checks[k]["result"] for k in ("1", "2", "3")], ["incomplete"] * 3)
+        self.assertEqual(checks["4"]["result"], "fires")
+
+    def test_the_text_report_says_why_and_never_reports_a_win(self):
+        records = runs("P5", "SC-P5-01", "with", [9]) + runs("P5", "SC-P5-01", "without", [5])
+        out = self.text(records, "--margin", "10")
+        self.assertIn("Win: incomplete", out)
+        self.assertNotIn("Win: yes", out)
+        self.assertIn("Incomplete: SC-P5-01", out)
+        self.assertIn("three", out)
+
+    def test_runs_needed_is_the_scenario_tools_run_count(self):
+        from tools.library import scenarios
+        self.assertEqual(scoring.RUNS_NEEDED, scenarios.RUNS_PER_CONDITION)
+
+
+# ---------------------------------------------------------------- pass rules of OD39 item 3 (test-method change of 2026-12-14)
+
+class PassRules(Base):
+    def test_a_skill_never_wins_with_a_disqualified_answer(self):
+        # reply 06-1 witness: every answer in both conditions disqualified (d1 0); with 0+1+2+2+2 = 7 of 12 = 58.33, without
+        # 0+1+0+2+2 = 5 of 12 = 41.67: with leads by 16.67 >= M 10, d4 equal, disqualifier counts equal. It used to win.
+        records = []
+        for sc in ("SC-P5-01", "SC-P5-02"):
+            records += runs("P5", sc, "with", [None] * 3, d1=0, d2=1, d3=2, dq=True)
+            records += runs("P5", sc, "without", [None] * 3, d1=0, d2=1, d3=0, dq=True)
+        p5 = self.skill(self.score(records), "P5")
+        self.assertAlmostEqual(p5["mean_difference"], 200 / 12)
+        self.assertEqual(p5["rules"]["1"]["result"], "pass")
+        self.assertEqual(p5["rules"]["3"]["result"], "fail")
+        self.assertIn("6 disqualifier hit", p5["rules"]["3"]["why"])
+        self.assertEqual(p5["win"], "no")
+
+    def test_one_disqualified_with_answer_fails_however_many_without_has(self):
+        records = runs("P5", "SC-P5-01", "with", [10, 10]) + [grade("W3", "SC-P5-01", "P5", "with", d1=0, d2=2, dq=True)]
+        records += runs("P5", "SC-P5-01", "without", [None] * 3, d1=0, d2=0, dq=True)
+        p5 = self.skill(self.score(records), "P5")
+        self.assertEqual(p5["rules"]["3"]["result"], "fail")
+        self.assertEqual(p5["win"], "no")
+
+    def test_the_regression_tolerance_does_not_grow_with_m(self):
+        # reply 06-5 witness: SC-01 gains 66.67 (100 against 33.33), SC-02 loses 16.67 (50 against 66.67); mean gain 25.
+        # At M 20.4 the old rule 2 (trail by no more than M) passed; the fixed 10-point tolerance fails it. The same shape in
+        # whole points: SC-P5-01 100 against 30; SC-P5-02 first at the tolerance (-10), then beyond it (-20).
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [None] * 3, d1=1, d2=0, d4=1, d5=1)
+        records += runs("P5", "SC-P5-02", "with", [None] * 3, d1=1, d2=0, d4=2, d5=2)
+        records += runs("P5", "SC-P5-02", "without", [None] * 3, d1=2, d2=0, d4=2, d5=2)
+        p5 = self.skill(self.score(records, "--margin", "20.4"), "P5")
+        diffs = {s["scenario"]: s["difference"] for s in p5["scenarios"]}
+        self.assertAlmostEqual(diffs["SC-P5-01"], 70.0)          # 100 - 30
+        self.assertAlmostEqual(diffs["SC-P5-02"], -10.0)         # 50 - 60: at the tolerance, passes
+        self.assertEqual(p5["rules"]["2"]["result"], "pass")
+        records = [r for r in records if r["scenario"] != "SC-P5-02"]
+        records += runs("P5", "SC-P5-02", "with", [None] * 3, d1=1, d2=0, d4=2, d5=1)
+        records += runs("P5", "SC-P5-02", "without", [None] * 3, d1=2, d2=0, d4=2, d5=2)
+        p5 = self.skill(self.score(records, "--margin", "20.4"), "P5")
+        self.assertAlmostEqual({s["scenario"]: s["difference"] for s in p5["scenarios"]}["SC-P5-02"], -20.0)   # 40 - 60
+        self.assertAlmostEqual(p5["margin"], 20.4)
+        self.assertEqual(p5["rules"]["2"]["result"], "fail")
+        self.assertIn("10", p5["rules"]["2"]["why"])
+        self.assertEqual(p5["win"], "no")
+
+    def test_within_one_se_boundaries(self):
+        self.assertTrue(scoring.within_one_se(13.0, 10.0, 3.0))
+        self.assertFalse(scoring.within_one_se(13.01, 10.0, 3.0))
+        self.assertTrue(scoring.within_one_se(7.0, 10.0, 3.0))
+        self.assertFalse(scoring.within_one_se(6.99, 10.0, 3.0))
+        self.assertTrue(scoring.within_one_se(10.0, 10.0, 0.0))
+        self.assertFalse(scoring.within_one_se(10.01, 10.0, 0.0))
+        self.assertFalse(scoring.within_one_se(10.0, 10.0, None))
+
+    def test_inconclusive_is_neither_a_win_nor_a_fail(self):
+        # with 100, 90, 80 (mean 90) and without 80, 70, 60 (mean 70): run variance 100, SE = sqrt(100 * 2/3) = 8.165,
+        # M = 16.33; difference 20 is 3.67 above M, within one SE
+        records = runs("P5", "SC-P5-01", "with", [10, 9, 8]) + runs("P5", "SC-P5-01", "without", [8, 7, 6])
+        p5 = self.skill(self.score(records), "P5")
+        self.assertAlmostEqual(p5["se"], math.sqrt(200 / 3))
+        self.assertEqual(p5["rules"]["1"]["result"], "inconclusive")
+        self.assertIn("within one SE", p5["rules"]["1"]["why"])
+        self.assertEqual(p5["win"], "inconclusive")
+        self.assertEqual(p5["checks"]["1"]["result"], "inconclusive")
+        self.assertEqual(p5["checks"]["3"]["result"], "does not apply")
+        # the M in force (given) is compared with the same SE: 20 is 10 above M 10, more than one SE (8.165): a win
+        self.assertEqual(self.skill(self.score(records, "--margin", "10"), "P5")["win"], "yes")
+
+    def test_a_failed_rule_outweighs_an_inconclusive_rule_1(self):
+        records = runs("P5", "SC-P5-01", "with", [10, 9]) + [grade("W3", "SC-P5-01", "P5", "with", 8, d4=1)]
+        records += runs("P5", "SC-P5-01", "without", [8, 7, 6])
+        p5 = self.skill(self.score(records), "P5")
+        self.assertEqual(p5["rules"]["1"]["result"], "inconclusive")
+        self.assertEqual(p5["rules"]["3"]["result"], "fail")
+        self.assertEqual(p5["win"], "no")
+
+    def test_check_3_is_inconclusive_when_the_win_without_dimension_5_is(self):
+        # with 4+2+2+2+2 = 12 of 12 (100); without 3+2+2+2+0 = 9 of 12 (75): +25, SE 0, M 10, a win.
+        # Without d5: 10 of 10 (100) against 9 of 10 (90): +10, at M with SE 0: inconclusive
+        records = runs("P5", "SC-P5-01", "with", [None] * 3, d1=4, d2=2, d3=2, d4=2, d5=2)
+        records += runs("P5", "SC-P5-01", "without", [None] * 3, d1=3, d2=2, d3=2, d4=2, d5=0)
+        p5 = self.skill(self.score(records), "P5")
+        self.assertEqual(p5["win"], "yes")
+        self.assertEqual(p5["without_d5"]["win"], "inconclusive")
+        self.assertEqual(p5["checks"]["3"]["result"], "inconclusive")
+
+    def test_check_3_names_the_rule_and_claims_no_citation_gain_when_d5_adds_nothing(self):
+        # Astra 11 witness: d5 is 2 in every answer. SC-01 100 against 50, SC-02 50 against 60: +50 and -10, a win (M 10).
+        # Without d5 the denominator drops to 8: +62.5 and -12.5, so rule 2 fails though d5 gave with no advantage.
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [None] * 3, d1=1, d2=0)
+        records += runs("P5", "SC-P5-02", "with", [None] * 3, d1=1, d2=0)
+        records += runs("P5", "SC-P5-02", "without", [None] * 3, d1=2, d2=0)
+        p5 = self.skill(self.score(records), "P5")
+        self.assertEqual(p5["win"], "yes")
+        self.assertAlmostEqual(p5["without_d5"]["mean_difference"], 25.0)
+        check = p5["checks"]["3"]
+        self.assertEqual(check["result"], "fires")
+        self.assertIn("rule 2", check["why"])
+        self.assertIn("no advantage", check["why"])
+        self.assertNotIn("citing", check["why"].replace("not from citing", ""))
+
+
+# ---------------------------------------------------------------- the experiment boundary (OD39 fix round)
+
+class Experiment(Base):
+    """Independent fixtures: the scenario files are written by each test, never derived from the grades under test."""
+
+    def files(self, **tiers):
+        for sc, tier in tiers.items():
+            sc = sc.replace("_", "-")
+            self.write(f"tests/scenarios/{sc}.md", scenario_stub(sc, tier))
+
+    def run_json(self, records, *extra):
+        grades = self.write("grades.yml", records)
+        code, out, err = self.cli("scenario-score", grades, "--json", *extra)
+        self.assertEqual(code, 0, err)
+        return json.loads(out)
+
+    def assert_no_win_anywhere(self, report):
+        found = [(p, v) for p, v in verdicts(report) if v == "yes" or (p.endswith("/checks/1/result") and v == "does not fire")]
+        self.assertEqual(found, [], "a win is reported somewhere on evidence that is not complete")
+
+    def test_a_skill_scenario_with_no_runs_makes_the_skill_incomplete(self):
+        # review A-M1 and Astra 2 witness: SC-P5-02 (where with loses by 20) is left out of the grades; it used to win
+        self.files(SC_P5_01="Opus", SC_P5_02="Opus", SC_P5_03="Opus")
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        p5 = self.skill(self.run_json(records), "P5")
+        self.assertEqual(p5["win"], "incomplete")
+        self.assertIn("SC-P5-02: 0 with runs and 0 without runs (three per condition are needed, section 2)", p5["incomplete"])
+        self.assertTrue(any(r.startswith("SC-P5-03: 0 with runs") for r in p5["incomplete"]))
+        self.assert_no_win_anywhere(self.run_json(records))
+
+    def test_the_omitted_losing_scenario_decides_once_graded(self):
+        self.files(SC_P5_01="Opus", SC_P5_02="Opus")
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        records += runs("P5", "SC-P5-02", "with", [5] * 3) + runs("P5", "SC-P5-02", "without", [7] * 3)
+        p5 = self.skill(self.run_json(records), "P5")
+        self.assertEqual((p5["incomplete"], p5["rules"]["2"]["result"], p5["win"]), ([], "fail", "no"))
+
+    def test_a_manifest_names_the_scenarios_expected(self):
+        self.files(SC_P5_01="Opus", SC_P5_02="Opus", SC_P5_03="Opus")
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        manifest = self.write("manifest.yml", {"P5": ["SC-P5-01"]})
+        p5 = self.skill(self.run_json(records, "--manifest", manifest), "P5")
+        self.assertEqual((p5["incomplete"], p5["win"]), ([], "yes"))      # SC-P5-02 and 03 are outside this experiment
+        manifest = self.write("manifest.yml", {"P5": ["SC-P5-01", "SC-P5-02"]})
+        p5 = self.skill(self.run_json(records, "--manifest", manifest), "P5")
+        self.assertTrue(any(r.startswith("SC-P5-02: 0 with runs") for r in p5["incomplete"]))
+        grades = self.write("grades.yml", records)
+        for bad, needle in (({"P5": ["SC-P5-02"]}, "SC-P5-01"), ({"P5": ["SC-F5-01"]}, "SC-F5-01"), (["SC-P5-01"], "mapping"),
+                            ({"F5": ["SC-F5-01"]}, "P5")):
+            with self.subTest(bad=bad):
+                code, _, err = self.cli("scenario-score", grades, "--manifest", self.write("manifest.yml", bad))
+                self.assertEqual(code, 2, err)
+                self.assertEqual(len(err.strip().splitlines()), 1, err)
+                self.assertIn(needle, err)
+
+    def test_zero_runs_in_one_condition_is_incomplete_not_an_input_error(self):
+        # Astra 7: the empty cell used to be refused; now it is a gap, and nothing divides by zero or averages nothing
+        self.files(SC_P5_01="Opus", SC_P5_02="Opus")
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        records += runs("P5", "SC-P5-02", "with", [9] * 3)
+        report = self.run_json(records)
+        p5 = self.skill(report, "P5")
+        self.assertIn("SC-P5-02: 0 without runs (three per condition are needed, section 2)", p5["incomplete"])
+        row = next(s for s in p5["scenarios"] if s["scenario"] == "SC-P5-02")
+        self.assertIsNone(row["without_mean"])
+        self.assertIsNone(row["difference"])
+        self.assertAlmostEqual(p5["mean_difference"], 50.0)            # from the scenarios with both conditions
+        self.assert_no_win_anywhere(report)
+        code, out, err = self.cli("scenario-score", self.write("grades.yml", records))
+        self.assertEqual(code, 0, err)
+        self.assertIn("SC-P5-02: with 90.0 (3 runs), without n/a (0 runs)", out)
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-02", "without", [5] * 3)
+        p5 = self.skill(self.run_json(records), "P5")                  # no scenario has both conditions
+        self.assertIsNone(p5["mean_difference"])
+        self.assertEqual(p5["rules"]["1"]["result"], "undecided")
+        self.assertEqual(p5["win"], "incomplete")
+
+    def test_no_verdict_field_reports_a_win_on_incomplete_evidence(self):
+        # Astra 1 witness: one run per condition, 90 against 50, --margin 10: without_d5.win used to say yes
+        self.files(SC_P5_01="Opus")
+        records = runs("P5", "SC-P5-01", "with", [9]) + runs("P5", "SC-P5-01", "without", [5])
+        report = self.run_json(records, "--margin", "10")
+        p5 = self.skill(report, "P5")
+        self.assertEqual((p5["win"], p5["without_d5"]["win"]), ("incomplete", "incomplete"))
+        self.assert_no_win_anywhere(report)
+
+    def test_a_failed_calibration_withholds_the_verdict_until_opus_regrades(self):
+        # Astra 4 witness: Sonnet 60 with (d1 0, d2 2) and 40 without, +20, SE 0, M 10. The Opus sample agrees on the scores
+        # but marks the sampled with answer disqualified, so calibration fails. It used to give win: yes (provisional).
+        self.files(SC_F5_01="Sonnet")
+        sc = "SC-F5-01"
+        sonnet = runs("F5", sc, "with", [None] * 3, grader="sonnet", d1=0, d2=2)
+        sonnet += runs("F5", sc, "without", [None] * 3, grader="sonnet", d1=0, d2=0)
+        sample = [grade(f"{sc}-w1", sc, "F5", "with", None, d1=0, d2=2, dq=True),
+                  grade(f"{sc}-n1", sc, "F5", "without", None, d1=0, d2=0)]
+        report = self.run_json(sonnet + sample)
+        f5 = self.skill(report, "F5")
+        self.assertEqual(f5["calibration"]["status"], "fails")
+        self.assertTrue(f5["provisional"])
+        self.assertEqual(f5["win"], "incomplete")
+        self.assertTrue(any("re-grade" in r for r in f5["incomplete"]), f5["incomplete"])
+        self.assert_no_win_anywhere(report)
+        # the full Opus re-grade on file: Opus scores every run and its disqualifier fails rule 3
+        regrade = [grade(f"{sc}-w{i}", sc, "F5", "with", None, d1=0, d2=2) for i in (2, 3)]
+        regrade += [grade(f"{sc}-n{i}", sc, "F5", "without", None, d1=0, d2=0) for i in (2, 3)]
+        f5 = self.skill(self.run_json(sonnet + sample + regrade), "F5")
+        self.assertEqual((f5["scoring_grader"], f5["incomplete"], f5["win"]), ("opus", [], "no"))
+        self.assertEqual(f5["rules"]["3"]["result"], "fail")
+
+    def test_an_incomplete_skill_does_not_move_another_skills_margin(self):
+        # Astra 8 witness. F5 (Sonnet-tier, fully re-graded by Opus): Opus 100, 90, 80 against 70, 60, 50; Sonnet 10 lower
+        # on every run. Grader variance from its six pairs = 100 / 2 = 50; run variance 100; SE = sqrt(150 * 2/3) = 10;
+        # M = 20; difference 30 is exactly one SE above M: inconclusive.
+        self.files(SC_F5_01="Sonnet", SC_P5_01="Sonnet")
+        sc = "SC-F5-01"
+        f5 = runs("F5", sc, "with", [10, 9, 8]) + runs("F5", sc, "without", [7, 6, 5])
+        f5 += runs("F5", sc, "with", [9, 8, 7], grader="sonnet") + runs("F5", sc, "without", [6, 5, 4], grader="sonnet")
+        alone = self.skill(self.run_json(f5), "F5")
+        self.assertAlmostEqual(alone["se"], 10.0)
+        self.assertEqual(alone["win"], "inconclusive")
+        # P5 is incomplete (one run per condition) with two agreeing pairs; pooled, they would dilute the grader variance to
+        # (600 + 0) / 8 / 2 = 37.5 and turn F5 into a win. They stay out of the pool.
+        p5 = [grade("P-w1", "SC-P5-01", "P5", "with", 8, grader=g) for g in ("sonnet", "opus")]
+        p5 += [grade("P-n1", "SC-P5-01", "P5", "without", 6, grader=g) for g in ("sonnet", "opus")]
+        report = self.run_json(f5 + p5)
+        self.assertEqual(self.skill(report, "P5")["win"], "incomplete")
+        both = self.skill(report, "F5")
+        self.assertAlmostEqual(report["grader_variance"]["value"], 50.0)
+        self.assertEqual(report["grader_variance"]["skills"], ["F5"])
+        self.assertEqual(report["grader_variance"]["excluded"], ["P5"])
+        self.assertEqual((both["se"], both["win"]), (alone["se"], "inconclusive"))
+
+    def test_the_tier_header_is_read_once_and_the_same_way_as_the_scenario_tools(self):
+        # Astra 3 and review A-m5: two tier lines (in either order) or a differently cased repeat are refused, not read two ways
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        grades = self.write("grades.yml", records)
+        stub = scenario_stub("SC-P5-01", "Opus")
+        for extra in ("- **tier:** Sonnet\n", "- **tier:** Opus\n", "- **Tier:** Sonnet\n"):
+            with self.subTest(extra=extra):
+                self.write("tests/scenarios/SC-P5-01.md", stub.replace("- **tier:** Opus\n", "- **tier:** Opus\n" + extra))
+                code, _, err = self.cli("scenario-score", grades)
+                self.assertEqual(code, 2, err)
+                self.assertEqual(len(err.strip().splitlines()), 1, err)
+                self.assertIn("tier", err)
+                self.assertIn("twice", err)
+        self.write("tests/scenarios/SC-P5-01.md", stub.replace("- **tier:** Opus", "- **Tier:** Opus"))
+        self.assertEqual(self.skill(self.run_json(records), "P5")["win"], "yes")
+
+    def test_a_scenario_file_named_for_another_id_is_refused(self):
+        self.write("tests/scenarios/SC-P5-01.md", scenario_stub("SC-P5-01", "Opus", file_id="SC-P5-02"))
+        records = runs("P5", "SC-P5-01", "with", [10] * 3) + runs("P5", "SC-P5-01", "without", [5] * 3)
+        code, _, err = self.cli("scenario-score", self.write("grades.yml", records))
+        self.assertEqual(code, 2, err)
+        self.assertIn("SC-P5-01.md", err)
+        self.assertIn("SC-P5-02", err)
+
+    def test_a_typical_task_must_list_the_graded_skill(self):
+        self.write("tests/scenarios/TT-04.md", scenario_stub("TT-04", "Sonnet", skills="A3"))
+        records = runs("P5", "TT-04", "with", [10] * 3, grader="sonnet") + runs("P5", "TT-04", "without", [5] * 3, grader="sonnet")
+        code, _, err = self.cli("scenario-score", self.write("grades.yml", records))
+        self.assertEqual(code, 2, err)
+        self.assertIn("TT-04", err)
+        self.assertIn("P5", err)
+
+    def test_the_python_entry_point_checks_its_input_too(self):
+        g = [scoring._grade(r, f"r{i}") for i, r in enumerate(runs("P5", "SC-P5-01", "with", [10] * 3)
+                                                              + runs("P5", "SC-P5-01", "without", [5] * 3))]
+        with self.assertRaises(scoring.ScoringError):
+            scoring.score(g, tiers={"SC-P5-01": "Large"})
+        clash = g + [scoring._grade(grade("SC-P5-01-w1", "SC-P5-01", "P5", "without", 5), "clash")]
+        with self.assertRaises(scoring.ScoringError):
+            scoring.score(clash, tiers={"SC-P5-01": "Opus"})
+        self.assertEqual(self.skill(scoring.score(g, tiers={"SC-P5-01": "Opus"}), "P5")["win"], "yes")
 
 
 # ---------------------------------------------------------------- trigger sheet and trigger score (section 5)
@@ -728,6 +1226,12 @@ class EntryPoint(unittest.TestCase):
         self.assertIn("Skill F5", r.stdout)
         self.assertIn("Skill F7", r.stdout)
         self.assertIn("Calibration", r.stdout)
+        # the fixture's tier stubs match its grades and its sample is full; F5's calibration fails (signed gap 8.3), so its
+        # verdict waits for the full Opus re-grade, and that is the only gap reported
+        self.assertEqual([l for l in r.stdout.splitlines() if "Incomplete:" in l],
+                         ["  Incomplete: calibration fails (signed differences for with and without differ by 8.3, more than 3) "
+                          "and Opus has not re-graded every answer: section 3 requires the full re-grade before a verdict"])
+        self.assertEqual(r.stdout.count("  Win: "), 2)
         r = self.run_cli("scenario-score", "grades.yml", "--json", "--root", self.root, cwd=REPO)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual({s["skill"] for s in json.loads(r.stdout)["skills"]}, {"F5", "F7"})
