@@ -17,12 +17,14 @@ record unverified or reject it. A `does-not-support` verdict makes the fact `rej
 from __future__ import annotations
 
 import copy
+import gzip
 import hashlib
 import html.parser
 import json
 import re
 import unicodedata
 import urllib.request
+import zlib
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
@@ -252,9 +254,18 @@ def fetch_page(url: str, cache_dir: Path | None, today: str, opener=None, refres
     elif "pdf" in content_type.lower():
         page = Page(url, status, content_type, today, "", page_warning("", "", content_type))
     else:
-        markup = body.decode("utf-8", "replace")
-        text = html_to_text(markup)
-        page = Page(url, status, content_type, today, text, page_warning(markup, text, content_type), extract_links(markup, final))
+        if body[:2] == b"\x1f\x8b":     # some servers send gzip although the request did not ask for it
+            try:
+                body = gzip.decompress(body)
+            except (OSError, EOFError, zlib.error):
+                # a damaged or truncated body is a failed read, never evidence: an empty text with a warning cannot support a claim
+                body = None
+        if body is None:
+            page = Page(url, status, content_type, today, "", "compressed body could not be decompressed: no text was read, so an excerpt cannot be checked")
+        else:
+            markup = body.decode("utf-8", "replace")
+            text = html_to_text(markup)
+            page = Page(url, status, content_type, today, text, page_warning(markup, text, content_type), extract_links(markup, final))
     if cached:
         cached.parent.mkdir(parents=True, exist_ok=True)
         cached.write_text(json.dumps(page.__dict__, ensure_ascii=False), encoding="utf-8", newline="\n")

@@ -142,6 +142,34 @@ class FetchTests(TreeCase):
         super().setUp()
         self.cache = self.tmp / "cache"
 
+    def test_a_gzip_compressed_body_is_decompressed_before_it_is_read(self):
+        import gzip
+        net = FakeNet({URL: (200, "text/html; charset=utf-8", gzip.compress(PAGE_HTML.encode("utf-8")))})
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertIn("stores customer data", page.text)
+        self.assertEqual(page.warning, "")
+
+    def test_a_body_that_looks_like_gzip_but_is_not_gives_no_text_and_a_warning(self):
+        net = FakeNet({URL: (200, "text/html; charset=utf-8", b"\x1f\x8b not really gzip " + PAGE_HTML.encode("utf-8"))})
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertEqual(page.status, 200)
+        self.assertEqual(page.text, "")
+        self.assertIn("could not be decompressed", page.warning)
+
+    def test_a_truncated_gzip_body_gives_no_text_and_a_warning(self):
+        import gzip
+        whole = gzip.compress(PAGE_HTML.encode("utf-8"))
+        net = FakeNet({URL: (200, "text/html; charset=utf-8", whole[: len(whole) // 2])})
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertEqual(page.text, "")
+        self.assertIn("could not be decompressed", page.warning)
+
+    def test_an_ordinary_uncompressed_page_still_reads_text_and_links(self):
+        net = good_net()
+        page = research.fetch_page(URL, self.cache, TODAY, opener=net)
+        self.assertIn("stores customer data", page.text)
+        self.assertEqual(page.warning, "")
+
     def test_fetch_returns_page_text_and_caches_it(self):
         net = good_net()
         page = research.fetch_page(URL, self.cache, TODAY, opener=net)
