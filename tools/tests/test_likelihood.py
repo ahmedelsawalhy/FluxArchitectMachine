@@ -16,12 +16,16 @@ def with_likelihood(text: str, likelihood: str, facet_line: str = LOGGED) -> str
     return text.replace(facet_line, facet_line.rstrip("}\n") + ", likelihood: " + likelihood + "}\n", 1)
 
 
-GOOD = "{outcome: leaves-the-country, level: high, basis: \"The page says logs go to a central cluster outside the region (F-AZ-364).\", judgement: true}"
+GOOD = "{outcome: leaves-the-country, level: high, basis: \"The page says logs go to a central cluster outside the region (F-AZ-010).\", judgement: true}"
 NONE_ = "{level: none, basis: no evidence either way, judgement: true}"
 
 
+REVIEW_KEY_COUNT = "no review key (verified before review keys"
+
+
 def l18(report):
-    return [f for f in report.findings if f.rule == "L18"]
+    """L18 findings, without the counted warning about verified records that carry no review key (not a likelihood rule)."""
+    return [f for f in report.findings if f.rule == "L18" and REVIEW_KEY_COUNT not in f.message]
 
 
 class Shape(SkeletonCase):
@@ -36,7 +40,7 @@ class Shape(SkeletonCase):
         self.assertEqual(self.lint(NONE_), [])
 
     def test_the_basis_must_not_be_empty_or_missing(self):
-        self.assertTrue(self.lint(GOOD.replace('basis: "The page says logs go to a central cluster outside the region (F-AZ-364)."', 'basis: ""')))
+        self.assertTrue(self.lint(GOOD.replace('basis: "The page says logs go to a central cluster outside the region (F-AZ-010)."', 'basis: ""')))
         self.assertTrue(self.lint("{outcome: in-country, level: low, judgement: true}"))
 
     def test_judgement_must_be_true(self):
@@ -63,9 +67,9 @@ class Shape(SkeletonCase):
         self.assertTrue(found and all(f.severity == "error" for f in found), found)
 
     def test_a_basis_above_none_must_cite_a_register_record_or_the_page(self):
-        found = self.lint(GOOD.replace('The page says logs go to a central cluster outside the region (F-AZ-364).', 'It seems likely.'))
+        found = self.lint(GOOD.replace('The page says logs go to a central cluster outside the region (F-AZ-010).', 'It seems likely.'))
         self.assertTrue(any("basis" in f.message for f in found), found)
-        self.assertEqual(self.lint(GOOD.replace('The page says logs go to a central cluster outside the region (F-AZ-364).', 'The record excerpt names the region only.')), [])
+        self.assertEqual(self.lint(GOOD.replace('The page says logs go to a central cluster outside the region (F-AZ-010).', 'The record excerpt names the region only.')), [])
 
 
 class Baseline(BaselineCase):

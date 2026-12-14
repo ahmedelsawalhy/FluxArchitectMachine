@@ -101,6 +101,14 @@ class Cells(BaselineCase):
         self.put("facts/az.yml", FACT_A + RESIDENCY.replace("STATUS", "verified"))
         self.assertEqual(self.rows()["B-01"][3], "1 / 0")
 
+    def test_a_rejected_fact_is_not_counted_as_a_fact_of_the_item(self):
+        # OD39 item 3a: the support check found a rejected fact unsupported; it says nothing about the item, so it is neither
+        # verified nor merely unverified.
+        rejected = FACT_A.split("- id: F-AZ-004")[0].replace("F-AZ-001", "F-AZ-011").replace("status: verified", "status: rejected")
+        rejected = rejected.replace("claim: Azure Service Bus is", "claim: Azure Service Bus was said to be")
+        self.put("facts/az.yml", FACT_A + rejected + RESIDENCY.replace("STATUS", "verified"))
+        self.assertEqual(self.rows()["B-01"][3], "1 / 0")
+
 
 class Coverage(BaselineCase):
     def test_a_prefix_covers_every_subject_that_begins_with_it(self):

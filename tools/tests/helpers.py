@@ -39,16 +39,33 @@ SIDECAR = "id: A3\ntitle: Example\nfact_ids:\n  - F-AZ-001\n"
 COMMON = "# Library common\n\nShared rules.\n"
 
 
+_VERIFIED_ALIAS = re.compile(r"^(\s+)status: verified\n(\s+)fact_id: F-[A-Z]+-\d+$", re.M)
+
+
+def tree_aliases() -> str:
+    """The real alias map for a test tree. A verified entry's `fact_id` names a record of the real register, which a test tree
+    does not hold (lint rule L18 checks alias fact_id targets), so such entries become unverified with no fact_id. Fails loudly
+    if an entry with a fact_id is written in a shape this does not catch."""
+    import yaml
+    text = _VERIFIED_ALIAS.sub(r"\1status: unverified\n\2fact_id: null", (REPO / "facts" / "aliases.yml").read_text(encoding="utf-8"))
+    left = [e.get("current") for e in yaml.safe_load(text).get("aliases", []) if isinstance(e, dict) and e.get("fact_id")]
+    if left:
+        raise AssertionError(f"tests/helpers.tree_aliases: alias entries still name a register fact: {left}")
+    return text
+
+
 class TreeCase(unittest.TestCase):
-    """Each test gets a fresh tree under a temp folder with the real vocabulary and schemas copied in."""
+    """Each test gets a fresh tree under a temp folder with the real vocabulary and schemas copied in, and the real alias map
+    without register fact links (`tree_aliases`)."""
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="lib-"))
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.src = self.tmp / "src"
         for rel in ("spec/vocabulary.yml", "spec/skill-frontmatter.schema.json", "spec/skill-meta.schema.json",
-                    "spec/inventory.schema.json", "facts/fact.schema.json", "facts/aliases.yml"):
+                    "spec/inventory.schema.json", "facts/fact.schema.json"):
             self.put(rel, (REPO / rel).read_text(encoding="utf-8"))
+        self.put("facts/aliases.yml", tree_aliases())
         self.put("facts/az.yml", FACT_A)
         self.put("common/library-common.md", COMMON)
         self.put("skills/example-skill/SKILL.md", SKILL_FM + SKILL_BODY)

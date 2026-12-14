@@ -139,6 +139,36 @@ class IllustrativeRecords(L04Case):
         self.assertEqual([f.file for f in self.lint(release=True).findings], ["references/azure-services/x.md"])
 
 
+class RejectedRecords(L04Case):
+    """OD39 item 3b: a fact the support check rejected (`status: rejected`) is never cited by a released skill. Daily runs warn,
+    so the author sees it before the release build fails."""
+
+    def setUp(self):
+        super().setUp()
+        self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace(
+            "  status: unverified\n", "  status: rejected\n  note: \"Rejected: the support check says does-not-support (by checker).\"\n"))
+        self.put(SKILL, SKILL_FM + "# T\n\n{{F:F-AZ-001}} and {{F:F-AZ-004}}.\n")
+        self.put(META, sidecar("F-AZ-001", "F-AZ-004"))
+
+    def test_a_rejected_citation_warns_daily_and_fails_at_release(self):
+        for release, severity in ((False, "warn"), (True, "error")):
+            findings = self.lint(release).findings
+            self.assertEqual([(f.file, f.line, f.severity) for f in findings], [(SKILL, 7, severity)], release)
+            self.assertIn("F-AZ-004", findings[0].message)
+            self.assertIn("rejected", findings[0].message)
+            self.assertIn("never cites", findings[0].message)
+
+    def test_a_rejected_citation_in_a_shared_card_is_reported_too(self):
+        self.put(SKILL, SKILL_FM + "# T\n\n{{F:F-AZ-001}}.\n")
+        self.put(META, sidecar("F-AZ-001"))
+        self.put("references/azure-services/x.md", "{{F:F-AZ-004}}\n")
+        self.assertEqual([(f.file, f.severity) for f in self.lint(release=True).findings], [("references/azure-services/x.md", "error")])
+
+    def test_an_unverified_citation_is_not_a_rejected_one(self):
+        self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace("  status: rejected\n", "  status: unverified\n"))
+        self.assertSame([])
+
+
 class ThroughTheFramework(L04Case):
     def test_run_reports_the_rule_with_a_count_and_never_skips_it(self):
         self.put(SKILL, SKILL_FM + "{{F:F-AZ-999}}\n")

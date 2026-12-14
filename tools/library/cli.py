@@ -8,9 +8,14 @@
 
     python -m tools.library.cli fetch URL [--refresh] [--text | --find REGEX [--context N] | --links]   raw page text, cached per day (docs/evidence-local/cache)
     python -m tools.library.cli verify-excerpts BATCH.yml                    prove each excerpt is on its page; writes `check` into the batch
-    python -m tools.library.cli support-sheet BATCH.yml [--context N]        claim and excerpt lines for the support checker (N characters of page text around each excerpt)
+    python -m tools.library.cli support-sheet (BATCH.yml | --facts ID ...) [--context N]   one line per record for the support checker: subject,
+                                                                             claim, value, rendered text, excerpt, residency facets, review key and
+                                                                             N characters of page text around the excerpt (default 200; 0 for none)
     python -m tools.library.cli merge-facts BATCH.yml [--support FILE.yml]   assign IDs and append to the register (all or nothing)
-    python -m tools.library.cli confirm-facts SUPPORT.yml                    make unverified register facts verified from a later support check (fact ID: {verdict, reviewer})
+    python -m tools.library.cli confirm-facts SUPPORT.yml                    re-check unverified or verified register facts from a later support
+                                                                             check (fact ID: {verdict, reviewer, reviewed}): verify, reject or demote
+    python -m tools.library.cli historical-rejections                        list unverified facts whose note records a does-not-support verdict
+    (a support entry's `reviewed` is the review key on its sheet line; an entry without one never verifies a fact)
     (research commands also take --root, --today YYYY-MM-DD and --cache DIR)
 
     Scenario and trigger commands live in tools/library/commands (one module each; the CLI registers every module there that defines register(sub)):
@@ -231,9 +236,15 @@ def cmd_verify_excerpts(args) -> int:
 
 
 def cmd_support_sheet(args) -> int:
-    from .research import support_sheet
-    _, today, cache = _research_args(args)
-    sys.stdout.write(support_sheet(_read_batch(args.batch), context=max(args.context, 0), cache_dir=cache, today=today, opener=args.opener))
+    from .research import register_support_sheet, support_sheet
+    root, today, cache = _research_args(args)
+    if (args.batch is None) == (args.facts is None):
+        raise UsageError("give a batch file or --facts with register fact IDs, not both")
+    context = max(args.context, 0)
+    if args.facts is not None:
+        sys.stdout.write(register_support_sheet(root, args.facts, context=context, cache_dir=cache, today=today, opener=args.opener))
+    else:
+        sys.stdout.write(support_sheet(_read_batch(args.batch), context=context, cache_dir=cache, today=today, opener=args.opener))
     return 0
 
 
@@ -246,13 +257,29 @@ def cmd_confirm_facts(args) -> int:
         raise UsageError(f"support file {path.name!r} does not exist")
     support = load_yaml_text(read_text(path))
     if not isinstance(support, dict):
-        raise UsageError("the support file must be a YAML mapping of fact ID to {verdict: supports, does-not-support or unclear; reviewer: who made the check}")
+        raise UsageError("the support file must be a YAML mapping of fact ID to {verdict: supports, does-not-support or unclear; reviewer: who made the check; reviewed: the review key}")
     result = confirm_facts(root, {str(k): v for k, v in support.items()}, cache, today, args.opener)
     for fact_id in result.confirmed:
         print(f"{fact_id} verified")
+    for fact_id in result.rejected:
+        print(f"{fact_id} rejected")
+    for fact_id in result.demoted:
+        print(f"{fact_id} unverified (the re-check was unclear)")
     for fact_id, why in result.skipped.items():
         print(f"{fact_id} left as it was: {why}")
     print(f"confirmed {len(result.confirmed)} of {len(support)} facts")
+    return 0
+
+
+def cmd_historical_rejections(args) -> int:
+    from .research import historical_rejections
+    root = _root(args.root)
+    found = historical_rejections(root)
+    for fact_id, rel in found:
+        print(f"{fact_id} {rel}")
+    n = len(found)
+    print(f"{n} unverified record{'s carry' if n != 1 else ' carries'} a does-not-support verdict from before the rejected status: "
+          "set each to rejected with an audit note (this command changes nothing)")
     return 0
 
 
@@ -290,12 +317,15 @@ def cmd_merge_facts(args) -> int:
     if args.support:
         support = load_yaml_text(read_text(Path(args.support)))
         if not isinstance(support, dict):
-            raise UsageError("--support must be a YAML mapping of local ID to {verdict: supports, does-not-support or unclear; reviewer: who made the check}")
+            raise UsageError("--support must be a YAML mapping of local ID to {verdict: supports, does-not-support or unclear; reviewer: who made the check; reviewed: the review key}")
     result = merge_records(root, records, {str(k): v for k, v in support.items()}, today,
                            recheck=True, cache_dir=cache, opener=args.opener)
     for local, fact_id in result.ids.items():
         print(f"{local} -> {fact_id}")
-    print(f"merged {len(result.ids)} facts into {', '.join(result.files)}: {result.verified} verified, {result.unverified} unverified")
+    for local in result.unkeyed:
+        print(f"{local}: legacy support entry without a review key: merged as unverified (print the support sheet again and have it re-checked)")
+    print(f"merged {len(result.ids)} facts into {', '.join(result.files)}: {result.verified} verified, {result.unverified} unverified, "
+          f"{result.rejected} rejected")
     return 0
 
 
@@ -319,6 +349,9 @@ def main(argv: list[str] | None = None, opener=None) -> int:
     sp.add_argument("--root")
     sp.add_argument("--check", action="store_true", help="fail when docs/residency-baseline.md differs from the register")
     sp.set_defaults(fn=cmd_baseline)
+    sp = sub.add_parser("historical-rejections")
+    sp.add_argument("--root")
+    sp.set_defaults(fn=cmd_historical_rejections)
     sp = sub.add_parser("specs")
     sp.add_argument("--root")
     sp.add_argument("--complete", action="store_true", help="also require a spec for every skill and context pack")
@@ -328,7 +361,7 @@ def main(argv: list[str] | None = None, opener=None) -> int:
                             ("support-sheet", cmd_support_sheet, "batch"), ("merge-facts", cmd_merge_facts, "batch"),
                             ("confirm-facts", cmd_confirm_facts, "support_file")):
         sp = sub.add_parser(name)
-        sp.add_argument(extra)
+        sp.add_argument(extra, nargs="?" if name == "support-sheet" else None)
         sp.add_argument("--root")
         sp.add_argument("--today")
         sp.add_argument("--cache")
@@ -340,7 +373,8 @@ def main(argv: list[str] | None = None, opener=None) -> int:
             sp.add_argument("--max-matches", type=int, default=20)
             sp.add_argument("--links", action="store_true", help="print the page's https links")
         if name == "support-sheet":
-            sp.add_argument("--context", type=int, default=0, help="add this many characters of page text either side of each excerpt")
+            sp.add_argument("--facts", nargs="+", help="register fact IDs (a sheet for confirm-facts) instead of a batch file")
+            sp.add_argument("--context", type=int, default=200, help="characters of page text either side of each excerpt (0: none)")
         if name == "merge-facts":
             sp.add_argument("--support")
         sp.set_defaults(fn=fn)

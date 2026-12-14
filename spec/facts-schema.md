@@ -19,11 +19,12 @@ item must validate against the schema. `facts/examples/` holds teaching records;
 | `value` | Text the render build puts in place of the marker; short enough for a sentence or table cell. |
 | `source` | `type` (`microsoft`, `official-issuer`, `standard` or `vendor-documentation`), `url` (https) and `publisher`. A regulation fact needs `official-issuer` or `standard`. A residency fact for a Microsoft service never rests on `vendor-documentation`. A skill states such a fact as the vendor's statement. |
 | `accessed` | Date the source was last read and the excerpt found on it. Rendered as the checked date. |
-| `excerpt` | Verbatim text from the source, at most 25 words. The re-check uses it as a presence test. |
-| `status` | `verified` (excerpt found at the URL on the accessed date and supports the claim), `assumption` (needs `note`) or `unverified`. |
+| `excerpt` | Verbatim text from the source, 5 to 25 words. The re-check uses it as a presence test: it must stand on the page as whole words and whole numbers, so a letter never runs on from a letter nor a digit from a digit at either end, and a number does not continue across a decimal or thousands separator or a dash ("100 requests" is not found inside "1100 requests" or "50-100 requests"; a footnote digit glued to the next word is no obstacle). |
+| `status` | `verified` (excerpt found at the URL on the accessed date and the support check says it supports the claim and value), `assumption` (needs `note`), `unverified` (not checked, excerpt not found, or the support check was `unclear`) or `rejected` (the support check said `does-not-support`). |
 | `volatility` | Re-check class, below. |
-| `recheck_by` | Accessed plus the class period, or earlier. |
+| `recheck_by` | Accessed plus the class period, or earlier; never before accessed. A merge keeps an earlier date the batch gives. |
 | `note` | Reviewer note; for assumptions, what is assumed and why. |
+| `reviewed` | The support check the status rests on: `{key, reviewer, date}`, the review key of the record as the checker saw it. Written by `merge-facts` and `confirm-facts` on a `verified` or `rejected` record from a keyed verdict; never written by hand. |
 | `illustrative` | `true` only in `facts/examples/`; forces `unverified`; never cited by a released skill. |
 | `price`, `residency` | Kind-specific blocks, below. |
 
@@ -85,17 +86,75 @@ Its `value` states the same amount, currency, unit, region and date, so the rend
 
 ## Citing a fact in a skill
 
-A skill source file writes `{{F:F-AZ-001}}` where the value belongs and lists the ID in its frontmatter `fact_ids`. Every
+A skill source file writes `{{F:F-AZ-001}}` where the value belongs and lists the ID in its sidecar's `fact_ids`. Every
 marker resolves to a record and every listed ID is used. The render build replaces the marker with
 
 `<value> [F-AZ-001, checked 2026-12-08]`
 
-adding `unverified`, `assumption` or `re-check due` inside the brackets when they apply, so the agent sees value, age and standing in one
+adding `unverified`, `assumption`, `rejected` or `re-check due` inside the brackets when they apply (a rejected fact never
+renders like a verified one, in any build), so the agent sees value, age and standing in one
 file. For a residency fact only `value` is rendered; facets come from the record or the service card.
+
+What a fact may do depends on its status (owner decision OD39 item 3):
+- A `verified` fact may decide a rule: a disqualify rule may remove an option on it, a select rule may choose on it.
+- An `unverified` fact may only make a value unknown or raise an open question. A rule that cites one never removes or
+  chooses an option on that fact, even together with other conditions; the input it feeds is recorded as `unknown`, or the
+  question goes to the open questions. The linter cannot judge a rule by its meaning, so the fact check (T4) accounts for every
+  citation of an unverified fact, in bodies, references and shared cards.
+- A `rejected` fact is never cited by a released skill. Lint rule L04 warns daily and fails the release build on a citation.
+
+## Support check
+
+The support check is made by a reviewer who did not research the batch. `support-sheet` prints one line per record whose
+excerpt was found: the ID, then `subject`, `claim`, `value`, `renders as` (the text the marker becomes once the fact is
+verified), `excerpt`, for a residency record `residency` (configuration, regions, every facet that has a value with its
+`see_fact`, deployment type, controlling setting and cross-border exceptions), `key` and `context` (the page text around each
+place the excerpt stands, 200 characters either side by default). A list-price record also shows `price` (amount, currency,
+unit, region and date). `support-sheet --facts ID ...` prints the same lines for register facts, for `confirm-facts`, with the
+text as it will read once verified today.
+
+A support file maps each line ID to `{verdict, reviewer, reviewed}`: the verdict is `supports` (the excerpt in its context
+states what the claim and the rendered value say, no more), `does-not-support` or `unclear`; `reviewed` is the line's `key`.
+The key is `v1:` and the first 32 hex digits of a SHA-256 digest of the reviewed content: kind, subject, claim, value, excerpt,
+source (URL, type and publisher), the price block and the residency block, top-level text with spaces collapsed. Status, dates
+and the note are outcomes of the check and are not covered. A verdict therefore belongs to the text the checker saw, not to
+the batch ID, and the version prefix changes whenever what the key covers changes. `merge-facts` and `confirm-facts` refuse an
+entry whose key no longer matches its record (a claim, value, price, facet or excerpt changed after review: print the sheet
+again and have the record re-checked), and `merge-facts` refuses an entry that names no batch record, saying which record has
+the same content if one does. An entry without a key (a support file from before review keys) is still read, but it never
+verifies: `supports` in it gives `unverified`, with a note.
+
+A `does-not-support` verdict gives `rejected`, whatever the batch status (an assumption included), with the reviewer in the
+note; a batch record may say `status: rejected` only with such a verdict. Otherwise a keyed `supports` with the excerpt found
+today gives `verified`, and `unclear` or no verdict gives `unverified`. A keyed verdict that gives `verified` or `rejected` is
+kept in the record as `reviewed`, and L18 fails a record edited after its check. `confirm-facts` re-checks `unverified` and
+`verified` facts the same way: `supports` verifies again, `does-not-support` rejects, `unclear` demotes a verified fact to
+`unverified`. It never changes a `rejected` fact or an assumption; a corrected record goes through a new batch, which may
+repeat the subject and claim of a rejected one. A shortened `recheck_by` that has not passed survives a confirmation. A note
+saying "the support check says does-not-support" on an `unverified` record is a rejection from before the `rejected` status:
+it is never removed, and `historical-rejections` lists such records for migration.
 
 ## Linter checks beyond the schema
 
-ID area matches the file; IDs unique; `recheck_by` within the period; `see_fact` and `fact_id` targets exist; illustrative
-records stay in `facts/examples/`; subject names are current; list-price `value` agrees with `price`. Rule L18
-(`spec/lint-rules.md`) runs the schema validation, the area check and the unique-ID check, and the render build refuses a
-register that fails them.
+Rule L18 (`spec/lint-rules.md`) runs all of these, each an error unless stated:
+- Every register file is a list of records; each record validates against the schema.
+- The ID area matches the file; no ID is defined twice.
+- `accessed`, `recheck_by`, `price.as_of` and `reviewed.date` are real calendar dates; the excerpt has at least 5 words.
+- `recheck_by` is not before `accessed` and not later than accessed plus the class period.
+- A stored `reviewed` key matches the record's content (the record was not edited after its support check). A register
+  file's `verified` records without one (verified before review keys) give one warning with their count.
+- Every `see_fact` target is in the register and is not the record itself; a register record's target is not a teaching
+  example; no record but a rejected one rests on a `rejected` target; a `verified` record's target is `verified`.
+- Every register record a likelihood `basis` names exists.
+- Every alias-map `fact_id` target is in the register.
+- An illustrative record sits only under `facts/examples/`.
+- A register subject is not a `previous` name of a `renamed` or `folded-into` alias entry: an error for a verified entry with
+  a `fact_id`, a warning otherwise (a `replaced-by` predecessor still exists, so facts about it keep its name). The record
+  the entry's `fact_id` names is exempt: the fact that proves a rename names the old product.
+- A list-price `value` states the price's amount next to its currency code (compared as a number), the unit up to its first
+  comma, the region before any bracket, and the `as_of` date.
+
+The render build refuses a register that fails the first two (the structural checks), so a record that fails validation never
+reaches the manifest's host list. `merge-facts` refuses a merge that brings a new L18 error, and `confirm-facts` a
+confirmation that does; a rejection is recorded even when a record resting on the rejected fact then fails L18, which reports
+that record for re-research.

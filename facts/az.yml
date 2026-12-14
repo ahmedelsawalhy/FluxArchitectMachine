@@ -15447,7 +15447,7 @@
     name: Azure Communication Services inbound toll-free calls in United Arab Emirates
     type: feature
   claim: The PSTN pricing page lists receiving calls on a United Arab Emirates toll-free number at 0.2632 USD per minute, with making calls not available.
-  value: 0.2632 USD per minute to receive; make calls N/A, as of 2026-12-12
+  value: 'United Arab Emirates (telephony offer): 0.2632 USD per minute to receive; make calls N/A, as of 2026-12-12'
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/pstn-pricing
@@ -15493,7 +15493,7 @@
     name: Azure Communication Services inbound toll-free calls in Saudi Arabia
     type: feature
   claim: The PSTN pricing page lists receiving calls on a Saudi Arabia toll-free number at 0.5408 USD per minute, with making calls not available.
-  value: 0.5408 USD per minute to receive; make calls N/A, as of 2026-12-12
+  value: 'Saudi Arabia (telephony offer): 0.5408 USD per minute to receive; make calls N/A, as of 2026-12-12'
   source:
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/communication-services/concepts/pstn-pricing

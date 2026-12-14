@@ -36,7 +36,7 @@ def is_expired(fact_data: dict, today: date) -> bool:
 def marker_text(fact_data: dict, today: date) -> str:
     notes = [f"checked {fact_data.get('accessed', 'unknown')}"]
     status = fact_data.get("status")
-    if status in ("unverified", "assumption"):
+    if status in ("unverified", "assumption", "rejected"):        # a rejected fact never reads like a verified one
         notes.append(status)
     if is_expired(fact_data, today):
         notes.append("re-check due")

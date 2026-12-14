@@ -463,6 +463,7 @@ fact_status:
   - verified
   - assumption
   - unverified
+  - rejected
 
 # Kinds of fact (facts/fact.schema.json). The kind drives the conditional rules: a residency fact needs a residency record,
 # and the linter checks that every named service has one.

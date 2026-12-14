@@ -142,6 +142,12 @@ class MissingFactBranch(L08Case):
         self.put("facts/res.yml", RESIDENCY_FACT.replace("F-AZ-010", "F-AZ-011") + "  illustrative: true\n")
         self.assertEqual(self.triples(False), [(self.path, 7, "warn")])
 
+    def test_a_rejected_residency_record_does_not_clear_it(self):
+        # Opus minor 6: a record the support check rejected is no residency evidence.
+        self.put("facts/res.yml", RESIDENCY_FACT + "  status: rejected\n" if "status:" not in RESIDENCY_FACT
+                 else RESIDENCY_FACT.replace("status: verified", "status: rejected"))
+        self.assertEqual(self.triples(False), [(self.path, 7, "warn")])
+
     def test_each_name_is_reported_once_per_file_at_its_first_line(self):
         self.skill(body="# T\n\nAzure Service Bus, again azure service bus.\n\nOnce more: Azure Service Bus.\n\n" + SECTION_OK)
         self.assertEqual(self.triples(False), [(self.path, 7, "warn")])

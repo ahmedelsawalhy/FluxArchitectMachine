@@ -2,7 +2,9 @@
 
 Every well-formed `{{F:<id>}}` marker in a rendered source file resolves to a record in the register. Every ID in a skill's
 `fact_ids` is cited by that skill, and every ID the skill cites is listed. An illustrative record is never cited by a released
-skill: that part runs and fails only at release (daily runs print nothing for it).
+skill: that part runs and fails only at release (daily runs print nothing for it). A `rejected` record (the support check found
+it unsupported, owner decision OD39 item 3) is never cited by a released skill either: it warns daily, so the author sees it
+early, and fails at release.
 
 A skill's citations are the markers in its SKILL.md body, in its own `references/` folder and in its per-decision references
 (`references/<slug>/<decision-id>.md`). Shared service cards have no owning skill, so their markers are checked for
@@ -38,6 +40,10 @@ def check(ctx: Context) -> Result:
         elif fact.illustrative and ctx.release:
             findings.append(Finding(ID, c.file, c.line, ERROR,
                                     f"{c.fact_id} is an illustrative record (a teaching example): a released skill never cites it"))
+        elif fact.status == "rejected":
+            findings.append(Finding(ID, c.file, c.line, ctx.severity_warn_error_at_release(),
+                                    f"{c.fact_id} is rejected (the support check found it does not support its claim or value): "
+                                    "a released skill never cites it; cite a verified fact or write the value as unknown"))
 
     sidecars = 0
     for sk in ctx.skills:

@@ -38,6 +38,16 @@ class Render(TreeCase):
         self.assertIn("100 per second [F-AZ-004, checked 2026-01-01, unverified, re-check due]",
                       self.read(self.out, "dist/skills/example-skill/SKILL.md"))
 
+    def test_a_rejected_fact_carries_its_label_in_every_build(self):
+        # Fix round M2: a rejected fact never renders like a verified one.
+        self.put("facts/az.yml", self.read(self.src, "facts/az.yml").replace("  status: unverified\n", "  status: rejected\n"))
+        self.put("skills/example-skill/SKILL.md", FM + "Limit {{F:F-AZ-004}}.\n")
+        self.render()
+        self.assertIn("100 per second [F-AZ-004, checked 2026-01-01, rejected, re-check due]",
+                      self.read(self.out, "dist/skills/example-skill/SKILL.md"))
+        self.assertEqual(render.marker_text({"id": "F-AZ-9", "value": "v", "accessed": "2026-12-01", "status": "rejected"},
+                                            __import__("datetime").date(2026, 12, 9)), "v [F-AZ-9, checked 2026-12-01, rejected]")
+
     def test_unresolved_marker_is_a_render_error_with_file_and_line(self):
         self.put("skills/example-skill/SKILL.md", FM + "A\n\n{{F:F-AZ-999}}\n")
         findings = self.render()

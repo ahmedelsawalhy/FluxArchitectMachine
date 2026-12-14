@@ -142,7 +142,8 @@ def build(root: Path) -> str:
                 unmatched.append(f"{item.id}: {name}")
         residency = sorted((f for f in matched if f.data.get("kind") == "residency" and f.status == "verified"), key=lambda f: f.id)
         residency_verified += residency
-        others = [f for f in matched if f.data.get("kind") != "residency"]
+        # A rejected fact (the support check found it unsupported) says nothing about the item: it is not counted at all.
+        others = [f for f in matched if f.data.get("kind") != "residency" and f.status != "rejected"]
         verified = sum(1 for f in others if f.status == "verified")
         cells = []
         likely_cells = []

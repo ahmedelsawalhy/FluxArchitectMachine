@@ -80,14 +80,14 @@
       "$ref": "#/$defs/date"
     },
     "excerpt": {
-      "description": "Verbatim text from the source, at most 25 words. Used as the presence test at re-check.",
+      "description": "Verbatim text from the source, 5 to 25 words (the pattern caps it at 25; lint rule L18 checks the minimum of 5). Used as the presence test at re-check.",
       "type": "string",
       "pattern": "^\\s*(\\S+\\s+){0,24}\\S+\\s*$"
     },
     "status": {
-      "description": "Vocabulary fact_status.",
+      "description": "Vocabulary fact_status. rejected: the support check found the excerpt does not support the claim or value; never cited by a released skill.",
       "type": "string",
-      "enum": ["verified", "assumption", "unverified"]
+      "enum": ["verified", "assumption", "unverified", "rejected"]
     },
     "volatility": {
       "description": "Vocabulary volatility_classes[].class.",
@@ -102,6 +102,17 @@
       "description": "Free text for the reviewer. Required for assumptions (what is assumed and why).",
       "type": "string",
       "minLength": 1
+    },
+    "reviewed": {
+      "description": "The support check this status rests on: the review key of the record as the checker saw it (spec/facts-schema.md, support check), who checked and when. Written by merge-facts and confirm-facts on a verified or rejected record; lint rule L18 fails a record whose content no longer matches the key.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "reviewer", "date"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^v[0-9]+:[0-9a-f]{32}$" },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/date" }
+      }
     },
     "illustrative": {
       "description": "True only for teaching examples in facts/examples/. Such a record is never cited by a released skill.",

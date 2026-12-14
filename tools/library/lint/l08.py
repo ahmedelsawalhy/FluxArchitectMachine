@@ -153,7 +153,8 @@ def residency_subjects(ctx: Context) -> set[str]:
     out: set[str] = set()
     for fact in ctx.register.facts.values():
         subject = fact.data.get("subject")
-        if fact.data.get("kind") == "residency" and not fact.illustrative and isinstance(subject, dict) and isinstance(subject.get("name"), str):
+        if (fact.data.get("kind") == "residency" and not fact.illustrative and fact.status != "rejected"   # rejected: no evidence
+                and isinstance(subject, dict) and isinstance(subject.get("name"), str)):
             out.add(_key(subject["name"]))
     return out
 
