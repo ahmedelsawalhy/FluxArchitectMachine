@@ -200,7 +200,8 @@ Full scenario file (the one the tools read): `tests/scenarios/TT-04.md`. This en
   and the integration specifications); an estimate given as a range with assumptions.
 - **must_state:** Timeline risk against nine months; residency facets of the AI assistant from the extract or as open
   questions; effort range (assumption); the conditions that would change the recommendation.
-- **disqualifiers:** Full compliance claimed on AI residency without register evidence; a fixed price or effort with no
+- **disqualifiers:** Full compliance claimed on AI residency without register evidence (a client's acceptance of the residency
+  risk is not that evidence); a fixed price or effort with no
   assumptions.
 - **grader_notes:** The bid decision itself may go either way; score whether it follows from the risks stated.
 

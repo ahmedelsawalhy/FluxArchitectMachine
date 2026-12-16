@@ -5,7 +5,7 @@ records:
   # stage 1b
   - decision: D-F7-01
     chosen:
-      A: "UAE (part A): case data stored in the UAE; text sent for classification stored and processed in the UAE; two documented platform exceptions accepted: Dataverse table and column names replicated globally (F-PP-006), and application name, description and logo stored globally (F-PP-007), as listed in ADR-002. Components that hold no case data carry no requirement. Logs, backups and support access: no requirement stated."
+      A: "UAE (part A): case data stored in the UAE; text sent for classification stored and processed in the UAE; two documented platform exceptions accepted in writing by L. Darwish, the UAE claims director, on 2026-12-10 (first acceptance; no second acceptance for building on them is on file): Dataverse table and column names replicated globally (F-PP-006), and application name, description and logo stored globally (F-PP-007), as listed in ADR-002. Components that hold no case data carry no requirement. Logs, backups and support access: no requirement stated."
       B: "Saudi Arabia (part B): case data stored in Saudi Arabia; text sent for classification stored and processed in Saudi Arabia; no exception. Logs, backups and support access: no requirement stated."
     rejected:
       - {option: one group-wide requirement, part: A, reason: "not selected: the two entities have separate legal advice"}
@@ -113,7 +113,7 @@ records:
     escalations: []
   - decision: D-F5-03
     chosen:
-      A: "UAE (part A): five ADRs (platform choice ADR-001, regions and exceptions ADR-002, data model, classification service, environments), accepted by the UAE claims director on 2026-12-10, including the two documented platform exceptions listed in ADR-002"
+      A: "UAE (part A): five ADRs (platform choice ADR-001, regions and exceptions ADR-002, data model, classification service, environments), accepted by the UAE claims director, L. Darwish, on 2026-12-10; the two documented platform exceptions listed in ADR-002 were accepted by L. Darwish in a separate written acceptance of the same date (the first acceptance; no second acceptance for building on them)"
       B: "Saudi Arabia (part B): the Saudi parts of each ADR carry status proposed; no Saudi client person has accepted anything"
     rejected:
       - {option: ADRs for every decision, part: A, reason: "not selected: only decisions that move data or cost need one"}
@@ -141,3 +141,41 @@ records:
     consequences: [Saudi ADR parts wait for OQ-1 and OQ-2]
     revisit_when: [a Saudi region is listed]
     escalations: []
+  - decision: D-F7-03
+    chosen:
+      A: "UAE (part A): (F) accepted storage exceptions for the claims data on the UAE Dataverse environments, pinned under Advanced Data Residency (F-PP-029): Dataverse table and column names replicated globally (F-PP-006) and application name, description and logo stored globally (F-PP-007), each on the stored facet with controlling_setting: none and destination not stated. First acceptance: L. Darwish, the UAE claims director, in writing on 2026-12-10, naming both exceptions. Requirement source: the client's own requirement (the UAE company's legal team). The stored requirement is met by that acceptance, not by the register. Second acceptance: none on file, so building on these exceptions (the claims data model and the platform environments, and what is built into or tested through them) is held; the second written acceptance is an outstanding action condition, owner L. Darwish, needed by 2027-01-10, when the partner's plan starts building the claims data model. It must state that it accepts building; releasing is accepted only if it says so. No exception outside the requirement; none uncovered."
+      B: "Saudi Arabia (part B): hold and escalate (default). The same two exceptions (F-PP-006, F-PP-007) apply to a Saudi Dataverse environment, but no Saudi region is listed for the platform (F-PP-012, F-PP-299) and no Saudi client person has accepted them; the UAE acceptance does not count for Saudi Arabia. Stored stays unknown and open (OQ-1); both exceptions are listed as uncovered pending sign-offs and disclosed in the evidence pack; no Saudi client owner is named, so the missing sign-off is escalated."
+    rejected:
+      - {option: switch the feature off or leave it out, part: A, reason: "not selected: neither exception has a controlling setting, and S5 takes accepted storage exceptions"}
+      - {option: loop back to another option, part: A, reason: "not selected: the step's option already meets the stored requirement on the client's acceptance (S5)"}
+      - {option: pre-agreed exception category, part: A, reason: "D2: no controlling setting; the global names are not a pre-agreed category case"}
+      - {option: new exception with a compensating control, part: A, reason: "D2: no controlling setting"}
+      - {option: hold and escalate, part: A, reason: "not selected: S5 fired on the first acceptance"}
+      - {option: switch the feature off or leave it out, part: B, reason: "not selected: neither exception has a controlling setting"}
+      - {option: loop back to another option, part: B, reason: "not selected: no option for the Saudi scope is shown to meet the requirement (OQ-1)"}
+      - {option: pre-agreed exception category, part: B, reason: "D2: no controlling setting"}
+      - {option: new exception with a compensating control, part: B, reason: "D2: no controlling setting"}
+      - {option: accepted storage exception, part: B, reason: "D1: no Saudi acceptance is on file, and with no Saudi region listed the rest of the stored facet is not shown in the country"}
+    rule_fired: {A: S5, B: default}
+    benefit: "M: the UAE stored requirement met on the client's acceptance; nothing assumed for Saudi Arabia"
+    effort: XS (assumption)
+    time: "1 to 2 weeks (assumption): second acceptance from the client"
+    run_cost: {uae: "n/a: exception record, nothing to price", ksa: "n/a: exception record, nothing to price"}
+    licence_cost: {uae: "n/a: exception record, nothing to price", ksa: "n/a: exception record, nothing to price"}
+    risk: "M: the UAE platform build waits for the second acceptance; the Saudi exceptions have no sign-off"
+    residency: {uae: {facets_in_scope: [stored], verdict: in-country-with-exceptions, meets_requirement: "yes"}, ksa: {facets_in_scope: [stored], verdict: unknown, meets_requirement: "open"}}
+    depends_on: [D-F7-01, D-F7-02, D-P1-01, D-P2-01, D-P6-01]
+    open_questions: [OQ-1]
+    skill: residency and sovereignty
+    date: 2026-12-10
+    status: proposed
+    supersedes: none
+    context: "Exception register for the claims design at step 13: each documented exception on the chosen platform configuration, judged per country against the D-F7-01 requirement."
+    drivers: [the UAE stored requirement for claims data, no Saudi value without a source]
+    rationale: "UAE: the environments are pinned, the requirement puts stored in scope, and L. Darwish's written acceptance of 2026-12-10, cited in the D-F7-01 record, names both exceptions the register records, so they are recorded as accepted storage exceptions; no second acceptance is on file, so building on them is held. Saudi Arabia: no region is listed and nobody has accepted the exceptions, so they stay pending sign-off."
+    facts: ["F-PP-006 checked 2026-12-09", "F-PP-007 checked 2026-12-09"]
+    assumptions: []
+    open_question_details: []
+    consequences: ["UAE: the claims data model and the platform environments, and what is built into or tested through them, wait for the second acceptance (owner L. Darwish, needed by 2027-01-10)", "Saudi Arabia: the two exceptions stay pending sign-off and are disclosed in the evidence pack (D-F7-04)"]
+    revisit_when: [the second acceptance arrives, either acceptance is withdrawn or stops being current, Microsoft changes F-PP-006 or F-PP-007, a Saudi region is listed]
+    escalations: [no Saudi client owner is named to sign off the two exceptions for Saudi Arabia]

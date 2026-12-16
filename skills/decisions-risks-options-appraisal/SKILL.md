@@ -191,9 +191,9 @@ open question for its owning skill.
 - Verdicts, `facets_in_scope` and `meets_requirement` are copied from the option records of the design skills and F7, UAE and
   KSA separately. F5 never sets or assumes them. Library-common, section 2, item 4 says what leaves a country.
 - A KSA value appears only where an option record gives one. Otherwise it is `unknown` with an open question, and D-F5-02
-  carries it as a risk with a named owner, never as an assumption. The KSA scope that depends on it is held back until it is
-  answered, a confirmed exception covers it, or a named client owner gives a specific written acceptance of the residency
-  risk itself, never a general sign-off (D-F5-02 S2, S3; library-common, section 1, Gates item 5, the OD13 route).
+  carries it as a risk with a named owner, never as an assumption. The KSA scope that depends on it is held back until a
+  release event of the OD13 release predicate occurs, never on a general sign-off (D-F5-02 S1 to S3; library-common,
+  section 1, Gates item 5).
 - A client rule that accepts exceptions in general (for example "the exceptions Microsoft lists") is no acceptance: an
   exception with no controlling setting and no stated destination leaves its facet `unknown` and the country open
   (library-common, section 2, item 5). An acceptance counts only when it names the specific exceptions, the named customer

@@ -45,8 +45,9 @@ records the residual risk and who carries it, nothing more. It never establishes
 behaviour, a technical enforcement or a legal effect; an applicable prohibition stays binding and is set aside only through
 its own exception or waiver route; and an option whose unknown is unresolved is never described as compliant, nor relied on
 as satisfying the unresolved requirement, accepted or not. The one exception is an accepted storage exception (section 2
-item 5, owner decision OD42 item 3): its acceptance counts the stored requirement as met, still supplies no destination and
-still releases no build or release by itself. Refusing a claim is not removing an option: a rule may withhold
+item 5; owner decisions OD42 item 3, OD43 item 4 and OD44 item 1): when that item's route test holds, the counted
+acceptance counts the stored requirement as met, a client requirement or a regulation or sector rule that allows no
+exceptions included, and it still supplies no destination and releases no build or release by itself. Refusing a claim is not removing an option: a rule may withhold
 a calculation, a compliance or feasibility statement, or a readiness status that rests on an unknown while the option
 stays. Skill rules cite this paragraph rather than restate it.
 
@@ -84,14 +85,16 @@ or a written acceptance affects each in its own way.
    evidence is missing the record withholds the claim and says so. A written acceptance never supplies a measurement, never
    makes a claim true and never changes an evidence state: unknown stays unknown, unproven stays unproven, and the option is
    never described as compliant nor relied on as meeting the unresolved requirement. The one exception is the accepted
-   storage exception of section 2 item 5, which counts the stored requirement as met without supplying a destination.
+   storage exception of section 2 item 5, which, when that item's route test holds, counts the stored requirement as met
+   without supplying a destination or changing the register value.
 3. *Accepting residual risk.* A named customer person may accept in writing the risk of going ahead with a provisional
    selection (section 8). The acceptance keeps the option and its provisional recommendation and records the risk and who
    carries it; it changes nothing else.
 4. *Giving a status despite an unmet criterion.* A status that rests on criteria (a "ready for build", "proceed" or "go"
    status, a test exit, an ADR's accepted status) is given when the criteria are met, or, for a criterion that is not, under
    a written acceptance or waiver by a named customer person that names it (section 8; for a go-live, test-exit, rehearsal
-   or hypercare criterion, the waiver route). The record keeps the criterion as unmet and says which route was used. A
+   or hypercare criterion, the waiver route; for the exclusions of a bid only, also a formal written clarification answer
+   from the tender issuer that names and accepts them, section 8). The record keeps the criterion as unmet and says which route was used. A
    prohibition stays binding and is set aside only through its own exception or waiver route. **Stale product evidence**
    (owner decision OD42 item 4): a record or an ADR that rests on product evidence past its re-check date is accepted only
    under an explicit written acceptance by a named customer person that states the evidence is stale (an unverified or illustrative fact is not covered: it is re-checked or replaced first, owner answer, OD42 item 10); the evidence stays
@@ -104,19 +107,66 @@ or a written acceptance affects each in its own way.
    confirmed no (above). A prohibition that may apply is set aside only by a confirmed exception through its own route.
    Not item 5 actions, and kept on their own routes (each a status under item 4; neither releases data to a third party,
    and spend for the scope still follows the spend bullet below):
-   - *The OD13 route and the D-F5-02 S3 hold-back* (owner decision OD42 item 2). Scope for a country that rests on a
-     first-party service whose terms are documented and whose residency fact is unconfirmed may be built while the question
-     stays open once a named customer person has given a specific written acceptance of the residency risk itself: one
-     that names the residency item (the service, the country and the facet left open) and accepts building while it stays
-     open. A general sign-off (of a design, a plan, a decision log or a set of risks) does not count. A D-F5-02 S3
-     hold-back on a country's dependent scope is released the same way, by such a specific acceptance of the residency
-     item it holds back, whether the acceptance was on file before S3 fired or arrives after; a confirmed answer, or a
-     confirmed exception (an effective D-F7-03 (C) or (D) record, section 8), also releases it; a reassessment or a change
-     of treatment alone never does. A release leaves the fact unconfirmed, the question open and the residency verdict as
-     section 2 derives it, and an item 5 action inside the released scope still follows its own bullet. The other
-     country's scope proceeds on its own record whatever the held country's state: a hold-back on one country never holds
-     the other.
-   - *Building or releasing on an accepted storage exception* (section 2 item 5): a second written acceptance.
+   - *The OD13 route and residency hold-backs* (owner decisions OD42 item 2, OD43 items 1 and 2 and OD44 items 3 and
+     4). A residency hold-back keeps a country's dependent scope from being built while a residency question for that
+     country is open (D-F5-02 S1 to S3, D-F1-04 D6 and S4, D-P5-04 D1; for the ready-for-build status, D-S3-04 D1). **The
+     OD13 release predicate**, stated only here and cited by every rule that releases or clears such a hold, is met by any
+     one of the release events below, each with its own effect and each releasing only what it covers:
+     (i) *a confirmed answer*: the record, taken again against the requirement with the answer, gives that country a
+     verdict that meets it; the open question closes and the hold lifts. An adverse answer releases nothing and is a
+     confirmed no (above);
+     (ii) *a confirmed exception* authorised through its own route: a D-F7-03 record that chose (C) or (D) for that
+     country and for the facet, destination, data and scope concerned, existing at acceptance, naming its signer, within
+     its review date and before its re-check trigger fires (section 8). Where the hold rests on a design finding
+     (`meets_requirement: no`), the exception acts only while the test for relying on a set-aside residency finding
+     (section 8) holds on that record; where it rests on an open facet, the (C) or (D) record covers the exception it
+     names. Either way the hold lifts only for the finding, destination, facet, country, data and scope covered, and only
+     while the record and any entry are effective; the finding is set aside, never changed (section 8), and the question
+     stays open unless an answer closes it. A D-F7-03 record that chose (A), (B), (E) or (F), an open request for an
+     override and an expired entry release nothing;
+     (iii) *a qualifying acceptance*: a written acceptance by a named customer person that is current and matching
+     (section 8: dated, exact scope, the country) and that both names the specific residency risk (the service, the
+     country and each facet left open) and accepts building that country's dependent scope while the question stays
+     open. Where an open facet rests on documented exceptions (section 2 item 5), the acceptance must also identify each
+     documented exception it releases (exception-level coverage): naming the service and the facet covers no exception
+     it does not identify. The hold on building lifts for the risks and exceptions it names; the fact stays unconfirmed,
+     the open question stays open with its owner and needed-by date, the facet, verdict and `meets_requirement` stay as
+     section 2 derives them, and the record says the scope is built under that acceptance. An open item or exception it
+     does not name keeps its hold until an acceptance names it, and the record lists it separately as not covered (owner
+     decision OD44 item 3);
+     (iv) *an accepted storage exception*: where the hold rests only on known stored exceptions with no controlling
+     setting and no stated destination, and the route test of section 2 item 5 then holds (its first acceptance names
+     every one of them), the stored requirement counts as met and that hold ends; in its place the record carries the
+     second written acceptance as an outstanding action condition (section 2 item 5), and a current, matching second
+     acceptance clears that condition for what it accepts (building, releasing or both). An exception the first
+     acceptance does not name leaves the route test unmet and the hold in place until it is named (owner decision OD44
+     item 3). Withdrawal or lapse of the second acceptance alone reinstates the outstanding action condition, not the
+     hold; withdrawal or lapse of the first ends the route (section 2 item 5, "Ends and limits").
+     A qualifying acceptance counts whatever the dependency rests on (a first-party or third-party service, with
+     documented terms or not; OD43 item 1) and whether it was on file before the hold-back was recorded or arrives after
+     it; the same holds for the acceptances of event (iv). Nothing else releases a hold-back: not an acceptance that names
+     the risk without accepting building, not an acceptance of building that names no specific risk, not a general
+     sign-off (of a design, a plan, a decision log or a set of risks), and not a reassessment or a change of treatment
+     alone. A release ends only the hold it covers: any other hold on the same scope keeps its own route. A hold, a
+     release, a removal and a readiness consequence each apply only to the open items and findings relevant to that
+     country's requirement for the data, scope and facet concerned; a documented exception on data or a facet outside the
+     requirement is still disclosed in the record but holds, removes and blocks nothing. Lifting a hold-back permits
+     designing, configuring, building and testing the released scope and nothing more: every protected action inside it
+     keeps its own condition and is never released by these events, namely the held-back actions listed below (real
+     client data to an undocumented tool server or a new third-party processor, anonymous or public exposure, spend other
+     than a truly cancellable commitment, disposal or production-derived data in a rehearsal or test, an untimed restore
+     counted as proven), building or releasing on an accepted storage exception until its second acceptance (section 2
+     item 5), and going live for that country. Going live is a status under item 4 that needs one of: the reassessed
+     evidence establishing that the residency criterion is met; an effective authorised exception resolving the finding
+     or open item (event (ii)); or a named customer person's separate written go-live waiver with its required fields
+     (section 8: date, exact scope, re-check date). An adverse answer alone releases nothing. The same customer person may
+     give a qualifying acceptance and a go-live waiver, in one document when it states each, but need not (owner decision
+     OD44 item 4). A hold-back on one country never holds the other: the other country's scope proceeds on its own record
+     whatever the held country's state. Only a genuinely shared dependency carries an open item or pending work from one
+     country to the other: a component, configuration, environment, tenant, contract, cost item or decision record that
+     serves both countries' scope, whose open item or pending work cannot be settled for one country without the other.
+   - *Building or releasing on an accepted storage exception* (section 2 item 5): the second written acceptance, which
+     names whether it accepts building, releasing or both; an outstanding action condition until it is on file.
    The held-back actions, and what releases each:
    - disposing of records, or loading production-derived data into a rehearsal or test: an answer;
    - sending real client data (personal or not), in any environment (development, test, pilot or production), to any
@@ -139,7 +189,8 @@ or a written acceptance affects each in its own way.
 
 A gate never describes an option as compliant when it is not shown to be. A rule's "or a named customer person accepts in
 writing" keeps an option, a provisional recommendation or a status under item 3 or 4; it never releases an item 5 action
-(beyond a truly cancellable spend commitment) or makes an item 2 claim.
+(beyond a truly cancellable spend commitment) or makes an item 2 claim (beyond counting a stored requirement as met through
+the accepted storage exception route, section 2 item 5).
 
 `rule_fired` is the select rule (S1, S2 ...) or `default`, or `unknown (OQ-<n>)` when nothing is chosen (below); for a
 decision written in parts it is one per part (section 4).
@@ -184,7 +235,32 @@ Run it for every option still standing, before the appraisal, including for a on
    requirements are mutually exclusive (out for both as a shared configuration, each country keeps a separate
    deployment).
 3. Give each of the five facets (stored, processed, logged, backup-or-dr, support-access) one value from the option's
-   residency fact. Record all five, even those out of scope.
+   residency evidence. Record all five, even those out of scope. **Residency evidence** for a facet value in the recorded
+   verdict is one of:
+   (a) a register residency fact for the service and configuration (`spec/facts-schema.md`), directly or through a
+   `see_fact` chain. A recommendation record cites it in `facts`. A one-line record has no `facts` key: its evidence is
+   the register fact that the deciding skill cites for that option's service and configuration (its fact marker in the
+   skill body, a reference or the service card), which a later step, F7 included, reads from the register by that ID; no
+   record key is added, and where that does not identify one register record for the configuration applied, the facet
+   is `unknown` with an open question. Where the fact says data is held or processed in the region the customer selects,
+   it applies only as the schema's region proof allows, and the design record or stated inventory entry that pins the
+   region supplies the configuration;
+   (b) a third party's documented handling of the data it receives (its published terms or documentation of where it
+   stores, processes and logs that data), only once research has recorded it as a register residency fact (source type
+   `vendor-documentation`, with excerpt and accessed date and the status the schema requires); until then it is not
+   residency evidence and the facet stays `unknown` (item 6).
+   A client's written statement of where a site it owns or runs (its own data centre, a legacy system kept on premises,
+   an on-premises source) holds a facet's data is sourced client information, not residency evidence, while the owner has
+   not decided an evidence route for it (HELD): it needs an attributable written source that identifies the customer
+   person who made it, and the D-S2-01 workload and data inventory records the source reference, its date and that
+   person's role or opaque person reference (a personal name only where section 9, Personal data, separately allows it);
+   it is shown beside the facet as "client-stated, awaiting owner confirmation"; the
+   facet stays `unknown` with an open question, and no rule ranks, selects or removes an option on it as a confirmed
+   value. A written acceptance is never residency evidence (section 1, What acceptance does; item 5's accepted storage
+   exception counts the stored requirement as met without being evidence of any location), and a likelihood never is
+   (item 6). The assessment of documented handling that Gates item 5 needs before real client data goes to a third-party
+   server or processor is a separate test: a favourable assessment releases that action only and sets no facet value,
+   and a facet value under (b) never releases the action by itself.
 4. **Anything outside the country is `leaves-the-country`**: a region in the other country, a geography or data zone
    spanning more than one country, or a global service. A KSA workload in a UAE region leaves KSA, and the reverse. A
    Power Platform or Dynamics 365 placement that the configuration does not pin to a datacenter region (Advanced Data
@@ -193,7 +269,16 @@ Run it for every option still standing, before the appraisal, including for a on
    configuration does not say which. The region name gives the facet no in-country value, and the facet is `unknown`
    (with a likelihood where the register gives one). A known placement outside the country is `leaves-the-country` as
    above, and so is an unpinned one only where evidence that passes the negative-evidence test (section 1) shows that no
-   region of that macro region is in the country (owner note of 2026-12-16, `spec/facts-schema.md`).
+   region of that macro region is in the country (owner note of 2026-12-16, `spec/facts-schema.md`). Which facets a
+   placement sets follows item 2(a) for every placement, shared or not: a known location sets a facet only where residency
+   evidence (item 3) ties that facet's data path to it; a facet that no evidence ties there stays `unknown` (section 1,
+   Unknown facts). Two findings are kept apart. Evidence that passes the negative-evidence test that a country has no
+   second region is an availability finding: it shows that a configuration needing a second region in that country (an
+   in-country geo-redundant copy, replica or secondary) is not available there, and a rule may test that as such (for
+   example D-A9-02 D3); it never makes a facet `leaves-the-country` by itself. A copy, replica or secondary is
+   `leaves-the-country` only where the design places it in a region outside the country, or residency evidence shows that
+   the configuration necessarily places it there; an absence that does not pass the test is neither finding, and the
+   facet stays `unknown`.
 5. `in-country-with-exceptions`: in the country except for named exceptions, each with its controlling setting (for
    example a geo-replication target). An exception whose stated destination is outside the country, and that no recorded setting applied in the design keeps
    in, is `leaves-the-country`. An exception with no recorded controlling setting and no stated destination (for example
@@ -203,23 +288,81 @@ Run it for every option still standing, before the appraisal, including for a on
    nothing, and the facet keeps the value this section derives (`unknown` for an exception with no setting and no stated
    destination); an acceptance counts only when it is written and names the specific exceptions, the named customer person
    and the date.
-   **Accepted storage exceptions** (owner decision OD42 item 3, which replaces, for this case only, the earlier reading
-   that the facet stays `unknown` after acceptance). Where the stored facet is in the country on evidence except for
-   known, documented exceptions that have no controlling setting and no stated destination, and a counted acceptance names
-   every one of them, the stored facet takes `in-country-with-exceptions`, those exceptions are listed as accepted with
-   their destination "not stated", and the stored requirement counts as met for that country (`meets_requirement` as
-   item 8 derives it from the facets in scope). Building or releasing anything that relies on that facet needs a second
-   written acceptance by a named customer person, separate from the first, that names the same exceptions and accepts
-   building or releasing with them; until it is on file the record says the build or release is held. The configured
-   value in the register (for example F-PP-029's `in-country-with-exceptions`) and the assessed verdict in the record are
-   kept apart: the record states the value it assessed and that it rests on the named acceptance, and never copies the
-   register value into the verdict. Every other case keeps the value this section derives, accepted or not. Acceptance
-   never turns an unknown location into a known one: a facet whose location nobody knows stays `unknown` (section 3), and
-   so do an exception on a facet other than stored and an exception whose recorded setting the design does not apply
-   (whether the same route covers those is held for the owner); a known destination outside the country stays
-   `leaves-the-country`. Item 4 applies to a service that is itself global, not to a documented exception to an otherwise
-   in-country facet.
-6. An option with no residency fact is `unknown` on every facet, with one open question.
+   **Accepted storage exceptions** (owner decisions OD42 item 3, OD43 item 4 and OD44 items 1 to 3, which replace, for
+   this case only, the earlier reading that the facet stays `unknown` after acceptance). *Route test.* The route applies,
+   for one country and one configuration, when all five parts hold:
+   (a) *facet*: the exceptions are on the stored facet;
+   (b) *placement*: the rest of the stored facet is in the country on evidence for the configuration the design applies
+   (for a Power Platform or Dynamics 365 placement, pinned as item 4 says);
+   (c) *exceptions*: each remaining exception on that facet is known and documented in the register record that residency
+   evidence (item 3 (a)) establishes for that configuration and data path (its `cross_border_exceptions`), with
+   `controlling_setting: none` and no stated destination; an exception with a stated destination outside the country is
+   not one of them and stays `leaves-the-country` (above). Only an established evidence chain counts: a relationship
+   between register records that no record or `see_fact` chain shows is labelled inferred, adds no exception to the route
+   and keeps its evidence question open, even when an acceptance names the exceptions of both records;
+   (d) *first acceptance*: a written acceptance by any named customer person (section 8; owner decision OD44 item 2),
+   dated, for that country and current under section 8 (the record carries its re-check triggers), that names every such
+   exception the register records for that configuration. Naming an exception as the register records it accepts the
+   blanks the register leaves (its destination, and any content or duration it does not state) as accepted unknowns
+   (D-F7-03 D5); a general rule accepting "the exceptions Microsoft lists" names none. The acceptance counts only when it
+   is on file as client evidence when the check runs: supplied by the client through the owner, or already in the
+   engagement record from an earlier run, never a D-F5-02 record produced later in the same run. An acceptance that
+   arrives later is a late client acceptance, read when the flow re-runs the decisions it re-opens (`spec/s3-flow.md`,
+   "Late client acceptance");
+   (e) *requirement*: a D-F7-01 requirement for that class and country puts stored in scope (option 1, 2 or 3), whatever
+   its source and whether it allows no exception, names some or names no exception route. A client requirement that
+   expressly allows no exceptions (owner decision OD43 item 4) and a requirement from a confirmed regulation or sector
+   rule (owner decision OD44 item 1) can each be satisfied by this route, both decided by the owner against the
+   recommendation: for such a requirement the counted acceptance is its own exception route (section 1, Unknown facts;
+   Gates items 4 and 5).
+   *Effect.* When the test holds, the stored facet takes `in-country-with-exceptions`; each exception is listed as
+   accepted with `controlling_setting: none` and destination `not stated`; and the stored requirement counts as met for
+   that country (`meets_requirement` as item 8 derives it from the facets in scope; every other facet keeps its own
+   value). The record states the value it assessed, that it rests on the named acceptance, and that the requirement was
+   met by the client's acceptance, not by the register; for a requirement from a regulation or sector rule it names that
+   source and carries the standing label "not legal advice; confirm with the client's legal team" (D-F7-04 D6). It never
+   copies the register's configured value (for example F-PP-029's `in-country-with-exceptions`) into the verdict.
+   D-F7-03 records the result as its outcome (F). A part that is unanswered (the pin's state, no acceptance on file yet)
+   leaves the facet as this section otherwise derives it (`unknown` for these exceptions), never a no; an exception the
+   register records but the acceptance does not name stops the route until an acceptance names it (owner decision OD44
+   item 3).
+   *Second acceptance.* Building or releasing anything that relies on that facet needs a second written acceptance by a
+   named customer person, separate from the first, that names the same exceptions and states what it accepts: building,
+   releasing or both. It covers only what it states; an acceptance of building never becomes an acceptance of releasing.
+   Until it is on file the record says the build or release it would cover is held, and the second acceptance is an
+   **outstanding action condition**: an owner action with an owner (the customer person who would give it, recorded by
+   role or opaque person reference until they act as an acceptor, section 9, Personal data) and a
+   needed-by date, which D-S3-04 D1 reads (owner decision OD43 item 3; this is the one name for that condition in the
+   library). A current, matching second acceptance (section 8) clears it for what it states. It releases that building or
+   releasing and nothing else: neither acceptance is a confirmed exception (section 8) or sets aside a finding, and every
+   Gates item 5 action keeps its own condition; for spend, the exceptions' unstated destination stays an open residency
+   answer, so acceptance can release only a truly cancellable commitment (owner decisions OD43 item 1 and OD42 item 6).
+   *Holds that rest on these exceptions.* Where a residency hold on a country's scope (a D-F5-02 hold-back, S1 to S3, or a
+   D-F1-04 D6 hold) rests solely on the stored facet being `unknown` because of exceptions this route covers, a first
+   acceptance that passes the test replaces that hold with the outstanding action condition above, whether the hold was
+   recorded before the acceptance arrived or after; a current, matching second acceptance then clears the condition and
+   the scope may be built or released as that acceptance states. A hold that also rests on anything else (another facet,
+   an exception not named, the pin, another service) stays for that part and is released only under the OD13 release
+   predicate (Gates item 5). Regression: a pinned UAE Dataverse environment whose stored facet is unknown because of its
+   two documented global-name exceptions, with D-F5-02 S3 holding the dependent scope; the first acceptance arrives (the
+   hold is replaced by the outstanding action condition and stored counts as met), then the second, accepting building
+   (the condition clears for building and building is released; releasing stays held until an acceptance states it);
+   the second is then withdrawn (the condition returns, stored still counts as met); every Gates item 5 action keeps its
+   own condition.
+   *Ends and limits.* Each acceptance is assessed on its own whenever it arrives, is withdrawn or stops being current
+   (section 8; `spec/s3-flow.md`, "Late client acceptance"). The route ends, the facet and any hold return to what this
+   section otherwise derives and the records that rest on the route are reassessed, when the first acceptance is
+   withdrawn or stops being current, when the register records a further exception on the facet that the first
+   acceptance does not name (until an acceptance names it), or when the configuration changes so that part (b) fails.
+   When only the second acceptance is withdrawn or stops being current, the route stands: the first acceptance still
+   counts the stored requirement as met and the facet keeps its assessed value, and only the building or releasing that
+   the second covered is held again, with the outstanding action condition reinstated. Acceptance never turns an unknown
+   location into a known one: each accepted exception's location stays unknown; a facet whose location nobody knows stays
+   `unknown` (section 3), and so do an exception on a facet other than stored and an exception whose recorded setting the
+   design does not apply (whether the same route covers those is held for the owner); a known destination outside the
+   country stays `leaves-the-country`. Every other case keeps the value this section derives, accepted or not. Item 4
+   applies to a service that is itself global, not to a documented exception to an otherwise in-country facet.
+6. An option with no residency evidence (item 3) is `unknown` on every facet, with one open question.
    A register facet that is `unknown` may carry a `likelihood` (the assistant's judgement, with the page or record it rests on). Show it as
    "unconfirmed, likelihood only" beside the open question. It never changes the value, the verdict or `meets_requirement`, and it is never an answer.
 7. **Verdict** per country is the worst value among the facets in scope, worst first: `leaves-the-country`, `unknown`,
@@ -251,7 +394,8 @@ request is an open question (section 8).
   treatment action. The development team (section 8's build team), its development manager and the project manager are on
   the delivery side, never the customer. Assess effort and time separately: each is provisional until the development
   manager confirms and accepts it (a confirmation that withholds acceptance leaves it provisional) and the project manager
-  approves it. Record each confirmation and acceptance and each approval when given, with role, name, date and the estimate
+  approves it (awaiting the pre-sales cycle, owner decision OD44 item 6). Record each confirmation and acceptance and
+  each approval when given, with role, name, date and the estimate
   it covers, and keep partial evidence; a revised estimate is provisional again unless both approvals explicitly cover the
   revision. A recommendation record states in `rationale` each estimate's approval state as it stands when the record is
   issued; a later confirmation, approval or revision never amends an issued record and is not a change under D-F5-03 S3,
@@ -384,6 +528,14 @@ named person at the customer to accept it in writing, and that acceptance must m
 covers only the facts it names (a general rule accepting exceptions names none; section 2, item 5), and is re-checked when Microsoft confirms or changes a named fact or its re-check date
 passes.
 
+For the exclusions of a bid only (owner decisions OD42 item 7 and OD43 item 7), a formal written clarification answer from
+the tender issuer counts as the customer's written acceptance of an exclusion when it names that exclusion and accepts it,
+recorded with its reference (the issuer's clarification number or document reference) and its date. An answer that
+refuses the exclusion, leaves its meaning unresolved or requires the work to be included accepts nothing. Such an answer
+accepts the named exclusions for that bid and nothing else: it never makes a claim true, never presents excluded work as
+priced, covered or to be delivered, and accepts no other item (a risk, an assumption, an unconfirmed residency fact, a
+preview feature, a waiver or an override) (S1 D-S1-03, submission gate; section 1, Gates item 4).
+
 Where two first-party pages give different values for one fact, the value stays unknown and both pages are shown.
 
 A named person at the customer may accept in writing the risk of using a preview feature in production, stating the date, the exact
@@ -413,6 +565,19 @@ finding against its option for that part is set aside by an effective entry.
 - A residency finding is set aside only by a D-F7-03 record, existing at acceptance, that chose (C) or (D) for that country,
   facet, destination and scope, names its signer, and is within its review date and before its re-check trigger fires
   (`exception_record`).
+- **Relying on a set-aside residency finding** (the one test; every rule that relies on such a finding cites it). A
+  record or rule may rely on a residency finding (`meets_requirement: no` for a country) being set aside only while all
+  three hold: (1) the D-F7-03 record of the bullet above, (C) or (D), covering the finding's country, facet, destination,
+  data and scope; (2) an effective `overrides` entry (accepted and not past its expiry) on the record that holds the
+  finding, setting that finding aside, copying it in `original_verdict` and naming that D-F7-03 record in
+  `exception_record`; and (3) for relying on the option as the selection, that entry's selection has taken effect (every
+  finding against the option for that part is set aside by an effective entry). An effective individual entry sets aside
+  its own finding only; a selection whose complete set of findings is not yet resolved is not relied on as chosen. While
+  the test holds, a rule that builds a set of options meeting a country's requirement (for example D-F1-04's compliant
+  affordability set) or counts an option's achievable benefit may include that option for the finding's country and
+  scope, stating that it rests on the set-aside; the verdict stays `no` and the finding stays visible. A signed D-F7-03
+  record without an effective entry, a D-F7-03 record that chose (A), (B), (E) or (F), an open request and an expired
+  entry give no reliance.
 - A floor, or an option a floor removed, is set aside by a written waiver from a named person at the customer (OD33 (3)); the
   waiver and its context define its scope and whether it is time-limited, and a stated time limit is its `expiry`. A
   time-limited exemption from an estate standard is a dispensation (OD33 (3)); one without a time limit is a waiver. Either

@@ -1,6 +1,10 @@
 # S3 "Design a solution": flow outline
 
-Status: locked at M1.3 (taxonomy lock); the final flow is built in M6. Decision IDs are from
+Status: locked at M1.3 (taxonomy lock); the final flow is built in M6. Amended under owner decision OD42 item 2
+(2026-12-16): the step 13 entry condition admits a country whose own D-F1-04 verdict is proceed when the other country's
+re-scope is country-confined. Amended under owner decisions OD42 item 3, OD43 items 3 and 4 and OD44 items 3 and 4
+(2026-12-16): the "Late client acceptance" loop-back; the "Later-step answer" loop-back closes an open residency item
+that a later step's record answers. Decision IDs are from
 `spec/decision-catalogue.md`; skill IDs from `spec/vocabulary.yml`.
 
 S3 is a routing table. Each step runs as one sub-agent that loads the common file once and the decision sections its row
@@ -28,7 +32,7 @@ the only entry records.
 | 10 | Operations and resilience | A9: D-A9-01 to D-A9-04 | Steps 4 to 9 records |
 | 11 | ALM | X1: D-X1-01 to D-X1-05 | D-P6-01, D-A1-01 |
 | 12 | Cost-benefit roll-up | F2: D-F2-02, D-F2-04, D-F2-05; F5: D-F5-02; F1: D-F1-04 | Every applicable step has a record |
-| 13 | ADRs, review and readiness | F5: D-F5-03; F7: D-F7-03, D-F7-04; F4: D-F4-03, D-F4-04; S3: D-S3-03, D-S3-04 | D-F1-04 is proceed |
+| 13 | ADRs, review and readiness | F5: D-F5-03; F7: D-F7-03, D-F7-04; F4: D-F4-03, D-F4-04; S3: D-S3-03, D-S3-04 | D-F1-04 is proceed, overall or for a country whose other country's verdict is a country-confined re-scope (F1 D-F1-04 scope; owner decision OD42 item 2); the row then runs over the whole design and the held country's dependent scope stays held (D-S3-04 option (c)) |
 
 
 A row is one sub-agent. It takes the decisions in the order shown and receives the earlier records its decisions read. Outside the table: D-S3-02 (loop-back) can be taken at any step, and F7 takes D-F7-03 whenever
@@ -106,6 +110,39 @@ S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
   S3 re-opens D-P6-02, D-P6-03 or D-P6-06 with the addition and re-runs only the records that cite the re-opened decision, from the step that selected the addition. An addition that moves data
   across a country border is a residency exception: F7 takes D-F7-03 and a named client owner accepts the exception in writing (common file section 8) before the setting is enabled.
 - **Late fact change.** Every record citing the fact in a cost field, or naming a service it covers, is re-opened.
+- **Late client acceptance.** A written client acceptance that bears on a residency verdict or hold is a client input,
+  not a register fact, so the late fact change rule does not cover it: a first or second acceptance of accepted storage
+  exceptions (common file section 2, item 5), or a qualifying acceptance under the OD13 release predicate (common file
+  section 1, Gates item 5). When such an acceptance arrives after the decisions that would read it have run, or is withdrawn, or
+  stops being current (common file section 8: its review date passes or a re-check trigger fires), S3 assesses that acceptance on
+  its own and re-opens the decisions it bears on. What the acceptance covers is limited to its own country; the
+  reassessment is not: S3 re-opens the decisions it bears on for that country and, where a re-opened record is a shared
+  dependency that another country's records rely on (a shared environment, store or component), every record of the
+  other country downstream of it, and re-runs the records downstream of them that cite them, in step order. From the
+  moment the acceptance arrives, is withdrawn or stops being current, no earlier readiness result (D-S3-04) that read an
+  affected record is relied on until it is re-taken. If, after the re-run, step 13 no longer meets its entry condition
+  (for example D-F1-04 now gives an engagement-wide re-scope), S3 records that the earlier readiness result cannot be
+  relied on pending a new run in which step 13 is admitted. No record gains a `depends_on` on a later step: each
+  re-opened decision reads the acceptance as a client input at its own step, as if it had been on file, and F7 records
+  the storage result under D-F7-03 when step 13 runs or runs again. Going live is not released by any of these
+  acceptances; it keeps its own route (common file section 8, go-live waiver). The decisions re-opened:
+  - a first storage acceptance: D-F7-05 and D-F7-02 (step 1b) and every step record whose stored facet rests on the
+    exceptions it names, whose residency check reads it as client evidence on file; then D-F5-02 (the hold it ends or
+    that returns), D-F1-04 (D6 and S4) and, where step 13 runs, D-F7-03 ((F) or the default), D-F7-04 and D-S3-04;
+  - a second storage acceptance: no facet is reassessed, because the first acceptance still counts the stored
+    requirement as met; D-F5-02 (the outstanding action condition it carries clears, or returns on withdrawal);
+    D-F7-03 records it, or the build or release held again with its outstanding action condition, and D-F7-04 and
+    D-S3-04 are re-taken. It covers building, releasing or both only as it states: an acceptance of building is never
+    read as one of releasing;
+  - a qualifying acceptance: D-F5-02 (the hold-back it releases or that returns), D-F1-04 for that country and, where
+    step 13 runs, D-F7-03 (the cover status of an (E) record whose exception it names) and D-F7-04, and D-S3-04; no
+    facet, verdict or `meets_requirement` changes.
+- **Later-step answer.** When a later step's record settles a placement that an earlier record left open with an open
+  question naming that later decision (P5 D-P5-03 part A D1 and P3 D-P3-04 D1 name D-A7-01, which chooses the back-end
+  or API host at step 8), S3 re-takes the earlier record's residency check after that step, for that data path only,
+  taking the host and region from the later record as the configuration (common file section 2 item 3 (a)), and closes
+  or keeps the open question on what that check finds. No record gains a `depends_on` on the later step, as under "Late
+  client acceptance". S3 then re-runs the records downstream of the earlier record that cite it, in step order.
 - Re-runs touch only steps downstream of the re-opened decision. After two loop-backs on the same disqualifier, S3 stops
   and escalates to the owner.
 
@@ -125,7 +162,8 @@ records, except that it lists every such waiver for D-S3-04. Typical cases:
 - No Dataverse: P2 is dropped. No Azure stores: D-A7-02. No analytics: A6. No Dynamics 365: D-P1-05.
 - No external users: P3 and D-A2-05 are dropped.
 
-Steps 1a to 1d, 2, 9, 12 and 13 always run; residency (step 1b) is never dropped.
+Steps 1a to 1d, 2, 9 and 12 always run. Step 13 is mandatory whenever its entry condition holds and D-S3-01 never drops
+it; when the condition does not hold, no readiness result is issued. Residency (step 1b) is never dropped.
 
 ## Load-token rule
 
