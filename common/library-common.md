@@ -235,8 +235,14 @@ Run it for every option still standing, before the appraisal, including for a on
    requirements are mutually exclusive (out for both as a shared configuration, each country keeps a separate
    deployment).
 3. Give each of the five facets (stored, processed, logged, backup-or-dr, support-access) one value from the option's
-   residency evidence. Record all five, even those out of scope. **Residency evidence** for a facet value in the recorded
-   verdict is one of:
+   residency evidence. Record all five, even those out of scope. **Paths before facets.** A facet's data can take
+   several applicable data paths for the option and country (each store, copy, processing service, log destination or
+   support route that holds or reaches that facet's in-scope data). Assess each applicable path on its own evidence
+   first, then derive the facet: a confirmed `leaves-the-country` on any applicable path makes the facet
+   `leaves-the-country`, and takes precedence over an `unknown` on another path; otherwise an applicable path that lacks
+   evidence makes the facet `unknown`, so no confirmed `yes` rests on it (subject to the accepted storage exception route,
+   item 5); otherwise the facet takes the worst value of its paths in item 7's order. Item 7 applies the same ordering
+   across facets. **Residency evidence** for a path's value in the recorded verdict is one of:
    (a) a register residency fact for the service and configuration (`spec/facts-schema.md`), directly or through a
    `see_fact` chain. A recommendation record cites it in `facts`. A one-line record has no `facts` key: its evidence is
    the register fact that the deciding skill cites for that option's service and configuration (its fact marker in the
@@ -248,15 +254,41 @@ Run it for every option still standing, before the appraisal, including for a on
    (b) a third party's documented handling of the data it receives (its published terms or documentation of where it
    stores, processes and logs that data), only once research has recorded it as a register residency fact (source type
    `vendor-documentation`, with excerpt and accessed date and the status the schema requires); until then it is not
-   residency evidence and the facet stays `unknown` (item 6).
-   A client's written statement of where a site it owns or runs (its own data centre, a legacy system kept on premises,
-   an on-premises source) holds a facet's data is sourced client information, not residency evidence, while the owner has
-   not decided an evidence route for it (HELD): it needs an attributable written source that identifies the customer
-   person who made it, and the D-S2-01 workload and data inventory records the source reference, its date and that
-   person's role or opaque person reference (a personal name only where section 9, Personal data, separately allows it);
-   it is shown beside the facet as "client-stated, awaiting owner confirmation"; the
-   facet stays `unknown` with an open question, and no rule ranks, selects or removes an option on it as a confirmed
-   value. A written acceptance is never residency evidence (section 1, What acceptance does; item 5's accepted storage
+   residency evidence and the facet stays `unknown` (item 6);
+   (c) a **client-stated site record** (owner decision OD45): for a site the client itself owns or runs (its own data
+   centre, a legacy system kept on premises, an on-premises source), the client's written statement of the country where
+   that site holds a facet's data. A site the client owns that a contractor operates for it, and equipment the client
+   runs in a third party's colocation facility, are such sites for where they hold the data; the contractor's or the
+   facility operator's own access and data paths are not covered. *Statements.* A site may have several statements, each
+   kept as its own entry under the site in the D-S2-01 workload and data inventory. A statement counts only when all of
+   these hold: it is in an attributable written source that identifies the named customer person who made it; its entry
+   records the site, the data and facets it covers, the configuration it describes (the systems, and any backup, recovery
+   or support arrangement it names), the source reference, the statement's date, that person's role or opaque person
+   reference and its validity state (current, replaced or invalid, with the reason and date); and no later answer or
+   source contradicts it. The inventory and the S2 source log hold the role or opaque person reference, never the name,
+   unless section 9, Personal data, itself permits the name in that record because the person is an acceptor; the names
+   of delivery-estimate approvers stay with their estimate evidence only (sections 4 and 9). *Scope.* A statement sets
+   only the facets it states, for the data that site holds in the configuration it describes, and each assessed path
+   names the statement it rests on; any other facet or data path of the site (for example a backup copy or support
+   access no statement covers) stays as this section otherwise derives it. It never covers a cloud, hosting or managed
+   service that Microsoft or another third party provides from its own infrastructure (the client's subscriptions or
+   tenants on it included), nor the data paths such a service takes from the client's site (for example the management,
+   telemetry, update or support-access paths of a Microsoft product's on-premises component): those need evidence under
+   (a) or (b). *Use.* A path value it supports is a confirmed value, so it can give a confirmed `yes` or `no`; in
+   particular it can support keep on-premises in a migration ranking (S5 D-S5-04, ranking (a)) and a deployment-form
+   decision (F7 D-F7-05 option 4). The record that relies on it cites, in `rationale`, each statement's inventory entry
+   (site, source reference and date) in place of a fact marker, names D-S2-01 in `depends_on`, labels the value
+   "client-stated" and never shows it as register-verified; no record key is added. A one-line record has no place for
+   that citation or label, so a decision in which any option's residency value rests on a client-stated site record
+   writes the recommendation record (section 4). A value that a reader cannot map to a current statement (site,
+   statement, configuration and source date) is `unknown` with an open question. A statement is not a register fact and
+   changes no register or baseline count (`docs/residency-baseline.md`). *Re-ask.* A statement is asked again when the
+   site, its configuration or its ownership changes, or when a later answer or source contradicts it; a change that
+   affects the whole site (its ownership, or the site itself) invalidates every statement under it. Until a new statement
+   that meets this item is recorded, the facets an invalid statement set are `unknown` with an open question, and the
+   records that relied on it are reassessed (`spec/s3-flow.md`, "Client-stated site record").
+   Without such a record, a client's statement about a site is sourced client information only and sets no facet value.
+   A written acceptance is never residency evidence (section 1, What acceptance does; item 5's accepted storage
    exception counts the stored requirement as met without being evidence of any location), and a likelihood never is
    (item 6). The assessment of documented handling that Gates item 5 needs before real client data goes to a third-party
    server or processor is a separate test: a favourable assessment releases that action only and sets no facet value,
@@ -384,7 +416,9 @@ question, who can answer it, what it blocks and when it is needed. `n/a` needs a
 (the residency check, floors and owner hard limits included, section 1) and differ materially: in benefit, effort, risk, a country's verdict or `meets_requirement`, or a cost difference that F5's
 scoring rule (D-F5-01) counts. Otherwise write the one-line record. An accepted override, waiver or dispensation needs the
 recommendation record with an `overrides` entry (an interim floor waiver on a not-applicable record excepted, section 10); a
-request is an open question (section 8).
+request is an open question (section 8). A decision in which any option's residency value rests on a client-stated site
+record (section 2, item 3 (c)) also needs the recommendation record, whose `rationale` cites each statement's inventory
+entry and the label "client-stated".
 
 - `benefit`: H, M or L against the decision's drivers, then the drivers met.
 - `effort`: a size from the effort scale (XS to XL), marked "(assumption)" until M2.
@@ -500,7 +534,11 @@ legal or regulatory constraint set aside). On an interim floor waiver both optio
 - [ ] Required record fields filled, optional ones absent or well formed, no other key; in a design run `satisfies` is set
   on every record but a not-applicable one; every price is a marker, `owner-contract`, `unknown (OQ-n)` or, for a decision
   that hosts nothing, `n/a: <reason>`.
-- [ ] No status, limit, price, date or residency behaviour without a fact marker.
+- [ ] No status, limit, price, date or residency behaviour without a fact marker, except a facet value resting on a
+  client-stated site record (section 2, item 3 (c)), which sits in a recommendation record (never a one-line record),
+  cites in `rationale` each statement's D-S2-01 inventory entry (site, source reference and date), is labelled
+  "client-stated", is never shown as register-verified, stays within the site, facets and configuration the statement
+  covers and is not used once its statement is replaced or invalid (a re-ask trigger has fired).
 - [ ] `depends_on` names only earlier decisions.
 - [ ] Every owner hard limit was tested with the disqualify rules, one-line records included; no chosen option has a known
   breach, and a selection that rests on an unknown or crossing figure is marked provisional.
