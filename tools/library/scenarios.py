@@ -73,58 +73,137 @@ Behaviour chosen where the test method and the plan are silent:
   and for every scenario in the store. A stored answer file is never overwritten: it is created exclusively. The index
   assumes one writer per scenario (the main thread saves answers one at a time, plan T5).
 - A grade sheet covers one scenario and needs an answer in every run slot. The order is shuffled with
-  `random.Random("<seed>:<pass>")`, so one seed gives one sheet and another pass with the same seed gives another order. A
-  written pass is never replaced by a different sheet. The seed and the pass number are only in the key: the slot order is
-  fixed and the shuffle seeded, so either on the sheet would let a grader recover every answer's condition. A sheet is
-  refused when the scenario, its facts or its upstream records no longer give the stored task (changed since prep). The
-  sheet holds the task as given (identical in both conditions), the
-  rubric note of OD39 item 3d (`RUBRIC_NOTE`: dimension 1 credits the decision whatever sound method reached it; a method
-  named in Must state is scored in dimension 2 only), the Expected, Must state, Disqualifiers and Grader notes sections as
-  written (never Author notes), and the answers; the scenario ID, skills and condition are only in the key.
+  `random.Random("<scenario>:<seed>:<pass>")` (`answer_order`): it is keyed independently for each scenario and is
+  reproducible for one scenario, seed and pass, and across scenarios one seed and pass do not give a single
+  condition-by-position order (a grader who sees two sheets could otherwise carry a tell from one to the other); another pass
+  gives a fresh shuffle, with no promise that the condition sequence differs. A written pass is never replaced by a
+  different sheet. The seed and the pass number are only in the key: the slot order is fixed and the shuffle seeded, so
+  either on the sheet would let a grader recover every answer's condition. A sheet is refused when the scenario, its facts
+  or its upstream records no longer give the stored task (changed since prep). The sheet holds the task as given (identical
+  in both conditions), the rubric note of OD39 item 3d (`RUBRIC_NOTE`: dimension 1 credits the decision whatever sound
+  method reached it; a method named in Must state is scored in dimension 2 only), the Expected, Must state, Disqualifiers
+  and Grader notes sections as written (never Author notes), and the stripped answers. The sheet's own text never states
+  the scenario ID, the skills or any answer's condition (they are in the key), and the stripped answers carry no scenario ID
+  or task number.
 - Stripping (answers only; the scenario's own fields are shown as written) works on structure first, then line by line.
-  First, a leading metadata label in markdown decoration (`**satisfies:**`, `__x:__`, `*x*:`, a code span, `<b>x:</b>`, the
-  colon inside or outside, after `> `, a `1.`, `*` or `+` marker, or written `name = value`) is rewritten as `name: value`. A markdown table (outer pipes optional, an
-  escaped pipe kept inside its cell) loses each column headed by a metadata field whose cells all have the metadata shape, and
-  its snake-case or decorated record headers become neutral wording. A record (a fenced block, or a run of lines that starts with a record
-  key or a bare bracket before one, in block YAML, flow YAML or JSON, quoted keys and capitalised distinctive keys included,
-  with its deeper-indented lines, continuation lines and blank lines inside a multiline scalar) is parsed as YAML with every
-  scalar kept as written; a repeated key makes the text go to the line fallback, so no entry is dropped. A mapping counts as a
-  record when it holds `decision` or `chosen`, or two record keys of which one is a core 5.1 key (a generic key such as `id`
-  or `scope` counts only beside a core key); a container of records, up to three levels deep, counts too; any other fence is left as
-  written. A record becomes protected plain lines with no keys, indentation, list markers or brackets. The metadata fields
-  `decision`, `rule_fired`, `depends_on` and `satisfies` go with their whole value, at any depth and in any order, only when the
-  value has the metadata shape (a decision ID, rule IDs, decision IDs, citations); `skill` goes only as a top-level key of a
-  mapping that holds `decision` or `chosen`. Any other value is substance and stays. Every other record label becomes the
-  template's own heading as neutral wording ("Run cost:", "Verdict:", "Meets requirement:", "Recommended option:",
-  "Option chosen:", "Owner:" ...), nested labels inline (`uae: Facets in scope: ...; Verdict: ...`). A key that is not a record
-  key (a country, a part letter) stays in front of its value. Text that does not parse falls back to lines: a metadata key line
+  First, runner narration and runner paths go, in every answer alike. Narration is a closed set of whole-sentence patterns,
+  each a sentence that says only what the run read or used, removed sentence by sentence (an initial such as "S. Aziz" does
+  not end a sentence): the run (I, we, it, the run, the task file) reading, using, opening, naming or summarising its files,
+  the task file, the library or reference files, the prompt or a counted set of files, with at most a short tail ("I used
+  the five library files.", "The task file named no other files to read."); "Its input was" the task, scenario, prompt or a
+  path; "It read in full", with an optional "and nothing came out garbled"; "Nothing came out garbled"; an `unread:` line. A
+  sentence with assessment content (a fact, open-question or decision ID, a date, a figure, "because" or "so") is never
+  narration, and nor is a table row, a line inside a fence or a record value, so "The contract was read in full by the
+  client's legal team on 2026-12-10." stays. A file name in emphasis or a code span loses the emphasis first. Paths go where they
+  stand: a local drive path (a drive letter, a colon and either slash, at a line start or after a space, quote, bracket or
+  backtick, so never inside a URL or a longer token; a folder name may hold one space before one capitalised word, as in
+  "Program Files", and the path never runs across sentence punctuation; a lowercase second word stops it and the tail stays)
+  and a file of the run (`tasks/task-<n>`, `task-<n>.md`, `prompt-with.md`, `prompt-without.md`, an answer file named by
+  its run slot, a key file), with any relative folders in front. Every other word of the line stays; a line goes only when
+  nothing but a list marker (bulleted or numbered), punctuation, brackets, bare decoration or a runner label is left of it. A runner label (a
+  closed list: files read, file read, relevant file(s), files used, sources read, unread, summary of files, file(s); bold or
+  plain, with or without a colon) goes when the block under it is left empty, checked again after the library-path removal
+  below until nothing changes; an ordinary sentence or heading is never such a label. An answer left empty refuses the
+  sheet. Then a leading metadata label in markdown decoration (`**satisfies:**`, `__x:__`, `*x*:`, a code span,
+  `<b>x:</b>`, the colon inside or outside, after `> `, a `1.`, `*` or `+` marker, or written `name = value`) is rewritten
+  as `name: value`. A markdown table (outer pipes optional, an escaped pipe kept inside its cell) loses each column headed by
+  a metadata field whose cells all have the metadata shape, and its snake-case or decorated record headers become neutral
+  wording. A record (a fenced block, or a run of lines that starts with a record key or a bare bracket before one, in block
+  YAML, flow YAML or JSON, quoted keys and capitalised distinctive keys included, with its deeper-indented lines,
+  continuation lines and blank lines inside a multiline scalar) is parsed as YAML with every scalar kept as written; a
+  repeated key makes the text go to the line fallback, so no entry is dropped. A YAML comment is substance: it is parsed as
+  a bracketed note on its line (`rule_fired: S2 # no waiver` keeps "(no waiver)"), or, where that would break the line,
+  follows the flattened record as a note line. A mapping counts as a record when it holds `decision` or `chosen`, or two
+  record keys of which one is a core 5.1 key (a generic key such as `id` or `scope` counts only beside a core key); a
+  container of records, up to three levels deep, counts too; any other fence is left as written. A record becomes
+  protected plain lines with no keys, indentation, list markers or brackets. The metadata fields `decision`, `rule_fired`,
+  `depends_on` and `satisfies` go with their whole value, at any depth and in any order, only when the value has the
+  metadata shape (a decision ID, rule IDs, decision IDs, citations); `skill` goes only as a top-level key of a mapping that
+  holds `decision` or `chosen`. Any other value is substance and stays. Every other record label becomes the template's own
+  heading as neutral wording ("Run cost:", "Verdict:", "Meets requirement:", "Recommended option:", "Option chosen:",
+  "Owner:" ...), nested labels inline (`uae: Facets in scope: ...; Verdict: ...`). A key that is not a record key (a
+  country, a part letter) stays in front of its value. Text that does not parse falls back to lines: a metadata key line
   goes with the lines its value spans only when that value has the metadata shape, and an unclosed bracket never takes a
   following sibling key such as `chosen` or `risk`. A flow mapping inside a prose line that is a record is treated the same
-  way. Protected lines skip the label pass, so a kept value such as `risk: "owner: ..."` is never re-read as a key. Then lines:
-  markdown headings, setext underlines and code-fence lines are removed; record labels are made neutral; `{{F:id}}` becomes the
-  fact ID and a rendered marker `[F-.., checked <date>, ..]` becomes `(F-.., checked <date>, ..)`, keeping the value for rubric
-  dimension 5; a floor ID becomes neutral words ("the audit baseline"); library paths, `SKILL.md`, skill and pack slugs,
-  decision IDs in any case, `derived:` citations, requirement, constraint and scenario IDs (`REQ-`, `CON-`, `QAS-`, in
-  either condition alike), exception entry IDs (`OV-n`), rule IDs where they are metadata ("rule D2", "B.S2", a reason that
-  starts "D2:", the rule IDs leading a `rule_fired` note), "common file", "decision catalogue" and condition labels are
-  removed, then empty brackets and stray spaces are tidied. A skill or pack ID goes only beside a slug or a slug form ("A3 skill",
-  "skill A3", "C1 pack", "pack C1", "C1 context pack") or as a `skill:` value; anywhere else it may be a product SKU
-  ("Standard (S2)", "S2's", "per P1", "See S1") and stays. The words skill and library go only where they name this library
-  by a path, `SKILL.md`, "common file" or "the skill library"; "the library" or "the skills" in prose stay, because they cannot
-  be told from substance (a known limit: such a phrase can hint at provenance). In a rule column whose cells carry notes
-  ("D7 (payload limit)") the rule IDs go and the notes stay under the header "Note"; a header with a bracketed note
-  ("Satisfies (trace)") is matched by its name. A container heading that names a record list (`records:`, `decisions:`) goes;
-  containers deeper than three levels are not stripped and refuse the sheet. Skill titles are not removed: they are everyday
-  phrases (Identity, Data and analytics) and removing them would change answers. An HTML table naming a metadata field (any
-  case, attributes or nested formatting) is not stripped; the clue check refuses it.
-  Each stripped answer is then checked for definite structural clues only (a snake-case record key, alone in a code span or
-  before a colon; `satisfies` with a citation, or `rule fired` or `depends on` with rule or decision IDs, at a line start or
-  after `{` or `,`; a distinctive label left at a line start in any decoration; a flow mapping opening with a core record key;
-  a decision ID; a floor ID; a `derived:` citation; a table header naming a snake-case field). Any clue refuses the sheet,
-  nothing is written, and the error names every answer and clue. Recovery: fix and test the strip, then run again on a new
-  pass number; a stored answer is never edited."""
+  way. Protected lines skip the label pass, so a kept value such as `risk: "owner: ..."` is never re-read as a key. Then
+  lines: a Markdown heading (`## Text`) becomes a bold line with its full text (`**Text**`), in every answer alike, and that
+  text is then neutralised like any other line (IDs, rule IDs, field names), so a heading such as "Residency: chosen option"
+  still labels the table under it; a bold line used as a heading is left as it is; setext underlines, horizontal rules and
+  code-fence lines are removed; record labels are made neutral. A
+  `rule_fired` value loses the rule list that leads it (rule IDs in one shape everywhere, `S2`, `s2`, `B.S2`, `B: S2`, and
+  `default` or `not-applicable` standing as an ID, with their joining words and closing stop) and keeps every other word as
+  written, so "(no waiver)" survives in the plain, list, bold, comment, flow-list and record forms and a rule ID later in the
+  text follows the prose policy (kept); in a mapping under it only the values under part keys (`A`, `T1`) are rule
+  positions, so `minimum_sku: S1` stays; the line goes whole only when nothing is left (one closing full stop does not count
+  against the metadata shape, two do). A snake-case record field name left as a whole token in prose, a code span or a
+  table cell (`meets_requirement`, `run_cost`) becomes the same neutral wording, with the author's first-letter case
+  ("meets requirement", "run cost"), in every answer alike: both conditions can name the fields, since the shared task's
+  upstream records use them, so the value beside the name stays. A name inside a file name, path or query string
+  (`run_cost.csv`, `run_cost.2026.csv`, `?run_cost=450`) is left as written, and the clue check uses the same boundaries. An
+  inline record (one sentence of one table cell, or one code span, code spans being taken out before a line is split into
+  cells, naming two or more distinct keys of the record-key set
+  as `key:` or `key=`, at least one a snake-case key or `decision`, `chosen` or `rejected`; the set is the snake-case record
+  keys plus decision, chosen, rejected, residency, risk, benefit, effort, time, verdict, run cost, licence cost and open
+  questions) is left exactly as written and is a clue. A metadata name labelling a value inside a sentence loses that value
+  only when it has that key's metadata shape and is a complete token (`rule_fired`: rule IDs, `default`, `not-applicable`;
+  `depends_on`: decision IDs or the placeholders `<decision>` and `<D-ID>`, bracketed or not; not `default.json`, not a
+  list that runs on into `P1`) and becomes "rule fired" or "depends on" ("has rule_fired: default." becomes "has rule
+  fired."); with any other value it stays and the clue check refuses it. A metadata name alone in a table body cell stays
+  and refuses the sheet; alone in a table header it is renamed by the table pass ("Rule fired", or "Note" over a rule column
+  whose cells carry notes, or the column goes when every cell is metadata). Elsewhere a metadata name is only mentioned and
+  is rewritten like any other field name. An answer holding an HTML table is not neutralised at all: the clue check runs on
+  the text as it stands after the structural steps. Neutral wording hides a single label, not which fields an answer chooses
+  to name, in what order, or the backticks around a name (a known limit). `{{F:id}}` becomes the fact ID and a rendered
+  marker `[F-.., checked <date>, ..]` becomes `(F-.., checked <date>, ..)`, keeping the value for rubric dimension 5; a
+  floor ID becomes neutral words ("the audit baseline"). A decision ID the task as given shows the grader (in its situation,
+  inputs, residency, facts extract or upstream records) is shared substance: it stays as written, in prose, a table column
+  and a record value alike (a `decision` or `depends_on` value holding one is kept without its label), and is not a clue. Any
+  other decision ID goes from a citation list, a table cell of its own or straight after the word "decision", and elsewhere
+  reads as "the decision" ("the decision record", "the decision's"; `D-P5-03/04` is one decision), the second distinct one
+  in a line "the other decision", a third "another decision" (or "the other decision" after a determiner), and a run of
+  them joined by commas, "and" or "or" one phrase ("the decisions", "No decision record was supplied"), with no article
+  after a determiner (no, any, each, every, this, that, these, those, its, their, same, other,
+  another, one, the, a, an, which, whose) and a capital at a sentence start. A rule ID in running prose reads as "the rule"
+  ("rule S2", "B.D4", "A.S7/A.S8"; "the rules" for a list joined by a comma or "and"; the bare word "rule" or "rules" after a
+  modifier such as "select" or "disqualify"); a leading label of rule IDs (`- **A.D1:** text`), a reason that starts "D2:"
+  and a rule ID in a citation list go. Library paths, `SKILL.md`, skill and pack slugs, scenario IDs (`SC-<skill>-<nn>`,
+  `TT-<nn>`, `TR-<nn>`), task numbers ("Task 5"), `derived:` citations (with a decision ID or a template placeholder such as
+  `<ID>`), a mid-sentence `satisfies:` with a bracketed list of citations (label included; "This option satisfies: ..." keeps
+  its verb), requirement and constraint citations (`REQ-`, `CON-`,
+  `QAS-`, in either condition alike), exception entry IDs (`OV-n`), "common file", "decision catalogue" and condition labels
+  are removed, "library files", "library reference files" and "library facts" lose the word library, and record keys
+  joined by slashes (a template's `run_cost/licence_cost/residency:`) become neutral wording, and a template placeholder
+  from a closed list (`<ID>`, `<D-ID>`, `<decision>`, `<above>`, `<below>`, `<rule>`, `<value>`; not `<5 minutes`, `<=` or an
+  HTML tag) goes, except as the value of a metadata label left for the clue check; then empty brackets, a bold
+  span or code span left with nothing inside and stray spaces are tidied. A skill or pack ID goes only beside a slug or a
+  slug form ("A3 skill", "skill A3", "C1 pack", "pack C1", "C1 context pack") or as a `skill:` value; anywhere else it may be
+  a product SKU ("Standard (S2)", "S2's", "per P1", "See S1") and stays. The words skill and library go only where they name
+  this library by a path, `SKILL.md`, "common file", "the skill library" or the phrases above; "the library" or "the
+  skills" in prose stay, because they cannot be told from substance (a known limit: such a phrase can hint at provenance).
+  In a rule column whose cells carry notes ("D7 (payload limit)") the leading rule IDs go and the notes stay under the
+  header "Note"; a header with a bracketed note ("Satisfies (trace)") is matched by its name. A container heading that names
+  a record list (`records:`, `decisions:`) goes; containers deeper than three levels are not stripped and refuse the sheet.
+  Skill titles are not removed: they are everyday phrases (Identity, Data and analytics) and removing them would change
+  answers. An HTML table naming a metadata field (any case, attributes or nested formatting, a note after the name in a
+  header cell) is not stripped; the clue check refuses it.
+  Known limit, stated plainly: an answer written with the library can still be recognised by its vocabulary. Rule and
+  policy IDs in prose ("S2 fires", "D1", "OD13 release event", "section 8"), "the decision" and "the rule" where an ID
+  stood, "the library" and "library default" in prose, and the library's run-freshness phrases ("not re-verified in this
+  run") stay, because method vocabulary is substance and scrubbing it would change what is graded. Blind grading reduces
+  this signal but does not remove it; the Opus grading sample and the grader calibration are the check on it.
+  Each stripped answer is then checked for definite structural clues only (a snake-case record key before a colon or `=`,
+  alone in a code span, in a closing decoration before a colon, in a table row with outer pipes, or alone in a cell of a
+  table without them, never inside a file name, path or query string; `satisfies` with a citation, or `rule fired` or
+  `depends on` with rule or decision IDs, at a line start or after `{` or `,`; a distinctive label left at a line start in
+  any decoration; a flow mapping opening with a core record key; an inline record; a decision ID the task does not give; a
+  floor ID; a `derived:` citation, with a decision ID or a template placeholder; a template placeholder left standing;
+  snake-case keys joined by slashes as a label; an exception entry ID; an HTML cell naming a field). Any clue, or an answer left empty,
+  refuses the sheet: neither the sheet nor the key is written, and the error names every answer and clue. Recovery: fix and
+  test the strip (or repeat a run whose answer is empty), then run again on a new pass number; a stored answer is never
+  edited."""
 from __future__ import annotations
 
+import contextvars
 import math
 import random
 import re
@@ -806,6 +885,8 @@ _Q = "[\"']?"                                                     # an optional 
 _NAMES = rf"(?:(?:{_KEYS})|(?i:{'|'.join(_DISTINCTIVE)}))"
 _START_KEY = rf"(?:[\"']{_NAMES}[\"']\s*:|{_NAMES}\s*:(?:\s|$))"     # a quoted key may be followed at once by its value
 _STRUCTURE_LINE = re.compile(r"^\s{0,3}(?:#{1,6}(?:\s.*)?|=+\s*|-{3,}\s*|(?:```|~~~).*)$")
+# An ATX Markdown heading (`## Text`, closing hashes optional): kept as a bold line with its full text.
+_HEADING = re.compile(r"^\s{0,3}#{1,6}(?:\s+(.*?))?(?:\s+#+)?\s*$")
 _FENCE = re.compile(r"^\s{0,3}(?:```|~~~)")
 _KEY_LINE = re.compile(r"^(\s*)(-\s+)?[\"']?([A-Za-z_][\w -]*?)[\"']?\s*:(?:\s(.*))?$")
 _YAML_KEY = re.compile(r"^\s*(?:-\s+)?[\"']?[A-Za-z_][\w-]*[\"']?\s*:(?:\s|$)")
@@ -813,26 +894,40 @@ _RECORD_START = re.compile(rf"^\s*(?:-\s+)?(?:\{{\s*)?{_START_KEY}")
 _FLOW_KEY = re.compile(rf"\{{\s*{_START_KEY}")
 _OPEN_ONLY = re.compile(r"^\s*[\[{]\s*$")
 _LABEL = re.compile(r"^(\s*(?:-\s+)?)(" + "|".join(sorted(_LABEL_KEYS, key=len, reverse=True)) + r")\s*:[ \t]?")
-_EMPTY_BRACKETS = re.compile(r"\(\s*(?:[,;:]\s*)*\)|\[\s*(?:[,;:]\s*)*\]")
-_ONLY_PUNCTUATION = re.compile(r"^[\s\-*+:;,.|>]*$")
+_EMPTY_BRACKETS = re.compile(r"\(\s*(?:[,;:/]\s*)*\)|\[\s*(?:[,;:/]\s*)*\]")
+_ONLY_PUNCTUATION = re.compile(r"^\s*(?:[0-9]+[.)](?=\s|$))?[\s\-*+:;,.|>`_]*$")
 _DECISION = re.compile(DECISION_ID, re.I)
-_SATISFIES = re.compile(SATISFIES_ITEM)
-_RULE = re.compile(r"(?:[A-Z]\s*:\s*)?(?:[DS][1-9][0-9]*|default|not-applicable)", re.I)
-_RULE_LEAD = re.compile(r"^\s*(?:(?:[A-Z]\s*:\s*)?(?:[DS][1-9][0-9]*|default|not-applicable)\s*[,;]?\s*)+", re.I)
+_SATISFIES = re.compile(rf"(?:{SATISFIES_ITEM}|derived:\s*<[^>\n]+>)")
+# One rule-ID shape everywhere (a `rule_fired` value's metadata test, its leading rule list, a rule column): `S2`, `d2`,
+# `B.S2`, `B: S2`, and `default` or `not-applicable` where they stand as an ID (before a stop, a bracket, a joining word or the
+# end, so "Default retention applies" is not one).
+_FIRED_ITEM = (r"(?i:(?:[A-Z]\s*[:.]\s*)?[DS][1-9][0-9]*(?![\w-])"
+               r"|(?:default|not-applicable)(?=\s*(?:[,;.:(]|\b(?:and|or)\b|$)))")
+_RULE = re.compile(rf"(?:{_FIRED_ITEM})")
+# The rule list leading a `rule_fired` value or rule cell, joined by `,`, `;`, `and` or `or`, with the stop that closes it.
+_FIRED_LEAD = re.compile(rf"^\s*{_FIRED_ITEM}(?:\s*(?:,|;|\b(?i:and|or)\b)\s*{_FIRED_ITEM})*\s*[,;.:]?\s*")
+# A key under a `rule_fired` mapping that names a part or branch (`A`, `B`, `T1`): its value is a rule position.
+_RULE_PART = re.compile(r"(?i)[A-Z][0-9]{0,2}")
 
 
-def _strip_rule_ids(text: str) -> str:
-    """A `rule_fired` value or cell without its rule IDs: every D or S rule ID goes, `default` and `not-applicable` only when
-    they stand alone or before a bracket, and a joining word left at the start goes; the note stays ("S2 and S4 (ordering)"
-    becomes "(ordering)")."""
-    text = re.sub(r"(?<![\w-])(?:[A-Z]\s*[:.]\s*)?[DS][1-9][0-9]*(?![\w-])", "", text)
-    text = re.sub(r"(?i)^\s*(?:default|not-applicable)\s*(?=\(|$)", "", text)
-    previous = None
-    while previous != text:
-        previous = text
-        text = re.sub(r"^\s*(?:and|or|,|;)(?:\s+|$)", "", text.strip())
-        text = re.sub(r"\s+(?:and|or)\s*(?=\(|$)", "", text)
-    return text.strip()
+def _strip_rule_lead(text: str) -> str:
+    """A `rule_fired` value or rule cell without the rule list that leads it; every other word stays as written, so a
+    qualification survives ("S2 (no waiver)" becomes "(no waiver)", "default. S1 needs ..." becomes "S1 needs ...") and a rule
+    ID later in the text follows the prose policy (kept)."""
+    return _FIRED_LEAD.sub("", text, count=1).strip()
+
+
+def _rule_leaves(value, part: bool = True):
+    """A parsed `rule_fired` value with the leading rule list taken off each rule position only: the value itself, the items
+    of a list under it, and the values under a part key (`A`, `T1`) of a mapping under it. Any other leaf (`minimum_sku: S1`)
+    is text and stays as written."""
+    if isinstance(value, dict):
+        return {k: _rule_leaves(v, bool(_RULE_PART.fullmatch(str(k).strip()))) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_rule_leaves(v, part) for v in value]
+    return _strip_rule_lead(str(value)) if part else value
+
+
 _CITATION = r"(?:REQ-[0-9]|CON-[0-9]|QAS-[0-9]|FLOOR-[a-z]|derived:)"
 # A leading label in markdown decoration (bold, italic, code, HTML bold, the colon inside or outside), after an optional quote
 # marker `> ` or a list marker (`-`, `*`, `+`, `1.`, `1)`). Only metadata names are undecorated (drop keys, distinctive names,
@@ -843,22 +938,222 @@ _DECORATED = re.compile(rf"^(\s*)(?:>\s*)?((?:[-*+]|[0-9]+[.)])\s+)?(?:(`)([A-Za
                         rf"|{_DECOR_OPEN}\s*([A-Za-z_][\w ]*?)\s*(:?)\s*{_DECOR_CLOSE}(?!\w)\s*(:?)\s*(.*)$"
                         rf"|([A-Za-z_][\w ]*?)\s*([:=])\s*(.*)$)")
 _METADATA_NAMES = frozenset(_DROP_KEYS) | {k for k in _RECORD_KEYS if "_" in k} | {"rule fired", "depends on", "decision owner"}
-# Definite clues only (a false clue refuses the whole sheet): a snake-case record key anywhere; `satisfies` with a citation, or
-# `rule fired` and `depends on` with rule or decision IDs, at a line start or after `{` or `,`; a flow mapping that opens with
-# a record key; a decision ID in any case; a floor ID; a `derived:` citation; a table header naming a snake-case field.
-_CLUES = (re.compile(rf"(?i)(?<![A-Za-z0-9-]){_Q}(?:{_SNAKE}){_Q}\s*[:=]"),
+# A snake-case record field name as a whole token in prose, a code span or a table cell; never part of a longer name, a path,
+# a file name or a query string (`run_cost.csv`, `run_cost.2026.csv`, `reports/run_cost/`, `?run_cost=450` stay as written).
+# The rewrite and the clue check share these boundaries.
+_NAME_BEFORE = r"(?<![\w/\\?&=.-])"
+_NAME_AFTER = r"(?![\w/\\?&=-]|\.[A-Za-z0-9])"
+_NAME_AFTER_KEY = r"(?![\w/\\?&-]|\.[A-Za-z0-9])"      # a key may be followed by `=`
+_FIELD_NAME = re.compile(rf"(?i){_NAME_BEFORE}({_SNAKE}){_NAME_AFTER}")
+_LABELS_VALUE = re.compile(r"[`*_\"']*\s*[:=]")
+# An inline record: a line naming two or more distinct keys of this one set as `key:` or `key=`, at least one of them a
+# snake-case record key or `decision`, `chosen` or `rejected`. It is never neutralised, and it is a definite clue.
+_INLINE_KEY = re.compile(rf"(?i){_NAME_BEFORE}({_SNAKE}|decision|chosen|rejected|residency|risk|benefit|effort|time|verdict"
+                         rf"|run cost|licence cost|open questions){_NAME_AFTER_KEY}[`*_\"']*\s*[:=]")
+
+
+def _inline_record(line: str) -> bool:
+    """True when one stretch of the line names two or more distinct record keys as `key:` or `key=`, one of them a snake-case
+    key or `decision`, `chosen` or `rejected` ("The record reads decision: D-A9-01, chosen: queue."). A stretch is a sentence
+    of one table cell, with each code span a stretch of its own: keys in separate sentences ("Verdict: unknown.
+    meets_requirement: open."), cells ("Chosen: X | Rejected: Y") or code spans (`` `a: x` and `b: y` ``) are prose."""
+    spans = re.findall(r"`[^`\n]*`", line)                     # code spans first, so a pipe inside one splits nothing
+    cells = re.split(r"(?<!\\)\|", re.sub(r"`[^`\n]*`", " ", line))
+    for stretch in spans + [sentence for cell in cells for sentence in re.split(r"(?<=[.!?])\s+", cell)]:
+        keys = {re.sub(r"\s+", " ", m.group(1).lower()) for m in _INLINE_KEY.finditer(stretch)}
+        if len(keys) >= 2 and any("_" in k or k in ("decision", "chosen", "rejected") for k in keys):
+            return True
+    return False
+
+
+# A metadata label inside a sentence whose value has that key's metadata shape and is a complete token: the value goes and the
+# label becomes neutral. `rule_fired` takes rule IDs, `default` and `not-applicable`; `depends_on` takes decision IDs and the
+# template placeholders `<decision>` and `<D-ID>`, bracketed or not. The value must end at a space, the line end, or closing
+# punctuation that itself ends there (so `default.json` is not one), and must not run on into a list item that is not one
+# (`S2, P1`). Any other value is substance: the label stays for the clue check.
+_TOKEN_END = r"(?=$|\s|[.;,)\]`\"']+(?:\s|$))(?!\s*(?:,|\band\b|\bor\b)\s*[<A-Za-z.-]*[0-9])"
+_RULE_VALUE = rf"(?:{_FIRED_ITEM})"
+_DEPENDS_VALUE = rf"(?:{DECISION_ID}|<decision>|<D-ID>)(?![\w-])"
+_SATISFIES_VALUE = rf"(?:[\"']?(?:{SATISFIES_ITEM}|derived:\s*<[^>\n]+>)[\"']?)"
+
+
+def _labelled_metadata(key: str, value: str) -> re.Pattern:
+    items = rf"{value}(?:\s*(?:,|\band\b|\bor\b)\s*{value})*"
+    return re.compile(rf"(?i){_NAME_BEFORE}({key})([`*_\"']*)\s*[:=]\s*([\"']?)"
+                      rf"(?:\[\s*{items}\s*\]\3(?![\w-])|{items}\3{_TOKEN_END})")
+
+
+_LABELLED_METADATA = (_labelled_metadata("rule_fired", _RULE_VALUE), _labelled_metadata("depends_on", _DEPENDS_VALUE))
+# `satisfies` with a bracketed list of citations (the record field, `satisfies: ["derived: <decision>"]`) goes whole, label
+# included; prose such as "This option satisfies: REQ-004 and CON-012." keeps its verb (the citations go below)
+_LABELLED_SATISFIES = re.compile(rf"(?i){_NAME_BEFORE}satisfies[`*_\"']*\s*[:=]\s*\[\s*{_SATISFIES_VALUE}"
+                                 rf"(?:\s*,\s*{_SATISFIES_VALUE})*\s*\](?![\w-])")
+_CELL_START = re.compile(r"(?:^|\|)\s*[`*_]*\s*$")
+_CELL_END = re.compile(r"[`*_]*\s*(?:\||$)")
+_HTML_TABLE = re.compile(r"(?i)<t(?:able|[hdr])\b")
+# Runner trailers. A path token goes where it stands: a local drive path (a drive letter, a colon and either slash, at the
+# start of the line or after a space, quote, bracket or backtick, so never inside a URL or a longer token) or a file of the
+# run (`tasks/task-<n>`, `task-<n>.md`, the two prompts, an answer file named by its run slot, a key file), with any relative
+# folders in front of it. A folder name may hold one space before one capitalised word (`Program Files`, `Claude
+# Workspaces`) and only where no sentence punctuation comes first; a lowercase second word stops the path (its tail stays).
+_PATH_START = r"(?:^|(?<=[\s\"'(\[`<]))"
+_PATH_END = r"(?=[.,;:)\]'\"`>]*(?:\s|$))"
+_DRIVE_PATH = r"[A-Za-z]:[\\/](?:[^\s\\/]*[^\s\\/.?!;,:](?: [A-Z][^\s\\/.?!;,:]*)?[\\/])*[^\s\\/]*?"
+_RUN_FILE = (r"(?i:(?:[\w.-]+[\\/])*(?:tasks[\\/]task-[0-9]+(?:\.md)?|task-[0-9]+\.md|prompt-with(?:out)?\.md"
+             r"|(?:with|without)-[0-9]+(?:\.[0-9]+)?\.md|tasks-key\.json|grade-(?:sheet|key)-pass[0-9]+\.(?:md|yml)))")
+_RUNNER_PATH = re.compile(rf"{_PATH_START}(?:{_DRIVE_PATH}|{_RUN_FILE}){_PATH_END}")
+# A record template's placeholders (`<ID>`, `<above>`, `<decision>`, `<D-ID>` ...): a closed list, so `<5 minutes`, `<=` and
+# HTML tags are never one. They go from every answer; one left standing is a clue.
+_PLACEHOLDER = re.compile(r"(?i)<(?:ID|D-ID|decision|above|below|rule|value)>")
+_LABEL_BEFORE_PLACEHOLDER = re.compile(r"(?i)(?:rule_fired|depends_on|satisfies)[`*_\"']*\s*[:=]\s*[\[(\"']?\s*$")
+
+
+def _drop_placeholder(m: re.Match) -> str:
+    """A template placeholder goes, except as the value of a metadata label left for the clue check (`rule_fired: <decision>`),
+    where removing it would leave the label looking like prose."""
+    return m.group(0) if _LABEL_BEFORE_PLACEHOLDER.search(m.string[:m.start()]) else ""
+
+
+_LEFTOVER = re.compile(r"^\s*(?:[0-9]+[.)](?=\s|$))?[\s\-*+>:;,.|()\[\]{}\"'`_]*$")
+# A file name in emphasis or a code span loses the emphasis first, so the path and narration tests see it.
+_EMPHASISED_FILE = re.compile(r"(\*\*|__|\*|_|`)([\w./\\:-]+\.(?:md|json|ya?ml|txt|pdf|csv))\1")
+# The labels a runner puts over the files it read (a closed list; an ordinary sentence or heading is never one).
+_RUNNER_LABEL = re.compile(r"(?i)^\s*(?:[-*+]\s+|[0-9]+[.)]\s+|#{1,6}\s+)?(?:\*\*|__|\*|_)?\s*(?:files? read|files? used|relevant files?"
+                           r"|sources? read|unread|summary of files|files?)\s*(?:\*\*|__|\*|_)?\s*[:;,.]*\s*(?:\*\*|__|\*|_)?"
+                           r"[\s:;,.]*$")
+# Runner narration, a closed set of sentence patterns, each a whole sentence that says only what the run read or used: the run
+# (I, we, it, the run, the task file) reading, using, opening, naming or summarising its files, the task file, the library or
+# reference files, the prompt or a counted set of files, with at most a short tail ("before answering", "it names"); "Its input
+# was" the task, scenario or prompt; "It read in full" with an optional "and nothing came out garbled"; "Nothing came out
+# garbled"; an `unread:` line. A sentence with assessment content (a fact, open-question or decision ID, a date, a figure,
+# "because" or "so") is never narration, and nor is a table row, a line inside a fence or a record value.
+_NARRATED_OBJECT = (r"(?:(?:\bthe\s+)?(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+)\s+)?(?:library|reference)"
+                    r"\s+files?\b|\b(?:no|any)\s+other\s+files?\b|\bthe\s+task\s+file\b|\bthe\s+prompt\b"
+                    r"|\bthe\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+)\s+files\b"
+                    r"|prompt-with(?:out)?\.md|\btask-[0-9]+(?:\.md)?|\btasks[\\/]task-[0-9]+)")
+_NARRATION = re.compile(
+    rf"(?i)^[\s*_`>-]*(?:"
+    rf"(?:I|we|it|the run|this run|the runner|the task file)\b[^.!?]*?\b(?:read|used|opened|open|named|summari[sz]ed|loaded"
+    rf"|consulted)\b[^.!?]*?{_NARRATED_OBJECT}(?:\s+[\w'-]+){{0,4}}"
+    r"|its input was\b[^.!?]*?(?:\btask\b|\bscenario\b|\bprompt\b|task-[0-9]|[A-Za-z]:[\\/])[^.!?]*"
+    r"|(?:it|the (?:task )?file|the one file|each file|all (?:the )?files|everything)\s+(?:was\s+|were\s+)?read in full"
+    r"(?:\s+and\s+(?:nothing|none of it|it)\s+(?:came|come)\s+out\s+garbled|\s+and\s+(?:was|were)\s+not\s+garbled)?"
+    r"|nothing\s+came\s+out\s+garbled"
+    r"|unread\s*:\s*(?:\[\s*\]|none|nothing)?\s*(?:\([^)]*\))?"
+    r")\s*[.!?]?\s*$")
+_ASSESSMENT = re.compile(rf"(?i)\bF-[A-Z]{{2,4}}-[0-9]+|\bOQ-[0-9]|{DECISION_ID}|\b[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}\b|[0-9]\s*%"
+                         r"|\b[0-9][0-9,.]*\s+(?:invoices|users|weeks?|days?|months?|AED|USD|GB|TB)\b|\bbecause\b|\bso\b")
+# A sentence ends at . ! or ? before a space, but not after an initial ("S. Aziz") or "e.g."/"i.e."
+_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])(?<!\b[A-Z]\.)(?<!\be\.g\.)(?<!\bi\.e\.)\s+(?=\S)")
+_LINE_MARKER = re.compile(r"^(\s*(?:(?:[-*+]|[0-9]+[.)])\s+)?)(.*)$")
+_RECORD_VALUE_LINE = re.compile(rf"^\s*(?:-\s+)?[\"']?(?:{_KEYS})[\"']?\s*:|^\s{{2,}}[\"']?[\w -]+[\"']?\s*:\s")
+
+
+def _narration_only(sentence: str) -> bool:
+    probe = _RUNNER_PATH.sub("the task file", sentence)                # a path in the sentence names the run's own file
+    return bool(_NARRATION.match(probe)) and not _ASSESSMENT.search(probe)
+
+
+def _drop_narration(line: str) -> str:
+    """The line without its runner-narration sentences (`_narration_only`); the other sentences stay as written. A table row
+    or a record value is never narration."""
+    if "|" in line or _RECORD_VALUE_LINE.match(line):
+        return line
+    marker, body = _LINE_MARKER.match(line).groups()
+    sentences = _SENTENCE_SPLIT.split(body)
+    kept = [sentence for sentence in sentences if not _narration_only(sentence)]
+    return line if len(kept) == len(sentences) else marker + " ".join(kept)
+
+
+def _orphan_labels(lines: list[str], gone: list[bool]) -> None:
+    """Mark as gone every runner label whose block under it (after any blank lines, up to the next blank line or the end) is
+    all gone lines, at least one, until nothing changes. A label with anything left under it stays."""
+    changed = True
+    while changed:
+        changed = False
+        for i, line in enumerate(lines):
+            if gone[i] or not _RUNNER_LABEL.match(line):
+                continue
+            j = i + 1
+            while j < len(lines) and not gone[j] and not lines[j].strip():
+                j += 1
+            k = j
+            while k < len(lines) and gone[k]:
+                k += 1
+            if k > j and (k == len(lines) or not lines[k].strip()):
+                gone[i] = changed = True
+
+
+def _strip_runner_paths(text: str) -> str:
+    """The answer without runner narration and with every runner path token removed where it stands. A line goes only when
+    nothing but a list marker, punctuation, brackets, bare decoration or a runner label is left of it, and then a runner label
+    left with nothing under it goes too."""
+    lines, gone, fenced = [], [], False
+    for line in text.split("\n"):
+        unemphasised = _EMPHASISED_FILE.sub(r"\2", line)
+        new = _RUNNER_PATH.sub("", unemphasised if fenced or _FENCE.match(line) else _drop_narration(unemphasised))
+        fenced = fenced != bool(_FENCE.match(line))
+        lines.append(new)
+        gone.append(new != line and bool(_LEFTOVER.match(new) or _RUNNER_LABEL.match(new)))
+    _orphan_labels(lines, gone)
+    return "\n".join(line for line, drop in zip(lines, gone) if not drop)
+
+
+def _neutral_fields(line: str) -> str:
+    """Snake-case record field names left in a prose line, a code span or a table cell (`meets_requirement`, `run_cost`)
+    rewritten as the label pass's neutral wording ("meets requirement", "run cost"), the author's first-letter case kept; the
+    backticks, bold and values around them stay. An inline record (`_inline_record`) is left as written. A metadata name
+    (`rule_fired`, `depends_on`) labelling a value inside a sentence loses that value when it has that key's metadata shape and
+    is a complete token ("has rule_fired: default." becomes "has rule fired."); where the value is anything else, or the name
+    fills a table cell alone, the name stays and the clue check refuses it. Elsewhere a metadata name is only mentioned and is
+    rewritten like any other."""
+    if _inline_record(line):
+        return line
+
+    def words(token: str) -> str:
+        name = token.lower()
+        text = _NEUTRAL.get(name, name.replace("_", " "))
+        return (text[0].upper() if token[0].isupper() else text[0].lower()) + text[1:]
+
+    def neutral(m: re.Match) -> str:
+        labels = _LABELS_VALUE.match(line, m.end())
+        alone_in_cell = "|" in line and _CELL_START.search(line[:m.start()]) and _CELL_END.match(line, m.end())
+        if m.group(1).lower() in _DROP_KEYS and (labels or alone_in_cell):
+            return m.group(0)
+        return words(m.group(1))
+    for pattern in _LABELLED_METADATA:
+        line = pattern.sub(lambda m: words(m.group(1)) + m.group(2), line)
+    line = _LABELLED_SATISFIES.sub("", line)
+    return _FIELD_NAME.sub(neutral, line)
+
+
+# Definite clues only (a false clue refuses the whole sheet): a snake-case record key before a colon or `=` (not inside a file
+# name, path or query string); `satisfies` with a citation, or `rule fired` and `depends on` with rule or decision IDs, at a
+# line start or after `{` or `,`; a flow mapping that opens with a record key; a decision ID in any case (except one the task
+# itself gives, see `residual_clues`); a floor ID; a `derived:` citation; a table row naming a snake-case field; a snake-case
+# key alone in a code span, in a closing decoration before a colon, or alone in a cell of a table without outer pipes; a
+# distinctive label at a line start; an HTML cell naming a field; an exception entry ID; an inline record (`_inline_record`).
+_SNAKE_TOKEN = rf"{_NAME_BEFORE}(?:{_SNAKE}){_NAME_AFTER}"
+_DECISION_CLUE = re.compile(rf"(?i)(?<![\w-]){DECISION_ID}(?![\w-])")
+_CLUES = (re.compile(rf"(?i)(?<![\w/\\?&=.-]){_Q}(?:{_SNAKE}){_Q}{_NAME_AFTER_KEY}\s*[:=]"),
           re.compile(rf"(?im)(?:^\s*(?:-\s+)?|[{{,]\s*){_Q}satisfies{_Q}\s*:\s*\[?\s*{_Q}{_CITATION}"),
           re.compile(rf"(?im)(?:^\s*(?:-\s+)?|[{{,]\s*){_Q}(?:rule fired|depends on){_Q}\s*:\s*\[?\s*(?:D-|S[0-9]|default)"),
           re.compile(rf"\{{\s*{_Q}(?:decision|chosen|rejected|residency|open_questions|satisfies|{_SNAKE}){_Q}\s*:", re.I),
-          re.compile(rf"(?i)(?<![\w-]){DECISION_ID}(?![\w-])"),
+          _DECISION_CLUE,
           re.compile(r"(?i)(?<![\w-])FLOOR-[a-z]"),
           re.compile(r"(?i)\bderived:\s*D-"),
-          re.compile(rf"(?im)^\|.*\b(?:{_SNAKE})\b.*\|\s*$"),
+          re.compile(rf"(?im)^\|.*{_SNAKE_TOKEN}.*\|\s*$"),
           re.compile(rf"(?i)`\s*(?:{_SNAKE})\s*`"),
           re.compile(rf"(?im)^[^A-Za-z0-9\n]*(?:[0-9]+[.)]\s*)?(?:<\w+>)?\s*(?:{_DISTINCTIVE_ANY})\s*(?:</\w+>)?[*_`]*\s*[:=]"),
           re.compile(rf"(?i)<t[hd][^>]*>\s*(?:<[^>]+>\s*)*(?:{_DISTINCTIVE_ANY}|{_SNAKE})\s*(?:<[^>]+>\s*)*</t[hd]>"),
-          re.compile(r"(?<![\w-])OV-[0-9]+(?![\w-])"))
-
+          re.compile(r"(?<![\w-])OV-[0-9]+(?![\w-])"),
+          re.compile(rf"(?i)(?<![A-Za-z0-9-])[*_`]+(?:{_SNAKE})[*_`]+\s*[:=]"),
+          re.compile(rf"(?im)^(?=[^\n]*\|)(?:[^\n]*\|)?[ \t]*[*_`]*(?:{_SNAKE})[*_`]*[ \t]*(?:\||$)"),
+          re.compile(rf"(?i)<th\b[^>]*>\s*(?:<[^>]+>\s*)*(?:{_DISTINCTIVE_ANY}|{_SNAKE})(?![\w-])[^<]*"),
+          # final round: a `derived:` citation with a template placeholder, and snake-case keys joined by slashes as a label
+          re.compile(r"(?i)\bderived:\s*[\"']?<"),
+          _PLACEHOLDER,
+          re.compile(rf"(?i)(?:(?<=/)(?:{_SNAKE})|(?:{_SNAKE})(?=/))[\w/ ]*?\s*:"))
 
 def _norm(key) -> str:
     return re.sub(r"[\s-]+", "_", str(key).strip().strip("\"'")).lower()
@@ -918,10 +1213,18 @@ def _items(value) -> list[str]:
     return [item.strip().strip("\"'`") for item in re.split(r"[,;\n]", text)]
 
 
-def _is_metadata(key, value, top_record: bool = False) -> bool:
-    """True when `key` is a metadata field and `value` has the metadata shape, so both go."""
+# The decision IDs the task as given shows the grader, for the strip in progress (`strip_answer` sets it).
+_KEEP_IDS: contextvars.ContextVar = contextvars.ContextVar("keep_ids", default=frozenset())
+
+
+def _is_metadata(key, value, top_record: bool = False, honour_keep: bool = True) -> bool:
+    """True when `key` is a metadata field and `value` has the metadata shape, so both go. One full stop closing an item is
+    not part of it (a list line written as a sentence, `rule_fired: S2.`); two are (`S2..` is not the metadata shape). A
+    `decision` or `depends_on` value holding a decision ID the task gives (`_KEEP_IDS`) is shared substance, not metadata."""
     key = _norm(key)
-    items = [i.strip().strip("\"'`") for i in _items(value) if i.strip().strip("\"'`")]
+    items = [i for i in (re.sub(r"\.$", "", i.strip().strip("\"'`")).rstrip() for i in _items(value)) if i]
+    if honour_keep and key in ("decision", "depends_on") and any(i.upper() in _KEEP_IDS.get() for i in items):
+        return False
     if key == "skill":
         return top_record or bool(items and re.match(rf"(?:{SKILL_ID})(?![\w-])", items[0]))
     if key == "decision":
@@ -958,10 +1261,9 @@ def _field(key, value, top_record: bool = False) -> list[str]:
         return []
     if name in _RECORD_KEYS:
         each = isinstance(value, dict) or (isinstance(value, list) and any(isinstance(item, dict) for item in value))
-        lines = _value_lines(value)
-        if name == "rule_fired":                                     # "S4 (ordering)": the rule IDs go, the note stays
-            lines = [_strip_rule_ids(line) for line in lines]
-        return _labelled(name, [line for line in lines if line], each)
+        if name == "rule_fired":                    # "S4 (ordering)": each value's leading rule list goes, the rest stays
+            value = _rule_leaves(value)
+        return _labelled(name, [line for line in _value_lines(value) if line], each)
     if isinstance(value, (dict, list)) and _is_record(value, 1):         # a container of records keeps its name as a heading
         heading = [] if _norm(key) in ("records", "decisions", "decision_records") else [f"{str(key).strip()}:"]
         return heading + _flatten(value)
@@ -1145,7 +1447,23 @@ def _strip_record_lines(lines: list[str]) -> list[tuple[str, bool]]:
 
 def _structure(lines: list[str], fenced: bool) -> list[tuple[str, bool]] | None:
     """Record text as protected plain lines from parsed YAML; the line fallback where it does not parse; None when the text is
-    not a record, so it is left as written (in a fence, protected from the label pass too)."""
+    not a record, so it is left as written (in a fence, protected from the label pass too). A YAML comment is substance: it is
+    parsed as a bracketed note on its line (`rule_fired: S2 # no waiver` keeps "(no waiver)"); where the note would break the
+    line's YAML, the record is parsed without the comments and each comment follows it as a note line of its own."""
+    notes = [_comment_note(line) for line in lines]
+    if notes != lines:
+        noted = _parsed(notes, fenced)
+        if noted is not None and all(flag for _, flag in noted):
+            return noted
+        plain = _parsed(lines, fenced)
+        if plain is not None and all(flag for _, flag in plain):
+            comments = [line[len(_comment_note(line, keep=False)):].strip().lstrip("#").strip() for line in lines]
+            return plain + [(f"({c})", True) for c in comments if c]
+        return noted
+    return _parsed(lines, fenced)
+
+
+def _parsed(lines: list[str], fenced: bool) -> list[tuple[str, bool]] | None:
     node = _yaml("\n".join(lines))
     if node is not None and _is_record(node):
         return [(line, True) for line in _flatten(node)]
@@ -1214,10 +1532,10 @@ def _strip_tables(lines: list[str]) -> list[str]:
                 cells = [row[c] for row in body if c < len(row) and row[c]]
                 if all(metadata_cell(c, cell) for cell in cells):
                     drop.add(c)
-                elif _norm(name) == "rule_fired" and all(_RULE_LEAD.match(cell) for cell in cells):
+                elif _norm(name) == "rule_fired" and all(_FIRED_LEAD.match(cell) for cell in cells):
                     noted.add(c)
             renamed = ["Note" if c in noted else _header_name(h) for c, h in enumerate(header)]
-            body = [[_strip_rule_ids(cell) if c in noted else cell for c, cell in enumerate(row)] for row in body]
+            body = [[_strip_rule_lead(cell) if c in noted else cell for c, cell in enumerate(row)] for row in body]
             if drop or noted or renamed != header:
                 keep = [c for c in range(len(header)) if c not in drop]
                 rows = [renamed, ["---"] * len(header)] + body
@@ -1299,7 +1617,7 @@ def _strip_structures(text: str) -> list[tuple[str, bool]]:
             region = lines[i:j]
             dedented = [l[start_indent:] if _indent(l) >= start_indent else l.lstrip() for l in region]
             flat = _structure(dedented, False)
-            out += [(l, False) for l in region] if flat is None else flat
+            out += [(_comment_note(l), False) for l in region] if flat is None else flat     # a comment stays as a note
             i = j
             continue
         flowed = _inline_flows(line)
@@ -1308,13 +1626,159 @@ def _strip_structures(text: str) -> list[tuple[str, bool]]:
     return out
 
 
-def residual_clues(text: str) -> list[str]:
-    """Definite structural clues still in stripped text (see `_CLUES`), one entry per clue found."""
-    return [m.group(0).strip() for pattern in _CLUES for m in pattern.finditer(text)]
+def residual_clues(text: str, keep_ids=frozenset()) -> list[str]:
+    """Definite structural clues still in stripped text (see `_CLUES`), one entry per clue found, plus each inline record
+    line. A decision ID in `keep_ids` (one the task itself gives the grader) is not a clue."""
+    keep = {i.upper() for i in keep_ids}
+    found = [m.group(0).strip() for pattern in _CLUES for m in pattern.finditer(text)
+             if not (pattern is _DECISION_CLUE and m.group(0).upper() in keep)]
+    return found + [line.strip() for line in text.split("\n") if _inline_record(line)]
 
 
-def strip_answer(text: str, skill_ids: list[str], slugs: list[str]) -> str:
-    """The answer with what could reveal its condition removed (see the module notes)."""
+# A decision ID in prose, or a run of them joined by commas, "and" or "or", with a sibling suffix (`D-P5-03/04`), a possessive,
+# or a following "record(s)" or "decision(s)".
+_DID = rf"(?:{DECISION_ID})(?:/[0-9]{{2}})*"
+_DECISION_RUN = re.compile(rf"(?i)(?<![\w-])({_DID}(?:(?:\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+){_DID})*)('s)?"
+                           rf"(?:\s+(records?|decisions?)\b)?(?![\w-])")
+_SENTENCE_START = re.compile(r"(?:^[\s>*_#`+-]*|[.!?][\"')\]]?\s+)$")
+_NO_ARTICLE = re.compile(r"(?i)(?:\b(?:no|any|each|every|this|that|these|those|its|their|our|same|other|another|one|the|a|an"
+                         r"|which|whose)|\b(?:the|a|an|its|each|every|their|our)\s+[a-z][a-z-]*)\s+$")
+_LIST_BEFORE = re.compile(r"[(\[,;]\s*$")
+_LIST_AFTER = re.compile(r"\s*[,;)\]]")
+
+
+def _list_item(before: str, after: str) -> bool:
+    """True for an item of a bracketed citation list with at least one other item ("(F-PP-629, D-F2-01)")."""
+    sole = re.search(r"[(\[]\s*$", before) and re.match(r"\s*[)\]]", after)
+    return bool(_LIST_BEFORE.search(before) and _LIST_AFTER.match(after) and not sole)
+
+
+# Record keys joined by slashes (a template's `run_cost/licence_cost/residency:`): each snake-case key becomes neutral wording.
+_SLASH_KEY = rf"(?:{_SNAKE}|decision|chosen|rejected|residency|risk|benefit|effort|time|verdict|reason|owner|scope|status)"
+_KEY_SLASH_LIST = re.compile(rf"(?i)(?<![\w/\\?&=.-])({_SLASH_KEY}(?:/{_SLASH_KEY})+)(?![\w/\\-]|\.[A-Za-z0-9])")
+
+
+def _neutral_slash_list(m: re.Match) -> str:
+    def word(token: str) -> str:
+        if "_" not in token:
+            return token
+        text = _NEUTRAL.get(token.lower(), token.lower().replace("_", " "))
+        return (text[0].upper() if token[0].isupper() else text[0].lower()) + text[1:]
+    return "/".join(word(token) for token in m.group(1).split("/"))
+
+
+def _decision_words(body: str, keep: frozenset) -> str:
+    """Decision IDs in one line of prose. One the task gives (`keep`) stays as written. Any other goes from a citation list, a
+    table cell of its own or straight after the word "decision", and elsewhere reads as "the decision": the second distinct one
+    in the line "the other decision", a third "another decision" (or "the other decision" after a determiner); a run of them
+    reads as "the decisions" ("the decision records" before "records"); "record" and a possessive are kept, no article comes
+    after a determiner and a capital comes at a sentence start."""
+    seen: list[tuple] = []
+
+    def phrase(ids: tuple, word: str | None, possessive: str, before: str) -> str:
+        if ids not in seen:
+            seen.append(ids)
+        index, determiner = seen.index(ids), bool(_NO_ARTICLE.search(before))
+        word = (word or "").lower()
+        if len(ids) > 1:
+            noun = {"record": "decision record", "records": "decision records"}.get(word, "decisions")
+        else:
+            noun = "decision" + (" record" if word == "record" else "")
+        if index == 1 or (index > 1 and determiner):
+            noun = "other " + noun
+        elif index > 1:
+            return "another " + noun + possessive
+        if determiner:
+            return noun + possessive
+        return ("The " if _SENTENCE_START.search(before) else "the ") + noun + possessive
+
+    def repl(m: re.Match) -> str:
+        run, possessive, word = m.group(1), m.group(2) or "", m.group(3)
+        ids = tuple(i.upper() for i in re.findall(DECISION_ID, run, re.I))
+        before, after = m.string[:m.start()], m.string[m.end():]
+        trailing = ""
+        if word and len(ids) == 1 and word.lower() in ("records", "decisions"):     # "D-A9-01 records KSA": a verb
+            trailing, word = m.group(0)[m.group(0).lower().rindex(word.lower()) - 1:], None
+        if any(i in keep for i in ids):                     # a run holding a task ID: each other ID on its own
+            if len(ids) == 1:
+                return m.group(0)
+            pieces, pos = [], 0
+            for k in re.finditer(rf"(?i){_DID}", run):
+                ident = re.match(DECISION_ID, k.group(0), re.I).group(0).upper()
+                pieces.append(run[pos:k.start()])
+                context = m.string[:m.start()] + "".join(pieces)
+                pieces.append(k.group(0) if ident in keep else phrase((ident,), None, "", context))
+                pos = k.end()
+            return "".join(pieces) + run[pos:] + possessive + (f" {word}" if word else "") + trailing
+        if not word and (_list_item(before, after) or (re.search(r"[(\[]\s*$", before) and re.match(r"\s*[)\]]", after))):
+            return ""
+        if re.search(r"\|\s*$", before) and re.match(r"\s*\|", after):
+            return " "
+        if re.search(r"(?i)\bdecisions?\s+$", before):                          # "Decision D-P5-01 part A"
+            return (f"{word}" if word else "") + trailing
+        return phrase(ids, word, possessive, before) + trailing
+    return _DECISION_RUN.sub(repl, body)
+
+
+# Rule IDs in running prose read as "the rule": after the word rule ("rule S2", "rules A.D1, D3 and A.D6") or qualified by a
+# part letter ("B.D4", "A.S7/A.S8"). A bold or plain label made of rule IDs at a line start goes (`- **A.D1:** text`), and so
+# does an item of a bracketed citation list; a slash joins alternatives (one rule), a comma or "and" several (rules).
+_RID = r"(?:[A-Z]\.)?[DS][1-9][0-9]?(?![\w-])"
+_QRID = r"[A-Z]\.[DS][1-9][0-9]?(?![\w-])"
+_RSEP = r"\s*(?:,|/|\band\b|\bor\b)\s*"
+_RULE_LABEL_LEAD = re.compile(rf"^((?:[-*+]|[0-9]+[.)])\s+)?(?:\*\*|__)?\s*{_RID}(?:\s*/\s*{_RID})*\s*(?:\*\*|__)?\s*:\s*"
+                              r"(?:\*\*|__)?\s*")
+_RULE_WORD = re.compile(rf"(?<![\w-])([Rr]ules?)\s*:?\s+{_RID}(?:{_RSEP}{_RID})*")
+_RULE_QUALIFIED = re.compile(rf"(?<![\w-]){_QRID}(?:{_RSEP}{_RID})*")
+_RULE_MODIFIER = re.compile(r"(?i)\b(?:select|selection|disqualify|disqualifying|default|gate|no|any|each|every|this|that|these"
+                            r"|those|its|their|same|other|another|one|the|a|an|which|whose)\s+$")
+
+
+def _rule_words(m: re.Match) -> str:
+    before, after = m.string[:m.start()], m.string[m.end():]
+    if _list_item(before, after):
+        return ""
+    word = m.group(1) if m.re is _RULE_WORD else None
+    ids = m.group(0)[len(m.group(1)):] if word else m.group(0)
+    plural = (word or "").lower() == "rules" or any(s.strip() != "/" for s in re.findall(_RSEP, ids))
+    if word and _RULE_MODIFIER.search(before):
+        return word
+    noun = "rules" if plural else "rule"
+    if _RULE_MODIFIER.search(before):
+        return noun
+    return ("The " if _SENTENCE_START.search(before) else "the ") + noun
+
+
+def _comment_note(line: str, keep: bool = True) -> str:
+    """A YAML comment as a bracketed note (`rule_fired: S2 # no waiver` becomes `rule_fired: S2 (no waiver)`), so parsing a
+    record keeps its text; with `keep` false, the line without its comment. A `#` inside a quoted value is not a comment."""
+    quote = None
+    for i, ch in enumerate(line):
+        if quote:
+            quote = None if ch == quote else quote
+        elif ch in "\"'" and (i == 0 or line[i - 1] in " \t:[{,"):
+            quote = ch
+        elif ch == "#" and (i == 0 or line[i - 1].isspace()):
+            head, note = line[:i].rstrip(), line[i + 1:].strip()
+            if not note or not keep:
+                return head
+            return f"{head} ({note})" if head.strip() else f"{line[:i]}({note})"
+    return line
+
+
+def strip_answer(text: str, skill_ids: list[str], slugs: list[str], keep_ids=frozenset()) -> str:
+    """The answer with what could reveal its condition removed (see the module notes). `keep_ids` are the decision IDs the
+    task gives the grader: they stay as written, in prose, table columns and record values alike."""
+    keep = frozenset(i.upper() for i in keep_ids)
+    token = _KEEP_IDS.set(keep)
+    try:
+        return _strip_answer(text, skill_ids, slugs, keep)
+    finally:
+        _KEEP_IDS.reset(token)
+
+
+def _strip_answer(text: str, skill_ids: list[str], slugs: list[str], keep: frozenset) -> str:
+    text = _strip_runner_paths(text)
     text = re.sub(r"\{\{F:(" + FACT_ID + r")\}\}", r"\1", text)
     text = re.sub(r"\[(" + FACT_ID + r"), (checked [^\]\n]*)\]", r"(\1, \2)", text)
     ids = "|".join(re.escape(i) for i in skill_ids) or "(?!)"
@@ -1327,6 +1791,12 @@ def strip_answer(text: str, skill_ids: list[str], slugs: list[str]) -> str:
         (r"\blibrary[- ]common(?:\.md)?\b", "", re.I),
         (r"\bcommon file\b", "", re.I),
         (r"\bdecision catalogue\b", "", re.I),
+        # "library files", "library reference files" and "library facts" lose the word library ("the library" stays)
+        (r"\b([Ll])ibrary\s+((?:reference\s+)?files?\b|facts?\b)",
+         lambda m: m.group(2)[0].upper() + m.group(2)[1:] if m.group(1) == "L" else m.group(2), 0),
+        # scenario IDs and task numbers go wherever they occur
+        (rf"(?<![\w-])(?:SC-(?:{SKILL_ID})-[0-9]{{2}}|TT-[0-9]{{2}}|TR-[0-9]{{2}})(?![\w-])", "", 0),
+        (r"\bTask [0-9]+\b", "", 0),
         # a skill or pack ID goes only beside a slug or a slug form ("A3 skill", "skill A3", "C1 pack", "pack C1", "C1 context
         # pack"); anywhere else it may be a product SKU ("Standard (S2)", "S2's", "per P1", "See S1") and stays
         (rf"(?<![\w-])(?:{ids})\s+(?:{slug_alt})(?![\w-])", "", 0),
@@ -1334,34 +1804,64 @@ def strip_answer(text: str, skill_ids: list[str], slugs: list[str]) -> str:
         (rf"\b(?:skill|pack|context pack)s?\s+(?:{ids})(?![\w-])", "", re.I),
         ("(?<![\\w-])(?:" + "|".join(re.escape(s) for s in slugs) + ")(?![\\w-])", "", 0),
         (r"(?<![\w-])OV-[0-9]+(?![\w-])", "", 0),                    # exception entry IDs
-        (r"[\"']?\bderived:\s*" + DECISION_ID + r"[\"']?", "", re.I),
+        (r"[\"']?\bderived:\s*(?:" + DECISION_ID + r"|<[^>\n]+>)[\"']?", "", re.I),
+        (_KEY_SLASH_LIST, _neutral_slash_list, 0),
+        (_PLACEHOLDER, _drop_placeholder, 0),
         # a floor ID becomes neutral words ("the audit baseline"), so what was set aside stays readable
         (r"(?<![\w-])FLOOR-([a-z]+(?:-[a-z]+)*)(?![\w-])", lambda m: f"the {m.group(1).lower().replace('-', ' ')} baseline", re.I),
         (r"(?<![\w-])(?:REQ-[0-9]{3,}|CON-[0-9]{3,}|QAS-[0-9]{2,})(?![\w-])", "", 0),    # citations, in either condition alike
-        (r"(?<![\w-])(?:" + DECISION_ID + r")(?:'s)?(?![\w-])", "", re.I),
-        # rule IDs only where they are metadata ("rule D2", "B.S2", a reason that starts "D2:"), so a tier name such as S2 stays
-        (r"(?<![\w-])(?i:rules?)\s*:?\s+(?:[A-Z]\.)?[DS][1-9][0-9]?(?![\w-])", "", 0),
-        (r"(?<![\w-])[A-Z]\.[DS][1-9][0-9]?(?![\w-])", "", 0),
+        # rule IDs only where they are metadata: a leading label of rule IDs and a reason that starts "D2:" go; "rule D2",
+        # "B.S2" and their lists read as "the rule"; a tier name such as S2 elsewhere stays
+        (_RULE_LABEL_LEAD, r"\1", 0),
         (r"(^|[;(\"']\s*|:\s+)[DS][1-9][0-9]?(?=\s*:)", r"\1", 0),
+        (_RULE_WORD, _rule_words, 0),
+        (_RULE_QUALIFIED, _rule_words, 0),
         # the words skill and library only where they name this library by a path (above), SKILL.md (above) or as "the skill
         # library"; "the library" or "the skills" in prose may be substance and stays (a documented limit)
         (r"\b(?:the\s+)?(?:architecture\s+)?skills?\s+library\b", "", re.I),
     ]
-    out = []
+    out: list[str] = []
+    gone: list[bool] = []                           # a line the strip emptied, as against one that was blank as written
+    html = bool(_HTML_TABLE.search(text))          # an HTML table is never rewritten: the clue check judges it as written
     for line, protected in _strip_structures(text):
         if not line.strip():
             out.append("")
+            gone.append(False)
             continue
+        gone.append(True)
         if not protected:
+            heading = _HEADING.match(line)
+            if heading:                              # a heading stays as a bold line, its text neutralised like any line
+                text = re.sub(r"^(\*\*|__)(.*)\1$", r"\2", (heading.group(1) or "").strip()).strip()
+                if not text:
+                    out.append("")
+                    continue
+                line = f"**{text}**"
+            if _inline_record(line):                 # an inline record stays exactly as written, so the clue check refuses it
+                out.append(line.rstrip())
+                gone[-1] = False
+                continue
             if _STRUCTURE_LINE.match(line):
                 out.append("")
                 continue
             m = _KEY_LINE.match(line)
-            if m and _norm(m.group(3)) in _DROP_KEYS and _is_metadata(m.group(3), m.group(4) or ""):
-                out.append("")
-                continue
+            if m and _norm(m.group(3)) in _DROP_KEYS and _is_metadata(m.group(3), m.group(4) or "", honour_keep=False):
+                if _is_metadata(m.group(3), m.group(4) or ""):
+                    out.append("")
+                    continue
+                line = m.group(1) + (m.group(2) or "") + (m.group(4) or "")          # a task ID: the value without its label
+            if m and _norm(m.group(3)) == "rule_fired":     # a list line, as a record's value: label and leading rule list go
+                value = m.group(4) or ""
+                node = _yaml(value) if value.lstrip()[:1] in ("[", "{") else None
+                note = _inline(_rule_leaves(node)) if isinstance(node, (list, dict)) else _strip_rule_lead(value)
+                if not note:
+                    out.append("")
+                    continue
+                line = m.group(1) + (m.group(2) or "") + note
             line = _LABEL.sub(lambda k: k.group(1) + (_NEUTRAL[k.group(2)] + ": " if k.group(2) in _NEUTRAL else ""), line)
             line = re.sub(r"^(\s*(?:-\s+)?)(?i:decision[ _]owner)\s*:\s*", r"\1Owner: ", line)
+            if not html:
+                line = _neutral_fields(line)
         elif _FENCE.match(line):
             out.append("")
             continue
@@ -1369,6 +1869,7 @@ def strip_answer(text: str, skill_ids: list[str], slugs: list[str]) -> str:
         body = line[len(indent):]
         for pattern, repl, flags in subs:
             body = re.sub(pattern, repl, body, flags=flags)
+        body = _decision_words(body, keep)
         body = re.sub(r"[ \t]{2,}", " ", body).lstrip()
         previous = None
         while previous != body:
@@ -1383,11 +1884,22 @@ def strip_answer(text: str, skill_ids: list[str], slugs: list[str]) -> str:
             body = re.sub(r"^[:;,]\s*", "", body)                  # a removed rule ID that led the text ("D2: ...")
             body = re.sub(r"([;,])\s*[:;,]\s*", r"\1 ", body)       # or that followed a separator ("option; D2: ...")
             body = re.sub(r"(\w):\s*:\s", r"\1: ", body)            # or that followed a neutral label ("Reason: D2: ...")
+            body = re.sub(r"(\w):\s*\.(?=\s|$)", r"\1.", body)      # or that stood alone after a label ("Part A: D2.")
+            body = re.sub(r"^(\*\*|__)\s*[:;,]\s*", r"\1", body)       # or that opened a bold heading ("**SC-.. Task 5: ...")
+            body = re.sub(r"(\w):\s*,\s*", r"\1: ", body)              # or that followed a label ("Recommendation: SC-.., x")
+            body = re.sub(r"[ \t]+(\*\*|__)$", r"\1", body)              # or that closed a bold heading ("**Record (D-..)**")
+            body = re.sub(r"(?:^|(?<=\s))(\*\*|__):?\1:?(?=\s|$)\s*", "", body)   # a bold span left with nothing inside
+            body = re.sub(r"(?<!`)`[ \t]*`(?!`)", "", body)                  # a code span left with nothing inside
+            body = re.sub(r"[;,]\s*\.(?=\s|$)", ".", body)                     # a separator left before the stop
+            body = body.lstrip()
         new = (indent + body).rstrip()
         table_rule = re.fullmatch(r"\s*\|[\s:|-]*-[\s:|-]*\|", new)              # a table's separator row stays
-        out.append("" if _ONLY_PUNCTUATION.match(new) and not table_rule else new)
+        emptied = bool(_ONLY_PUNCTUATION.match(new)) and not table_rule
+        out.append("" if emptied else new)
+        gone[-1] = emptied
+    _orphan_labels(out, gone)                      # a runner label whose list went with the library and run paths goes too
+    out = ["" if drop else line for line, drop in zip(out, gone)]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip("\n") + "\n"
-
 
 def parse_whole_number(text: str, option: str, minimum: int) -> int:
     if not re.fullmatch(r"[0-9]+", text or "") or int(text) < minimum:
@@ -1402,6 +1914,15 @@ class SheetResult:
     key: str
     answers: int
     unchanged: bool
+
+
+def answer_order(slots: list[str], scenario_id: str, seed: int, pass_no: int) -> list[str]:
+    """The run slots in sheet order: a copy shuffled with `random.Random("<scenario>:<seed>:<pass>")`. The scenario ID is in
+    the key so that one seed does not give every scenario the same condition-by-position order (a grader who sees two sheets
+    could otherwise carry a tell from one to the other)."""
+    order = list(slots)
+    random.Random(f"{scenario_id}:{seed}:{pass_no}").shuffle(order)
+    return order
 
 
 def grade_sheet(root: Path, scenario_path: Path, pass_no: int, seed: int) -> SheetResult:
@@ -1424,9 +1945,11 @@ def grade_sheet(root: Path, scenario_path: Path, pass_no: int, seed: int) -> She
     missing = [s for s in slots if s not in latest]
     if missing:
         raise ScenarioError(f"{scenario.id} has no stored answer for {', '.join(missing)}; every run slot needs one before grading")
-    order = [latest[s] for s in slots]
-    random.Random(f"{seed}:{pass_no}").shuffle(order)
+    order = [latest[s] for s in answer_order(slots, scenario.id, seed, pass_no)]
     skill_ids, slugs = _names(root)
+    # Decision IDs the task as given shows the grader (situation, inputs, residency, facts extract, upstream records) are
+    # shared substance: an answer keeps them as written and they are not clues
+    task_ids = frozenset(m.upper() for m in re.findall(DECISION_ID, task, re.I))
     # The seed and the pass stay in the private key: with them, the fixed slot order and the seeded shuffle would give back
     # every answer's condition (Astra 5)
     parts = ["# Grade sheet", f"answers: {len(order)}",
@@ -1436,19 +1959,25 @@ def grade_sheet(root: Path, scenario_path: Path, pass_no: int, seed: int) -> She
     parts += [f"## {name}\n\n{scenario.sections[name]}" for name in GRADER_SECTIONS]
     key_answers = []
     found: list[str] = []
+    empty: list[str] = []
     for i, attempt in enumerate(order, start=1):
         answer_path = store / attempt["file"]
         answer = read_text(answer_path, _label(answer_path, root))
-        stripped = strip_answer(answer, skill_ids, slugs)
-        clues = residual_clues(stripped)
+        stripped = strip_answer(answer, skill_ids, slugs, task_ids)
+        if not stripped.strip():
+            empty.append(f"Answer {i} ({attempt['file']})")
+        clues = residual_clues(stripped, task_ids)
         if clues:
             found.append(f"Answer {i} ({attempt['file']}): " + ", ".join(repr(c) for c in dict.fromkeys(clues)))
         parts.append(f"## Answer {i}\n\n" + stripped.strip("\n"))
         key_answers.append({"label": f"Answer {i}", "run": attempt["run"], "condition": attempt["condition"],
                             "attempt": attempt["attempt"], "file": attempt["file"]})
-    if found:
-        raise ScenarioError("a structural clue remains after stripping, so no grade sheet was written: " + "; ".join(found)
-                            + ". Fix and test the strip, then run again on a new pass number; never edit a stored answer")
+    if found or empty:
+        problems = (["a structural clue remains after stripping: " + "; ".join(found)] if found else []) + (
+            ["an answer is empty after stripping: " + "; ".join(empty)] if empty else [])
+        raise ScenarioError("no grade sheet was written: " + "; and ".join(problems) + ". Fix and test the strip, or repeat "
+                            "a run whose answer is empty (scenario-collect --repeat), then run again on a new pass number; "
+                            "never edit a stored answer")
     sheet = "\n\n".join(parts) + "\n"
     key = _dump({"scenario": scenario.id, "pass": pass_no, "seed": seed, "sheet": f"grade-sheet-pass{pass_no}.md",
                  "answers": key_answers})

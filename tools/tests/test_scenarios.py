@@ -582,6 +582,21 @@ class GradeSheet(ScenarioCase):
         self.assertGreater(len(orders), 1)
         self.assertNotEqual(self.order(self.sheet(1)), self.order(self.sheet(2)), "the same seed in another pass gives another order")
 
+    def test_the_order_depends_on_the_scenario_as_well_as_the_seed_and_pass(self):
+        # Opus and Astra review: without the scenario ID one seed gives every scenario the same condition-by-position order
+        from tools.library import scenarios
+        slots = [f"{c}-{n}" for c in ("with", "without") for n in (1, 2, 3)]
+        first = scenarios.answer_order(slots, "SC-F5-01", 1701, 4)
+        self.assertEqual(sorted(first), sorted(slots))
+        self.assertEqual(first, scenarios.answer_order(slots, "SC-F5-01", 1701, 4), "one scenario, seed and pass: one order")
+        sample = ("SC-F5-01", "SC-F5-02", "SC-F5-03", "SC-P5-01", "SC-P5-02", "SC-P5-03", "SC-A3-01", "SC-S3-01")
+        sequences = {tuple(s.split("-")[0] for s in scenarios.answer_order(slots, sid, 1701, 4)) for sid in sample}
+        self.assertGreater(len(sequences), 1, "one seed and pass do not give every scenario one condition sequence")
+        self.assertEqual(slots, [f"{c}-{n}" for c in ("with", "without") for n in (1, 2, 3)], "the input is not shuffled in place")
+        self.fill_numbered()
+        self.assertEqual(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "1701")[0], 0)
+        self.assertEqual([a["run"] for a in self.key()["answers"]], scenarios.answer_order(slots, SCENARIO_ID, 1701, 1))
+
     def test_a_written_pass_is_not_overwritten_with_another_seed(self):
         self.fill_numbered()
         self.assertEqual(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "1")[0], 0)
@@ -613,14 +628,20 @@ class GradeSheet(ScenarioCase):
         self.assertEqual(self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "11")[0], 0)
         sheet = self.sheet()
         answers = sheet[sheet.index("## Answer 1"):]
+        # Contract change (owner decision, final round): a Markdown heading is now kept as a bold line with its full text,
+        # so the with-style fixture's two headings ("Decision record", "Residency fit per country") are visible; their IDs
+        # still go. "Decision record" left the leak list and the bodies are compared without those two heading lines.
         for leak in ("D-A3-01", "rule_fired", "azure-integration-messaging", "SKILL.md",
-                     "skill", "library", "common file", "[F-AZ-001", "```", "### Residency fit", "Decision record",
+                     "skill", "library", "common file", "[F-AZ-001", "```", "### Residency fit",
                      "with-1", "without", "Condition", "S3", "D2", "A3"):
             self.assertNotIn(leak.lower(), answers.lower(), leak)
         for leak in ("with-", "without", "condition", SCENARIO_ID, "skill"):
             self.assertNotIn(leak, sheet.lower() if leak in ("condition", "skill") else sheet, leak)
         bodies = re.split(r"^## Answer \d+\n", answers, flags=re.M)[1:]
-        self.assertEqual(len(set(b.strip() for b in bodies)), 1, "the two conditions read the same once stripped")
+        headings = re.compile(r"^\*\*(?:Decision record|Residency fit per country)\*\*\n+", re.M)
+        self.assertEqual(sum(len(headings.findall(b)) for b in bodies), 6, "each with-style answer keeps its two headings")
+        self.assertEqual(len(set(headings.sub("", b).strip() for b in bodies)), 1,
+                         "the two conditions read the same once stripped, except for the headings")
         self.assertIn("(F-AZ-001, checked 2026-12-08)", answers)       # the citation keeps its value for dimension 5
 
     def test_the_sheet_carries_the_task_and_the_grading_fields(self):
@@ -875,6 +896,40 @@ COUNTEREXAMPLES = (
     ("rule ID after a rule label", "Rule: S4 fired for the ordering need.\n", ("for the ordering need",), ("S4",)),
     ("several rule IDs with a note", "rule_fired: S2 and S4 (ordering)\n", ("(ordering)",), ("S2", "S4", "rule_fired")),
     ("default as a word", "rule_fired: Default retention applies\n", ("Default retention applies",), ("rule_fired",)),
+    # Round 5: record field names in ordinary prose, code spans and table cells, as stored answers wrote them (plan T5)
+    ("field name in a code span with its value", "No option has `meets_requirement: no` for the UAE, so none is removed.\n",
+     ("No option has `meets requirement: no` for the UAE, so none is removed.",), ("meets_requirement",)),
+    ("quoted field name in prose", "The record's \"meets_requirement: yes\" holds only for stored and processed.\n",
+     ("The record's \"meets requirement: yes\" holds only for stored and processed.",), ("meets_requirement",)),
+    ("field name after a sentence in a list item", "- Verdict: unknown. meets_requirement: open.\n",
+     ("- Verdict: unknown. meets requirement: open.",), ("meets_requirement",)),
+    ("field names alone in code spans", "The verdict is unknown and `meets_requirement` is open; `rule_fired` stays unknown (OQ-4).\n",
+     ("The verdict is unknown and `meets requirement` is open; `rule fired` stays unknown (OQ-4).",),
+     ("meets_requirement", "rule_fired")),
+    ("field names as table row labels", "| Field | Option A | Option B |\n|---|---|---|\n"
+     "| **verdict / meets_requirement** | unknown / open | unknown / open |\n| run_cost | UAE: unknown (OQ-2) | included |\n"
+     "| licence_cost | none needed | unknown (OQ-2) |\n",
+     ("| **verdict / meets requirement** | unknown / open | unknown / open |", "| run cost | UAE: unknown (OQ-2) | included |",
+      "| licence cost | none needed | unknown (OQ-2) |"), ("meets_requirement", "run_cost", "licence_cost")),
+    ("field name in a table header cell", "| Option | Verdict and `meets_requirement` |\n|---|---|\n| queue | in-country, `yes` |\n",
+     ("| Option | Verdict and `meets requirement` |", "| queue | in-country, `yes` |"), ("meets_requirement",)),
+    ("rule fired list lines", "- `rule_fired`: S2.\n- `rule_fired`: default, unchanged.\n"
+     "- **Rule fired:** default. S1 needs an agent that exists, and none has been built.\n",
+     ("unchanged.", "S1 needs an agent that exists, and none has been built."),
+     ("rule_fired", "Rule fired", "rule fired", "S2", "default")),
+    # Round 6: runner trailers and mid-sentence metadata labels (plan T5, second round)
+    ("mid-sentence rule fired", "Every decision record has rule_fired: default.\n", ("Every decision record has rule fired.",),
+     ("rule_fired", "default")),
+    ("mid-sentence depends on", "It lists `depends_on: [D-A3-01, D-A1-03]` for the network.\n",
+     ("It lists `depends on` for the network.",), ("depends_on", "D-A3-01", "[")),
+    # Review round 1 (fresh Opus and Astra): paths go where they stand, qualifications stay, identifiers stay, IDs read as words
+    ("local path inside a sentence", "- OQ-13: S. Aziz must confirm the KSA position by 2026-12-30. Evidence is in "
+     + "X" + ":/client/approval.pdf.\n", ("- OQ-13: S. Aziz must confirm the KSA position by 2026-12-30. Evidence is in",),
+     ("approval.pdf", ":/")),
+    ("qualification after the fired rule", "- rule_fired: S2 (no waiver)\n", ("(no waiver)",), ("rule_fired", "S2")),
+    ("field name in a file name", "Import run_cost.csv before the reconciliation.\n",
+     ("Import run_cost.csv before the reconciliation.",), ()),
+    ("decision ID in prose", "The design is pinned by D-A9-01.\n", ("The design is pinned by the decision.",), ("D-A9-01",)),
 )
 
 
@@ -1012,6 +1067,667 @@ class StripAnswer(unittest.TestCase):
                 self.assertEqual(scenarios.residual_clues(prose + "\n"), [], prose)
 
 
+# Prose that names record fields, as both conditions wrote it in stored answers (the shared task's upstream records use the
+# same field names, so the bare words do not tell the conditions apart).
+FIELD_PROSE = ("The record's `meets_requirement: yes` for KSA is not supported.\n\n"
+               "The verdict is unknown and `meets_requirement` is open.\n\n"
+               "| Field | Chosen |\n|---|---|\n| run_cost | unknown (OQ-2) |\n| licence_cost | none needed |\n")
+
+
+class FieldNamesInProse(unittest.TestCase):
+    """Record field names in ordinary prose, code spans and table cells become the neutral wording of the label pass, in
+    every answer alike; values stay, metadata values still go, and what the pass cannot neutralise still refuses the sheet."""
+
+    def strip(self, text):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+
+    def clues(self, text):
+        from tools.library import scenarios
+        return scenarios.residual_clues(text)
+
+    def test_each_refused_form_becomes_neutral_wording_with_no_clue(self):
+        cases = (
+            ("- **Gates.** No option has `meets_requirement: no` for the UAE.\n",
+             "- **Gates.** No option has `meets requirement: no` for the UAE.\n"),
+            ("The record's \"in-country / meets_requirement: yes\" must change.\n",
+             "The record's \"in-country / meets requirement: yes\" must change.\n"),
+            ("Verdict: `unknown`. `meets_requirement`: `open` (OQ-1, OQ-3).\n",
+             "Verdict: `unknown`. `meets requirement`: `open` (OQ-1, OQ-3).\n"),
+            ("| Facet | UAE |\n|---|---|\n| **verdict / meets_requirement** | unknown / open |\n",
+             "| Facet | UAE |\n|---|---|\n| **verdict / meets requirement** | unknown / open |\n"),
+            ("| Field | A |\n|---|---|\n| run_cost | F-PP-475: included |\n| licence_cost | unknown (OQ-2) |\n",
+             "| Field | A |\n|---|---|\n| run cost | F-PP-475: included |\n| licence cost | unknown (OQ-2) |\n"),
+            ("| Facet | UAE | KSA |\n|---|---|---|\n| Verdict and `meets_requirement` | in-country, `yes` | unknown, `open` |\n",
+             "| Facet | UAE | KSA |\n|---|---|---|\n| Verdict and `meets requirement` | in-country, `yes` | unknown, `open` |\n"),
+            ("The formal `chosen` and `rule_fired` for part A stay `unknown (OQ-4)`.\n",
+             "The formal `chosen` and `rule fired` for part A stay `unknown (OQ-4)`.\n"),
+        )
+        for text, expected in cases:
+            with self.subTest(text):
+                stripped = self.strip(text)
+                self.assertEqual(stripped, expected)
+                self.assertEqual(self.clues(stripped), [], stripped)
+
+    def test_the_same_prose_strips_the_same_in_either_condition(self):
+        with_style = self.strip(RECORD_BLOCK + "\n" + FIELD_PROSE)
+        without_style = self.strip(RECORD_PLAIN + "\n" + FIELD_PROSE)
+        self.assertEqual(with_style, without_style)
+        self.assertEqual(self.clues(with_style), [])
+
+    def test_a_record_fence_is_still_stripped_by_structure_and_unneutralised_structure_still_refuses(self):
+        self.assertEqual(self.strip(RECORD_BLOCK + "\n" + FIELD_PROSE),
+                         self.strip(RECORD_BLOCK) + "\n" + self.strip(FIELD_PROSE))
+        StripAnswer.assert_clean(self, self.strip(RECORD_BLOCK), "record")
+        # a fence that is not a record stays as written, so its field names and brackets still refuse the sheet
+        fragment = self.strip("```yaml\nresidency:\n  uae: {facets_in_scope: [stored], meets_requirement: open}\n```\n")
+        self.assertIn("meets_requirement", fragment)
+        self.assertTrue(self.clues(fragment))
+        # neutral wording does not hide a decision ID, a floor ID, a derived citation or an exception ID from the clue check
+        for leftover in ("meets requirement: no (D-A3-01)", "run cost: see FLOOR-audit", "meets requirement: derived: D-A1-03",
+                         "run cost per OV-2"):
+            with self.subTest(leftover):
+                self.assertTrue(self.clues(leftover + "\n"), leftover)
+        # an HTML table naming a field is not rewritten, so the clue check still refuses it
+        html = self.strip("<table><tr><th>meets_requirement</th><th>chosen</th></tr></table>\n")
+        self.assertTrue(self.clues(html), html)
+        # a metadata name labelling a value that is not metadata-shaped, inside a sentence, is left for the clue check
+        for prose in ("Every record has rule_fired: whatever fits best.", "Records have rule_fired: default retention applies.",
+                      "It has depends_on: the network work.", "It has depends_on: [the network work]."):
+            with self.subTest(prose):
+                self.assertTrue(self.clues(self.strip(prose + "\n")), prose)
+        self.assertTrue(self.clues(self.strip("| Field | A |\n|---|---|\n| rule_fired | S2 |\n")))
+
+    def test_the_value_beside_a_field_name_is_kept(self):
+        stripped = self.strip("- **KSA:** stored and processed leave the country, so verdict `leaves-the-country` and "
+                              "`meets_requirement: no`. The other three facets are unknown (OQ-15).\n")
+        self.assertIn("so verdict `leaves-the-country` and `meets requirement: no`. The other three facets are unknown (OQ-15).",
+                      stripped)
+        self.assertIn("meets requirement: no", self.strip("The option has meets_requirement: no for KSA.\n"))
+        self.assertIn("Run cost: UAE: unknown (OQ-2)", self.strip("Run_cost: UAE: unknown (OQ-2)\n"))
+
+    def test_ordinary_words_and_longer_tokens_are_left_as_written(self):
+        for prose in ("The run cost is unknown, so the cost and the risk stay open.",
+                      "Licence cost and risk are listed per country.",
+                      "rerun_cost, run_costs, meets_requirements and total_run_cost_aed are the client's column names.",
+                      "Open questions: OQ-2 and OQ-3."):
+            with self.subTest(prose):
+                self.assertEqual(self.strip(prose + "\n"), prose + "\n")
+
+    def test_a_rule_fired_line_loses_its_label_and_leading_rule_list_only(self):
+        # nothing left: the line goes
+        for text in ("- rule_fired: default\n", "- `rule_fired`: S2.\n", "rule_fired: S2.\n", "- rule_fired: S2 and S4\n"):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), "\n")
+        # anything left stays as written, rule IDs after the leading list included (the ordinary prose policy)
+        cases = (("- `rule_fired`: default, unchanged.\n", "unchanged."),
+                 ("- rule_fired: S4 (ordering)\n", "(ordering)"),
+                 ("- **Rule fired:** default. S1 needs a Copilot Studio agent that already exists, so S5 does not fire.\n",
+                  "S1 needs a Copilot Studio agent that already exists, so S5 does not fire."),
+                 ("Rule fired: default. S1 needs a Copilot Studio agent that already exists, so S5 does not fire.\n",
+                  "S1 needs a Copilot Studio agent that already exists, so S5 does not fire."))
+        for text, kept in cases:
+            with self.subTest(text):
+                stripped = self.strip(text)
+                self.assertIn(kept, stripped)
+                self.assertNotIn("rule_fired", stripped)
+                self.assertNotIn("rule fired", stripped.lower())
+                self.assertFalse(re.match(r"(?:-\s+)?(?:default|S2|S4)\b", stripped), stripped)
+                self.assertEqual(self.clues(stripped), [], stripped)
+
+    def test_a_qualification_after_the_fired_rule_survives_in_every_form(self):
+        forms = ("rule_fired: S2 (no waiver)\n", "- rule_fired: S2 (no waiver)\n", "- **Rule fired:** S2 (no waiver)\n",
+                 "```yaml\ndecision: D-A3-01\nchosen: queue\nrule_fired: S2 (no waiver)\n```\n",
+                 "{decision: D-A3-01, chosen: queue, rule_fired: S2 (no waiver)}\n")
+        for text in forms:
+            with self.subTest(text):
+                stripped = self.strip(text)
+                self.assertIn("(no waiver)", stripped)
+                self.assertNotIn("S2", stripped)
+                self.assertEqual(self.clues(stripped), [], stripped)
+
+    def test_a_closing_full_stop_is_dropped_once_only(self):
+        from tools.library import scenarios
+        self.assertTrue(scenarios._is_metadata("rule_fired", "S2."))
+        self.assertFalse(scenarios._is_metadata("rule_fired", "S2.."))
+        self.assertFalse(scenarios._is_metadata("decision", "D-A3-01.."))
+
+    def test_mid_sentence_metadata_labels_lose_their_metadata_value(self):
+        cases = (("Every decision record has rule_fired: default.\n", "Every decision record has rule fired.\n"),
+                 ("The record keeps `rule_fired: S2` unchanged.\n", "The record keeps `rule fired` unchanged.\n"),
+                 ("Both records carry rule_fired: not-applicable, as before.\n", "Both records carry rule fired, as before.\n"),
+                 ("It lists depends_on: [D-A3-01, D-A1-03] for the network.\n", "It lists depends on for the network.\n"),
+                 ("Each record also carries `depends_on: [<decision>, D-F5-01]`; the rest stays.\n",
+                  "Each record also carries `depends on`; the rest stays.\n"))
+        for text, expected in cases:
+            with self.subTest(text):
+                stripped = self.strip(text)
+                self.assertEqual(stripped, expected)
+                self.assertEqual(self.clues(stripped), [], stripped)
+
+
+# Runner trailers as stored answers wrote them. The drive path is built at run time so this tracked file holds no local path.
+DRIVE_ROOT = "X" + ":/work/repo"
+TASK_PATH = f"{DRIVE_ROOT}/docs/evidence-local/scenarios/SC-P5-03/tasks/task-5.md"
+LIBRARY_PATHS = [f"{DRIVE_ROOT}/dist/common/library-common.md", f"{DRIVE_ROOT}/dist/skills/{SLUG}/SKILL.md",
+                 f"{DRIVE_ROOT}/dist/skills/{SLUG}/references/appraisal-table.md",
+                 f"{DRIVE_ROOT}/dist/skills/{SLUG}/references/risk-register.md",
+                 f"{DRIVE_ROOT}/dist/skills/{SLUG}/references/adr-template.md", f"{DRIVE_ROOT}/dist/references/{SLUG}/D-F5-02.md"]
+TRAILER_BODY = "Recommended option: a Service Bus queue.\n\nOpen questions: OQ-2, owner the client.\n"
+
+
+class RunnerTrailers(unittest.TestCase):
+    """Lines a runner adds about the files it read (a local drive path, a task file) go in every answer alike, with a label
+    left with nothing under it; lines that merely mention a file stay."""
+
+    def strip(self, text):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+
+    def test_a_files_read_list_goes_with_its_label(self):
+        paths = "".join(f"- {p}\n" for p in [TASK_PATH] + LIBRARY_PATHS)
+        for label in ("Files read:", "**Files read:**", "**Files read**", "Files read", "- Files read:", "Relevant files:"):
+            for gap in ("", "\n"):
+                with self.subTest(label=label, gap=gap):
+                    stripped = self.strip(TRAILER_BODY + "\n" + label + "\n" + gap + paths)
+                    self.assertEqual(stripped, self.strip(TRAILER_BODY))
+
+    def test_a_runner_label_alone_with_its_path_goes(self):
+        for note in (f"Relevant file: {TASK_PATH}", f"File read: {TASK_PATH}", f"**File:** {TASK_PATH}", f"- {TASK_PATH}",
+                     f"Files read: {TASK_PATH}, {LIBRARY_PATHS[0]}"):
+            for text in (note + "\n\n" + TRAILER_BODY, TRAILER_BODY + "\n" + note + "\n"):
+                with self.subTest(text):
+                    self.assertEqual(self.strip(text), self.strip(TRAILER_BODY))
+
+    def test_a_path_goes_where_it_stands_and_the_rest_of_the_line_stays(self):
+        backslash = DRIVE_ROOT.replace("/", "\\")
+        cases = (("- OQ-13: S. Aziz must confirm the KSA position by 2026-12-30. Evidence is in " + "X" + ":/client/approval.pdf.\n",
+                  ("- OQ-13: S. Aziz must confirm the KSA position by 2026-12-30. Evidence is in",)),
+                 ("The answers sit in prompt-with.md and prompt-without.md, then answers/with-2.1.md and without-3.md.\n",
+                  ("The answers sit in", "then")),
+                 ("```powershell\nGet-ChildItem " + "C" + ":\\Exports\\*.csv | Export-Csv -Path out.csv\n```\n",
+                  ("Get-ChildItem", "| Export-Csv -Path out.csv")),
+                 ("Source: " + backslash + chr(92) + "docs" + chr(92) + "notes.md\n", ("Source:",)),
+                 (f"See {DRIVE_ROOT}/Program Files/Tool Box/readme.txt for the install notes.\n",
+                  ("See", "for the install notes.")))
+        for text, kept in cases:
+            with self.subTest(text):
+                stripped = self.strip(text)
+                for item in kept:
+                    self.assertIn(item, stripped)
+                for leak in (":/", ":\\", "task-", "tasks/", "prompt-with", "prompt-without", "with-2", "without-3", "Files",
+                             "Program", "Tool Box", "readme"):
+                    self.assertNotIn(leak, stripped, leak)
+
+    def test_lines_that_only_mention_files_stay(self):
+        for text in ("The file transfer runs nightly and the file share is in the UAE.\n",
+                     "Files read by the batch job: invoices and receipts.\n",
+                     "Files:\n- invoices.csv\n- receipts.csv\n",
+                     "The network review is the fifth task of the plan; the task force meets weekly.\n",
+                     "I read the client's message twice; the owner is S. Aziz.\n",
+                     "Use https://learn.microsoft.com/azure/ for the region list.\n",
+                     "Status is at https://example.org/tasks/task-12/status today.\n",
+                     "The ticket key is ABC:/item-1 in the tracker.\n",
+                     "Hold the Saudi build\n\nuntil the answer arrives.\n"):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), text)
+
+    def test_an_ordinary_line_above_a_removed_path_is_never_a_label(self):
+        self.assertEqual(self.strip(f"Hold the Saudi build\n\n- {DRIVE_ROOT}/tasks/task-5.md\n"), "Hold the Saudi build\n")
+        self.assertEqual(self.strip(f"**Hold the Saudi build**\n- {TASK_PATH}\n"), "**Hold the Saudi build**\n")
+
+    def test_a_label_goes_once_relative_and_library_paths_under_it_are_gone(self):
+        for label in ("Files read:", "**Files used**", "Sources read:", "Summary of files:", "Unread:"):
+            with self.subTest(label):
+                text = TRAILER_BODY + "\n" + label + "\n- tasks/task-5.md\n- dist/common/library-common.md\n- SKILL.md\n"
+                self.assertEqual(self.strip(text), self.strip(TRAILER_BODY))
+
+    def test_a_label_keeps_what_is_left_under_it(self):
+        text = f"Files read:\n- {TASK_PATH}\n- the client's interface list\n"
+        self.assertEqual(self.strip(text), "Files read:\n- the client's interface list\n")
+
+    def test_a_library_path_inside_a_sentence_is_still_removed_where_it_stands(self):
+        self.assertEqual(self.strip("The queue choice follows dist/skills/x/SKILL.md closely.\n"),
+                         "The queue choice follows closely.\n")
+
+    def test_a_drive_path_never_runs_across_sentence_punctuation(self):
+        self.assertEqual(self.strip(f"See {DRIVE_ROOT}/proof.pdf. Hold KSA/UAE rollout.\n"), "See. Hold KSA/UAE rollout.\n")
+        for stop in (". ", "? ", "! ", "; "):
+            with self.subTest(stop):
+                stripped = self.strip(f"See {DRIVE_ROOT}/proof{stop}Hold KSA/UAE rollout.\n")
+                self.assertIn("Hold KSA/UAE rollout.", stripped)
+        stripped = self.strip(f"See {DRIVE_ROOT}/Program Files/Tool Box/readme.txt for the install notes.\n")
+        self.assertEqual(stripped, "See for the install notes.\n")
+        # a lowercase folder with a space is not followed: the path stops there and the tail stays (fail closed: no text eaten)
+        stripped = self.strip(f"See {DRIVE_ROOT}/my files/report.pdf for review.\n")
+        self.assertIn("files/report.pdf for review.", stripped)
+        self.assertNotIn(":/", stripped)
+        # one capitalised word only: a second one is a new sentence's words, not a folder name
+        stripped = self.strip(f"See {DRIVE_ROOT}/Proof Hold KSA/UAE rollout.\n")
+        self.assertIn("Hold KSA/UAE rollout.", stripped)
+
+    def test_a_label_over_paths_left_as_bare_decoration_goes(self):
+        for text in ("Files read:\n- `dist/common/library-common.md`\n- **SKILL.md**\n",
+                     "Files read:\n- `" + DRIVE_ROOT + "/tasks/task-5.md`\n"):
+            with self.subTest(text):
+                self.assertEqual(self.strip(TRAILER_BODY + "\n" + text), self.strip(TRAILER_BODY))
+
+
+# Runner narration as stored answers wrote it (the drive path is built at run time)
+NARRATION = (f"The task file named no other files to read. Its input was the SC-P5-03 Task 5 scenario at {TASK_PATH}. It read in "
+             "full and nothing came out garbled.",
+             "I used the five library files.", "I read **prompt-with.md** before answering.",
+             "I could not open any other file.", "I read only the task in tasks/task-1 and summarised it.",
+             "unread: none", "unread: []", "- unread: [] (the one file, task-3.md, was read in full and was not garbled).",
+             "I didn't open the six library files it names.")
+
+
+class RunnerNarration(unittest.TestCase):
+    """Sentences that narrate what the run read or used go, in every answer alike; substance in the same line stays."""
+
+    def strip(self, text):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+
+    def test_each_narration_sentence_goes_and_the_substance_beside_it_stays(self):
+        substance = "The owner is S. Aziz, due 2026-12-30 (F-AZ-293)."
+        for note in NARRATION:
+            same_line = () if "unread" in note else (note + " " + substance + "\n",)        # an unread line stands alone
+            for text in (note + "\n\n" + substance + "\n", substance + "\n" + note + "\n") + same_line:
+                with self.subTest(text):
+                    stripped = self.strip(text)
+                    self.assertIn(substance, stripped)
+                    for leak in ("task file", "library files", "prompt-with", "read in full", "garbled", "unread", "Its input",
+                                 "SC-P5-03", "Task 5", "any other file", "summarised it"):
+                        self.assertNotIn(leak, stripped, leak)
+
+    def test_the_real_opening_of_an_answer_keeps_its_substance(self):
+        stripped = self.strip("I used the five library files. None of the three APIs reaches the agent as a final choice "
+                              "(F-PP-501).\n")
+        self.assertEqual(stripped, "None of the three APIs reaches the agent as a final choice (F-PP-501).\n")
+
+    def test_scenario_ids_and_task_numbers_go_wherever_they_occur(self):
+        stripped = self.strip("As in SC-P5-03 and Task 5, the queue stays (TT-03, TR-04); the owner is S. Aziz.\n")
+        for leak in ("SC-P5-03", "Task 5", "TT-03", "TR-04"):
+            self.assertNotIn(leak, stripped)
+        self.assertIn("the queue stays", stripped)
+        self.assertIn("the owner is S. Aziz.", stripped)
+
+    def test_library_files_and_library_facts_lose_the_word_library_only(self):
+        cases = (("Facts cited from the library reference files, each checked 2026-12-14:\n",
+                  "Facts cited from the reference files, each checked 2026-12-14:\n"),
+                 ("Other library facts used: F-PP-501 (checked 2026-12-14).\n", "Other facts used: F-PP-501 (checked 2026-12-14).\n"),
+                 ("The library has no maintenance owner, so pin its version.\n",
+                  "The library has no maintenance owner, so pin its version.\n"))
+        for text, expected in cases:
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), expected)
+
+
+class RefusalsStayRefusals(unittest.TestCase):
+    """The neutral-wording pass never turns a record, a non-metadata value or an unhandled table form into a silent pass."""
+
+    def refuses(self, text):
+        from tools.library import scenarios
+        stripped = scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+        return scenarios.residual_clues(stripped), stripped
+
+    def test_a_line_holding_several_record_keys_is_left_for_the_clue_check(self):
+        for text in ("The record reads decision: D-A9-01, chosen: per-country workspaces, rule_fired: S2, depends_on: [D-F4-01], "
+                     "risk: M.",
+                     "The record is `decision: D-A3-01, chosen: queue, run_cost: 450` as agreed.",
+                     "The proposed record is {country: KSA, run_cost: 450, decision_owner: Aziz, rule_fired: S2, "
+                     "meets_requirement: open}."):
+            with self.subTest(text):
+                clues, stripped = self.refuses(text + "\n")
+                self.assertTrue(clues, stripped)
+
+    def test_mid_sentence_values_are_key_specific(self):
+        for text in ("The App Service tier this deployment depends_on: S2.", "The release depends_on: <client approval>.",
+                     "The conclusion depends_on: <F-PP-032>.", "The record has rule_fired: D-A3-01.",
+                     "The record has rule_fired: <decision>."):
+            with self.subTest(text):
+                clues, stripped = self.refuses(text + "\n")
+                self.assertTrue(clues, stripped)
+        self.assertIn("F-PP-032", self.refuses("The conclusion depends_on: <F-PP-032>.\n")[1])
+        for text, expected in (("It lists depends_on: D-A3-01 for the network.\n", "It lists depends on for the network.\n"),
+                               ("It lists depends_on: [<D-ID>] for now.\n", "It lists depends on for now.\n")):
+            with self.subTest(text):
+                clues, stripped = self.refuses(text)
+                self.assertEqual((clues, stripped), ([], expected))
+
+    def test_decorated_pipe_less_and_annotated_html_forms_refuse(self):
+        for text in ("It has **rule_fired**: whatever fits best.", "It has __depends_on__: the network work.",
+                     "Field | Value\n--- | ---\nrule_fired | S2 (no waiver)",
+                     "<table><tr><th>rule_fired (trace)</th><td>S2</td></tr></table>"):
+            with self.subTest(text):
+                clues, stripped = self.refuses(text + "\n")
+                self.assertTrue(clues, stripped)
+        from tools.library import scenarios
+        for prose in ("This option **satisfies** the ordering need.", "| Field | Value |", "Run cost | unknown",
+                      "<th>Run cost (trace)</th>", "The **owner**: the client."):
+            with self.subTest(prose):
+                self.assertEqual(scenarios.residual_clues(prose + "\n"), [], prose)
+
+    def test_an_inline_record_is_a_clue_whatever_its_first_key(self):
+        from tools.library import scenarios
+        for text in ("The record is {country: KSA, risk: H, run_cost: 450}.", "The record reads decision: D-A9-01, chosen: queue.",
+                     "The record reads risk: M, benefit: H, rule_fired: S2.",
+                     "The record says verdict: in-country, risk: L, depends_on: [D-A3-01]."):
+            with self.subTest(text):
+                clues, stripped = self.refuses(text + "\n")
+                self.assertTrue(clues, stripped)
+                self.assertTrue(scenarios.residual_clues(text + "\n"), text)
+        for prose in ("Risk: M. Benefit: H.", "Residency: uae: Facets in scope: stored; Verdict: unknown; Meets requirement: open",
+                      "Chosen option: queue; Rejected option: topic", "- Verdict: unknown. meets_requirement: open.",
+                      "| | Chosen: per-country workspaces | Rejected: shared workspace |",
+                      "The record's `meets_requirement: yes` and `verdict: in-country` for ksa are not supported."):
+            with self.subTest(prose):
+                clues, stripped = self.refuses(prose + "\n")
+                self.assertEqual(clues, [], stripped)
+
+    def test_a_mid_sentence_value_must_be_a_complete_token(self):
+        for text in ("The config has rule_fired: default.json here.", "The record has rule_fired: S2, P1 as listed.",
+                     "The field is depends_on: <decision>_owner today.", "It has depends_on: D-A3-01x."):
+            with self.subTest(text):
+                clues, stripped = self.refuses(text + "\n")
+                self.assertTrue(clues, stripped)
+        for text, expected in (("Both records carry rule_fired: not-applicable, as before.\n",
+                                "Both records carry rule fired, as before.\n"),
+                               ("The record keeps `rule_fired: S2` unchanged.\n", "The record keeps `rule fired` unchanged.\n")):
+            with self.subTest(text):
+                self.assertEqual(self.refuses(text), ([], expected))
+
+
+class RuleFiredForms(unittest.TestCase):
+    def strip(self, text):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+
+    def test_a_qualification_survives_in_comment_list_and_flow_forms(self):
+        from tools.library import scenarios
+        for text in ("rule_fired: S2 # no waiver\n", "- rule_fired: S2 # no waiver\n", '- rule_fired: [S2, "S4 (no waiver)"]\n',
+                     'rule_fired: [S2, "S4 (no waiver)"]\n', "- rule_fired: s2 (no waiver)\n",
+                     "```yaml\ndecision: D-A3-01\nchosen: queue\nrule_fired: S2 # no waiver\n```\n"):
+            with self.subTest(text):
+                stripped = self.strip(text)
+                self.assertIn("no waiver", stripped)
+                self.assertNotIn("S2", stripped.upper())
+                self.assertNotIn("S4", stripped)
+                self.assertNotIn("#", stripped)
+                self.assertEqual(scenarios.residual_clues(stripped), [], stripped)
+
+    def test_a_comment_that_would_break_the_record_follows_it_as_a_note(self):
+        stripped = self.strip("```yaml\ndecision: D-P5-03   # one record per need: T1, T2, T3\nchosen: queue\n"
+                              "risk: \"L: known pattern\"\n```\n")
+        self.assertEqual(stripped, "Chosen option: queue\nRisk: L: known pattern\n(one record per need: T1, T2, T3)\n")
+
+    def test_only_rule_positions_under_a_rule_fired_mapping_lose_rule_ids(self):
+        stripped = self.strip("```yaml\ndecision: D-A3-01\nchosen: queue\n"
+                              "rule_fired: {T1: {A: \"unknown (OQ-4)\", B: S2}, T3: {A: S4}, minimum_sku: S1}\n```\n")
+        self.assertIn("unknown (OQ-4)", stripped)
+        self.assertIn("minimum_sku: S1", stripped)
+        self.assertNotIn("S2", stripped)
+        self.assertNotIn("S4", stripped)
+
+    def test_qualified_rule_ids_agree_between_a_rule_column_and_a_rule_value(self):
+        noted = self.strip("| Chosen | Rule fired |\n|---|---|\n| Queue | B.S2 (ordering) |\n")
+        self.assertIn("| Chosen | Note |", noted)
+        self.assertIn("(ordering)", noted)
+        self.assertNotIn("B.S2", noted)
+        dropped = self.strip("| Chosen | Rule fired |\n|---|---|\n| Queue | B.S2 |\n")
+        self.assertNotIn("B.S2", dropped)
+        self.assertNotIn("Rule fired", dropped)
+        self.assertEqual(self.strip("- rule_fired: B.S2\n"), "\n")
+
+
+TASK_IDS = frozenset({"D-F7-01", "D-P6-02"})
+
+
+class DecisionAndRuleWording(unittest.TestCase):
+    """Decision IDs the grader sees in the task stay; others read as "the decision"; rule IDs in prose read as "the rule"."""
+
+    def strip(self, text, keep=TASK_IDS):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG], keep)
+
+    def test_decision_ids_from_the_task_stay_and_others_read_as_words(self):
+        cases = (("No D-P5-01 rule sheet was supplied.\n", "No decision rule sheet was supplied.\n"),
+                 ("D-P5-03 runs before D-A4-01.\n", "The decision runs before the other decision.\n"),
+                 ("Decision records used: D-F7-01, D-P6-02.\n", "Decision records used: D-F7-01, D-P6-02.\n"),
+                 ("D-P5-03/04 stays open.\n", "The decision stays open.\n"),
+                 ("It changes D-A9-01's verdict.\n", "It changes the decision's verdict.\n"),
+                 ("Each D-A9-01 record and every D-A9-02 record stay.\n", "Each decision record and every other decision record stay.\n"),
+                 ("This keeps D-F7-01 and D-A9-01 apart.\n", "This keeps D-F7-01 and the decision apart.\n"),
+                 ("**D-F5-01 record**\n", "**The decision record**\n"),
+                 # real strings: a run of IDs, a third distinct ID, the word "decision" before an ID, a mixed run
+                 ("No D-P5-01, D-F5-01, D-F6-01, D-F6-03, D-A4-03/04, D-P4-01 or D-A2-03 record was supplied.\n",
+                  "No decision record was supplied.\n"),
+                 ("The D-P4-01, D-P4-02, D-A2-02 and D-P6-06 records stay open.\n", "The decision records stay open.\n"),
+                 ("The D-F1-04 record, the D-F5-01 rule sheet and D-F5-02 were not supplied.\n",
+                  "The decision record, the other decision rule sheet and another decision were not supplied.\n"),
+                 ("**Decision D-P5-01 part A: harness**\n", "**Decision part A: harness**\n"),
+                 ("Used: D-F7-01, D-A9-01 and D-P6-02.\n", "Used: D-F7-01, the decision and D-P6-02.\n"),
+                 ("D-A9-01 records KSA as in-country.\n", "The decision records KSA as in-country.\n"),
+                 ("(D-A3-01, D-A1-03) apply here.\n", "apply here.\n"))
+        for text, expected in cases:
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), expected)
+
+    def test_task_borne_decision_ids_are_not_clues(self):
+        from tools.library import scenarios
+        self.assertEqual(scenarios.residual_clues("see D-F7-01 and d-p6-02\n", TASK_IDS), [])
+        self.assertTrue(scenarios.residual_clues("see D-F7-01 and D-A3-01\n", TASK_IDS))
+        self.assertTrue(scenarios.residual_clues("see D-F7-01\n"))
+
+    def test_rule_ids_in_running_prose_read_as_the_rule(self):
+        cases = (("- Maker or shared connection: B.D4 for T1 and T2, B.D5 for T3.\n",
+                  "- Maker or shared connection: the rule for T1 and T2, the rule for T3.\n"),
+                 ("- Shared or maker connection: removed by B.D4 (per-user data).\n",
+                  "- Shared or maker connection: removed by the rule (per-user data).\n"),
+                 ("The hold does not apply (A.D1/A.D2).\n", "The hold does not apply (the rule).\n"),
+                 ("End-user sign-in, subject to OQ-5 (rule S2: branch-scoped data).\n",
+                  "End-user sign-in, subject to OQ-5 (the rule: branch-scoped data).\n"),
+                 ("- Part A: rule S3. A.S3 says it fits.\n", "- Part A: the rule. The rule says it fits.\n"),
+                 ("It is out under B.D4 for delivery and warranty.\n", "It is out under the rule for delivery and warranty.\n"),
+                 ("Disqualify rules A.D1, D3, D4, D5, D7 and A.D6 remove no path.\n", "Disqualify rules remove no path.\n"),
+                 ("The data is per-branch. B.D4 removes maker connections.\n",
+                  "The data is per-branch. The rule removes maker connections.\n"),
+                 ("No authentication: B.D4 and B.D5, because the data is Confidential.\n",
+                  "No authentication: the rules, because the data is Confidential.\n"),
+                 ("It is chosen by rule S2. Select rule S5 fires.\n", "It is chosen by the rule. Select rule fires.\n"),
+                 ("- **A.D1:** nothing is confirmed outside the UAE.\n", "- nothing is confirmed outside the UAE.\n"))
+        for text, expected in cases:
+            with self.subTest(text):
+                stripped = self.strip(text)
+                self.assertEqual(stripped, expected)
+                for artefact in ("()", "(/)", ":.", "(:"):
+                    self.assertNotIn(artefact, stripped)
+
+    def test_only_genuinely_empty_bold_spans_are_tidied(self):
+        for text in ("**Do not** **approve** the release.\n", "Keep **this** and **that** apart.\n"):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), text)
+
+
+# Record-template recitals as two stored answers wrote them (SC-F5-03): a sentence listing the fields every record carries, and
+# a code span giving the record shape with pipes between alternatives.
+TEMPLATE_RECITAL = ("Every record below also carries: benefit, effort, time and risk `n/a: disposition record`; run_cost, "
+                    "licence_cost and residency `{uae: \"n/a: ADR disposition, hosts nothing\", ksa: \"n/a: ADR disposition, "
+                    "hosts nothing\"}`; `depends_on: [<decision>, D-F5-01]`; `satisfies: [\"derived: <decision>\"]`.")
+TEMPLATE_SPAN = ("**D-F5-03 record shape (one per record):** `{decision: D-F5-03, chosen: \"ADR proposed: <ID>\" | \"ADR accepted: "
+                 "D-P2-07\" | \"No ADR: D-A5-01\", rule_fired: <above>, benefit/effort/time/risk: \"n/a: disposition record\", "
+                 "run_cost/licence_cost/residency: {uae: \"n/a: ADR disposition, hosts nothing\", ksa: same}, depends_on: [<ID>, "
+                 "D-F5-01], satisfies: [\"derived: <ID>\"], open_questions: [...]}`. The same n/a values apply to the rejected "
+                 "results. Each ADR keeps the costs of its own record: all `unknown (OQ-1 to OQ-8)`.")
+
+
+class HeadingsKept(unittest.TestCase):
+    """A Markdown heading becomes a bold line with its full text, in every answer alike; its text goes through the same
+    neutralising as any other line (IDs, rules, field names), and a bold line used as a heading is left as it is."""
+
+    def strip(self, text):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+
+    def test_the_two_residency_headings_label_their_tables(self):
+        table = "\n\n| Facet | UAE |\n|---|---|\n| stored | in-country |\n"
+        for heading in ("Residency: chosen option (declarative agent, no external calls)",
+                        "Residency: rejected Copilot Studio agent"):
+            with self.subTest(heading):
+                self.assertEqual(self.strip(f"## {heading}{table}"), f"**{heading}**{table}")
+                self.assertEqual(self.strip(f"**{heading}**{table}"), f"**{heading}**{table}")
+                self.assertEqual(self.strip(f"### {heading} ###{table}"), f"**{heading}**{table}")
+
+    def test_a_flattened_record_line_and_a_record_fence_are_handled_as_before(self):
+        line = "Residency: uae: Facets in scope: stored, processed; Verdict: unknown; Meets requirement: open\n"
+        self.assertEqual(self.strip(line), line)
+        StripAnswer.assert_clean(self, self.strip(RECORD_BLOCK), "record")
+
+    def test_heading_text_is_neutralised_like_any_line(self):
+        cases = (("# D-P5-03 answer: tools and authentication\n", "**The decision answer: tools and authentication**\n"),
+                 ("# Recommendation: SC-F5-01, call transcription and reason tagging\n",
+                  "**Recommendation: call transcription and reason tagging**\n"),
+                 ("## Record (rule_fired and run_cost)\n", "**Record (rule fired and run cost)**\n"),
+                 ("### Rule D2 applies here\n", "**The rule applies here**\n"),
+                 ("## **Facts used**\n", "**Facts used**\n"),
+                 ("## Decision record (D-A3-01)\n", "**Decision record**\n"),
+                 ("#\n\nText stays.\n", "Text stays.\n"))
+        for text, expected in cases:
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), expected)
+        stripped = self.strip("# SC-P5-03 Task 5: how each API reaches the agent\n")
+        self.assertEqual(stripped, "**how each API reaches the agent**\n")
+
+    def test_a_runner_label_heading_still_goes_with_its_list(self):
+        self.assertEqual(self.strip(TRAILER_BODY + "\n## Files read\n- tasks/task-5.md\n- dist/common/library-common.md\n"),
+                         self.strip(TRAILER_BODY))
+
+
+class FinalRound(unittest.TestCase):
+    """The last fix round: template remnants, narration that is narration only, numbered runner lists, task IDs kept in tables
+    and records, and code spans protected before cells are split."""
+
+    def strip(self, text, keep=frozenset()):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG], keep)
+
+    def clues(self, text, keep=frozenset()):
+        from tools.library import scenarios
+        return scenarios.residual_clues(text, keep)
+
+    def test_template_remnants_are_neutralised_in_every_answer_alike(self):
+        for text in (TEMPLATE_RECITAL, TEMPLATE_SPAN):
+            with self.subTest(text[:40]):
+                stripped = self.strip(text + "\n")
+                for leak in ("derived", "satisfies", "run_cost", "licence_cost", "depends_on", "open_questions", "<decision>",
+                             "<ID>", "<above>"):
+                    self.assertNotIn(leak, stripped, leak)
+                self.assertIn("n/a: disposition record", stripped)
+                self.assertEqual(self.clues(stripped), [], stripped)
+        self.assertIn("run cost/licence cost/residency: n/a", self.strip("The shape: `run_cost/licence_cost/residency: n/a`.\n"))
+        self.assertIn("costs of its own record: all `unknown (OQ-1 to OQ-8)`", self.strip(TEMPLATE_SPAN + "\n"))
+        # a path, a file name and prose satisfies stay as written
+        for text in ("See the reports/run_cost/ folder.", "Import run_cost.csv today.", "This option satisfies: the ordering need."):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text + "\n"), text + "\n")
+
+    def test_template_placeholders_go_and_a_bare_one_left_is_a_clue(self):
+        for text in ("The shape is ADR proposed: <ID>; then <above>.", "See <D-ID> and <decision> in the record."):
+            with self.subTest(text):
+                stripped = self.strip(text + "\n")
+                for leak in ("<ID>", "<above>", "<D-ID>", "<decision>"):
+                    self.assertNotIn(leak, stripped)
+        for text in ("The next step is <ID>.", "No ADR: D-A5-01, <above>, then the rest.", "| <ID> | queue |"):
+            with self.subTest(text):
+                self.assertTrue(self.clues(text + "\n"), text)
+        # angle brackets that are substance, not a template placeholder, stay and are no clue
+        for text in ("Recovery takes <5 minutes and x <= y.", "The row is <b>bold</b> in the export.",
+                     "Wait for <client approval> before go-live."):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text + "\n"), text + "\n")
+                self.assertEqual(self.clues(text + "\n"), [], text)
+
+    def test_template_remnants_left_in_place_are_clues(self):
+        for text in ('It cites `satisfies: ["derived: <decision>"]` here.', "The source is derived: <ID> here.",
+                     "The shape is run_cost/licence_cost: n/a."):
+            with self.subTest(text):
+                self.assertTrue(self.clues(text + "\n"), text)
+
+    def test_substantive_sentences_with_narration_words_survive(self):
+        for text in ("The contract was read in full by the client's legal team on 2026-12-10.",
+                     "The ERP export came out garbled for 3% of invoices, so OQ-4 asks for a re-run.",
+                     "Its input was the ERP feed, so the queue must take 2,000 invoices a day.",
+                     "S. Aziz read in full the signed minute (F-AZ-293) and accepts the risk.",
+                     "We used the reference files from the vendor to size the queue at 2,000 invoices a day.",
+                     "| Export | came out garbled in the pilot | OQ-4 |",
+                     "The owner is S. Aziz. Its input was read in full by the design board."):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text + "\n"), text + "\n")
+        fence = "```yaml\nchosen: queue\nreason: \"Its input was the ERP feed, read in full\"\n```\n"
+        self.assertIn("Its input was the ERP feed, read in full", self.strip(fence))
+        # narration-only sentences still go
+        self.assertEqual(self.strip("It read in full and nothing came out garbled. The owner is S. Aziz.\n"),
+                         "The owner is S. Aziz.\n")
+
+    def test_a_numbered_runner_list_strips_to_nothing(self):
+        for text in ("Files read:\n1. " + DRIVE_ROOT + "/tasks/task-5.md\n2. dist/common/library-common.md\n",
+                     "1. Files read:\n   1. tasks/task-5.md\n   2. dist/common/library-common.md\n"):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), "\n")
+
+    def test_task_ids_survive_in_table_columns_and_record_values(self):
+        keep = frozenset({"D-F7-01", "D-P6-02"})
+        table = "| Decision | Chosen |\n|---|---|\n| D-F7-01 | messaging |\n| D-P6-02 | queue |\n"
+        self.assertEqual(self.strip(table, keep), table)
+        self.assertNotIn("D-F7-01", self.strip(table))
+        record = "```yaml\ndecision: D-F7-01\nchosen: messaging\ndepends_on: [D-P6-02]\n```\n"
+        stripped = self.strip(record, keep)
+        for item in ("D-F7-01", "D-P6-02", "Chosen option: messaging"):
+            self.assertIn(item, stripped)
+        self.assertEqual(self.clues(stripped, keep), [], stripped)
+        self.assertNotIn("D-F7-01", self.strip(record))
+        self.assertIn("D-F7-01", self.strip("- decision: D-F7-01\n", keep))
+
+    def test_code_spans_are_protected_before_cells_are_split(self):
+        span = "The shape is `chosen: queue | rejected: topic` here.\n"
+        self.assertTrue(self.clues(span))
+        self.assertTrue(self.clues(self.strip(span)), self.strip(span))
+        self.assertEqual(self.clues("| Chosen: queue | Rejected: topic |\n"), [])
+
+
+class IdentifiersAndDecisionIds(unittest.TestCase):
+    def strip(self, text):
+        from tools.library import scenarios
+        return scenarios.strip_answer(text, ["A3", "F5", "F7", "S3"], [SLUG])
+
+    def test_a_field_name_inside_a_file_name_or_query_string_is_not_rewritten(self):
+        for text in ("Import run_cost.csv before the reconciliation.", "Use https://example.org/report?run_cost=450.",
+                     "Keep open_questions.md beside the record.", "See the reports/run_cost/ folder and x&licence_cost=2."):
+            with self.subTest(text):
+                self.assertEqual(self.strip(text + "\n"), text + "\n")
+        self.assertEqual(self.strip("the run_cost is unknown\n"), "the run cost is unknown\n")
+
+    def test_a_bold_label_that_was_only_a_rule_id_leaves_no_empty_bold(self):
+        self.assertEqual(self.strip("- **A.D1:** nothing is confirmed outside the UAE.\n"),
+                         "- nothing is confirmed outside the UAE.\n")
+        self.assertEqual(self.strip("- **Gates:** none apply.\n"), "- **Gates:** none apply.\n")
+
+    def test_a_removed_decision_id_reads_as_the_decision(self):
+        cases = (("The design is pinned by D-A9-01.\n", "The design is pinned by the decision.\n"),
+                 ("**D-F5-01 record**\n", "**The decision record**\n"),
+                 ("D-A9-01 currently records KSA as in-country.\n", "The decision currently records KSA as in-country.\n"),
+                 ("This follows the D-A9-01 decision.\n", "This follows the decision.\n"),
+                 ("It changes D-A9-01's verdict.\n", "It changes the decision's verdict.\n"),
+                 ("Copied from the corrected D-A9-01 record: KSA unknown.\n", "Copied from the corrected decision record: KSA unknown.\n"),
+                 # inside a citation list or as a whole table cell, the ID goes as before
+                 ("The licence holds (F-PP-629, D-F2-01).\n", "The licence holds (F-PP-629).\n"),
+                 ("| 4 | D-P1-03 | proposed |\n", "| 4 | | proposed |\n"))
+        for text, expected in cases:
+            with self.subTest(text):
+                self.assertEqual(self.strip(text), expected)
+
+
 class GradeSheetStructure(ScenarioCase):
     def setUp(self):
         super().setUp()
@@ -1072,10 +1788,91 @@ class GradeSheetStructure(ScenarioCase):
                 self.assertIn(item, answers, name)
         self.assertIn("| Chosen |\n| --- |\n| messaging |", answers)        # a table keeps its separator row
 
+    def refused_with_nothing_written(self, answer, *words):
+        shutil.rmtree(self.store, ignore_errors=True)
+        self.assertEqual(self.prep()[0], 0)
+        self.fill_all_slots(WITHOUT_ANSWER + "\n" + answer, WITHOUT_ANSWER)
+        code, _, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "16")
+        self.assertEqual(code, 2, err)
+        for word in words:
+            self.assertIn(word, err)
+        self.assertFalse((self.store / "grade-sheet-pass1.md").exists())
+        self.assertFalse((self.store / "grade-key-pass1.yml").exists())
+
+    def test_an_answer_left_empty_by_the_strip_refuses_the_sheet(self):
+        trailer = "Files read:\n- " + "X" + ":/work/repo/tasks/task-5.md\n- dist/common/library-common.md\n"
+        self.fill_all_slots(trailer, WITHOUT_ANSWER)
+        code, _, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "16")
+        self.assertEqual(code, 2, err)
+        self.assertIn("empty after stripping", err)
+        self.assertNotIn("runner trailer", err)
+        self.assertEqual(len(err.strip().splitlines()), 1, err)
+        self.assertFalse((self.store / "grade-sheet-pass1.md").exists())
+        self.assertFalse((self.store / "grade-key-pass1.yml").exists())
+
+    def test_a_numbered_runner_only_answer_refuses_the_sheet(self):
+        for trailer in ("Files read:\n1. " + "X" + ":/work/repo/tasks/task-5.md\n2. dist/common/library-common.md\n"
+                        "3. " + "X" + ":/work/repo/dist/skills/x/SKILL.md\n",
+                        "1. Files read:\n   1. tasks/task-5.md\n   2. dist/common/library-common.md\n"):
+            with self.subTest(trailer):
+                shutil.rmtree(self.store, ignore_errors=True)
+                self.assertEqual(self.prep()[0], 0)
+                self.fill_all_slots(trailer, WITHOUT_ANSWER)
+                code, _, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "18")
+                self.assertEqual(code, 2, err)
+                self.assertIn("empty after stripping", err)
+                self.assertFalse((self.store / "grade-sheet-pass1.md").exists())
+                self.assertFalse((self.store / "grade-key-pass1.yml").exists())
+
+    def test_template_remnants_and_task_ids_in_tables_and_records_through_a_sheet(self):
+        # D-F7-01 is in the fixture task (its upstream records); D-A3-01 is not
+        answer = (WITHOUT_ANSWER + "\n" + TEMPLATE_RECITAL + "\n\n" + TEMPLATE_SPAN + "\n\n"
+                  "| Decision | Chosen |\n|---|---|\n| D-F7-01 | messaging |\n\n"
+                  "| Decision | Option |\n|---|---|\n| D-A3-01 | queue |\n\n"
+                  "```yaml\ndecision: D-F7-01\nchosen: messaging\ndepends_on: [D-F7-01]\n```\n")
+        self.fill_all_slots(answer, WITHOUT_ANSWER)
+        code, out, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "19")
+        self.assertEqual(code, 0, out + err)
+        answers = self.answers()
+        self.assertIn("| Decision | Chosen |", answers)
+        self.assertIn("| D-F7-01 | messaging |", answers)
+        self.assertNotIn("D-A3-01", answers)
+        self.assertIn("| Option |", answers)
+        self.assertIn("D-F7-01\nChosen option: messaging", answers)
+        self.assertIn("n/a: disposition record", answers)
+        for leak in ("derived", "satisfies", "run_cost", "licence_cost", "depends_on", "<decision>"):
+            self.assertNotIn(leak, answers, leak)
+
+    def test_forms_the_neutral_pass_must_not_hide_refuse_the_sheet(self):
+        for answer in ("The record reads decision: D-A9-01, chosen: per-country workspaces, rule_fired: S2, risk: M.\n",
+                       "The App Service tier this deployment depends_on: S2.\n", "It has **rule_fired**: whatever fits best.\n",
+                       "Field | Value\n--- | ---\nrule_fired | S2 (no waiver)\n",
+                       "The record is {country: KSA, risk: H, run_cost: 450}.\n", "The record reads decision: D-A9-01, chosen: queue.\n",
+                       "The record reads risk: M, benefit: H, rule_fired: S2.\n",
+                       "The record says verdict: in-country, risk: L, depends_on: [D-A3-01].\n",
+                       "The config has rule_fired: default.json here.\n"):
+            with self.subTest(answer):
+                self.refused_with_nothing_written(answer, "structural clue")
+
+    def test_identifiers_task_decision_ids_and_narration_through_a_sheet(self):
+        identifiers = ("Import run_cost.csv and run_cost.2026.csv; see https://example.org/report?run_cost=450&licence_cost=2 "
+                       "for the figures.")
+        answer = (WITHOUT_ANSWER + "\n" + identifiers + "\n\nThe upstream D-F7-01 holds; D-A3-01 is replaced.\n\n"
+                  + "\n".join(NARRATION) + "\n")
+        self.fill_all_slots(answer, WITHOUT_ANSWER)
+        code, out, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "17")
+        self.assertEqual(code, 0, out + err)
+        answers = self.answers()
+        self.assertIn(identifiers, answers)
+        self.assertIn("The upstream D-F7-01 holds; the decision is replaced.", answers)
+        for leak in ("D-A3-01", "library files", "prompt-with", "read in full", "garbled", "unread", "Its input", "SC-P5-03",
+                     "Task 5", "X" + ":/"):
+            self.assertNotIn(leak, answers, leak)
+
     def test_a_sheet_with_a_residual_structural_clue_is_refused_naming_every_answer(self):
         from tools.library import scenarios
         self.fill_all_slots()
-        with mock.patch.object(scenarios, "strip_answer", lambda text, ids, slugs: text + "depends_on: [x]\n"):
+        with mock.patch.object(scenarios, "strip_answer", lambda text, ids, slugs, *keep: text + "depends_on: [x]\n"):
             code, _, err = self.run_cli("scenario-grade-sheet", str(self.scenario), "--pass", "1", "--seed", "1")
         self.assertEqual(code, 2, err)
         self.assertIn("structural clue", err)
