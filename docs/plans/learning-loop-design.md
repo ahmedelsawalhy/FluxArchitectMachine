@@ -67,9 +67,13 @@ confirmed `suggestion` earns no first known use and still counts zero); each lat
 person states adds one more; the library applying its own advice never counts. A duplicate report from the producing engagement, a
 monitoring-ledger record that a practice was applied, a replay, a class C finding (a failed real design against a better library replay) or
 an agent applying a practice is corroborating or counterfactual evidence, recorded beside the count and never added to it; where a level
-needs live evidence, it needs a known use from a live engagement. Precedence: where the owner confirms a lesson that originates from a
-class C finding, the engagement that produced it earns that lesson's first known use, as any producing engagement does; the replay adds
-nothing, and the same lesson reported again from that engagement adds nothing.
+needs live evidence, it needs a known use from a live engagement. Precedence: where the owner confirms a lesson that
+originates from a class C finding, the engagement that produced it earns that lesson's first known use, as any producing
+engagement does; the replay adds nothing, and the same lesson reported again from that engagement adds nothing. A lesson
+or known use marked not independent (the same architect reviewed their own work, section 4 step 6) still counts toward
+the ladder's levels like any other known use, and the mark is shown beside the count (owner decision OD43 item 6). The
+mark records the independence of the review, not of the engagements: a later engagement adds a known use only when it is
+independent in the ladder's sense (a different customer at the least).
 
 **Fields** (fixed in M2b.1): `id` (opaque), `schema_version`, `kind`, `created`, `author` (agent and model), `supersedes`, `status` (new, needs-info,
 confirmed, rejected, deferred, proposed, applied, retired). **Source** (review session, project card id or document reference, date). **Context**
@@ -78,8 +82,10 @@ client and the generalisation removes it). **Library version** (the release tag 
 (references, excerpts of a few lines, the owner's quoted words for a lesson; role titles only, no personal data of client staff). **Library said / what
 happened or would have happened**, and why the difference matters. **Whose view** (owner, customer, both, the agent's alone). **Proposed change (data,
 not instructions)**: the target (one owning skill, decision, card or tool), the change class, an outline. **Test to apply**: the scenario that would
-show the improvement (an input and the expected answer), the risks. **Evidence**: outcome known or unknown and who states it, known uses, independence
-(different customers), the hindsight flag. **Retention** (section 5). Permission: an old-project entry
+show the improvement (an input and the expected answer), the risks. **Evidence**: outcome known or unknown and who
+states it, known uses (with the number of them marked not independent shown beside the count, OD43 item 6), independence
+(different customers), the review-independence mark (not independent where the same architect reviewed their own work,
+with the written note, OD42 item 9), the hindsight flag. **Retention** (section 5). Permission: an old-project entry
 cites its project card; a live-engagement entry has no card and no per-engagement permission record (decision 5a).
 
 **Write path from the KB.** Architect agents that run inside the KB cannot write outside its guarded folders today. The KB-side writer is a new K row
@@ -171,7 +177,7 @@ ritual). Confirmed findings stay at level 0 until generalised (section 2) and th
 produced a confirmed finding counts once, as that lesson's first known use, so the lesson can reach level 1 from it; a further old project
 adds one only when it is independent, used the practice itself and a person states the outcome; a second finding on the same point from the
 producing project adds nothing; a class C finding adds no known use of its own (the library applying its own advice in a replay), but an owner-confirmed lesson that originates from one earns its first known use from the producing project, as above, and the replay adds nothing; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a known use from a live
-engagement); projects led by the same architect follow the independence rule below. **Independence rule (OD30 item 4d, settled by owner decision OD42 item 9, 2026-12-16):** the same architect reviewing their own work may count as the review, with a written note stating that the review was not independent, and the record is marked not independent. Two points the answer does not settle are held for the owner: whether the OD30 proposal's counting detail still applies (two projects count as separate evidence only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach counts again), which is kept as written until then; and whether a known use from a project marked not independent counts towards the ladder's levels, which ask for independent engagements (section 2), which until then is shown beside the count with its mark and not added to it. Contradictions are listed and **the
+engagement); projects led by the same architect follow the independence rule below. **Independence rule (OD30 item 4d, settled by owner decision OD42 item 9, 2026-12-16):** the same architect reviewing their own work may count as the review, with a written note stating that the review was not independent, and the record is marked not independent. A known use from a project marked not independent counts toward the ladder's levels, with the mark shown beside the count (owner decision OD43 item 6); the mark concerns the review, and the ladder's independence between engagements (a different customer at the least, section 2) is a separate test. One point is still held for the owner: whether the OD30 proposal's counting detail still applies (two projects count as separate evidence only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach counts again). Until answered it is kept as written and applied provisionally, and a level that rests on it says so. Contradictions are listed and **the
 owner resolves them**; a later owner decision supersedes an earlier one with a pointer.
 
 **Step 7, other outputs of the same pass** (private unless generalised and approved). (a) A **private scenario bank**: requirements of each project,
@@ -221,7 +227,7 @@ only on the owner's review of a sample of the method proof. M9 runs the maintain
 
 ## 7. Decisions for the owner at gate D of M2b.1
 
-The owner answered some of these on 2026-12-13 (OD30 item 4), decision 5a on 2026-12-14 (OD39 item 9), decision 6 on 2026-12-15 (OD41 item 4) and decision 4 on 2026-12-16 (OD42 item 9). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
+The owner answered some of these on 2026-12-13 (OD30 item 4), decision 5a on 2026-12-14 (OD39 item 9), decision 6 on 2026-12-15 (OD41 item 4) and decision 4 on 2026-12-16 (OD42 item 9, and OD43 item 6 for known uses marked not independent). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
 an approval of the design.
 
 1. **Register location.** Answered (OD30 4a): a separate private Git repository on the working drive, no online copy by default, outside the public
@@ -234,10 +240,11 @@ an approval of the design.
    Open: whether the pilot sits in M2b.4 (adds about 1M to 1.5M and an exit criterion, outside the approved range) or in M9.
 4. **Evidence weight, independence of projects led by the same architect.** Answered (OD42 item 9, 2026-12-16, settling OD30 4d): the same architect
    reviewing their own work may count as the review, with a written note stating that the review was not independent, and the record is marked not
-   independent. Held for the owner (section 4, step 6): whether the OD30 counting detail still applies (two projects count as separate evidence only if
-   the design choice was freshly decided or differed between them; a repeated pattern counts once; a repeat after the owner changed approach counts
-   again; kept as written until answered), and whether a known use marked not independent counts towards the ladder's levels (until answered it is
-   shown beside the count, not added to it).
+   independent. Answered (OD43 item 6, 2026-12-16): a lesson or known use marked not independent still counts toward the
+   ladder's levels, and the mark is shown beside the count. Still held for the owner (section 4, step 6): whether the
+   OD30 counting detail still applies (two projects count as separate evidence only if the design choice was freshly
+   decided or differed between them; a repeated pattern counts once; a repeat after the owner changed approach counts
+   again; kept as written and applied provisionally until answered).
 5. **Permission model.** Whether generalised reuse of old-project lessons in the public repository needs a per-project yes. Recommend: per-project yes
    recorded on the card. Still open for gate D: OD39 item 9 did not answer this public-reuse question.
 5a. **Permission for lessons from live engagements.** Answered (OD39 item 9, 2026-12-14): keep today's approach and add no per-engagement

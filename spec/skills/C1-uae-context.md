@@ -11,7 +11,7 @@ description: Use when a design or residency decision involves the UAE and needs 
 - Level: the federal level, the emirate level, and the separate regimes that apply inside the UAE to the financial free zones. Which emirates beyond Abu Dhabi and Dubai, and which free zones beyond the two financial ones (DIFC and ADGM, both candidates to confirm), are in scope is an open question for the owner.
 - Covers: personal data protection, cross-border transfer, government cloud policy, information assurance baselines, sector rules, UAE PASS onboarding.
 - Leaves out: the residency requirement per data class (F7, D-F7-01), Microsoft service behaviour (register residency records), KSA (C2).
-- Every item is labelled "not legal advice; confirm with the client or legal" and carries issuer, date and source.
+- Every item is labelled "not legal advice; confirm with the client's legal team" and carries issuer, date and source.
 
 **What the pack is.** A context pack owns no decisions (decision catalogue: context packs C1 and C2 own no decisions). It supplies regulatory and government-scheme facts that other skills read. It states what a rule says, who issued it, when, in what status and from which source. It never decides whether a solution complies, and it never sets the residency requirement for a data class (that is D-F7-01). It is a library pack and holds no engagement facts; engagement context packs (the client's contract, tender conditions, policies) stay in the knowledge base.
 
@@ -37,7 +37,7 @@ description: Use when a design or residency decision involves the UAE and needs 
 
 **How each item is written.**
 - A rule is stated as a requirement ("an entity of type X must ..."), never as a product choice. No product name appears in a rule.
-- Each item carries: the instrument or scheme name; the issuer; the date of the instrument, the date it came into force and the date last amended where the source gives them (otherwise "date not given"); the status (in force, draft, announced, repealed or unknown); who it binds; the official source URL; the date the source was read; and the label "not legal advice; confirm with the client or legal".
+- Each item carries: the instrument or scheme name; the issuer; the date of the instrument, the date it came into force and the date last amended where the source gives them (otherwise "date not given"); the status (in force, draft, announced, repealed or unknown); who it binds; the official source URL; the date the source was read; and the label "not legal advice; confirm with the client's legal team".
 - Volatile or status-bearing statements are facts in the register, cited with a fact marker once research has given them an ID. Stable structure (what a regulator is for) may be stated plainly.
 - Regulator and government publications are `official-issuer` sources. Microsoft pages are not used for rules. They are used only for the Microsoft side of a UAE item (for example the Entra External ID federation page, or Microsoft's own announcements of an offering).
 - A law-firm or press page ranks below an official source. Where only such a page can be read, the item is marked unverified and is not stated as a requirement.
@@ -62,7 +62,7 @@ description: Use when a design or residency decision involves the UAE and needs 
 | Client policy and contractual obligations | Owner | ask. The pack never infers them from the sector. |
 | Whether UAE PASS, or any national sign-in, is in the design, and for which audiences (citizens, residents, visitors, businesses) | D-A2-05; audiences per country | ask. If not in the design, skip the UAE PASS items. If audiences include visitors, state the disagreeing official statements. |
 | Whether a sovereign, partner-operated or government cloud is proposed or mandated | D-F7-05; owner | ask. If not, state only that the status of offerings is in the pack and was not applied. |
-| Who confirms items with legal, and when | Owner; client legal team | assume none and label "confirm with the client or legal" on every item. Roadmap assumption 3 names the owner or the client's legal team; the owner has not stated it (open question). |
+| Who confirms items with legal, and when | Owner; client legal team | assume none and label "not legal advice; confirm with the client's legal team" on every item. Roadmap assumption 3 names the owner or the client's legal team; the owner has not stated it (open question). |
 | Date of the check, and whether the agent can fetch | Capability switch (common file) | assume cannot fetch. Cite each item with its date read and show "re-check due" for any item past its re-check date. If it can fetch, re-verify the listed volatile items before use. |
 | Language of the official text relied on | Research | assume the official text is authoritative in its original language. Record the language read. |
 

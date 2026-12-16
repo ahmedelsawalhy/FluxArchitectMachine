@@ -157,8 +157,8 @@ Each skill is named by the decisions it makes. Level-2 specs for every skill are
 
 **Core context packs:** C1 UAE, C2 KSA, covering all sectors (federal and emirate-level or KSA national and sector regulators; residency rules,
 government cloud policy, personal data protection, sector rules such as banking and finance, health, telecom, energy, education and
-government). Core rules sit in C1 and C2; sector overlays are references loaded only when the engagement's sector needs them. Every item
-carries issuer, date, source and "confirm with the client or legal" where it cannot be confirmed.
+government). Core rules sit in C1 and C2; sector overlays are references loaded only when the engagement's sector needs them. Every item carries issuer, date, source
+and "not legal advice; confirm with the client's legal team" where it cannot be confirmed.
 
 Named products matrix (kept in `matrix.yml`): Copilot Studio P5; Foundry A5; Service Bus A3; APIM A4; business skills (analysis) S2; the Dataverse business skills feature is a P5
 reference; generative pages and Code Apps P1; every Azure service in the owner's list has a card.
@@ -285,7 +285,7 @@ projects) and an end-to-end method proof. S3, F4 and S2 are built here (moved fr
   net new work about 13M to 22M tokens.
 
 ### M3 Foundations and context packs: F1 to F3, F6, C1, C2 and sector overlays (size L; F4 moved to M2b, OD29)
-C1 and C2 items are labelled "not legal advice; confirm with the client or legal" and use `official-issuer` sources.
+C1 and C2 items are labelled "not legal advice; confirm with the client's legal team" and use `official-issuer` sources.
 Licensing source folder (OD23, 2026-12-11): ready for F2 and the licence-dependent decisions. It holds the Dynamics 365, Power Platform, Copilot Studio and Copilot Credits guides and the Dynamics 365 and Power Platform decks, all printed December 2026, a Finance and Operations security-role FAQ (March 2026; not used, ERP and finance applications are out of scope, OD29), a How to buy sheet, and the Microsoft 365 Enterprise guide (February 2024, no newer PDF found); the April 2026 guides are kept as superseded. Every licence fact states its edition date (standing rule SR2); a newer edition found at M3 is added and the old one kept. The Dynamics 365 licence option in D-F2-01 is added at M3 (OD22 item 7).
 ### M4 Power Platform: P1 to P4, P6 (size L)
 ### M5 Azure: A1, A2, A4 to A9 and all service cards (size L; extra exit check: each named service has a card and at least one rule that selects it)
