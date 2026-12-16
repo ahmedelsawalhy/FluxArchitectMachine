@@ -137,6 +137,20 @@ S3 takes D-S3-02 when a step finds a disqualifier that an earlier record caused.
   - a qualifying acceptance: D-F5-02 (the hold-back it releases or that returns), D-F1-04 for that country and, where
     step 13 runs, D-F7-03 (the cover status of an (E) record whose exception it names) and D-F7-04, and D-S3-04; no
     facet, verdict or `meets_requirement` changes.
+- **Client-stated site record.** A client-stated site record (common file section 2, item 3 (c); owner decision OD45) is
+  a client input, not a register fact, so the late fact change rule does not cover it. The event is any of: a statement
+  recorded after the decisions that would read it have run; a statement replaced by a new one; a statement made invalid
+  by a re-ask trigger (the site, its configuration or its ownership changes, or a later answer or source contradicts it;
+  a change to the whole site invalidates every statement under it). From the moment of the event, no verdict, selection
+  or readiness result (D-S3-04) that rests on an affected statement is relied on until it is re-taken. S3 re-opens
+  D-F7-05 (step 1b) and every step record whose path or facet value rests on the statement (for example D-S5-04 and
+  D-S5-02), then D-F5-02 (a hold-back the record released, or one that returns), D-F1-04 for each affected country and,
+  where step 13 runs, D-F7-04 and D-S3-04. The reassessment covers every country whose records use the affected
+  configuration (a shared site, store or component included) and re-runs the records downstream of the re-opened ones
+  that cite them, in step order. The earlier statement stays in the inventory with its validity state (replaced or
+  invalid), the reason and the date, and each re-taken record shows the earlier evidence and why it no longer holds. No
+  record gains a `depends_on` on a later step: each re-opened decision reads the inventory as a client input at its own
+  step.
 - **Later-step answer.** When a later step's record settles a placement that an earlier record left open with an open
   question naming that later decision (P5 D-P5-03 part A D1 and P3 D-P3-04 D1 name D-A7-01, which chooses the back-end
   or API host at step 8), S3 re-takes the earlier record's residency check after that step, for that data path only,
