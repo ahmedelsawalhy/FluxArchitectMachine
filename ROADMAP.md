@@ -229,6 +229,22 @@ Goal: cut daily token cost with no content rewrite. Corrected against the KB cod
 - M1.4 Level-2 spec for each of the 29 skills (decisions owned, inputs, outputs, sources to check, scenario tasks), after the lock.
 - Exit: baseline reviewed, open questions listed for the owner, specs approved. Models: Sonnet research and verification; Opus review.
 
+### M1a Pre-sales to estimate chain (size S; a sub-stage of M1 added on the owner's instruction of 2026-12-16; M1 stays closed)
+Plan: `docs/plans/presales-estimate-chain.md`. The library reads a tender and shapes a proposal (S1) but has no work breakdown, no re-estimate after the
+architecture exists and no record of what changed against the proposal estimate. M1a adds the missing parts to the S1 spec and the catalogue:
+- A work breakdown decision for the response (proposed D-S1-04): packages with deliverables, country, dependencies, links to the assumptions and
+  exclusions, a status (firm, provisional, held for a country, excluded) and a standard package set that includes the non-build delivery work.
+- Re-baseline points after discovery and after design, with a variance table per package and country (added, removed, resized, status changed, the
+  cause and the contingency line consumed). D-S3-04 and the S3 step 12 hand-off feed S1 with effort, time and dependencies.
+- Tender input handling in S1: document form, version, addendum and language; no rule fires on a clause the agent could not read reliably;
+  the tender's own requirement sheet; the governing language; tender ceilings and mandatory dates tested against the estimate.
+- A clarification in the common file (section 4): who owns the estimate at bid stage, when no implementing team exists yet.
+- Placement: the policy answers first (nine owner questions in the plan, among them who may accept exclusions during a tender); the catalogue row,
+  the D-S3-04 feeds and the common-file clarification as one assured batch inside M2b.1 (gate D catalogue change list); the S3 hooks designed in M2b.1
+  and built in M2b.3; the S1 skill drafted and tested in M6.
+- Exit: the S1 spec and the catalogue row reviewed by one fresh Opus and one Astra opinion on the same package, no blocker or major open; the plan's
+  owner questions answered. Estimate (analysis, a planning figure): about 1.2M to 2.2M Opus tokens, 0.15M to 0.3M Sonnet tokens, 2 to 3 Astra calls.
+
 ### M2 Pilot: F5, F7, P5, A3 and the bridge (size L; the S3 flow moved to M2b, OD29)
 Proves format, facts pipeline, tests and the KB bridge on representative skills. Pilot skills research their own price facts.
 - M2.1 to M2.5 Pipeline (4.1) for F5, F7, P5 and A3. F5, F7 and A3 are drafted after M2b.0 (the record contract and the F5 and A3 deltas).
@@ -249,7 +265,8 @@ projects) and an end-to-end method proof. S3, F4 and S2 are built here (moved fr
   changes, the D-A3-02 and D-A3-03 key-input change, the floors skeleton (light gate D). Runs before F5, F7 and A3 are drafted.
 - M2b.1 Design: dispatch spike first; process model and record schema; S0; S3 row 1e and the D-S3-01 rules; F4 and S2 changes; floors;
   practice register and lint L20; lessons register and maintainer design; the test-method answer line and the separate entry-path token measure; the
-  engagement record placement and the KB bridge row; the search-tier owner; card format; catalogue and vocabulary changes (gate D).
+  engagement record placement and the KB bridge row; the search-tier owner; card format; catalogue and vocabulary changes (gate D); the M1a
+  catalogue row, the D-S3-04 feeds to S1, the S3 step 12 hand-off hooks and the common-file clarification on the bid-stage estimate owner (M1a).
   Recorded for gate D by the owner (OD39, 2026-12-14), not built yet: (1) ready for build is judged per country: D-S3-04 D6 applies per
   country, and a residency finding set aside by an effective, signed D-F7-03 exception counts as met, with the exception listed (item 8);
   (2) extra proof runs approved: an independent expected-requirements list per case for the R17 trace check, a matched lite pair (one case
@@ -259,7 +276,7 @@ projects) and an end-to-end method proof. S3, F4 and S2 are built here (moved fr
   with an outcome a person states add more, and the library applying its own advice never counts (proposal 3.8). The
   two pairs cost about 0.35M to 0.7M tokens (an estimate: six extra graded runs; the lists are extra and small), inside the 13M to 22M range
   unless the upper end is reached: with the net new 13.4M to 22.3M the total is about 13.75M to 23.0M (proposal sections 5 and 6) (item 13).
-- M2b.2 Plan; M2b.3 Build (S0, S3, F4, S2, five cards, trace and floor checks, route validator, harness, learning loop v1); M2b.4 Prove (eight cases,
+- M2b.2 Plan; M2b.3 Build (S0, S3, F4, S2, five cards, trace and floor checks, route validator, harness, learning loop v1, the S3 hooks for the M1a re-estimate and the shared source-intake reference reused from S2); M2b.4 Prove (eight cases,
   three arms, Opus tier and grading); M2b.5 Re-baseline (remaining cards, focused research for the deferred archetypes, M3 plan updated).
 - Entry: M2b.0 starts on OD29 and runs inside M2's timeline, before F5, F7 and A3 are drafted, and closes on a light gate D. M2b.1 onwards: M2 closed (F5, F7, P5, A3, the bridge). C1, C2 and F6 may run in parallel (the standard entry rule is waived for them).
 - Exit: the with-layer arm beats the no-library arm and the library-without-layer arm on the graded answer line by the test-method win margin (eight cases, three runs, Opus-tier consumers and grading); the deterministic trace, floor, per-country residency and token checks pass; the one-third figure is tested on the matched lite pair (the same case at lite costs at most a third of its tokens at standard depth; OD39 item 13, the pair owner-approved as the one-third test by OD40), and case b against case a is reported as a separate descriptive measure, not as that test; S0, S3, F4 and S2 released with evidence, learning loop v1 run once on
@@ -273,7 +290,7 @@ Licensing source folder (OD23, 2026-12-11): ready for F2 and the licence-depende
 ### M4 Power Platform: P1 to P4, P6 (size L)
 ### M5 Azure: A1, A2, A4 to A9 and all service cards (size L; extra exit check: each named service has a card and at least one rule that selects it)
 ### M6 Delivery and ALM: X1, S1, S4, S5, S6, final S3 flow (size L; S2 moved to M2b, OD29; the full notes-to-ADRs run is an exit criterion here)
-Exit includes: the full notes-to-ADRs run (R17) passes the trace and floor checks; M4 and M5 re-run it on the steps then built and report the result (OD29).
+Exit includes: the full notes-to-ADRs run (R17) passes the trace and floor checks; M4 and M5 re-run it on the steps then built and report the result (OD29). S1 is drafted and tested here with the M1a additions (work breakdown, re-baseline with a variance table, tender input handling); a tender-to-re-baselined-estimate run is an exit criterion beside R17.
 Each of M3 to M6: research that milestone's facts then, build skills by the pipeline, retire the packs they replace, report tracker
 status, gate verdicts, tokens against budget and risks.
 

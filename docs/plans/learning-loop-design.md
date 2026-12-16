@@ -171,7 +171,7 @@ ritual). Confirmed findings stay at level 0 until generalised (section 2) and th
 produced a confirmed finding counts once, as that lesson's first known use, so the lesson can reach level 1 from it; a further old project
 adds one only when it is independent, used the practice itself and a person states the outcome; a second finding on the same point from the
 producing project adds nothing; a class C finding adds no known use of its own (the library applying its own advice in a replay), but an owner-confirmed lesson that originates from one earns its first known use from the producing project, as above, and the replay adds nothing; old-project evidence alone never reaches level 3 (that needs a verified first-party record or a known use from a live
-engagement); projects led by the same architect follow the proposed independence rule below (owner to confirm). **Proposed independence rule, owner to confirm (from OD30 item 4d):** two projects count as separate evidence only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach counts again. Contradictions are listed and **the
+engagement); projects led by the same architect follow the independence rule below. **Independence rule (OD30 item 4d, settled by owner decision OD42 item 9, 2026-12-16):** the same architect reviewing their own work may count as the review, with a written note stating that the review was not independent, and the record is marked not independent. Two points the answer does not settle are held for the owner: whether the OD30 proposal's counting detail still applies (two projects count as separate evidence only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach counts again), which is kept as written until then; and whether a known use from a project marked not independent counts towards the ladder's levels, which ask for independent engagements (section 2), which until then is shown beside the count with its mark and not added to it. Contradictions are listed and **the
 owner resolves them**; a later owner decision supersedes an earlier one with a pointer.
 
 **Step 7, other outputs of the same pass** (private unless generalised and approved). (a) A **private scenario bank**: requirements of each project,
@@ -194,6 +194,12 @@ the product it concerns changes, a fact it relied on changes, or a project outco
 maintainer's report lists it), and the owner then keeps, supersedes or retires it. Retiring a lesson is an owner decision recorded as an event;
 it is not a purge.
 
+**Practice items keep `revalidate_by`** (owner decision OD42 item 8, 2026-12-16). A practice item (a library-set threshold, default or calibration
+that a skill cites through a practice marker, proposal section 3.8) keeps its fixed re-validation date, 12 months as the starting threshold, and lint
+L20 warns on a missed date and errors at release. Both lifetimes are intended: a lesson is the engagement-side record of what was learned and is
+reviewed on change; a practice item is published library content that a skill relies on and is re-validated on a date. They are different kinds of
+record, and neither rule applies to the other.
+
 Every project card and entry carries a **retention period** for the client material it holds, set by the owner (default: the period the contract or
 employer policy allows, else until the owner purges); it governs that material, not how long a confirmed lesson stays valid. Purge is **owner-only**: remove the content, keep a content-free tombstone event, rewrite the private repository's history and every
 clone or backup, and record that a purge happened. Public change proposals carry only opaque references, so a purge never touches the public
@@ -215,7 +221,7 @@ only on the owner's review of a sample of the method proof. M9 runs the maintain
 
 ## 7. Decisions for the owner at gate D of M2b.1
 
-The owner answered some of these on 2026-12-13 (OD30 item 4), decision 5a on 2026-12-14 (OD39 item 9) and decision 6 on 2026-12-15 (OD41 item 4). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
+The owner answered some of these on 2026-12-13 (OD30 item 4), decision 5a on 2026-12-14 (OD39 item 9), decision 6 on 2026-12-15 (OD41 item 4) and decision 4 on 2026-12-16 (OD42 item 9). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
 an approval of the design.
 
 1. **Register location.** Answered (OD30 4a): a separate private Git repository on the working drive, no online copy by default, outside the public
@@ -226,9 +232,12 @@ an approval of the design.
    recommendation (level 0 by default).
 3. **Pilot.** Answered in part (OD30 4c): one well-documented project with a known outcome, with the replay test. The owner will name the project later.
    Open: whether the pilot sits in M2b.4 (adds about 1M to 1.5M and an exit criterion, outside the approved range) or in M9.
-4. **Evidence weight, independence of projects led by the same architect.** Proposed, owner to confirm (OD30 4d): two projects count as separate evidence
-   only if the design choice was freshly decided or differed between them; a pattern simply repeated counts once; a repeat after the owner changed approach
-   counts again.
+4. **Evidence weight, independence of projects led by the same architect.** Answered (OD42 item 9, 2026-12-16, settling OD30 4d): the same architect
+   reviewing their own work may count as the review, with a written note stating that the review was not independent, and the record is marked not
+   independent. Held for the owner (section 4, step 6): whether the OD30 counting detail still applies (two projects count as separate evidence only if
+   the design choice was freshly decided or differed between them; a repeated pattern counts once; a repeat after the owner changed approach counts
+   again; kept as written until answered), and whether a known use marked not independent counts towards the ladder's levels (until answered it is
+   shown beside the count, not added to it).
 5. **Permission model.** Whether generalised reuse of old-project lessons in the public repository needs a per-project yes. Recommend: per-project yes
    recorded on the card. Still open for gate D: OD39 item 9 did not answer this public-reuse question.
 5a. **Permission for lessons from live engagements.** Answered (OD39 item 9, 2026-12-14): keep today's approach and add no per-engagement
@@ -238,7 +247,8 @@ an approval of the design.
    live-engagement lesson's permission is recorded, if anywhere, for example whether the owner writes a card per live engagement.
 6. **Lesson lifetime (retention).** Answered (OD41 item 4, 2026-12-15): review on change. A confirmed lesson stays until the product, a fact
    it relied on or a project outcome contradicts it; no fixed calendar date ends it. Section 5 records the rule; purge stays owner-only, as
-   section 5 says, and a contract or employer limit on keeping client material still applies to that material.
+   section 5 says, and a contract or employer limit on keeping client material still applies to that material. Practice items keep their
+   12-month `revalidate_by` (OD42 item 8): both lifetimes are intended, for different kinds of record (section 5).
 7. **Who may write to the register.** Recommend: any agent through the file writer; unattended KB runs only after the K row is approved, and then only
    `suggestion` and `question`.
 8. **Review cadence.** Recommend: triage after each engagement review and on demand otherwise.

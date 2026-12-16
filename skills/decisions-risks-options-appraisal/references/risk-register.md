@@ -48,7 +48,7 @@ not that guidance's own words.
 | Accept | Retain the risk by informed decision {{F:F-FND-016}} |
 | Mitigate | Change the likelihood or the consequences, including contingency planning {{F:F-FND-016}} |
 | Transfer | Share the risk, for example through commercial contracts {{F:F-FND-017}} |
-| Avoid | Avoid the risk, where feasible, by not starting or continuing the activity {{F:F-FND-015}}. In this library avoid may be a hold-back that keeps the option: under D-F5-02 S3 the dependent scope is not built until the residency question is answered, and the option stays in its record |
+| Avoid | Avoid the risk, where feasible, by not starting or continuing the activity {{F:F-FND-015}}. In this library avoid may be a hold-back that keeps the option: under D-F5-02 S3 the dependent scope is not built until a confirmed answer, a confirmed exception or a specific written acceptance of the residency risk itself releases it (never a general sign-off, a reassessment or a change of treatment alone), and the option stays in its record |
 
 Whether a legal or regulatory obligation, including data residency, can be transferred by contract in the UAE or the KSA is
 to find. It is an open question for the client's legal function, read through C1 and C2 (not legal advice). Until answered,

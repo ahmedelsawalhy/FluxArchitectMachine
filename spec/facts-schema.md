@@ -86,7 +86,11 @@ Each country block holds:
 - `model_deployment_type` (`global`, `data-zone`, `regional`): for model facts, the deployment type the record describes. One
   record per model, region and deployment type.
 - `cross_border_exceptions`: each with the facet, what crosses the border, the destination and the `controlling_setting`
-  (or `none`). It must not be empty when any facet is `in-country-with-exceptions`.
+  (or `none`). It must not be empty when any facet is `in-country-with-exceptions`. A facet value here is the configured
+  value the source states; the verdict a skill assesses from it (an exception with no controlling setting and no stated
+  destination makes the assessed facet `unknown`, and an accepted storage exception counts the stored requirement as met)
+  lives in the decision record under `common/library-common.md` section 2 item 5, and a client's acceptance never changes
+  the register value.
 - `controlling_setting`: the main setting keeping data in the country, or `none`.
 
 `evidence` gives a `confidence` (high: every facet has a first-party excerpt; medium: some inferred; low: mostly unknown or

@@ -192,12 +192,15 @@ open question for its owning skill.
   KSA separately. F5 never sets or assumes them. Library-common, section 2, item 4 says what leaves a country.
 - A KSA value appears only where an option record gives one. Otherwise it is `unknown` with an open question, and D-F5-02
   carries it as a risk with a named owner, never as an assumption. The KSA scope that depends on it is held back until it is
-  answered or a named client owner accepts it in writing (D-F5-02 S2, D2).
+  answered, a confirmed exception covers it, or a named client owner gives a specific written acceptance of the residency
+  risk itself, never a general sign-off (D-F5-02 S2, S3; library-common, section 1, Gates item 5, the OD13 route).
 - A client rule that accepts exceptions in general (for example "the exceptions Microsoft lists") is no acceptance: an
   exception with no controlling setting and no stated destination leaves its facet `unknown` and the country open
   (library-common, section 2, item 5). An acceptance counts only when it names the specific exceptions, the named customer
   person and the date (OD36 item 1). It accepts an unknown fact; it never changes the facet value derived under section 2,
-  the verdict or `meets_requirement`. It counts only in the rules that test for a current, matching acceptance: D-F5-02 D2,
+  the verdict or `meets_requirement`, except an accepted storage exception, which counts the stored requirement as met and
+  needs a second written acceptance before anything relying on it is built or released (section 2, item 5; OD42 item 3).
+  Acceptance never turns an unknown location into a known one. It counts only in the rules that test for a current, matching acceptance: D-F5-02 D2,
   D7 and D8 (which then leave accept standing), S1 and S4 to S6 (which need one) and S2 and S3 (which need none on file);
   D-F5-03 D3 and D4 (each acceptance clears only the items it names) and so S2.
 - D1 of D-F5-01 applies to every facet in scope. A known `leaves-the-country` result keeps precedence over `unknown`

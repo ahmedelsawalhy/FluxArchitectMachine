@@ -140,9 +140,13 @@ the record carries for an unknown facet is shown beside the open question as "un
 never changes the verdict. Read the UAE stored facet the same way: where the record's stored exceptions have no controlling
 setting and no stated destination, stored is `unknown`, not the record's `in-country-with-exceptions` (library-common,
 section 2, item 5), as in OQ-5. A client rule that accepts the exceptions Microsoft lists, in general, changes nothing. Only
-a named customer person's written acceptance that names each exception and the date counts (OD36 item 1). It clears OQ-5's
-part of D4 only: D4 still blocks accepted for the UAE while OQ-3 is open and not accepted, and stored stays `unknown`, the
-verdict `unknown` and `meets_requirement` `open`.
+a named customer person's written acceptance that names each exception and the date counts (OD36 item 1). It is an accepted
+storage exception (library-common, section 2, item 5; owner decision OD42 item 3): stored is assessed as
+`in-country-with-exceptions` resting on that acceptance, the exceptions are listed as accepted with destination "not
+stated", and the stored requirement counts as met; the record states that assessed value and never copies the register's
+configured value into the verdict. Building or releasing anything that relies on it needs a second written acceptance. It
+clears OQ-5's part of D4 only: D4 still blocks accepted for the UAE while OQ-3 is open and not accepted, so the verdict
+stays `unknown` and `meets_requirement` `open` on processed.
 
 The separate D-F5-03 record for this ADR (the other required fields follow library-common, section 4):
 

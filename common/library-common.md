@@ -44,7 +44,9 @@ and their trigger examples that remove on an absence apply this test. **What acc
 records the residual risk and who carries it, nothing more. It never establishes a fact, a permission, a copy or retention
 behaviour, a technical enforcement or a legal effect; an applicable prohibition stays binding and is set aside only through
 its own exception or waiver route; and an option whose unknown is unresolved is never described as compliant, nor relied on
-as satisfying the unresolved requirement, accepted or not. Refusing a claim is not removing an option: a rule may withhold
+as satisfying the unresolved requirement, accepted or not. The one exception is an accepted storage exception (section 2
+item 5, owner decision OD42 item 3): its acceptance counts the stored requirement as met, still supplies no destination and
+still releases no build or release by itself. Refusing a claim is not removing an option: a rule may withhold
 a calculation, a compliance or feasibility statement, or a readiness status that rests on an unknown while the option
 stays. Skill rules cite this paragraph rather than restate it.
 
@@ -81,7 +83,8 @@ or a written acceptance affects each in its own way.
    residency verdict, a copy or retention behaviour, a proven restore or rollback) is made only on evidence. While the
    evidence is missing the record withholds the claim and says so. A written acceptance never supplies a measurement, never
    makes a claim true and never changes an evidence state: unknown stays unknown, unproven stays unproven, and the option is
-   never described as compliant nor relied on as meeting the unresolved requirement.
+   never described as compliant nor relied on as meeting the unresolved requirement. The one exception is the accepted
+   storage exception of section 2 item 5, which counts the stored requirement as met without supplying a destination.
 3. *Accepting residual risk.* A named customer person may accept in writing the risk of going ahead with a provisional
    selection (section 8). The acceptance keeps the option and its provisional recommendation and records the risk and who
    carries it; it changes nothing else.
@@ -89,26 +92,45 @@ or a written acceptance affects each in its own way.
    status, a test exit, an ADR's accepted status) is given when the criteria are met, or, for a criterion that is not, under
    a written acceptance or waiver by a named customer person that names it (section 8; for a go-live, test-exit, rehearsal
    or hypercare criterion, the waiver route). The record keeps the criterion as unmet and says which route was used. A
-   prohibition stays binding and is set aside only through its own exception or waiver route.
+   prohibition stays binding and is set aside only through its own exception or waiver route. **Stale product evidence**
+   (owner decision OD42 item 4): a record or an ADR that rests on product evidence past its re-check date is accepted only
+   under an explicit written acceptance by a named customer person that states the evidence is stale (an unverified or illustrative fact is not covered: it is re-checked or replaced first, owner answer, OD42 item 10); the evidence stays
+   marked stale in the record and is never shown as current, and a general acceptance or sign-off that does not say so does
+   not count (D-F5-03 D5, D-F1-04 D9).
 5. *Authorising an action.* This item governs the actions listed below and no others. Each is held back until its
    question is answered (the spend bullet names its one exception), and a written acceptance never releases it otherwise.
    An answer releases the action only when, assessed again against the requirement it settles (residency, permissions,
    the client's policy, processing restrictions), it shows the action allowed; an adverse answer releases nothing and is a
    confirmed no (above). A prohibition that may apply is set aside only by a confirmed exception through its own route.
-   Not an item 5 action, and kept on its own route: building scope for a country on a first-party service whose terms are
-   documented and whose residency fact is unconfirmed, once a named customer person has accepted that fact in writing
-   (OD13; section 8). That is a status under item 4: the acceptance sends no data to a third party, commits no spend and
-   leaves the fact unconfirmed. The held-back actions, and what releases each:
+   Not item 5 actions, and kept on their own routes (each a status under item 4; neither releases data to a third party,
+   and spend for the scope still follows the spend bullet below):
+   - *The OD13 route and the D-F5-02 S3 hold-back* (owner decision OD42 item 2). Scope for a country that rests on a
+     first-party service whose terms are documented and whose residency fact is unconfirmed may be built while the question
+     stays open once a named customer person has given a specific written acceptance of the residency risk itself: one
+     that names the residency item (the service, the country and the facet left open) and accepts building while it stays
+     open. A general sign-off (of a design, a plan, a decision log or a set of risks) does not count. A D-F5-02 S3
+     hold-back on a country's dependent scope is released the same way, by such a specific acceptance of the residency
+     item it holds back, whether the acceptance was on file before S3 fired or arrives after; a confirmed answer, or a
+     confirmed exception (an effective D-F7-03 (C) or (D) record, section 8), also releases it; a reassessment or a change
+     of treatment alone never does. A release leaves the fact unconfirmed, the question open and the residency verdict as
+     section 2 derives it, and an item 5 action inside the released scope still follows its own bullet. The other
+     country's scope proceeds on its own record whatever the held country's state: a hold-back on one country never holds
+     the other.
+   - *Building or releasing on an accepted storage exception* (section 2 item 5): a second written acceptance.
+   The held-back actions, and what releases each:
    - disposing of records, or loading production-derived data into a rehearsal or test: an answer;
-   - sending real client data (personal or not), in any environment (development, test, pilot or production), to a new
-     third-party processor, a third-party tool (MCP) server included, whose handling of that data is not documented and
-     assessed: documented handling of the actual data paths with an assessment that every applicable restriction is met,
-     or a confirmed exception. A relevant handling fact that is still unknown keeps the hold. Until then the processor
-     receives synthetic or made-up data only (owner answers of 2026-12-15 and 2026-12-16);
+   - sending real client data (personal or not), in any environment (development, test, pilot or production), to any
+     third-party tool (MCP) server whose handling of that data is undocumented, new or already in use, or to any new
+     third-party processor, until its handling of that data is documented and assessed: documented handling of the actual
+     data paths with an assessment that every applicable restriction (residency, permissions, access, retention and
+     processing restrictions) is met, or a confirmed exception. A relevant handling fact that is still unknown keeps the
+     hold. Until then the server or processor receives synthetic or made-up data only (owner answers of 2026-12-15 and
+     2026-12-16);
    - committing spend that rests on an open residency answer (a licence, capacity, reservation or other purchase): a named
-     customer person's written acceptance may release only a reversible commitment (cancellable or reversible, with the
-     risk stated in the record); an irreversible or region-bound purchase waits for the answer or a confirmed exception,
-     and an acceptance alone never releases it (owner answer of 2026-12-16);
+     customer person's written acceptance may release a commitment that is truly cancellable, region-tied or not, with the
+     risk stated in the record. Truly cancellable means it can be cancelled without cost or penalty under the contract
+     terms. Any other commitment is irreversible: it waits for the answer or a confirmed exception, and an acceptance alone
+     never releases it (owner decision OD42 item 6, changing the owner answer of 2026-12-16);
    - exposing data anonymously or publicly while its class is not confirmed: confirmation that the data may be made public,
      or a confirmed exception to the applicable restriction;
    - counting a restore that has not been timed as a proven rollback (a claim under item 2 that releases a cutover): only a
@@ -117,7 +139,7 @@ or a written acceptance affects each in its own way.
 
 A gate never describes an option as compliant when it is not shown to be. A rule's "or a named customer person accepts in
 writing" keeps an option, a provisional recommendation or a status under item 3 or 4; it never releases an item 5 action
-(beyond a reversible spend commitment) or makes an item 2 claim.
+(beyond a truly cancellable spend commitment) or makes an item 2 claim.
 
 `rule_fired` is the select rule (S1, S2 ...) or `default`, or `unknown (OQ-<n>)` when nothing is chosen (below); for a
 decision written in parts it is one per part (section 4).
@@ -179,9 +201,23 @@ Run it for every option still standing, before the appraisal, including for a on
    accept it in writing (section 8). An exception whose recorded setting the design does not apply, and whose destination is not stated, is likewise
    `unknown`. A client rule that accepts exceptions in general (for example "the exceptions Microsoft lists") accepts
    nothing, and the facet keeps the value this section derives (`unknown` for an exception with no setting and no stated
-   destination); an acceptance counts only when it names the specific exceptions, the named
-   customer person and the date; it accepts the item and leaves the facet value derived under this section unchanged (an
-   unknown stays `unknown` under section 3, and a known destination outside the country stays `leaves-the-country`). Item 4 applies to a service that is itself global, not to a documented exception to an otherwise
+   destination); an acceptance counts only when it is written and names the specific exceptions, the named customer person
+   and the date.
+   **Accepted storage exceptions** (owner decision OD42 item 3, which replaces, for this case only, the earlier reading
+   that the facet stays `unknown` after acceptance). Where the stored facet is in the country on evidence except for
+   known, documented exceptions that have no controlling setting and no stated destination, and a counted acceptance names
+   every one of them, the stored facet takes `in-country-with-exceptions`, those exceptions are listed as accepted with
+   their destination "not stated", and the stored requirement counts as met for that country (`meets_requirement` as
+   item 8 derives it from the facets in scope). Building or releasing anything that relies on that facet needs a second
+   written acceptance by a named customer person, separate from the first, that names the same exceptions and accepts
+   building or releasing with them; until it is on file the record says the build or release is held. The configured
+   value in the register (for example F-PP-029's `in-country-with-exceptions`) and the assessed verdict in the record are
+   kept apart: the record states the value it assessed and that it rests on the named acceptance, and never copies the
+   register value into the verdict. Every other case keeps the value this section derives, accepted or not. Acceptance
+   never turns an unknown location into a known one: a facet whose location nobody knows stays `unknown` (section 3), and
+   so do an exception on a facet other than stored and an exception whose recorded setting the design does not apply
+   (whether the same route covers those is held for the owner); a known destination outside the country stays
+   `leaves-the-country`. Item 4 applies to a service that is itself global, not to a documented exception to an otherwise
    in-country facet.
 6. An option with no residency fact is `unknown` on every facet, with one open question.
    A register facet that is `unknown` may carry a `likelihood` (the assistant's judgement, with the page or record it rests on). Show it as
@@ -334,7 +370,8 @@ legal or regulatory constraint set aside). On an interim floor waiver both optio
 
 ## 8. Acceptance and waivers
 
-An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown). Only a named person at the
+An unknown or unconfirmed residency fact gets the verdict "not confirmed" (recorded as unknown); an accepted storage
+exception (section 2 item 5) is the one case where a counted acceptance changes the stored facet. Only a named person at the
 customer can accept it, in writing, for that country, stating the date and exactly what is accepted; more generally, only a
 named person at the customer, in writing, can accept a risk, an assumption kept as a labelled assumption (never a delivery
 estimate, section 4), an unconfirmed

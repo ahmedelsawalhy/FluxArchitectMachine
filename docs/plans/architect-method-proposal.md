@@ -325,12 +325,17 @@ revalidate by …"). The changes this needs, all through gate D and costed in de
 library-set design threshold may appear only through a practice marker, and a product status, limit, price, date or residency behaviour never);
 a sidecar field `practice_ids` (schema change); a new lint rule (L20) that each marker resolves, that level, count and date are present, that the
 level meets the minimum for the change class, and that an expired `revalidate_by` warns daily and errors at release (as L07 does for facts); the
-render label; and loop diffs that touch source files only, with the built output regenerated (L10).
+render label; and loop diffs that touch source files only, with the built output regenerated (L10). Practice items keep the
+12-month `revalidate_by` (the starting threshold of decision 8) and L20 checks it; lessons have no such date and are
+reviewed on change (OD41 item 4). Both are intended and they are different kinds of record: a lesson is the engagement-side
+record of what was learned, a practice item is published library content a skill relies on (owner decision OD42 item 8).
 
 **Ladder.** Levels: 0 observation (private only); 1 candidate (generalised, one known use, owner-agreed; may ship low-risk changes); 2
 **established** (two known uses, or one plus a first-party source, with a measured gain; medium-risk changes); 3 standard (three known uses, or a
 first-party source, plus the owner's decision; high-risk changes). "First-party source" means a `verified` register record, never `assumption` or
-`unverified`; "independent" means different customers at the least. A **known use** is the only thing every count above counts (OD39 item
+`unverified`; "independent" means different customers at the least. The same architect reviewing their own work may count as
+the review, with a written note that it was not independent, and the record is marked not independent (owner decision OD42
+item 9, settling OD30 4d; the learning-loop design, section 4 step 6, holds what it leaves open). A **known use** is the only thing every count above counts (OD39 item
 10 and OD40, 2026-12-14): the engagement that produced the lesson counts once, as its first known use, so level 1 is reachable from it; each
 later independent engagement with an outcome a person states adds one more; the library applying its own advice never counts. So a second
 report from the producing engagement, a ledger record that a practice item was applied (step 8), a person reporting that an agent applied it,
@@ -346,14 +351,15 @@ authority; the ladder is the guard against one project's preference becoming a r
 **Guards.** Two-record rule (the private lesson never moves; only the generalisation crosses); a regression scenario for every established
 lesson, kept as a separate regression suite from the two to four release scenarios per skill (a test-method change at a gate); diffs only, never
 regenerating a whole skill; one owner per lesson, with open proposals reviewed at each engagement close; a size and token delta in every report;
-unrepeated observations fade from the lesson log (private); **a missed `revalidate_by` is a lint warning, an error at release, shows the label
+unrepeated observations stay private in the lesson log under review on change (OD41 item 4); **a missed `revalidate_by` on a practice item is a lint warning, an error at release, shows the label
 "revalidation overdue" and opens a CPR; public content changes only by owner-approved merge**; a **per-release consolidation CPR** (merge
 duplicates, retire superseded items) and an advisory warning on the number of practice items per decision, because compact skills beat
 comprehensive ones; a fresh Opus reviewer with no authoring context; a lint that no decision has two owners. The agent never approves its own
 change, edits gate or test definitions in the same proposal as the skill change they test, copies engagement text into the repository, or writes to
 the KB.
 
-**Measures** (reported per release): lessons captured per engagement, share reaching level 2 within a set period, share expired unrepeated,
+**Measures** (reported per release): lessons captured per engagement, share reaching level 2 within a set period, share of
+practice items whose `revalidate_by` passed with no new known use (lessons do not expire, OD41 item 4; OD42 item 8),
 median time from observation to release, rollbacks; per proposal, the pass rate on the new scenario, the held-out delta, per-scenario regressions
 and the token and size delta. A rising rollback rate, or rising tokens with no pass-rate gain, slows the loop.
 
@@ -546,6 +552,15 @@ whose class is unconfirmed, counting an untimed restore as a proven rollback (on
 irreversible or region-bound purchase while a residency answer is open (only a reversible commitment, with its risk
 stated). D-F5-02 S3 now holds an open-verdict option or scope back with its open question instead of designing it out,
 released only by the answer or a confirmed exception, and the other country may proceed.
+
+Changed by owner decision OD42 (2026-12-16; the common file, section 1, Gates, and section 2 item 5 hold each rule once):
+the S3 hold-back is also released by a specific written acceptance of the residency risk itself (the OD13 route), never
+by a general sign-off, a reassessment or a change of treatment alone (item 2); an acceptance that names known stored
+exceptions with no controlling setting and no stated destination counts the stored requirement as met, and building or
+releasing on it needs a second written acceptance (item 3); a record or ADR may be accepted on stale product evidence only
+under an explicit written acceptance that states the evidence is stale, which stays marked stale (item 4); and a written
+acceptance may release a truly cancellable spend commitment, region-tied or not, while an irreversible purchase still
+waits (item 6; truly cancellable means cancellation without cost or penalty under the contract terms).
 
 ### 8.2 Status labels (owner-approved, OD41 item 3)
 
