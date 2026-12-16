@@ -576,11 +576,11 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/power-platform/admin/macro-regions
     publisher: Microsoft
-  accessed: '2026-12-14'
+  accessed: '2026-12-15'
   excerpt: 5 Europe, UK, Middle East, Africa United Kingdom, France, Germany, Norway, Sweden, Switzerland, Poland, Italy, Europe2, South Africa, United Arab Emirates (UAE)
   status: verified
   volatility: residency
-  recheck_by: '2027-02-12'
+  recheck_by: '2027-02-13'
   residency:
     configuration: Environment in a tenant with Advanced Data Residency on all Microsoft 365 seats and the UAE datacenter region selected. Without ADR the platform assigns a region within the macro region, which can be outside the UAE.
     uae:
@@ -588,7 +588,7 @@
       - United Arab Emirates (UAE)
       stored:
         value: in-country-with-exceptions
-        note: With ADR and the UAE region selected, data at rest is in the selected region; the exceptions are the globally stored items listed below. Without ADR, placement inside the UAE is not guaranteed.
+        note: With ADR and the UAE region selected, data at rest is in the selected region; the exceptions are the globally stored items listed below. Without ADR, placement inside the UAE is not guaranteed. The datacenter region named United Arab Emirates (UAE) is confirmed by the owner as in the UAE (2026-12-15); the exceptions below still apply.
         see_fact: F-PP-003
       processed:
         value: unknown
@@ -679,10 +679,10 @@
       confidence: medium
       note: 'The excerpt shows the UAE in a macro region. The stored facet rests on F-PP-003 (ADR region selection: for customers who meet the ADR criteria, data is stored at rest within the selected datacenter region) and is conditional on ADR on all Microsoft 365 seats. The two stored exceptions come from F-PP-006 (table and column names) and F-PP-007 (application name, description and logo). All KSA facets are unknown because the macro-regions page and the region list do not name Saudi Arabia for these services.'
   reviewed:
-    key: v1:b6abf5159413ca0fae368fc09ebe4eb9
-    reviewer: support-check agent p2-pp1 (Sonnet, second pass, independent of the researcher), 2026-12-14
-    date: '2026-12-14'
-  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-pp1 (Sonnet, second pass, independent of the researcher), 2026-12-14). A first check on 2026-12-14 returned does-not-support because the context window could not show that Saudi Arabia is absent, and because 'selectable datacenter region' was outside the excerpt; a second check with the whole-page scan (no Saudi Arabia entry on the page) returned supports. The absence rests on that scan.
+    key: v1:7c70457957d5b85774fbebe50905aec2
+    reviewer: support-check agent od41-3 (Sonnet, independent of the researcher and the editor), 2026-12-15
+    date: '2026-12-15'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent p2-pp1 (Sonnet, second pass, independent of the researcher), 2026-12-14). A first check on 2026-12-14 returned does-not-support because the context window could not show that Saudi Arabia is absent, and because 'selectable datacenter region' was outside the excerpt; a second check with the whole-page scan (no Saudi Arabia entry on the page) returned supports. The absence rests on that scan. Verified on a second check on 2026-12-15 (support verdict by support-check agent od41-1 (Sonnet, independent of the researcher and the editor), 2026-12-15). Verified on a second check on 2026-12-15 (support verdict by support-check agent od41-3 (Sonnet, independent of the researcher and the editor), 2026-12-15).
 - id: F-PP-030
   kind: residency
   subject:

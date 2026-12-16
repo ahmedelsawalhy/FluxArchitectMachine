@@ -16675,11 +16675,11 @@
     type: microsoft
     url: https://learn.microsoft.com/en-us/azure/data-factory/concepts-integration-runtime
     publisher: Microsoft
-  accessed: '2026-12-14'
+  accessed: '2026-12-16'
   excerpt: Metadata is only stored in the chosen region and isn't stored in other regions.
   status: verified
   volatility: residency
-  recheck_by: '2027-02-12'
+  recheck_by: '2027-02-14'
   residency:
     configuration: Azure Data Factory (v2, not Fabric) resource created in UAE North; Azure integration runtime on autoresolve unless a region is set. Self-hosted and Azure-SSIS runtimes and Fabric pipelines are outside this record.
     uae:
@@ -16689,9 +16689,14 @@
         note: Factory metadata only in the chosen region (page statement); UAE North is a UAE region (register record).
         see_fact: F-AZ-095
       processed:
-        value: in-country-with-exceptions
-        note: Lookup, Get Metadata, Delete, dispatch, authoring and data flows use the integration runtime in the factory region; copy activities with autoresolve use the integration runtime in the sink data store region if detectable and available, otherwise the closest one in the same geography.
+        value: unknown
+        note: 'Open question: where do activities and data movement run for a UAE North factory? The excerpt covers metadata storage only; the integration runtime page text beside it says lookup, get metadata, delete, dispatch, authoring and data flows use the integration runtime in the factory region, and that copy activities on autoresolve use the sink data store''s region when it can be detected, otherwise the closest runtime in the same geography. That text is not the record''s own excerpt, so no processed value is recorded until it has one.'
         see_fact: F-AZ-095
+        likelihood:
+          outcome: mixed
+          level: medium
+          basis: The integration runtime page text beside the excerpt puts most activities in the factory region (UAE North) and lets autoresolve copy activities run in the sink store's region, so processing is mostly in-country but can leave it when the sink is abroad (ConnectVia pins the region).
+          judgement: true
       logged:
         value: unknown
         note: 'Open question: where do pipeline run data and diagnostic logs sit for a UAE North factory?'
@@ -16715,12 +16720,8 @@
           level: none
           basis: no evidence either way
           judgement: true
-      cross_border_exceptions:
-      - facet: processed
-        what: copy activity execution when the sink data store is detected in another region (and its data in transit)
-        destination: the integration runtime in the sink data store region, or the closest one in the same geography
-        controlling_setting: Explicit Azure integration runtime region referenced by ConnectVia
       controlling_setting: Data factory region plus an explicit Azure integration runtime region (ConnectVia)
+      cross_border_exceptions: []
     ksa:
       regions_available: unknown
       stored:
@@ -16767,10 +16768,10 @@
       confidence: medium
       note: Stored rests on the metadata sentence of the integration runtime page (the excerpt); processed rests on the integration runtime location and copy-activity rules of the same page; the UAE North placement rests on register record F-AZ-095. Logged, backup-or-dr and support-access are open questions.
   reviewed:
-    key: v1:7a63f46cc25be41087f0ea2c55779079
-    reviewer: support-check agent az-16 (Sonnet, independent of the researcher), 2026-12-14
-    date: '2026-12-14'
-  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent az-16 (Sonnet, independent of the researcher), 2026-12-14).
+    key: v1:6e2901de873114b04bc827999234e6f5
+    reviewer: support-check agent od41-4 (Sonnet, independent of the researcher and the editor), 2026-12-16
+    date: '2026-12-16'
+  note: Verified on a second check on 2026-12-14 (support verdict by support-check agent az-16 (Sonnet, independent of the researcher), 2026-12-14). Verified on a second check on 2026-12-15 (support verdict by support-check agent od41-2 (Sonnet, independent of the researcher and the editor), 2026-12-15). Verified on a second check on 2026-12-16 (support verdict by support-check agent od41-4 (Sonnet, independent of the researcher and the editor), 2026-12-16).
 - id: F-AZ-615
   kind: residency
   subject:
