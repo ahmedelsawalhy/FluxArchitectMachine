@@ -15,15 +15,15 @@ Load `common/library-common.md` first if this task has not loaded it. This body 
 | Countries in scope and the workload in each; requirement per data class, country and facets in scope (D-F7-01); target region per environment (D-F7-02) | Residency check; D1 of every decision; D-P5-01 A.D2 | Stop. Never assumed. |
 | Deployment model per country (D-F7-05) | Residency check | Ask. |
 | Data policies (D-P6-02); cross-geography and AI settings (D-P6-03) | D-P5-01 B.D4; D-P5-02 D2; D-P5-03 A.D2; D-P5-05 B.D2, C.D1; D-P5-07 | Stop. Whether D-P6-03 may be assumed off is an open question. |
-| AI risk level and oversight scope (D-F6-03); data classes (D-F6-01) | D-P5-02 D3, D5; D-P5-03 B.D4, B.D5; D-P5-05 A.D2, B.D1, B.D2; D-P5-06 D4, D5; D-P5-07 D3, S2 | Ask; then assume high risk and the most sensitive class in use, and label both. |
+| AI risk level and oversight scope (D-F6-03); data classes (D-F6-01) | D-P5-02 D3, D5; D-P5-03 B.D4, B.D5; D-P5-05 A.D2, B.D1, B.D2; D-P5-06 D4, D5; D-P5-07 D3, S2 | Ask. Until answered, carry on with a labelled assumption of high risk and the most sensitive class in use, kept provisional with an open question: the chosen option carries the controls it calls for where it can, as provisional design controls that make no option ineligible (each one it cannot carry is an open question), and no option is removed on the assumed value; it stays with the open question, a selection resting on it is provisional, and a named customer person may accept the risk in writing (owner decision OD41 item 2). |
 | Use cases, audiences per country, channels wanted (D-S2-01) | D-P5-01 part A; D-P5-04 | Ask. |
 | Corpora each agent needs, which are mandatory, where each lives and its volume (D-P2-07); Dataverse security model (D-P2-02) | D-P5-02 scope, D4, D8, S5 to S9, aggregate check; D-P5-03 B.D4, B.S2 | Ask. D-P5-03 part B's default needs a confirmed absence of per-user permissions. |
 | Which sources apply the asking user's permissions | D-P5-02 D4 | Ask; else one open question per source. |
 | Tools each agent needs and the systems they reach (D-S2-01, D-P4-01, D-P4-02, D-A4-04); integration choices (D-A3 and D-P4 records) | D-P5-03 part A | Ask. |
-| Operator, terms and region of each third-party MCP server or custom connector | D-P5-03 A.D1, A.D4 | Ask; with none stated, A.D4 keeps the tool with every facet `unknown` and an open question, and a selection resting on it is provisional. |
+| Operator, terms and region of each third-party MCP server or custom connector | D-P5-03 A.D1, A.D4, A.S7, A.S8; D-P5-06 S2 | Ask; with any of the three not stated, A.D4 keeps the tool with every facet `unknown` and an open question, and a selection resting on it is provisional. A third-party MCP server that is the only route is chosen by A.S7 provisionally: a pending candidate until a named customer person accepts the risk in writing, then an accepted provisional recommendation. A server whose three are stated is assessed and, when it survives, chosen by A.S8. Either way it receives synthetic or made-up data only, in every environment, until the handling of the actual data paths is documented and every applicable restriction is assessed affirmatively, or a confirmed exception covers it; a written acceptance never lifts that hold. |
 | Cross-tenant setting of the D-P6-06 record (on, on with named tenants allowed, or off), the connection types and directions it covers and whether its allow-list is confirmed; each tool's originating, agent and authentication tenants and authentication type | D-P5-03 A.D7 | Ask. Unknown removes nothing: an open question to P6 per tool that may cross tenants, and the selection is provisional. |
 | Authentication methods each tool supports | D-P5-03 B.D1, A.D6 | Ask; else an open question per tool, and the selection is provisional. |
-| Non-human identity (D-A2-03) | D-P5-03 B.D3, B.S3 | Assume end-user sign-in where possible and label it; D-A2-03 runs at step 3 and reads later components. |
+| Non-human identity (D-A2-03) | D-P5-03 B.D3, B.S3 | Assume end-user sign-in where possible and label it, kept provisional; D-A2-03 runs at step 3 and reads later components. With no D-A2-03 record, B.D3 removes nothing: a non-human identity stays with an open question to A2. |
 | Identity provider per audience, authentication strength, national digital identity federation (D-A2-01, D-A2-02, D-A2-05); groups (D-A2-04) | D-P5-03 B.S2; D-P5-04 D3; D-P5-05 parts A and B | Ask. |
 | Required publishing targets per audience population | D-P5-04 scope, S1 to S4 | Ask; with none recorded, D-P5-04 runs once per population. |
 | Model deployment type (D-A5-01, D-A5-02); index location (D-A5-03, A6 record) | D-P5-07; D-P5-02 S2 | Ask. |
@@ -39,6 +39,8 @@ Load `common/library-common.md` first if this task has not loaded it. This body 
 | Contract prices (Copilot Credits, Microsoft 365 Copilot add-on) | Costs | Register list prices with their checked date, else unknown with an open question. |
 
 ## Decisions
+
+**Coverage states** (owner decision OD41 item 5). Where a decision lists mandatory requirements or capabilities before its select rules (D-P5-02, D-P5-06, D-P5-07), each option is, per requirement, shown to work (a record or test shows it), not yet known (nothing shows it either way) or shown not to work. This is a selection precondition and the order of two passes, not a ranking (common file, section 1). The proven pass runs the select rules and the default over options shown to work on every requirement; only when nothing is eligible there does the provisional pass run them again over options not yet known on at least one requirement and shown not to work on none, and its choice is provisional (`<option>, subject to OQ-<n>`), with the open question and the risk stated. An option is eligible in a pass only when it survives the disqualify rules, the structural condition of a rule that can choose it holds, and its coverage state fits the pass; an option held only by a structural condition waiting on an unanswered input stays in the record with that question, and where nothing else can be chosen the record writes `unknown (OQ-<n>)`, a pending outcome. Exception-only options need coverage shown. Until a requirement is shown met, the option is never described as meeting it nor relied on as meeting it; a named customer person's written acceptance records the risk of proceeding only, and never releases a prohibition (such as a copy prohibition) or a mandatory control; going live before an ordinary requirement is shown follows the go-live waiver route with the requirement recorded as unmet (common file, section 1, Gates). Each reference gives the detail.
 
 ### D-P5-01 Choose the harness and agent decomposition
 
@@ -169,6 +171,8 @@ Common done check, then:
 - [ ] Every preview dependency has a named person at the customer's written acceptance, or its option is out.
 - [ ] Saudi data stays held back until written acceptance by a named person at the customer.
 - [ ] Web search and cross-geography settings match the D-P6-03 record.
+- [ ] Every provisional selection (an option not yet known on a requirement, a third-party MCP server chosen by D-P5-03 A.S7, no sharing control with enforcement unconfirmed) states its open question and risk, and is never described as meeting the unresolved requirement; a written acceptance records the risk only and releases no prohibition, mandatory control or data hold.
+- [ ] Every third-party MCP server or action endpoint (D-P5-03 A.S7 and A.S8, D-P5-06 S2) receives synthetic or made-up data only, in every environment, until the handling of its actual data paths is documented and every applicable restriction is assessed affirmatively, or a confirmed exception covers it; an A.S7 server without a written acceptance is recorded as a pending candidate.
 
 ## Escalate when
 
@@ -179,6 +183,7 @@ Common escalations, and when:
 - Saudi data must go live and no named person at the customer has accepted in writing;
 - per-user permissions must hold and no surviving source or sign-in combination is shown to apply them;
 - a mandatory tool need has no tool with a valid authentication method (D-P5-03 A.D6, then the default);
+- a third-party MCP server or action endpoint (D-P5-03 A.S7 or A.S8, D-P5-06 S2) must receive real client data, in any environment, and neither documented handling assessed affirmatively nor a confirmed exception is on file;
 - a mandatory corpus is left unserved, or the agent's source set breaks a per-agent limit (D-P5-02 default and aggregate check);
 - no surviving option meets a mandatory Microsoft 365 Copilot extension capability (D-P5-06 S4);
 - sharing cannot respect the audience or class restriction under part A's provider (D-P5-05 B.D1);

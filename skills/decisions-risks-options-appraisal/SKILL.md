@@ -16,11 +16,11 @@ references.
 
 | Input | Used for | If missing |
 |---|---|---|
-| Owner priorities: ranked drivers, any weights, any hard limit on time, cost or another measure, with its basis | D-F5-01 D3, D7, D10, S4, S5, default, clauses 2 and 9 | Stop and ask. Never assume weights or an order. |
-| Trade-off priority when targets conflict (D-F4-02) | D-F5-01 D8, S1 | Assume from the owner's priorities and label it, then raise an open question. F4 is built after F5, so the owner supplies the order until F4 is released. |
+| Owner priorities: ranked drivers, any weights, any hard limit on time, cost or another measure, with its basis | D-F5-01 D3, D7, D10, S4, S5, default, clauses 2 and 9 | Stop and ask. Never assume weights or an order. A limit whose hardness is only assumed is shown separately as an assumed limit and is not a D10 limit. |
+| Trade-off priority when targets conflict (D-F4-02) | D-F5-01 D8, S1 | Assume from the owner's priorities and label it, then raise an open question; the method chosen on it is provisional and is re-taken under D8 when a D-F4-02 record exists (owner decision OD41 item 2). F4 is built after F5, so the owner supplies the order until F4 is released. |
 | Outcome measures that define the benefit drivers (D-F1-02) | D-F5-01, benefit column | Ask. If absent, take the drivers from the brief and label them as assumptions. |
 | Time and budget envelope (D-F1-03) | D-F5-01 clause 2 | Ask. If absent, label the envelope unknown and raise no overrun. |
-| Client's prescribed evaluation method | D-F5-01 D2, D3, D9, S2, S3 | Ask. If none, use the library method and label that no client method was given. |
+| Client's prescribed evaluation method | D-F5-01 D2, D3, D9, S2, S3 | Ask. If none, use the library method and label that no client method was given. While the client has not answered, the method chosen is provisional with an open question, and a method named later re-takes D-F5-01 (D8, D9; owner decision OD41 item 2). |
 | Materiality thresholds for money, and any tie-break order | D-F5-01 clauses 6 and 7 | Ask. If absent, use the proposal in clause 6, label it an assumption and count any known money difference. |
 | Close-call share for time estimates, and the ADR threshold (cost with its period, currency and country; risk; reversal with its unit; dependent design decisions of later steps): per-project values for the rule sheet | Clause 5; D-F5-03 D2 (a) | Ask at step 1a. Until the owner sets a project value, use the library starting values: close call, a quarter (25%) of the wider range, labelled library default (owner decision OD39); ADR threshold, the library defaults (owner decision OD40; tuned later in the learning and maintenance process), 5% of the budget envelope, an M risk, an M-sized effort to undo, three dependent design decisions. A project value or a later change reissues the rule sheet and reassesses the appraisals and ADR dispositions it affects. |
 | Surviving options per decision, with their records and options tables | D-F5-01 D1, D4, D5 and clause 9, at each appraisal | Not needed to choose the method at step 1a. At an appraisal, stop: there is nothing to appraise. |
@@ -65,11 +65,18 @@ decision OD39). The standing clauses follow the Options table and apply to every
 - **D7.** No strict order. Remove (A), and (F) keeping (A), when the owner's drivers have no strict order for at least the top two.
 - **D8.** Stale rule. Remove (F) when the owner's priorities (a hard limit added, changed or removed included), the D-F4-02
   record or the client's method changed since the rule was agreed, or no rule was agreed.
-- **D9.** No client method. Remove (D) and (E), and (F) keeping either, when the client prescribes no evaluation method: each only applies a prescribed
-  method.
+- **D9.** No client method. Remove (D) and (E), and (F) keeping either, when the client confirms it prescribes no evaluation
+  method: each only applies a prescribed method. While the client has not answered whether it prescribes one, D9 does not
+  fire: (D) and (E) stay listed, pending, with an open question, and are not selected while no method text exists to apply
+  (S2 and S3 need a prescribed method); the method chosen meanwhile is provisional, and D-F5-01 is re-taken under D8 when the
+  client names a method (owner decision OD41 item 2).
 - **D10.** Owner hard limits (input: every hard limit on the rule sheet, time, cost or another measure, each with its unit,
   operator (maximum or minimum), whether the boundary value is allowed, and scope; owner decision OD39). A design option with
-  a known breach of a hard limit is out, in every decision in the limit's scope and under every method. D10 runs with that
+  a known breach of a hard limit is out, in every decision in the limit's scope and under every method. Only a limit
+  expressly established as hard (set by the owner on the rule sheet) reaches D10 and clause 2: a limit whose hardness is an
+  assumption (for example a D-F1-03 constraint whose hardness the client has not answered, which F1 shows as a provisional
+  limit) is shown on the rule sheet separately, as an assumed limit with its open question, and neither removes nor ranks an
+  option (owner decision OD41 item 2). D10 runs with that
   decision's own disqualify rules, before the surviving options are counted and before the full-appraisal test (clause 6),
   so it binds a one-line record as it binds a full appraisal (library-common, section 1). A known breach is a figure every
   value of which violates the limit (a range includes its lower end and not its upper end): against a maximum of 6 weeks,
@@ -112,12 +119,19 @@ order, and D6 removes (C)), escalate: ask the owner for a ranked order, weights 
 
 **Standing clauses (every method)**
 
-1. A design option with `meets_requirement: no` for a country in scope is out for that country, and out for both when one
-   option must serve both. `open` is neither yes nor no: the option stays, ranks below an otherwise equal option with yes for
+1. A design option with `meets_requirement: no` for a country in scope is out for that country. Where one indivisible
+   deployment would serve both countries, that shared configuration is out, since it cannot meet that country's
+   requirement; the option stays available to the other country as a separate deployment where that country's own record
+   passes, and a joint selection needs compatible results in both countries' records (library-common, section 2, item 2).
+   `open` is neither yes nor no: the option stays, ranks below an otherwise equal option with yes for
    that country, carries its open question and is never called compliant.
 2. A known breach of an owner hard limit removes the option (D10, in every decision, one-line records included). An unknown
    figure, a figure on another basis or a range that crosses the limit stays, with an open question, and ranks below an
    otherwise equal option clear of the limit (D10).
+
+   Clauses 1 and 2 are the only two allowed rankings of an open item (owner decision OD41 item 8, with OD40 item 5 for
+   clause 2; library-common, section 1). Any other unknown, open question or missing answer leaves an option standing with
+   no rank of its own.
 3. All seven columns are always shown. A column with no difference says so. An XL option is split before scoring where it can
    be.
 4. Money comes only from price cells and is shown per country, side by side. A total with any unknown is incomplete. Nothing

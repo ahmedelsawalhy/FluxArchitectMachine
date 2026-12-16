@@ -132,7 +132,9 @@ escalations: [<what the owner must decide now>]
 ```
 
 How the block was read: take the five facet values per country from the residency block of {{F:F-PP-029}}, not from this
-page. The verdict is the worst value among the facets in scope (library-common, section 2). With no known `leaves-the-country`
+page. Its values hold only for the configuration the record states (Advanced Data Residency in place and the UAE datacenter
+region selected); a design that does not pin the region can have data anywhere in the macro region, which is in no one
+country, so each facet is `unknown`. The verdict is the worst value among the facets in scope (library-common, section 2). With no known `leaves-the-country`
 facet, a facet in scope that is `unknown` makes the country read `unknown`, and `meets_requirement` reads `open`. A likelihood
 the record carries for an unknown facet is shown beside the open question as "unconfirmed, likelihood only", as in OQ-4; it
 never changes the verdict. Read the UAE stored facet the same way: where the record's stored exceptions have no controlling

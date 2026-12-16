@@ -24,7 +24,7 @@ description: Use when choosing the Azure landing zone and subscription layout, n
 | Deployment model per country (public cloud, sovereign or partner offering, hybrid) | D-F7-05 | stop |
 | Tenant topology and environment topology | D-P6-05 | assume and label for one country (ask first); stop for the subscription layout when both countries are in scope |
 | Quality targets: availability, zone redundancy, recovery time and point, performance | D-F4-01 | assume and label: no zone redundancy and no cross-region failover; flag a design that needs them |
-| Control baseline (including allowed-region rules) | D-A8-04 | ask; if still missing assume the stricter reading (private access for classified data) and label it |
+| Control baseline (including allowed-region rules) | D-A8-04 | ask; if still missing assume the stricter reading (private access for classified data) and label it; the assumption adds controls and open questions and may steer the selection (a selection resting on it is provisional), but it removes no option: a rule whose removal would rest only on it does not fire (owner decision OD41 item 2; common file section 1); D4 of D-A1-02 and D2 of D-A1-03 fire only on a D-A8-04 or D-F6-01 record that requires private access |
 | Threat model and mitigations | D-A8-01 | assume and label: none known, so edge rules rest on the control baseline only |
 | Power Platform components in use and which of them call Azure or on-premises systems | D-P1-01 | stop |
 | Systems to reach: name, country, network exposure (public, private, on-premises), protocol, caller | S2 requirements record, owner | ask; stop for a system whose exposure is unknown |

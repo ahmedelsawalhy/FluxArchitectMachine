@@ -513,7 +513,7 @@ gets wrong.
     from KB engagement records to the maintainer; decided at M2b.1, not now.
 11. **T4:** F5, F7 and A3 resume after M2b.0; S3 waits for M2b.1. Recommend that.
 
-### 8.1 Item 6 sweep: kept classes (owner to confirm)
+### 8.1 Item 6 sweep: kept classes (answered, OD41 item 2)
 
 Owner decision OD40 item 6 (an unknown fact never removes an option; common file section 1) was applied to facts about
 products, services and tenant state and to client facts that can be checked. Two classes still act on an unknown and were
@@ -528,4 +528,30 @@ kept unchanged:
   tier; A8 Inputs and S6: highest class). They are labelled assumptions about the client's own requirements, and the
   weaker value could under-protect data nobody has classified yet.
 
-Question for the owner: confirm this line, or say which of these rules should change.
+Answered by owner decision OD41 item 2 (2026-12-15): keep options open everywhere. A missing client answer never removes an
+option: it raises a question, makes the choice provisional, and a named customer person can accept the risk in writing. A
+default still needed to carry on is labelled as an assumption and kept provisional, and no option is removed on it. A gate
+removes no option; what releases it depends on what it holds back (below). Each skill re-judges its own rules of both
+classes and lists what changed.
+
+Narrowed by the owner's answers of 2026-12-15 and 2026-12-16 after the OD41 reviews: the common file's gate rule (section 1,
+Gates) keeps apart keeping a candidate, a factual claim, accepting residual risk, giving a status despite an unmet criterion
+and authorising an action. A claim (a score, a certification, a compliance statement, a proven restore) is made only on
+evidence; a status (ready, proceed, go, test exit, an ADR's accepted status) may be given despite an unmet criterion only
+through a written acceptance or waiver that names it, the criterion staying unmet. A written acceptance keeps the option and
+its provisional recommendation and records the risk; it never supplies evidence or makes a claim true, and it never
+releases sending real client data, in any environment, to a new third-party processor or tool (MCP) server whose handling is
+not documented and assessed (synthetic or made-up data only until then or a confirmed exception), anonymous exposure of data
+whose class is unconfirmed, counting an untimed restore as a proven rollback (only a successful timed rehearsal), or an
+irreversible or region-bound purchase while a residency answer is open (only a reversible commitment, with its risk
+stated). D-F5-02 S3 now holds an open-verdict option or scope back with its open question instead of designing it out,
+released only by the answer or a confirmed exception, and the other country may proceed.
+
+### 8.2 Status labels (owner-approved, OD41 item 3)
+
+The status-label method is owner-approved (OD41 item 3, 2026-12-15): a register record's status reads `Current` when the
+scan of the whole page finds no relevant notice; the wording is kept and no record changes. The scan wording was widened at
+the OD40 review to: early access, prerelease, experimental, beta, Frontier, limited availability, private preview,
+invitation only, not generally available, end of support, end of life, EOL, sunset, discontinued, withdrawn, no longer
+maintained, no longer supported, existing customers only, closed to new customers, legacy, classic, superseded, replaced
+by, renamed, formerly, migrate to, new investments, next generation, will be replaced and previously.

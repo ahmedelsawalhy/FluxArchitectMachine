@@ -57,13 +57,26 @@ Each country block holds:
   `in-country-with-exceptions`, `leaves-the-country` or `unknown`. `unknown` needs a `note` phrased as the open question.
   `see_fact` points to another fact when this record's excerpt does not support the facet. A facet with a value other than
   `unknown` rests on this record's own excerpt or on a chain of `verified` `see_fact` records; a value resting on inference
-  outside such a chain is `unknown`. Selected-region rule (owner decision OD40): where the page says the data stays in the
-  region the customer selects or creates the resource in, a facet the page statement covers (for example `stored` for a
-  statement about where data is stored, not `processed` or `logged` unless it names them), whose `configuration` pins a
-  named region and whose
-  `see_fact` cites a `verified` record placing that region in the country is a verified chain. Whether the service is
-  offered in that region is a separate fact: record it where it matters; where it is not shown, the chain and the facet
-  stand, and the open availability is an open question.
+  outside such a chain is `unknown`.
+
+  Region proof (owner decision OD41 item 7, which replaces the OD40 wording and keeps "in the country"): residency is
+  about countries, not regions. A region counts as in a country only when a `verified` register record confirms it or the
+  owner has confirmed it. Owner-confirmed facts, dated 2026-12-15: UAE North and UAE Central are in the UAE; the Power Platform
+  datacenter region named "United Arab Emirates (UAE)" is in the UAE; Saudi Arabia East is in Saudi Arabia; Qatar Central
+  is in Qatar. Any other region named "UAE <something>" counts as in the UAE only once the owner confirms it. Any other
+  region whose country is not confirmed (including any other Saudi region) is never assumed to be in a country: the facet
+  is `unknown`, its note is the open question, and the question goes to the owner in plain English at the next report. The register has no owner-confirmed source type, so
+  the owner's confirmation is recorded here with its date rather than as a register record. Where the page says data is
+  stored, processed or logged in the region the customer selects or creates the resource in, a facet may take its value
+  from that statement only when the statement covers that facet (a statement about where data is stored gives `stored`,
+  not `processed` or `logged` unless it names them), the `configuration` pins a named region, and that region is confirmed
+  in the country as above. Whether the service is offered in that region is a separate fact: record it where it matters;
+  where it is not shown, the chain and the facet stand, and the open availability is an open question.
+  Power Platform and Dynamics 365 regions sit inside macro regions (for example macro region 5, Europe, UK, Middle East,
+  Africa), and a macro region is not in any one country: owner note, 2026-12-16. A facet takes an in-country value from a
+  Power Platform region only where the configuration pins that region (Advanced Data Residency on all Microsoft 365 seats
+  and the datacenter region selected); without a pinned region the platform can place data anywhere in the macro region
+  and the facet is `unknown` (with a likelihood), whatever the owner has confirmed about the region's country.
 - `likelihood` (optional, only on a facet whose value is `unknown`): the assistant's judgement of how the open question is likely to
   resolve, `{outcome: in-country | leaves-the-country | mixed, level: high | medium | low | none, basis: <one sentence>, judgement: true}`.
   It is never a page statement, never changes the `value`, and never counts as a verified cell in the baseline. `basis` is required and,

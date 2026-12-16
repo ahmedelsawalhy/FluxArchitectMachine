@@ -92,7 +92,7 @@ UAE, Microsoft records already in the register for F7 to test against (named by 
 - Azure Speech: stored in-country, processed in-country with an exception for Voice Live. Azure AI Content Safety: processed in-country with exceptions for features routed globally or by data zone. Azure Language: stored and processed in the deployed region. Foundry Global deployments might process anywhere the model is deployed (unverified).
 - Microsoft Sentinel on a UAE workspace: stored in the workspace region. Processed is unknown: the page sends workspaces outside Europe and Israel to a US region and does not name the UAE, so leaving the country is a high likelihood only (unconfirmed) and the facet is an open question. Azure Monitor Logs with workspace replication: stored and processed in the chosen primary and secondary regions, and the Middle East region group also lists Qatar Central, so in-country only if both are UAE regions.
 - Microsoft's September 2026 sovereign-cloud, Project Digital Shield and data-protection sovereignty announcements for the UAE: announced and conditional, availability not stated.
-- Baseline coverage: 19 of 150 UAE facet cells have a verified value in the residency baseline (docs/residency-baseline.md), mostly stored and processed, with a few backup-or-dr.
+- Baseline coverage: 17 of 150 UAE facet cells have a verified value in the residency baseline (docs/residency-baseline.md), mostly stored and processed, with a few backup-or-dr.
 
 KSA. Not covered by this pack: C2 holds Saudi Arabia. A UAE rule, a UAE region or a UAE offering never satisfies a KSA requirement. No verified KSA facet value exists for any baseline item.
 

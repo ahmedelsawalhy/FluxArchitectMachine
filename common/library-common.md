@@ -46,9 +46,78 @@ behaviour, a technical enforcement or a legal effect; an applicable prohibition 
 its own exception or waiver route; and an option whose unknown is unresolved is never described as compliant, nor relied on
 as satisfying the unresolved requirement, accepted or not. Refusing a claim is not removing an option: a rule may withhold
 a calculation, a compliance or feasibility statement, or a readiness status that rests on an unknown while the option
-stays. An unknown adds no ranking of its own: one standing option ranks below another only where an owner hard limit is not shown to be met
-(above) and for an open residency verdict against a `yes` for the same country (D-F5-01 standing clause 1). Skill rules
-cite this paragraph rather than restate it.
+stays. Skill rules cite this paragraph rather than restate it.
+
+**Ranking of open items** (owner decision OD41 item 8). These are the two allowed rankings of open items, and there are
+no others: (a) an option whose residency verdict for a country is open ranks below an otherwise equal option with a
+confirmed `yes` for that country (D-F5-01 standing clause 1); (b) an option not shown to meet an owner hard limit (a figure
+that is unknown or on another basis, or a range that crosses the limit) ranks below an otherwise equal option that is clear
+of it (owner hard limits, above; OD40 item 5). No other open item ranks an option lower by itself: an unknown fact, an
+unanswered client input, an open question or a provisional selection leaves the order that the select rules and the
+default give. Coverage-first selection (OD39; OD41 item 5), in a decision that lists mandatory requirements before its
+select rules, is not a third ranking: it is a selection precondition and fixes the order of the coverage passes. The
+select rules and the default run first over the options shown to meet every mandatory requirement; only when that pass
+chooses nothing do they run again over the options not yet known to meet them (none shown not to), and a choice from that
+second pass is provisional. Within a pass the order is the select rules' own.
+
+**Unanswered client inputs** (owner decision OD41 item 2). A missing client answer never removes an option. It raises an
+open question (section 3), a selection that rests on it is provisional (`<option>, subject to OQ-<n>`), and a named
+customer person may accept the risk in writing (section 8). Where a skill needs a value to carry on (for example a risk
+tier, a data class, a support model or an existing tool), it may take a default, written in the record as a labelled
+assumption, kept provisional and replaced when the client answers; the assumption never removes an option, and a rule
+whose removal would rest only on it does not fire. A protective default (the most sensitive class, the highest risk tier,
+the strictest case) may add controls, checks or open questions to the options that stand; it never takes an option away.
+A default may pick the provisional starting design, but it never makes another option ineligible: an option the default
+did not pick stays selectable by its own select rules, and a rule that reads "not selected on the assumption" is a removal
+in another form and does not fire. A select rule whose own condition needs the missing value shown (for example a stated
+skill) does not fire while it is unknown; that is the rule's condition, not a removal.
+
+**Gates** (owner decision OD41 item 2; the owner's answer of 2026-12-15). Five things are kept apart, and a missing answer
+or a written acceptance affects each in its own way.
+
+1. *Keeping a candidate.* An option stays in the record while its question is open (above). A gate never removes a design
+   option.
+2. *Factual claims.* A claim of fact (a compliance or feasibility statement, a certification, a measurement or score, a
+   residency verdict, a copy or retention behaviour, a proven restore or rollback) is made only on evidence. While the
+   evidence is missing the record withholds the claim and says so. A written acceptance never supplies a measurement, never
+   makes a claim true and never changes an evidence state: unknown stays unknown, unproven stays unproven, and the option is
+   never described as compliant nor relied on as meeting the unresolved requirement.
+3. *Accepting residual risk.* A named customer person may accept in writing the risk of going ahead with a provisional
+   selection (section 8). The acceptance keeps the option and its provisional recommendation and records the risk and who
+   carries it; it changes nothing else.
+4. *Giving a status despite an unmet criterion.* A status that rests on criteria (a "ready for build", "proceed" or "go"
+   status, a test exit, an ADR's accepted status) is given when the criteria are met, or, for a criterion that is not, under
+   a written acceptance or waiver by a named customer person that names it (section 8; for a go-live, test-exit, rehearsal
+   or hypercare criterion, the waiver route). The record keeps the criterion as unmet and says which route was used. A
+   prohibition stays binding and is set aside only through its own exception or waiver route.
+5. *Authorising an action.* This item governs the actions listed below and no others. Each is held back until its
+   question is answered (the spend bullet names its one exception), and a written acceptance never releases it otherwise.
+   An answer releases the action only when, assessed again against the requirement it settles (residency, permissions,
+   the client's policy, processing restrictions), it shows the action allowed; an adverse answer releases nothing and is a
+   confirmed no (above). A prohibition that may apply is set aside only by a confirmed exception through its own route.
+   Not an item 5 action, and kept on its own route: building scope for a country on a first-party service whose terms are
+   documented and whose residency fact is unconfirmed, once a named customer person has accepted that fact in writing
+   (OD13; section 8). That is a status under item 4: the acceptance sends no data to a third party, commits no spend and
+   leaves the fact unconfirmed. The held-back actions, and what releases each:
+   - disposing of records, or loading production-derived data into a rehearsal or test: an answer;
+   - sending real client data (personal or not), in any environment (development, test, pilot or production), to a new
+     third-party processor, a third-party tool (MCP) server included, whose handling of that data is not documented and
+     assessed: documented handling of the actual data paths with an assessment that every applicable restriction is met,
+     or a confirmed exception. A relevant handling fact that is still unknown keeps the hold. Until then the processor
+     receives synthetic or made-up data only (owner answers of 2026-12-15 and 2026-12-16);
+   - committing spend that rests on an open residency answer (a licence, capacity, reservation or other purchase): a named
+     customer person's written acceptance may release only a reversible commitment (cancellable or reversible, with the
+     risk stated in the record); an irreversible or region-bound purchase waits for the answer or a confirmed exception,
+     and an acceptance alone never releases it (owner answer of 2026-12-16);
+   - exposing data anonymously or publicly while its class is not confirmed: confirmation that the data may be made public,
+     or a confirmed exception to the applicable restriction;
+   - counting a restore that has not been timed as a proven rollback (a claim under item 2 that releases a cutover): only a
+     successful timed rehearsal within the available window. Going ahead without one follows the go-criteria and waiver
+     route (item 4) and records the criterion as unmet.
+
+A gate never describes an option as compliant when it is not shown to be. A rule's "or a named customer person accepts in
+writing" keeps an option, a provisional recommendation or a status under item 3 or 4; it never releases an item 5 action
+(beyond a reversible spend commitment) or makes an item 2 claim.
 
 `rule_fired` is the select rule (S1, S2 ...) or `default`, or `unknown (OQ-<n>)` when nothing is chosen (below); for a
 decision written in parts it is one per part (section 4).
@@ -65,11 +134,44 @@ Run it for every option still standing, before the appraisal, including for a on
 
 1. Take from F7, per country: the classification, the requirement, the **facets in scope** (D-F7-01: those the
    requirement covers, for example stored and processed) and the region (D-F7-02). Never assume them; if missing, stop.
-2. Judge the UAE and KSA separately, one row each, even when both share a deployment.
+2. Judge the UAE and KSA separately, one row each, even when both share a deployment (owner decision OD41 item 1). For a
+   shared region, environment, workspace or tenant location, keep three questions apart:
+   - (a) *Each country's facet verdict*, per facet in scope for that country, on evidence of where that facet's data is. A
+     facet's location is never inferred from where the shared resource sits: it needs a record (or a `see_fact` chain)
+     that connects that facet to that location; without one the facet is `unknown`.
+   - (b) *Whether the shared configuration is feasible.* It is out for a country only where a confirmed location fails
+     that country's applicable requirement on a facet in scope for it. It is out for both only where two applicable
+     requirements demonstrably cannot both be met: evidence shows that the data paths must use the same physical location
+     and the two countries require mutually exclusive locations. Different facets conflict only then, and a facet in scope
+     for one country is never by itself a reason to remove the shared configuration for both. An unknown placement leaves
+     it standing with an open verdict (section 1).
+   - (c) *Whether the option stays available to each country as a separate deployment.* A shared configuration that fails
+     does not remove the option for a country whose own deployment passes. Only an option that cannot be split (it can
+     only serve both countries from one location) goes with its shared configuration.
+
+   A joint selection (one configuration serving both countries) needs compatible results in both country records: neither
+   record shows a confirmed failure, and an open verdict in either makes the joint selection provisional. A country whose
+   standalone option is valid keeps it when the joint configuration fails. Regression cases for skills that apply this
+   item, with the expected outcome: a workspace or environment in the UAE serving both countries, only UAE stored in scope
+   (no automatic rejection; the KSA row is judged on its own facets); the same with a confirmed UAE location that fails a
+   KSA facet in scope (out for the KSA only; the UAE keeps it, and the KSA keeps a separate deployment); placement of a
+   facet unknown (stands, verdict open, selection provisional); different facets for the two countries with independent
+   locations shown (both judged separately, no conflict); the same facet in scope for both countries with no evidence that
+   their data must share one location (each country judged on its own facets, no automatic rejection); the same facet or
+   different facets where evidence shows that both countries' data paths must use one physical location and the two
+   requirements are mutually exclusive (out for both as a shared configuration, each country keeps a separate
+   deployment).
 3. Give each of the five facets (stored, processed, logged, backup-or-dr, support-access) one value from the option's
    residency fact. Record all five, even those out of scope.
 4. **Anything outside the country is `leaves-the-country`**: a region in the other country, a geography or data zone
-   spanning more than one country, or a global service. A KSA workload in a UAE region leaves KSA, and the reverse.
+   spanning more than one country, or a global service. A KSA workload in a UAE region leaves KSA, and the reverse. A
+   Power Platform or Dynamics 365 placement that the configuration does not pin to a datacenter region (Advanced Data
+   Residency on all Microsoft 365 seats and the region selected) is not a placement spanning several countries but an
+   unknown one: the platform puts the data in one region of the macro region, which is in no one country, and the
+   configuration does not say which. The region name gives the facet no in-country value, and the facet is `unknown`
+   (with a likelihood where the register gives one). A known placement outside the country is `leaves-the-country` as
+   above, and so is an unpinned one only where evidence that passes the negative-evidence test (section 1) shows that no
+   region of that macro region is in the country (owner note of 2026-12-16, `spec/facts-schema.md`).
 5. `in-country-with-exceptions`: in the country except for named exceptions, each with its controlling setting (for
    example a geo-replication target). An exception whose stated destination is outside the country, and that no recorded setting applied in the design keeps
    in, is `leaves-the-country`. An exception with no recorded controlling setting and no stated destination (for example

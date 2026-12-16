@@ -103,7 +103,8 @@ when the owner starts it, in three modes, each resumable (a run ledger records w
    gate D and is recorded as an owner decision. If an entry lacks something the maintainer needs, it becomes `needs-info` with a question, not a guess.
    A lesson that contradicts an accepted rule becomes a high-risk proposal and the rule stands until the owner accepts the change; a lesson never edits
    a fact, it opens re-verification.
-3. **Report.** Open entries by status and age, proposals awaiting approval, practice items due for revalidation, release pins of engagements, the
+3. **Report.** Open entries by status and age, proposals awaiting approval, practice items due for revalidation, confirmed lessons up for review
+   because their product changed, a fact they relied on changed or a project outcome contradicts them (section 5), release pins of engagements, the
    measures of 3.8 and the cost of recent runs.
 
 The maintainer shows estimated tokens before apply mode and reports actuals after (information, not a gate: no spend limit, OD22). **Effect on
@@ -188,15 +189,21 @@ before reading and the owner can stop at any step; a pilot on one or two project
 
 ## 5. Retention and deletion
 
-Every project card and entry carries a **retention period** set by the owner (default: the period the contract or employer policy allows, else until
-the owner purges). Purge is **owner-only**: remove the content, keep a content-free tombstone event, rewrite the private repository's history and every
+**Lesson lifetime: review on change** (owner decision OD41 item 4, 2026-12-15). A confirmed lesson has no fixed calendar date. It stays until
+the product it concerns changes, a fact it relied on changes, or a project outcome contradicts it; any of these puts it up for review (the
+maintainer's report lists it), and the owner then keeps, supersedes or retires it. Retiring a lesson is an owner decision recorded as an event;
+it is not a purge.
+
+Every project card and entry carries a **retention period** for the client material it holds, set by the owner (default: the period the contract or
+employer policy allows, else until the owner purges); it governs that material, not how long a confirmed lesson stays valid. Purge is **owner-only**: remove the content, keep a content-free tombstone event, rewrite the private repository's history and every
 clone or backup, and record that a purge happened. Public change proposals carry only opaque references, so a purge never touches the public
 repository. Append-only storage therefore means "no silent edits", not "never deleted". How UAE and KSA law treats de-identified lessons is unverified
 and a question for the client's legal function (not legal advice).
 
 ## 6. Build scope, sequence and cost (inside M2b)
 
-M2b.1 fixes the schemas (entry, event, project card, dossier, review pack), the three maintainer modes, the handling levels and the retention rules, and
+M2b.1 fixes the schemas (entry, event, project card, dossier, review pack), the three maintainer modes, the handling levels, the retention rules and the
+review-on-change triggers for confirmed lessons (section 5), and
 the KB-side writer K row. M2b.3 builds v1: `library lesson add` (file writer) and ingest, validate and verify commands, the event log, triage and
 report modes, apply mode reusing the 3.8 checks (scrub, leak scan, held-out run), the project-card and dossier templates, the local file-lister and
 redaction scripts, and a replay harness that reuses the method-proof harness. **Cost (estimates, OD22):** the approved M2b range is 13M to 22M tokens (OD30 item 3). The proposal's learning-loop line (0.9M to
@@ -208,7 +215,7 @@ only on the owner's review of a sample of the method proof. M9 runs the maintain
 
 ## 7. Decisions for the owner at gate D of M2b.1
 
-The owner answered some of these on 2026-12-13 (OD30 item 4) and decision 5a on 2026-12-14 (OD39 item 9; decision 6 is inferred from it, owner to confirm). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
+The owner answered some of these on 2026-12-13 (OD30 item 4), decision 5a on 2026-12-14 (OD39 item 9) and decision 6 on 2026-12-15 (OD41 item 4). The design still needs the owner's approval at gate D; an answer below is recorded, not yet
 an approval of the design.
 
 1. **Register location.** Answered (OD30 4a): a separate private Git repository on the working drive, no online copy by default, outside the public
@@ -229,9 +236,9 @@ an approval of the design.
    live-engagement entry has no project card in this design and gets no new permission record. The owner chose this against the flow
    review's recommendation (a per-engagement permission record written before any lesson). Open for the owner at gate D: where a
    live-engagement lesson's permission is recorded, if anywhere, for example whether the owner writes a card per live engagement.
-6. **Retention.** The default retention period and who may purge. Recommend: owner-set per card; owner-only purge. Inferred from OD39 item 9
-   (today's approach kept: section 5 as written, owner-only purge); owner to confirm at gate D, because item 9 speaks of permission only and
-   the section 5 default ("else until the owner purges") is open-ended.
+6. **Lesson lifetime (retention).** Answered (OD41 item 4, 2026-12-15): review on change. A confirmed lesson stays until the product, a fact
+   it relied on or a project outcome contradicts it; no fixed calendar date ends it. Section 5 records the rule; purge stays owner-only, as
+   section 5 says, and a contract or employer limit on keeping client material still applies to that material.
 7. **Who may write to the register.** Recommend: any agent through the file writer; unattended KB runs only after the K row is approved, and then only
    `suggestion` and `question`.
 8. **Review cadence.** Recommend: triage after each engagement review and on demand otherwise.
